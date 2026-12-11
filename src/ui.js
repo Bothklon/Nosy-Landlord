@@ -139,7 +139,7 @@ function tutStep() {
       if (s.applicants.length && lived < 2) return ['ป้ายสีบนห้องคือสิ่งที่ห้องข้างๆ ส่งมา เสียง กลิ่น ความแปลก รับอีกคนก็ได้ เลือกห้องให้ดี', '[data-act^="place:"]'];
       return ['พอแล้ว กด "เข้าสู่ตอนค่ำ" ไปดูกลุ่มไลน์ลูกบ้านกัน', '[data-act=eve]'];
     }
-    if (s.day === 2 && !s.tut.oracle) return ['โต๊ะหมอดูข้างหอ 99 บาท ส่องนิสัยลับคนมาขอเช่าได้ ลองแตะดู', '.lot .oracle'];
+    if (s.day === 2 && !s.tut.oracle) return ['โต๊ะหมอดูข้างหอ 200 บาท ส่องนิสัยลับคนมาขอเช่าได้ ลองแตะดู', '.lot .oracle'];
     if (s.day === 2) return ['ทุก 7 วันเก็บค่าเช่าแล้วจ่ายหนี้ ยอดอยู่มุมซ้ายบน ห้องว่างเท่ากับเงินหาย', '.g.money'];
     return ['ปุ่ม "ต่อเติม" ซื้อของช่วยงาน ขยายชั้น 3 หรือเชิญหมอดูกลับมาประจำ', '[data-act=shop]'];
   }
@@ -160,7 +160,7 @@ function tutMount() {
 function render() {
   if (!s) return title();
   markSeen();
-  app.innerHTML = `${hud()}<div class="stage"><section class="scene ${s.phase === 'evening' ? 'night' : ''}">${sky()}<div class="view" tabindex="0" aria-label="ตึก ปัดซ้ายขวาเพื่อดู"><div class="world"><div class="lot l">${street('l')}<button class="oracle ${E.oracleOpen(s) ? '' : 'shut'}" data-act="oracle" aria-label="โต๊ะหมอดู">${oracleArt()}<b>${E.oracleOpen(s) ? 'หมอดู 99.-' : 'ปิดร้าน'}</b></button></div><div class="bld"><div class="roof"><span>${esc(s.dormName)}</span><span>${esc(s.dormName)}</span></div><div class="rooms" style="--fl:${new Set(s.rooms.filter(r => E.isOpen(s, r.id)).map(r => E.layout[r.id].floor)).size}">${s.rooms.filter(r => E.isOpen(s, r.id)).map(roomHtml).join('')}</div></div><div class="lot r">${street('r')}${s.visitor && s.phase === 'evening' ? `<div class="guest">${visitorDoll('visitor_' + s.visitor)}</div>` : ''}</div></div></div>${pan(-1)}${pan(1)}</section>${s.phase === 'evening' ? night() : `<section class="panel">${s.phase === 'over' ? over() : morning()}</section>`}</div>`;
+  app.innerHTML = `${hud()}<div class="stage"><section class="scene ${s.phase === 'evening' ? 'night' : ''}">${sky()}<div class="view" tabindex="0" aria-label="ตึก ปัดซ้ายขวาเพื่อดู"><div class="world"><div class="lot l">${street('l')}<button class="oracle ${E.oracleOpen(s) ? '' : 'shut'}" data-act="oracle" aria-label="โต๊ะหมอดู">${oracleArt()}<b>${E.oracleOpen(s) ? 'หมอดู 200.-' : 'ปิดร้าน'}</b></button></div><div class="bld"><div class="roof"><span>${esc(s.dormName)}</span><span>${esc(s.dormName)}</span></div><div class="rooms" style="--fl:${new Set(s.rooms.filter(r => E.isOpen(s, r.id)).map(r => E.layout[r.id].floor)).size}">${s.rooms.filter(r => E.isOpen(s, r.id)).map(roomHtml).join('')}</div></div><div class="lot r">${street('r')}${s.visitor && s.phase === 'evening' ? `<div class="guest">${visitorDoll('visitor_' + s.visitor)}</div>` : ''}</div></div></div>${pan(-1)}${pan(1)}</section>${s.phase === 'evening' ? night() : `<section class="panel">${s.phase === 'over' ? over() : morning()}</section>`}</div>`;
   const scene = $('.scene'); if (s.phase === 'evening' && chatOpen) scene.inert = true;
   popped = false; mountView(); tutMount();
   const c = $('#chat'); if (c) c.scrollTop = c.scrollHeight;
