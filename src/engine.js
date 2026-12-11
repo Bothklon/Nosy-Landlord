@@ -1,5 +1,5 @@
 // กติกาเกมล้วนๆ ไม่แตะหน้าจอ: ใช้ร่วมกันทั้งเกม ชุดเทส และตัวจำลอง
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 const clamp = v => Math.max(0, Math.min(100, Math.round(v)));
 const ok = (extra) => ({ ok: true, ...extra }), no = error => ({ ok: false, error });
 const OPP = { left: 'right', right: 'left', up: 'down', down: 'up' };
@@ -44,7 +44,8 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
   const active = s => s.rooms.filter(r => r.tenantId);
   const has = (s, id) => s.building.includes(id);
   const isOpen = (s, id) => !layout[id].needs || has(s, layout[id].needs);
-  const oracleOpen = s => s.day <= 7 || has(s, 'oracle_stall_upgrade');
+  const ORACLE_DAYS = B.oracleDays || 3;
+  const oracleOpen = s => s.day <= ORACLE_DAYS || has(s, 'oracle_stall_upgrade');
   const say = (s, from, text) => { s.chat.push({ day: s.day, from, text }); if (s.chat.length > 120) s.chat.shift(); };
   const info = (s, id) => s.people[id] ??= { mood: B.startMood, joined: 0, known: false, reading: null, asked: [] };
   const fill = (text, src, vic, s) => text.replaceAll('{s}', T[src].name).replaceAll('{v}', T[vic].name).replaceAll('{sr}', roomOf(s, src)?.id ?? '');
@@ -55,7 +56,7 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
   function newGame(dormName = 'หอสุขใจ', seed = Date.now()) {
     const s = { saveVersion: SAVE_VERSION, seed: seed | 0, dormName: String(dormName).trim().slice(0, 24) || 'หอสุขใจ', day: 1, phase: 'morning', cash: B.startCash, peace: B.startPeace, heat: B.startHeat,
       rooms: adjacency.rooms.map(r => ({ id: r.id, tenantId: null, upgrades: [], broken: 0 })), building: [], queue: [], visitor: null, vcool: {}, endless: false, weekFines: 0,
-      people: {}, gone: [], applicants: [], asksLeft: 0, oracleUsed: false, charm: null, freeIgnore: true, peeped: false, blamed: false, incidents: [], chat: [], seen: [], news: [], result: null, stats: { fines: 0, stirs: 0, combos: [], rent: 0, paid: 0, visitors: 0 } };
+      people: {}, gone: [], applicants: [], notice: null, asksLeft: 0, oracleUsed: false, charm: null, freeIgnore: true, peeped: false, blamed: false, incidents: [], chat: [], seen: [], news: [], result: null, stats: { fines: 0, stirs: 0, combos: [], rent: 0, paid: 0, visitors: 0 } };
     morning(s); return s;
   }
   function morning(s) {
@@ -313,8 +314,33 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
         s.news.push('จ่ายหนี้งวด ' + w + ' แล้ว ฿' + due.toLocaleString() + ' งวดหน้า ฿' + B.debt[w].toLocaleString() + ' วันที่ ' + (s.day + 7));
       }
     }
-    if (s.day === 7 && !has(s, 'oracle_stall_upgrade')) s.news.push('อาจารย์หมอดูเก็บโต๊ะไปแล้ว สร้างโต๊ะประจำเพื่อเชิญกลับมา');
-    s.day++; morning(s); return ok();
+    if (s.day === ORACLE_DAYS && !has(s, 'oracle_stall_upgrade')) s.news.push('อาจารย์หมอดูเก็บโต๊ะไปแล้ว สร้างโต๊ะประจำเพื่อเชิญกลับมา');
+    s.day++; morning(s); if (s.day % 7 === 4) notice(s); return ok();
+  }
+  // ประกาศหอ: ป้ายบอร์ดหน้าตึก สุ่มหนึ่งเรื่องทุกวันที่ 4 ของสัปดาห์
+  const NOTICES = [
+    { id: 'water', text: 'การประปาตัดน้ำทั้งซอย ลูกบ้านหงุดหงิด', peace: -8 },
+    { id: 'blackout', text: 'หม้อแปลงหน้าหอระเบิด จ่ายค่าช่างไฟ ฿300', peace: -4, cash: -300 },
+    { id: 'inspect', text: 'เทศกิจเดินตรวจซอย เพ่งเล็งขึ้นนิดหน่อย', heat: 6 },
+    { id: 'fair', text: 'งานวัดหน้าซอย ปล่อยเช่าที่จอดรถได้ ฿500', cash: 500 },
+    { id: 'quiet', text: 'ฝนตกทั้งวัน ทุกคนนอนอยู่ห้อง หอสงบผิดปกติ', peace: 6 },
+    { id: 'cleanup', text: 'นัดล้างหอใหญ่ ลูกบ้านช่วยกัน อารมณ์ดีขึ้น', mood: 2 },
+  ];
+  function notice(s) {
+    const n = pick(s, NOTICES); s.notice = { day: s.day, id: n.id, text: n.text };
+    if (n.peace) s.peace = clamp(s.peace + n.peace); if (n.heat) s.heat = clamp(s.heat + n.heat); if (n.cash) s.cash = Math.max(0, s.cash + n.cash);
+    if (n.mood) for (const r of active(s)) info(s, r.tenantId).mood = clamp(info(s, r.tenantId).mood + n.mood);
+    s.news.unshift('ประกาศหอ: ' + n.text);
+  }
+  // เซฟเก่า: เติมช่องที่ขาดจากเกมเปล่า แทนที่จะทิ้งทั้งเซฟ
+  function migrate(s) {
+    if (!s || typeof s !== 'object' || !(s.saveVersion >= 2) || s.saveVersion > SAVE_VERSION) return s;
+    const base = { building: [], queue: [], visitor: null, vcool: {}, endless: false, weekFines: 0, people: {}, gone: [], applicants: [], seen: [], news: [], chat: [], incidents: [], notice: null, result: null };
+    for (const k in base) if (s[k] === undefined) s[k] = base[k];
+    s.stats = { fines: 0, stirs: 0, combos: [], rent: 0, paid: 0, visitors: 0, ...s.stats };
+    if (Array.isArray(s.rooms)) for (const r of adjacency.rooms) if (!s.rooms.some(x => x.id === r.id)) s.rooms.push({ id: r.id, tenantId: null, upgrades: [], broken: 0 });
+    if (Array.isArray(s.rooms)) s.rooms.sort((a, b) => adjacency.rooms.findIndex(r => r.id === a.id) - adjacency.rooms.findIndex(r => r.id === b.id));
+    s.saveVersion = SAVE_VERSION; return s;
   }
   function finish(s, result) { s.phase = 'over'; s.result = result; return ok({ result }); }
   // ปลดหนี้แล้วเล่นต่อได้ไม่จำกัด จบได้ทางเดียวคือโดนตำรวจปิด
@@ -336,7 +362,7 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
   }
   function load(raw) {
     try {
-      const s = JSON.parse(raw), n = x => Number.isFinite(x), id = x => T[x] !== undefined;
+      const s = migrate(JSON.parse(raw)), n = x => Number.isFinite(x), id = x => T[x] !== undefined;
       const valid = s.saveVersion === SAVE_VERSION && ['cash', 'peace', 'heat', 'day', 'seed', 'weekFines'].every(k => n(s[k])) && s.day >= 1 && (s.endless || s.day <= B.days) && ['morning', 'evening', 'over'].includes(s.phase) && typeof s.dormName === 'string'
         && s.rooms.length === adjacency.rooms.length && s.rooms.every((r, i) => r.id === adjacency.rooms[i].id && (r.tenantId === null || id(r.tenantId)) && Number.isInteger(r.broken) && r.broken >= 0 && Array.isArray(r.upgrades) && r.upgrades.every(u => U[u]))
         && Array.isArray(s.building) && s.building.every(u => U[u]) && Array.isArray(s.queue) && s.queue.every(q => S[q]) && (s.visitor === null || V[s.visitor]) && s.vcool && typeof s.vcool === 'object'

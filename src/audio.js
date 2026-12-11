@@ -22,6 +22,7 @@ let ctx = null;
 let masterGain = null;
 let sfxGain = null;
 let bgmGain = null;
+let panGain = null;
 let noiseBuffer = null;
 let bgmTimer = null;
 let bgmStep = 0;
@@ -58,7 +59,11 @@ function ensureCtx() {
     sfxGain.gain.value = 0.55;
     bgmGain.gain.value = 0.16;
 
-    sfxGain.connect(masterGain);
+    // SFX ผ่านตัวจัดตำแหน่งซ้าย-ขวา เพื่อให้เสียงกิจกรรมมาจากฝั่งห้องจริง
+    if (ctx.createStereoPanner) panGain = ctx.createStereoPanner();
+
+    sfxGain.connect(panGain || masterGain);
+    if (panGain) panGain.connect(masterGain);
     bgmGain.connect(masterGain);
     masterGain.connect(warmLp);
     warmLp.connect(limiter);
@@ -309,14 +314,83 @@ const SFX = {
   click() {
     tone(680, 0.03, { type: 'triangle', endFreq: 420, vol: 0.12 });
   },
+
+  // === กิจกรรมลูกบ้านในห้อง (ใช้คู่กับอนิเมชัน M4) ===
+  wash() {
+    // ซักผ้า/ตากผ้า: น้ำบิดผ้า + ผ้าสะบัด
+    noise(0.35, { filterType: 'lowpass', freq: 900, q: 0.7, vol: 0.12, attack: 0.06 });
+    noise(0.1, { start: 0.18, freq: 1500, sweepTo: 700, q: 1.1, vol: 0.16 });
+    tone(220, 0.12, { type: 'sine', start: 0.2, endFreq: 150, vol: 0.1 });
+  },
+  noodle() {
+    // กินมาม่า: ฉีกซอง + น้ำเดือดปรี้ด
+    noise(0.12, { filterType: 'highpass', freq: 2600, q: 0.9, vol: 0.18 });
+    noise(0.5, { start: 0.12, freq: 3200, q: 0.6, vol: 0.07, attack: 0.12 });
+    tone(300, 0.08, { type: 'triangle', start: 0.05, endFreq: 240, vol: 0.12 });
+  },
+  swipe() {
+    // นั่งเล่นมือถือ: นิ้วปัดจอ + ไลก์
+    noise(0.06, { freq: 2400, sweepTo: 3400, q: 1.4, vol: 0.1 });
+    tone(880, 0.05, { type: 'sine', start: 0.09, vol: 0.1 });
+    tone(1320, 0.07, { type: 'sine', start: 0.13, vol: 0.08 });
+  },
+  listen() {
+    // แอบฟังหน้าประตู: แนบหูกับผนัง + ลมหายใจกลั้น
+    noise(0.3, { filterType: 'lowpass', freq: 420, q: 1.4, vol: 0.1, attack: 0.08 });
+    noise(0.22, { start: 0.26, freq: 700, q: 0.8, vol: 0.06 });
+  },
+  tv() {
+    // เปิดทีวีช่องข่าว: เสียงพูดจ้อๆ จนแยกคำไม่ออก
+    for (let i = 0; i < 4; i++) {
+      tone(190 + (i % 2) * 40, 0.1, { type: 'sawtooth', start: i * 0.11, vol: 0.07, filterFreq: 900 });
+    }
+    noise(0.45, { freq: 1200, q: 0.5, vol: 0.05 });
+  },
+  steps() {
+    // เดินไปมาในห้อง 2-3 ก้าวเบาๆ บนพื้นไม้
+    [0, 0.24, 0.5].forEach(s => {
+      noise(0.06, { start: s, freq: 520, q: 1.8, vol: 0.1 });
+      tone(95, 0.05, { type: 'sine', start: s, endFreq: 60, vol: 0.12 });
+    });
+  },
+
+  // === โหมดสอนเล่นของเฮียชัย (3 วันแรก) ===
+  tut() {
+    // โน้ตบอกขั้นใหม่: ดิงสองจังหวะนุ่มๆ ไม่ให้รำคาญตอนเล่นซ้ำ
+    tone(783.99, 0.12, { type: 'sine', vol: 0.18 });
+    tone(1046.5, 0.28, { type: 'sine', start: 0.1, vol: 0.16 });
+  },
+  tutStep() {
+    // ผู้เล่นทำขั้นนั้นสำเร็จ
+    tone(659.25, 0.09, { type: 'triangle', vol: 0.16 });
+    tone(987.77, 0.18, { type: 'triangle', start: 0.08, vol: 0.15 });
+  },
+  tutDone() {
+    // จบบทสอนวันนั้น: คอร์ดอุ่น + ปรบมือกระดาษเบาๆ
+    [523.25, 659.25, 783.99].forEach((f, i) => {
+      tone(f, 0.32, { type: 'triangle', start: i * 0.07, vol: 0.16 });
+    });
+    noise(0.18, { start: 0.16, freq: 2600, sweepTo: 1400, q: 0.8, vol: 0.08 });
+  },
+  tutSkip() {
+    // กดข้ามบทสอน: ใบกระดาษปัดผ่าน
+    noise(0.16, { freq: 1800, sweepTo: 3200, q: 0.9, vol: 0.14 });
+    tone(520, 0.1, { type: 'sine', start: 0.04, endFreq: 340, vol: 0.1 });
+  },
 };
 
-export function playSfx(name) {
+export function playSfx(name, pan = 0) {
   if (!name || state.muted) return;
+  if (typeof name === 'object') { pan = name.pan ?? 0; name = name.name ?? name.n; }
+  if (!name) return;
   const now = performance.now();
   if (now - (lastPlayed[name] || 0) < 45) return;
   lastPlayed[name] = now;
   const fn = SFX[name] || SFX.click;
+  // เสียงกิจกรรมจากห้องซ้าย/ขวาให้เอียงตามตำแหน่งห้อง (ไม่ใส่ก็ได้)
+  if (panGain && ctx) {
+    panGain.pan.setTargetAtTime(pan ? Math.max(-1, Math.min(1, pan)) : 0, ctx.currentTime, 0.03);
+  }
   try {
     fn();
   } catch {}
