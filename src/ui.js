@@ -9,6 +9,10 @@ const poLink = `<a class="po" href="${PO_URL}" target="_blank" rel="noopener">�
 const KEY = 'rentrumors.save.v2', $ = q => document.querySelector(q), app = $('#app'), dlg = $('#dlg');
 const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const fmt = n => Math.round(n).toLocaleString('th-TH');
+// ชื่อเล่นตอนมาขอเช่า: ยังไม่บอกอาชีพหรือความลับ จนกว่าจะย้ายเข้าหรือรู้นิสัยลับ
+const ALIAS = { ja_khem: 'พี่เข้ม', dr_ton: 'พี่ต้น', aj_kong: 'ลุงคง', ghost_404: 'น้องลดา', boss_k: 'หนุ่มออฟฟิศสามคน', pam: 'พี่แพม', beam: 'น้องบีม', dj_kong: 'น้องก้อง', prae: 'น้องแพร', nuch: 'พี่นุช' };
+const known = id => { const p = s?.people?.[id]; return !!(p && (p.joined || p.known)); };
+const nm = id => known(id) ? E.T[id].name : ALIAS[id] || E.T[id].name;
 let E, s = null, placing = null, held = null, chatOpen = true, popped = true;
 const store = { get() { try { return localStorage.getItem(KEY); } catch { return null; } }, set() { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { toast('เครื่องนี้บันทึกเกมไม่ได้'); } } };
 function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2600); }
@@ -20,14 +24,19 @@ const ACT = { mediate: 'ไกล่เกลี่ย', stir: 'ปั่นต�
 
 function title() {
   app.innerHTML = `<section class="title"><div class="sign paper"><h1>หอนี้มีเรื่อง</h1><p>ค่าห้องไม่แพง แต่ดราม่าห้องข้างๆ ฟรี 24 ชม.</p></div>
-  <form id="start" class="paper"><label for="nm">ตั้งชื่อหอของคุณ</label><input id="nm" maxlength="24" value="หอสุขใจ">${btn('new', 'เปิดหอ', 'go')}${held ? btn('cont', 'เล่นต่อ ' + esc(held.dormName)) : ''}${btn('alm', 'ทำเนียบลูกบ้าน')}</form>${poLink}</section>`;
+  <form id="start" class="paper"><label for="nm">ตั้งชื่อหอของคุณ</label><input id="nm" maxlength="24" value="หอสุขใจ"><label class="tick"><input type="checkbox" id="tut" checked> ให้เฮียชัยเจ้าของเก่าสอนงาน 3 วันแรก</label>${btn('new', 'เปิดหอ', 'go')}${held ? btn('cont', 'เล่นต่อ ' + esc(held.dormName)) : ''}${btn('alm', 'ทำเนียบลูกบ้าน')}</form>${poLink}</section>`;
   $('#start').onsubmit = e => { e.preventDefault(); $('[data-act=new]').click(); };
 }
+// กิจกรรมเล็กๆ ในห้อง: โน้ตเพลง หลับ แฟลชกล้อง (ภาพตัดกระดาษ ไม่ใช้อีโมจิ)
+const ACTV = { dj_kong: 'notes', beam: 'notes', dr_ton: 'zzz', ek: 'zzz', ghost_404: 'zzz', pam: 'flash', prae: 'flash', oat: 'flash' };
+const actArt = k => k === 'notes' ? '<svg viewBox="0 0 40 40"><path d="M10 30V10l16-4v20" fill="none" stroke="#3d2818" stroke-width="3"/><circle cx="7" cy="30" r="4" fill="#3d2818"/><circle cx="23" cy="26" r="4" fill="#3d2818"/></svg>'
+  : k === 'zzz' ? '<svg viewBox="0 0 40 40"><path d="M6 10h10L6 22h10M22 4h12L22 18h12" fill="none" stroke="#f4ecd8" stroke-width="3" paint-order="stroke"/><path d="M6 10h10L6 22h10M22 4h12L22 18h12" fill="none" stroke="#3d2818" stroke-width="2"/></svg>'
+  : '<svg viewBox="0 0 40 40"><path d="M20 2l4 13 14 5-14 5-4 13-4-13-14-5 14-5z" fill="#f2cf6b" stroke="#3d2818" stroke-width="1.5"/></svg>';
 function roomHtml(r) {
   const L = E.layout[r.id], top = Math.max(...s.rooms.filter(x => E.isOpen(s, x.id)).map(x => E.layout[x.id].floor));
   const t = E.T[r.tenantId], p = t && E.info(s, t.id), w = E.waves(s).filter(x => x.from === r.id);
   const got = t ? E.received(s, r.id) : {}, can = placing && !t && !r.broken && (placing === 'ghost_404') === (r.id === '404');
-  return `<button class="room ${t ? 'lit g' + t.group : ''} ${can ? 'can' : ''}" style="grid-area:${top - L.floor + 1}/${L.col}" data-act="room:${r.id}" aria-label="ห้อง ${r.id} ${t ? t.name : r.broken ? 'ซ่อมอยู่' : 'ว่าง'}">${roomArt(t ? t.id : '', E.has(s, 'cctv_hallway') ? [...r.upgrades, 'cctv_hallway'] : r.upgrades, r.broken)}<b class="no">${r.id}</b>
+  return `<button class="room ${t ? 'lit g' + t.group : ''} ${can ? 'can' : ''}" style="grid-area:${top - L.floor + 1}/${L.col}" data-act="room:${r.id}" aria-label="ห้อง ${r.id} ${t ? t.name : r.broken ? 'ซ่อมอยู่' : 'ว่าง'}">${t && ACTV[t.id] ? `<i class="actv ${ACTV[t.id]}" aria-hidden="true">${actArt(ACTV[t.id])}</i>` : ''}${roomArt(t ? t.id : '', E.has(s, 'cctv_hallway') ? [...r.upgrades, 'cctv_hallway'] : r.upgrades, r.broken)}<b class="no">${r.id}</b>
   ${t ? `<span class="nm">${t.name}</span><i class="mood"><u style="width:${p.mood}%"></u></i>` : `<span class="empty">${r.broken ? 'ซ่อม ' + r.broken + ' วัน' : can ? 'แตะเพื่อจัดลง' : 'ห้องว่าง'}</span>`}
   <span class="tags">${Object.keys(CH).filter(k => got[k] > 0).map(k => `<em class="${k}">${CH[k]} ${+got[k].toFixed(1)}</em>`).join('')}</span>
   ${w.map(x => `<i class="wave ${x.type} ${x.dir}"></i>`).join('')}</button>`;
@@ -37,8 +46,8 @@ function hud() {
   return `<header class="paper"><div class="top"><b>${esc(s.dormName)}</b><span>วันที่ ${s.day}${s.endless ? '' : '/' + E.B.days} ${s.phase === 'morning' ? 'เช้า' : 'ค่ำ'}</span>${btn('shop', 'ต่อเติม', 'mini')}${btn('help', 'วิธีเล่น', 'mini')}</div><div class="gs"><div class="g money"><b>฿${fmt(s.cash)}</b><span>${s.endless ? 'ปลดหนี้แล้ว คอมโบ ' + s.stats.combos.length + '/6' : `งวด ${Math.ceil(s.day / 7)}/4 วันที่ ${Math.ceil(s.day / 7) * 7} ฿${fmt(E.B.debt[Math.ceil(s.day / 7) - 1])}`}</span></div>${g('สงบ', s.peace, 'pe')}${g('เพ่งเล็ง', s.heat, 'he')}</div></header>`;
 }
 function morning() {
-  return `<h2>คนมาขอเช่า <small>ถามได้อีก ${s.asksLeft}</small></h2>${s.news.map(n => `<p class="news">${esc(n)}</p>`).join('')}
-  ${s.applicants.map(id => { const t = E.T[id], p = E.info(s, id); return `<article class="card paper ${placing === id ? 'sel' : ''}"><div class="face">${portrait(id)}</div><div class="cb"><h3>${t.name} <small>฿${fmt(t.rent)}/สัปดาห์</small></h3><p>${t.traits.join(', ')}</p>
+  return `<h2>คนมาขอเช่า <small>ถามได้อีก ${s.asksLeft}</small></h2>${s.news.map(n => n.startsWith('ประกาศหอ: ') ? `<p class="news board"><b>ประกาศหอ</b>${esc(n.slice(10))}</p>` : `<p class="news">${esc(n)}</p>`).join('')}
+  ${s.applicants.map(id => { const t = E.T[id], p = E.info(s, id); return `<article class="card paper ${placing === id ? 'sel' : ''}"><div class="face">${portrait(id, !known(id))}</div><div class="cb"><h3>${nm(id)} <small>฿${fmt(t.rent)}/สัปดาห์</small></h3><p>${t.traits.join(', ')}</p>
    ${p.asked.map(q => `<p class="say">“${t.qa[q][1]}”</p>`).join('')}${p.reading ? `<p class="say">หมอดูว่า: ${p.reading}</p>` : ''}
    <div class="row">${s.asksLeft ? t.qa.map((q, i) => p.asked.includes(i) ? '' : btn(`ask:${id}:${i}`, q[0], 'q')).join('') : ''}</div>${btn('place:' + id, placing === id ? 'ยกเลิก' : 'ให้เช่า', 'go')}</div></article>`; }).join('') || '<p class="news">วันนี้ไม่มีคนมาขอเช่า</p>'}
   ${btn('eve', 'เข้าสู่ตอนค่ำ', 'next')}`;
@@ -58,10 +67,18 @@ function evening() {
   return `<div class="sh"><h2>กลุ่มลูกบ้าน ${esc(s.dormName)}</h2>${btn('snap', 'แคปแชต', 'mini')}${btn('hide', 'ดูตึก', 'mini')}</div><div class="chat" id="chat">${s.chat.filter(c => c.day >= s.day - 1).map(c => `<div class="m ${c.from === 'me' ? 'me' : ''}">${c.from === 'me' ? '' : `<span class="av">${av(c.from)}</span>`}<div><small>${who(c.from)}</small><p>${esc(c.text)}</p></div></div>`).join('')}</div>
   ${x ? `<article class="case paper"><h3>${x.combo ? comboName(x.combo) : x.channel === 'event' ? 'เรื่องในหอ' : CH[x.channel] + 'รบกวน'}: ${E.T[x.source].name} กับ ${E.T[x.victim].name}</h3><div class="acts">${Object.keys(ACT).map(a => btn(`act:${i}:${a}`, `${ACT[a]}<small>${hint(a, x)}</small>`, a, s.cash + E.effects(s, x, a).cash < 0)).join('')}</div></article>` : s.visitor ? visitorCard() : btn('end', endLabel(), 'next')}`;
 }
+// ของฝาก: โปสการ์ดจากเฮียชัยตามฉายา เก็บสะสมข้ามรอบ
+const PKEY = 'rentrumors.postcards', CARDS = { title_survivor: 'ยังไม่ล้มละลายก็เก่งแล้ว เฮียนั่งกินส้มตำอยู่ทะเล ส่งกำลังใจมาให้', title_shady_kingpin: 'ได้ข่าวว่าหอเต็มไปด้วยคนแปลกๆ เฮียไม่ถามดีกว่า แต่ล็อกประตูดีๆ นะ', title_saint_landlord: 'ลูกบ้านโทรมาชมจนเฮียอาย หอสงบกว่าตอนเฮียดูแลอีก', title_gossip_mogul: 'ค่าปรับเยอะจนเฮียตกใจ อย่าลืมแบ่งค่าน้ำมันให้เฮียบ้าง', title_ghost_whisperer: 'ห้อง 404 ที่เฮียไม่กล้าเปิด เธอเปิดแล้วอยู่รอด ฝากสวัสดีน้องลดาด้วย' };
+const cards = () => { try { return JSON.parse(localStorage.getItem(PKEY)) || []; } catch { return []; } };
+function postcard() {
+  const t = E.reportTitle(s), id = t && CARDS[t.id] ? t.id : 'title_survivor', got = cards();
+  if (!got.includes(id)) try { localStorage.setItem(PKEY, JSON.stringify([...got, id])); } catch {}
+  return `<div class="pcard"><i class="stamp"></i><small>โปสการ์ดจากเฮียชัย · ${esc(t?.title.th || '')}</small><p>“${CARDS[id]}”</p><small>สะสมแล้ว ${new Set([...got, id]).size}/${Object.keys(CARDS).length} ใบ</small></div>`;
+}
 function over() {
   const en = E.arc.endings, k = { win: 'victory_28', debt: 'gameover_bank', police: 'gameover_police' }[s.result];
   const h = en[k].title.th, p = (s.result === 'debt' ? `เงินไม่พอจ่ายงวดที่ ${(s.stats.paid || 0) + 1} ` : '') + en[k].subtitle.th;
-  return `<div class="end paper"><h2>${h}</h2><p>${p}</p><p>จ่ายหนี้ได้ ${s.stats.paid || 0}/4 งวด<br>เงินเหลือ <b>฿${fmt(s.cash)}</b><br>เก็บค่าเช่าได้ ฿${fmt(s.stats.rent)}<br>ปรับเงิน ${s.stats.fines} ครั้ง ปั่น ${s.stats.stirs} ครั้ง<br>คอมโบที่เจอ ${s.stats.combos.length}/6${s.endless ? '<br>อยู่รอดถึงวันที่ ' + s.day : ''}</p>${s.result === 'win' ? `<p class="news">${esc(E.arc.endlessMode.unlockTitle.th)}<br>${esc(E.arc.endlessMode.desc.th)}</p>` + btn('endless', 'เล่นต่อไม่รู้จบ', 'go') : ''}${btn('report', 'แชร์ใบสรุปเจ้าของหอ', 'go')}${btn('alm', 'ทำเนียบลูกบ้าน')}${btn('title', 'เปิดหอใหม่')}</div>`;
+  return `<div class="end paper"><h2>${h}</h2><p>${p}</p><p>จ่ายหนี้ได้ ${s.stats.paid || 0}/4 งวด<br>เงินเหลือ <b>฿${fmt(s.cash)}</b><br>เก็บค่าเช่าได้ ฿${fmt(s.stats.rent)}<br>ปรับเงิน ${s.stats.fines} ครั้ง ปั่น ${s.stats.stirs} ครั้ง<br>คอมโบที่เจอ ${s.stats.combos.length}/6${s.endless ? '<br>อยู่รอดถึงวันที่ ' + s.day : ''}</p>${s.result === 'win' ? `<p class="news">${esc(E.arc.endlessMode.unlockTitle.th)}<br>${esc(E.arc.endlessMode.desc.th)}</p>` + postcard() + btn('endless', 'เล่นต่อไม่รู้จบ', 'go') : ''}${btn('report', 'แชร์ใบสรุปเจ้าของหอ', 'go')}${btn('alm', 'ทำเนียบลูกบ้าน')}${btn('title', 'เปิดหอใหม่')}</div>`;
 }
 // ตอนค่ำ: ตึกเต็มจอ แชตเป็นป๊อปอัป
 function night() {
@@ -110,12 +127,42 @@ function mountView() {
   parallax();
 }
 addEventListener('resize', parallax);
+// บทสอนของเฮียชัย เจ้าของเก่า: 3 วันแรก คำแนะนำทีละขั้นตามสถานะเกม
+function tutStep() {
+  if (!s?.tut || s.phase === 'over' || s.day > 3) return null;
+  const lived = s.rooms.filter(r => r.tenantId).length, left = s.incidents.findIndex(x => !x.done) >= 0;
+  if (s.phase === 'morning') {
+    if (placing) return ['แตะห้องว่างที่กรอบกระพริบ ห้องติดกันจะได้ยินเสียง ได้กลิ่นกันนะ', '.room.can'];
+    if (s.day === 1) {
+      if (!lived && s.asksLeft === E.B.asksPerDay) return ['คนมาขอเช่าบอกแค่ประวัติคร่าวๆ ลองถามสักข้อ ดูว่าตอบมีพิรุธไหม', '.card .q'];
+      if (!lived) return ['ถูกใจก็กด "ให้เช่า" แล้วเลือกห้อง', '[data-act^="place:"]'];
+      if (s.applicants.length && lived < 2) return ['ป้ายสีบนห้องคือสิ่งที่ห้องข้างๆ ส่งมา เสียง กลิ่น ความแปลก รับอีกคนก็ได้ เลือกห้องให้ดี', '[data-act^="place:"]'];
+      return ['พอแล้ว กด "เข้าสู่ตอนค่ำ" ไปดูกลุ่มไลน์ลูกบ้านกัน', '[data-act=eve]'];
+    }
+    if (s.day === 2 && !s.tut.oracle) return ['โต๊ะหมอดูข้างหอ 99 บาท ส่องนิสัยลับคนมาขอเช่าได้ ลองแตะดู', '.lot .oracle'];
+    if (s.day === 2) return ['ทุก 7 วันเก็บค่าเช่าแล้วจ่ายหนี้ ยอดอยู่มุมซ้ายบน ห้องว่างเท่ากับเงินหาย', '.g.money'];
+    return ['ปุ่ม "ต่อเติม" ซื้อของช่วยงาน ขยายชั้น 3 หรือเชิญหมอดูกลับมาประจำ', '[data-act=shop]'];
+  }
+  if (!chatOpen) return [left || s.visitor ? 'มีเรื่องในกลุ่ม เปิดแชตไปจัดการ' : 'กดนอน จบวัน', left || s.visitor ? '[data-act=chat]' : '.dock [data-act=end]'];
+  if (left) return [s.day === 1 ? 'ไกล่เกลี่ย = เสียเงินแต่หอสงบ  ปรับเงิน = ได้เงินแต่คนไม่ชอบ  ปั่นต่อ = รู้นิสัยลับ  แกล้งตาย = ปล่อยไป' : s.day === 2 ? 'ระวังแถบเพ่งเล็ง ปรับเงินหรือปั่นบ่อยมันจะขึ้น เต็ม 100 ตำรวจปิดหอ' : 'สงบต่ำลูกบ้านหงุดหงิด อารมณ์หมดเมื่อไรย้ายออก', '.sheet .case .acts'];
+  if (s.visitor) return ['แขกไม่ได้รับเชิญ ตอบให้ดี ทางหนึ่งเสียเงิน อีกทางเสี่ยงเพ่งเล็ง', '.sheet .case.visit .acts'];
+  return [s.day === 3 ? 'สามวันพอแล้ว อาจารย์หมอดูก็เก็บโต๊ะคืนนี้ ต่อจากนี้หอเป็นของคุณ งวดแรกวันที่ 7' : 'จัดการครบแล้ว กดจบวัน', '.sheet [data-act=end]'];
+}
+function tutMount() {
+  document.querySelectorAll('.tut-hi').forEach(e => e.classList.remove('tut-hi'));
+  const st = tutStep(); if (!st) return;
+  const box = document.createElement('div'); box.className = 'tut paper'; box.setAttribute('role', 'note');
+  box.innerHTML = `<b>เฮียชัย เจ้าของเก่า <small>วันที่ ${s.day}/3</small></b><p>${esc(st[0])}</p>${btn('skiptut', 'ข้ามบทสอน', 'mini')}`;
+  const host = $('.sheet') || $('.panel') || $('.dock'); if (!host) return;
+  host.prepend(box); if ($('.sheet')) $('.sheet .sh')?.after(box);
+  $(st[1])?.classList.add('tut-hi');
+}
 function render() {
   if (!s) return title();
   markSeen();
   app.innerHTML = `${hud()}<div class="stage"><section class="scene ${s.phase === 'evening' ? 'night' : ''}">${sky()}<div class="view" tabindex="0" aria-label="ตึก ปัดซ้ายขวาเพื่อดู"><div class="world"><div class="lot l">${street('l')}<button class="oracle ${E.oracleOpen(s) ? '' : 'shut'}" data-act="oracle" aria-label="โต๊ะหมอดู">${oracleArt()}<b>${E.oracleOpen(s) ? 'หมอดู 99.-' : 'ปิดร้าน'}</b></button></div><div class="bld"><div class="roof"><span>${esc(s.dormName)}</span><span>${esc(s.dormName)}</span></div><div class="rooms" style="--fl:${new Set(s.rooms.filter(r => E.isOpen(s, r.id)).map(r => E.layout[r.id].floor)).size}">${s.rooms.filter(r => E.isOpen(s, r.id)).map(roomHtml).join('')}</div></div><div class="lot r">${street('r')}${s.visitor && s.phase === 'evening' ? `<div class="guest">${visitorDoll('visitor_' + s.visitor)}</div>` : ''}</div></div></div>${pan(-1)}${pan(1)}</section>${s.phase === 'evening' ? night() : `<section class="panel">${s.phase === 'over' ? over() : morning()}</section>`}</div>`;
   const scene = $('.scene'); if (s.phase === 'evening' && chatOpen) scene.inert = true;
-  popped = false; mountView();
+  popped = false; mountView(); tutMount();
   const c = $('#chat'); if (c) c.scrollTop = c.scrollHeight;
 }
 function open(html) { dlg.innerHTML = `<div class="paper dl">${html}${btn('close', 'ปิด')}</div>`; if (!dlg.open) dlg.showModal(); }
@@ -130,13 +177,13 @@ function shopDlg() {
 function oracleDlg() {
   if (!E.oracleOpen(s)) return open(`<h2>โต๊ะหมอดูว่างเปล่า</h2><p>อาจารย์ไปเปิดสาขาอื่นแล้ว สร้าง “${E.U.oracle_stall_upgrade.name}” ในเมนูต่อเติม แล้วอาจารย์จะกลับมาประจำข้างหอ</p>${poLink}`);
   const no = s.phase !== 'morning' || s.oracleUsed;
-  open(`<h2>ตำหนักแก้กรรม สาขาข้างหอ</h2><p>${no ? 'พลังหมดแล้วน้องเจ้าของหอ พรุ่งนี้เช้ามาใหม่' : 'น้องเจ้าของหอ หน้าแบบนี้ห้องข้างๆ ต้องมีเรื่องแน่'}</p>${s.applicants.map(id => btn('peek:' + id, `ส่อง${E.T[id].name} ฿${E.B.oracle.peek}`, '', no || s.cash < E.B.oracle.peek)).join('')}${Object.entries(E.B.charms).map(([id, c]) => btn('charm:' + id, `${c.name} ฿${E.B.oracle.charm}<small>${c.desc}</small>`, '', no || s.cash < E.B.oracle.charm)).join('')}${poLink}`);
+  open(`<h2>ตำหนักแก้กรรม สาขาข้างหอ</h2><p>${no ? 'พลังหมดแล้วน้องเจ้าของหอ พรุ่งนี้เช้ามาใหม่' : 'น้องเจ้าของหอ หน้าแบบนี้ห้องข้างๆ ต้องมีเรื่องแน่'}</p>${s.applicants.map(id => btn('peek:' + id, `ส่อง${nm(id)} ฿${E.B.oracle.peek}`, '', no || s.cash < E.B.oracle.peek)).join('')}${Object.entries(E.B.charms).map(([id, c]) => btn('charm:' + id, `${c.name} ฿${E.B.oracle.charm}<small>${c.desc}</small>`, '', no || s.cash < E.B.oracle.charm)).join('')}${poLink}`);
 }
 function seen() { try { return new Set(JSON.parse(localStorage.getItem(AKEY)) || []); } catch { return new Set(); } }
-function markSeen() { const a = seen(), n = a.size; [...s.applicants, ...s.rooms.map(r => r.tenantId)].filter(Boolean).forEach(id => a.add(id)); if (a.size > n) try { localStorage.setItem(AKEY, JSON.stringify([...a])); } catch {} }
+function markSeen() { const a = seen(), n = a.size; Object.keys(s.people).filter(known).forEach(id => a.add(id)); if (a.size > n) try { localStorage.setItem(AKEY, JSON.stringify([...a])); } catch {} }
 function almanacDlg() {
   const a = seen(), en = E.arc.almanacEntries, ids = Object.keys(en);
-  open(`<h2>ทำเนียบลูกบ้าน <small>${ids.filter(i => a.has(i)).length}/${ids.length}</small></h2><div class="alm">${ids.map(id => { const t = E.T[id], k = a.has(id) && t, kn = s && t && s.people?.[id]?.known; return `<div class="ae ${k ? '' : 'lock'}"><span class="face">${k ? portrait(id) : '?'}</span><div><b>${k ? esc(t.name) : '???'}</b><p>${k ? esc(en[id].th) + (kn ? '<br><small>นิสัยลับ: ' + esc(t.secret) + '</small>' : '') : 'ยังไม่เคยมาขอเช่า'}</p></div></div>`; }).join('')}</div>`);
+  open(`<h2>ทำเนียบลูกบ้าน <small>${ids.filter(i => a.has(i)).length}/${ids.length}</small></h2><div class="alm">${ids.map(id => { const t = E.T[id], k = a.has(id) && t, kn = s && t && s.people?.[id]?.known; return `<div class="ae ${k ? '' : 'lock'}"><span class="face">${k ? portrait(id) : '?'}</span><div><b>${k ? esc(t.name) : '???'}</b><p>${k ? esc(en[id].th) + (kn ? '<br><small>นิสัยลับ: ' + esc(t.secret) + '</small>' : '') : 'ยังไม่เคยเข้าพัก'}</p></div></div>`; }).join('')}</div>`);
 }
 const reportTitle = () => E.reportTitle(s)?.title.th || 'เจ้าของหอ';
 // แปลง SVG เป็น PNG 1080x1920 แล้วแชร์ ถ้าแชร์ไม่ได้ก็ดาวน์โหลด
@@ -163,7 +210,8 @@ window.rrCards = { chat: () => chatCard(), report: () => reportCard(), png: shar
 const bad = r => { if (!r.ok) { toast(r.error); return true; } };
 // คืน 1 = ไม่ต้องวาดจอใหม่
 const H = {
-  new() { cam = null; s = E.newGame($('#nm').value); placing = null; toast('กด "ให้เช่า" แล้วเลือกห้องว่าง'); }, cont() { s = held; },
+  new() { cam = null; s = E.newGame($('#nm').value); placing = null; s.tut = $('#tut').checked ? { oracle: 0 } : null; if (!s.tut) toast('กด "ให้เช่า" แล้วเลือกห้องว่าง'); },
+  skiptut() { s.tut = null; toast('เฮียชัยกลับบ้านแล้ว หอนี้เป็นของคุณเต็มตัว'); }, cont() { s = held; },
   title() { s = held = null; try { localStorage.removeItem(KEY); } catch {} },
   help() { open('<h2>วิธีเล่น</h2><p>เช้า: คัดคน จัดลงห้อง<br>ค่ำ: ตัดสินเรื่องในกลุ่ม และรับมือแขกไม่ได้รับเชิญ<br>ทุก 7 วันเก็บค่าเช่าและจ่ายหนี้ ครบ 4 งวดในวันที่ 28 ชนะ<br>เพ่งเล็งเต็ม 100 หอโดนปิด<br>ปุ่มต่อเติม: สร้างชั้น 3 ห้อง 404 โต๊ะหมอดูประจำ และสกิลเจ้าของหอ</p><p>แถบเล็กใต้ลูกบ้านคืออารมณ์ หมดเมื่อไรย้ายออก</p>'); return 1; },
   alm() { almanacDlg(); return 1; }, snap() { sharePng(chatCard(), `rent-rumors-day${s.day}.png`); return 1; }, report() { sharePng(reportCard(), 'rent-rumors-report.png'); return 1; },
@@ -174,8 +222,8 @@ const H = {
   peep(id) { const x = E.peep(s, id); if (!bad(x)) { roomDlg(E.roomOf(s, id)); toast(E.T[id].name + ': ' + x.text); } },
   blame() { if (!bad(E.blame(s))) { toast('โยนความผิดสำเร็จ เพ่งเล็ง -10'); sfx('stir'); } },
   visit(i) { const r = E.answerVisitor(s, +i); if (!bad(r)) { toast('แขกกลับไปแล้ว'); sfx('door'); } },
-  endless() { if (!bad(E.goEndless(s))) { held = s; chatOpen = false; toast('โหมดไม่รู้จบ: ไม่มีหนี้แล้ว ระวังตำรวจอย่างเดียว'); } }, oracle() { oracleDlg(); return 1; },
-  peek(id) { const r = E.oraclePeek(s, id); if (!bad(r)) { open(`<h2>หมอดูเพ่งหน้า${E.T[id].name}</h2><p>“คนนี้น่ะ... ${r.text}” (แม่นประมาณ 85%)</p>`); sfx('oracle'); } },
+  endless() { if (!bad(E.goEndless(s))) { held = s; chatOpen = false; toast('โหมดไม่รู้จบ: ไม่มีหนี้แล้ว ระวังตำรวจอย่างเดียว'); } }, oracle() { if (s.tut) s.tut.oracle = 1; oracleDlg(); if (s.tut) store.set(); return 1; },
+  peek(id) { const r = E.oraclePeek(s, id); if (!bad(r)) { open(`<h2>หมอดูเพ่งหน้า${nm(id)}</h2><p>“คนนี้น่ะ... ${r.text}” (แม่นประมาณ 85%)</p>`); sfx('oracle'); } },
   charm(id) { if (!bad(E.oracleCharm(s, id))) { dlg.close(); toast('ได้' + E.B.charms[id].name); sfx('oracle'); } },
   eve() { placing = null; if (!bad(E.toEvening(s))) { chatOpen = popped = true; aim = dramaRoom() || (s.visitor ? 'guest' : null); } sfx('chat'); },
   act(i, a) { const r = E.respond(s, +i, a); if (bad(r)) return; const d = r.delta; toast([d.cash && `เงิน ${d.cash > 0 ? '+' : ''}${d.cash}`, d.peace && `สงบ ${d.peace > 0 ? '+' : ''}${d.peace}`, d.heat && `เพ่งเล็ง ${sg(d.heat)}`].filter(Boolean).join('  ') || 'รอดตัวไปหนึ่งเรื่อง'); sfx(a === 'fine' ? 'cash' : a === 'mediate' ? 'chat' : a); },
