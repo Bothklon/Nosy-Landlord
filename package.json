@@ -1,0 +1,1 @@
+{"name":"rent-and-rumors","version":"0.1.0","private":true,"type":"module","scripts":{"start":"node tools/serve.mjs","test":"node tools/test-rules.mjs","sim":"node tools/sim.mjs"}}

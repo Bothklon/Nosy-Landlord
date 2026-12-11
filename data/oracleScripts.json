@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "character": {
+    "id": "paper_oracle_master",
+    "role": "layperson_fortune_teller",
+    "strictRule": "Layperson fortune teller (ฆราวาสสายมู), NEVER a monk. NEVER use 'โยม' or monastic pronouns. Address player/tenants as 'คุณลูกดวง', 'น้องเจ้าของหอ', 'คุณน้อง', 'เฮีย/เจ๊'.",
+    "name": { "th": "อาจารย์หมอดู (ตำหนักแก้กรรม)", "en": "Master Oracle (Karma Clinic)" },
+    "boothSign": {
+      "th": "ตำหนักแก้กรรม สาขาข้างหอ (ดูดวง 99.-)",
+      "en": "Karma Clinic: Sidewalk Branch (Readings 99.-)"
+    },
+    "crossPromoButton": {
+      "label": { "th": "แวะไปตำหนักใหญ่", "en": "Visit Main Shrine" },
+      "subtext": { "th": "เชื่อมจักรวาล Paper Oracle", "en": "Paper Oracle Crossover" }
+    }
+  },
+  "services": {
+    "faceReading": {
+      "id": "service_face_reading",
+      "cost": 200,
+      "limitPerDay": 1,
+      "bluffChance": 0.15,
+      "name": { "th": "ส่องโหงวเฮ้งผู้เช่า", "en": "Read Applicant Aura" },
+      "desc": {
+        "th": "ใบ้ [นิสัยลับ] ผู้เช่าที่กำลังสัมภาษณ์ (มีโอกาส 15% ทักมั่วจนลูกบ้านเอาไปเม้าท์)",
+        "en": "Hints at an applicant's secret trait (15% chance of a hilarious bluff that leaks to chat)."
+      },
+      "introLines": [
+        { "th": "มาค่ะคุณน้อง! วางแบงก์แดงสองใบ เดี๋ยวอาจารย์สแกนโหงวเฮ้งให้ทะลุถึงตับ!", "en": "Step right up, darling! Drop 200 THB and I'll X-ray their soul!" },
+        { "th": "คนนี้เหรอคุณลูกดวง? ขออาจารย์หลับตาเพ่งกสิณแป๊บ... อ้อ เห็นชัดเลย!", "en": "This applicant, honey? Give me a second to focus... oh, crystal clear!" }
+      ],
+      "bluffChatLeak": {
+        "th": "เอ๊ะ หมอดูหน้าหอทักว่าผมเป็นสายปาร์ตี้เหรอครับ?! ผมเข้านอนสามทุ่มทุกวันนะ!",
+        "en": "Wait—the sidewalk fortune teller told the landlord I'm a party animal?! I sleep at 9 PM!"
+      }
+    },
+    "luckyCharms": {
+      "id": "service_lucky_charm",
+      "cost": 400,
+      "limitPerDay": 1,
+      "durationDays": 1,
+      "name": { "th": "เช่าของขลังแก้เคล็ด", "en": "Rent Daily Charm" },
+      "desc": {
+        "th": "บัฟหอพัก 1 วันเต็ม จากคลังของขลังสายมูรุ่นลิมิเต็ด",
+        "en": "1-day building buff from the limited-edition mystic stash."
+      },
+      "items": [
+        {
+          "id": "charm_anti_debt",
+          "name": { "th": "ผ้ายันต์กันเจ้าหนี้", "en": "Anti-Collector Cloth" },
+          "effectDesc": { "th": "บล็อกแขกเจ้าหนี้และลดความเสี่ยง Heat ลง 50% วันนี้", "en": "Blocks Debt Collectors and halves Heat gain today." },
+          "pitch": { "th": "ติดหน้าป้อมเลยน้องเจ้าของหอ! เจ้าหนี้เห็นผ้ายันต์นี้ปุ๊บ เลี้ยวรถกลับปากซอยปั๊บ!", "en": "Hang this on your booth, landlord! Debt collectors see it and U-turn instantly!" }
+        },
+        {
+          "id": "charm_fine_wax",
+          "name": { "th": "สีผึ้งเรียกค่าปรับ", "en": "Fine-Magnet Lip Balm" },
+          "effectDesc": { "th": "กดปุ่ม 'ปรับเงิน' ในกลุ่มไลน์ได้เงินเพิ่ม +50% ตลอดวัน", "en": "Group chat 'Fine' button pays +50% cash all day." },
+          "pitch": { "th": "ทาปากก่อนพิมพ์แชตนะคุณลูกดวง ทวงค่าปรับทีไรลูกบ้านโอนไวเหมือนโดนป้ายยา!", "en": "Swipe this on before texting, darling—tenants transfer fines before they can blink!" }
+        },
+        {
+          "id": "charm_blessed_arttoy",
+          "name": { "th": "อาร์ตทอยปลุกเสก", "en": "Blessed Art-Toy" },
+          "effectDesc": { "th": "ความสงบของตึกไม่ลดต่ำกว่า 50% ตลอดวัน และลดผลกระทบเสียงดัง", "en": "Building Peace cannot drop below 50% today; softens noise penalties." },
+          "pitch": { "th": "รุ่นซีเคร็ตปลุกเสกสามคืนจ้ะ! ตั้งไว้หน้าป้อม ลูกบ้านเห็นแล้วใจเย็นลงทั้งตึก!", "en": "Secret edition blessed for 3 nights! Put it on the desk and the whole dorm chills out!" }
+        }
+      ]
+    }
+  },
+  "week1Tutorial": [
+    {
+      "day": 1,
+      "topic": "intro_and_interview",
+      "line": {
+        "th": "สวัสดีจ้าน้องเจ้าของหอ! อาจารย์ขออาศัยฟุตบาทตั้งโต๊ะดูดวง 7 วันนะ ถือว่าช่วยดูโหงวเฮ้งผู้เช่าให้ฟรีๆ เป็นค่าเช่าที่... เอ๊ะ วันนี้ลองสัมภาษณ์ล่อซื้อ [นิสัยลับ] ผู้เช่าก่อนจับเข้าห้องดูสิ!",
+        "en": "Hey there, new landlord! Mind if I park my fortune table here for 7 days? Tip #1: grill applicants with bait questions to sniff out their secret traits before handing over keys!"
+      }
+    },
+    {
+      "day": 2,
+      "topic": "adjacency_4way",
+      "line": {
+        "th": "คุณน้อง! จำหลักฮวงจุ้ย 4 ทิศไว้นะ: ซ้าย-ขวา-บน-ล่าง! เอาคนเสียงดังไปวางบนหัวคนนอนกลางวันเมื่อไหร่ ดราม่าพุ่งทะลุเพดานแน่นอนจ้า",
+        "en": "Listen up, honey! Watch the 4-way feng shui: left, right, up, down! Put a loud tenant above a day-sleeper and the ceiling turns into a warzone!"
+      }
+    },
+    {
+      "day": 3,
+      "topic": "line_chat_4buttons",
+      "line": {
+        "th": "กลุ่มไลน์ลูกบ้านเด้งรัวเลยสิคุณลูกดวง! กด 'ไกล่เกลี่ย' ได้ความสงบ กด 'ปรับเงิน' ได้ตังค์ปลดหนี้ แต่ถ้าอยากเสือกแบบสะใจลอง 'ปั่นให้ตีกัน' ดูสิ ระวังตำรวจลงก็พอ!",
+        "en": "Group chat blowing up, darling? 'Mediate' buys peace, 'Fine' pays the bank, and 'Stir Drama' is pure chaos—just watch that Police Heat meter!"
+      }
+    },
+    {
+      "day": 4,
+      "topic": "oracle_services",
+      "line": {
+        "th": "วันนี้อาจารย์เปิดบริการเต็มรูปแบบแล้วนะ! อยากส่องโหงวเฮ้งผู้เช่า 200 บาท หรือเช่าของขลังแก้เคล็ด 400 บาท กดที่โต๊ะผ้าแดงอาจารย์ได้เลยวันละครั้งจ้า",
+        "en": "Full mystic menu is open! 200 THB to read an applicant's aura, or 400 THB for a daily lucky charm. Tap my red table once a day!"
+      }
+    },
+    {
+      "day": 5,
+      "topic": "heat_and_shady",
+      "line": {
+        "th": "แหม... เริ่มมีลูกบ้านสายเทาเดินผ่านหน้าหอแล้วนะน้องเจ้าของหอ ค่าเช่าแพงจริงแต่เกจ Heat พุ่งไว อย่าปล่อยให้เต็ม 100% เชียว เดี๋ยวตำรวจมาปิดหอ!",
+        "en": "Ooh, shady renters are eyeing your dorm! Juicy rent, sure, but if Heat hits 100%, cops will padlock your lobby!"
+      }
+    },
+    {
+      "day": 6,
+      "topic": "bank_debt_warning",
+      "line": {
+        "th": "พรุ่งนี้สิ้นสัปดาห์แล้วนะคุณน้อง! อย่าลืมเก็บเงินสดให้พอจ่ายงวดหนี้ธนาคารล่ะ ไม่งั้นโดนยึดตึก อดเป็นเศรษฐีหอพักนะจ๊ะ",
+        "en": "Tomorrow's payday and bank-debt day, honey! Keep enough cash on hand or the bank takes the whole building!"
+      }
+    },
+    {
+      "day": 7,
+      "topic": "farewell_to_main_shrine",
+      "line": {
+        "th": "ครบ 7 วันแล้ว อาจารย์เก็บตังค์ครบไปเซ้งตึกเปิด 'ตำหนักแก้กรรม' ใหญ่โตสมใจแล้วจ้า! ขอบคุณมากนะน้องเจ้าของหอ ถ้าอัปเกรด 'ซุ้มเช่าหน้าตึก' เมื่อไหร่ เรียกอาจารย์กลับมาจ่ายค่าเช่าวันละ 300 ได้เสมอนะ!",
+        "en": "Day 7 already! I saved enough to lease my own building for the Grand Karma Clinic! Thanks, landlord—upgrade the Front Stall anytime and I'll come back paying 300 THB/day!"
+      }
+    }
+  ],
+  "returnBoothLine": {
+    "dailyRentIncome": 300,
+    "line": {
+      "th": "กลับมาแล้วจ้าคุณลูกดวง! ซุ้มหน้าตึกใหม่ไฉไลมาก อาจารย์จ่ายค่าเช่าวันละ 300 เป๊ะๆ แถมยังดูดวงกับเช่าของขลังได้เหมือนเดิมนะ!",
+      "en": "I'm back, darling! Love the new front stall! 300 THB daily rent on the dot, plus all my readings and charms!"
+    }
+  },
+  "crossoverEvents": [
+    {
+      "id": "xo_vs_aj_kong",
+      "trigger": { "tenantInBuilding": "aj_kong" },
+      "title": { "th": "ศึกสายมูหน้าหอ: อาจารย์หมอดู vs อาจารย์คง", "en": "Sidewalk Showdown: Oracle vs Master Kong" },
+      "dialogue": [
+        { "speaker": "aj_kong", "th": "เฮ้ย! โต๊ะผ้าแดงหน้าหอ นี่มันเขตอาคมของข้า อย่ามาขายของขลังตัดราคา!", "en": "Hey! Red-table hustler! This is my turf—stop undercutting my holy water!" },
+        { "speaker": "paper_oracle_master", "th": "อุ๊ยตายเฮีย! ใส่ชุดขาวสวดตีสามจนลูกบ้านจะย้ายหนี ยังกล้ามาทวงเขตอีกเหรอ? คุณน้องเจ้าของหอช่วยเชียร์อาจารย์หน่อย!", "en": "Oh please, mister! Chanting at 3 AM till tenants flee and you call that turf? Back me up, landlord!" }
+      ],
+      "reward": { "peace": 8, "cash": 500 }
+    },
+    {
+      "id": "xo_ghost_404",
+      "trigger": { "tenantInBuilding": "ghost_404" },
+      "title": { "th": "คำทักจากโต๊ะผ้าแดงเรื่องห้อง 404", "en": "A Chilly Tip About Room 404" },
+      "dialogue": [
+        { "speaker": "paper_oracle_master", "th": "น้องเจ้าของหอ... ห้องใต้หลังคาชั้นบนสุดน่ะ อาจารย์เห็นไอเย็นสีม่วงลอยลงมา น้องผู้หญิงคนนั้นไม่ได้มาร้ายนะ แค่ขี้เหงา ฝากเอาขนมหวานไปวางหน้าห้องให้ทีสิ", "en": "Landlord... there's a purple chill floating down from the attic. That girl isn't evil, just lonely—leave her some sweets and she'll keep your AC bills low." }
+      ],
+      "reward": { "peace": 10, "revealSecret": "ghost_404" }
+    },
+    {
+      "id": "xo_nong_beam_cameo",
+      "trigger": { "dayRange": [3, 6] },
+      "title": { "th": "แขกรับเชิญ: น้องบีม ออฟฟิศซินโดรม", "en": "Cameo: Beam (Office Syndrome)" },
+      "dialogue": [
+        { "speaker": "paper_oracle_master", "th": "นี่คุณน้อง! น้องบีม ออฟฟิศซินโดรม ลูกดวงประจำจากตำหนักใหญ่แวะมาดูดวง เค้าฝากถามว่าหอนี้มีห้องว่างมั้ย... เอ๊ะ แต่หอเรามีบีมเกมเมอร์อยู่แล้ว เดี๋ยวสับสนชื่อกันพอดี ฮ่าๆ!", "en": "Hey landlord! My regular client 'Office-Syndrome Beam' from the main clinic stopped by asking for a room... wait, you already have Streamer Beam—two Beams would break the group chat, haha!" }
+      ],
+      "reward": { "peace": 5, "cash": 300 }
+    }
+  ]
+}

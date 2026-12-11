@@ -1,0 +1,4 @@
+{"startCash":3000,"startPeace":70,"startHeat":10,"days":28,"debt":[22000,25000,29000,34000],"weeklyCool":40,"dailyCool":2,"asksPerDay":2,"applicantsPerDay":2,"startMood":60,
+"actions":{"mediate":{"cash":-150,"peace":4,"heat":0,"source":0,"victim":5},"stir":{"cash":0,"peace":-7,"heat":4,"source":-6,"victim":-6},"fine":{"cash":200,"peace":-4,"heat":3,"source":-20,"victim":4},"ignore":{"cash":0,"peace":-4,"heat":0,"source":0,"victim":-8}},
+"oracle":{"peek":200,"wrongChance":0.15,"charm":400},
+"charms":{"talisman":{"name":"ผ้ายันต์กันเจ้าหนี้","desc":"ความเพ่งเล็งเพิ่มแค่ครึ่งเดียววันนี้"},"wax":{"name":"สีผึ้งเรียกค่าปรับ","desc":"ค่าปรับวันนี้ +50%"},"toy":{"name":"อาร์ตทอยปลุกเสก","desc":"ความสงบ +8 ทันที"}}}

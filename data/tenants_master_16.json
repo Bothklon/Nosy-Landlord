@@ -1,0 +1,988 @@
+{
+  "schemaVersion": 1,
+  "gameId": "rent-and-rumors",
+  "batches": {
+    "1": {
+      "milestone": "M1",
+      "description": {
+        "th": "ตัวละครตั้งต้น 8 คน (เล่นได้ตั้งแต่วีค 1 ครบ 4 กลุ่ม)",
+        "en": "8 starter tenants (playable from Week 1 across all 4 groups)"
+      }
+    },
+    "2": {
+      "milestone": "M2",
+      "description": {
+        "th": "ตัวละครขยาย 8 คน (ปลดล็อกคู่กับชั้น 3, ห้อง 404 และห้องหรู)",
+        "en": "8 expansion tenants (unlocked with Floor 3, Room 404, and luxury upgrades)"
+      }
+    }
+  },
+  "groups": {
+    "A_normal": {
+      "label": { "th": "สายปกติ", "en": "Normal" },
+      "rentRange": [3000, 4000],
+      "palette": ["#60A5FA", "#FEF3C7", "#86EFAC"]
+    },
+    "B_chaos": {
+      "label": { "th": "สายมลพิษ & ปั่นประสาท", "en": "Chaos & Noise" },
+      "rentRange": [4500, 6000],
+      "palette": ["#F472B6", "#FACC15", "#22D3EE"]
+    },
+    "C_shady": {
+      "label": { "th": "สายเทา & สายลับ", "en": "Shady & Undercover" },
+      "rentRange": [7500, 10000],
+      "palette": ["#374151", "#EF4444", "#D97706"]
+    },
+    "D_vip_supernatural": {
+      "label": { "th": "สายเหนือธรรมชาติ & VIP", "en": "Supernatural & VIP" },
+      "rentRange": [0, 12000],
+      "palette": ["#A855F7", "#F8FAFC", "#F59E0B"]
+    }
+  },
+  "tenants": [
+    {
+      "id": "dr_ton",
+      "batch": 1,
+      "group": "A_normal",
+      "name": { "th": "หมอต้น", "en": "Dr. Ton" },
+      "role": { "th": "หมอเข้าเวรดึก", "en": "Night-Shift Doctor" },
+      "rentWeekly": 3800,
+      "deposit": 3800,
+      "visibleTraits": [
+        { "id": "day_sleeper", "th": "นอนกลางวัน", "en": "Day Sleeper" },
+        { "id": "on_time_payer", "th": "จ่ายตรงเป๊ะ", "en": "Pays On Time" }
+      ],
+      "secretTrait": {
+        "id": "sleep_deprived_rage",
+        "name": { "th": "โหดตอนอดนอน", "en": "Sleep-Deprived Fury" },
+        "desc": {
+          "th": "โดนรบกวนตอนหลับเมื่อไหร่ เอาไม้กวาดกระทุ้งเพดาน+ด่ากราดทั้งกลุ่มไลน์",
+          "en": "Interrupt his sleep and he bangs the ceiling with a broom and explodes in group chat."
+        }
+      },
+      "adjacency": {
+        "emits": { "noise": 0, "smell": 0, "weird": 0, "safety": 1 },
+        "emitDirections": ["left", "right"],
+        "sensitivities": { "noise": 2.0, "smell": 1.0, "weird": 1.0 },
+        "specialRule": "Takes 2x peace penalty from noise above or beside; triggers ceiling-bang counter-noise when peace < 50."
+      },
+      "interview": {
+        "intro": {
+          "th": "สวัสดีครับ ผมเข้าเวรดึกบ่อย แค่อยากได้ห้องเงียบๆ นอนกลางวันครับ",
+          "en": "Hi, I work night shifts. I just need a quiet room to sleep during the day."
+        },
+        "baitQuestions": [
+          {
+            "question": { "th": "ถ้าห้องข้างบนทำของหล่นตอนบ่าย หมอโอเคมั้ยครับ?", "en": "What if upstairs drops something in the afternoon?" },
+            "reply": { "th": "อ๋อ... ปกติผมใจเย็นครับ ยกเว้นตอนนอนไม่ครบ 6 ชม. มือมันจะลั่นไปคว้าด้ามไม้กวาดเอง", "en": "Oh, I'm calm... unless I get under 6 hours of sleep. Then my hand reaches for a broom." },
+            "clueLevel": "high"
+          },
+          {
+            "question": { "th": "มีเพื่อนมาหาที่ห้องบ่อยไหมครับ?", "en": "Do you have friends over often?" },
+            "reply": { "th": "ไม่มีครับ แค่เวลานอนยังไม่พอเลย", "en": "Never. I barely have time to sleep as is." },
+            "clueLevel": "low"
+          }
+        ]
+      },
+      "chatVoice": {
+        "nickname": { "th": "ต้น (302)", "en": "Ton (MD)" },
+        "style": { "th": "สุภาพตอนตื่น หยาบสุภาพแบบหมอตอนอดนอน", "en": "Polite when rested, icy passive-aggressive when sleep-deprived" }
+      },
+      "oracleHint": {
+        "accurate": {
+          "th": "พ่อหนุ่มคนนี้หน้าตาใจบุญ แต่ดวงชะตาดาวอังคารทับหมอน! อย่าให้ใครทำเสียงดังบนหัวเชียว เดี๋ยวไม้กวาดบินนะคุณน้อง",
+          "en": "Looks like a saint, honey, but Mars is crushing his pillow! Keep upstairs quiet or brooms will fly."
+        },
+        "bluff": {
+          "th": "โหงวเฮ้งดีมาก คนนี้สายปาร์ตี้แน่นอน ชอบเปิดเพลงแดนซ์ตอนตีสาม!",
+          "en": "Total party aura! Definitely blasts EDM at 3 AM!"
+        }
+      }
+    },
+    {
+      "id": "pa_toi",
+      "batch": 1,
+      "group": "A_normal",
+      "name": { "th": "ป้าต้อย", "en": "Auntie Toi" },
+      "role": { "th": "แม่ค้าส้มตำรถเข็น", "en": "Som Tum Vendor" },
+      "rentWeekly": 3200,
+      "deposit": 3200,
+      "visibleTraits": [
+        { "id": "kind_hearted", "th": "ใจดีมีน้ำใจ", "en": "Warm-Hearted" },
+        { "id": "neat_freak", "th": "รักสะอาด", "en": "Spotless" }
+      ],
+      "secretTrait": {
+        "id": "2am_mortar",
+        "name": { "th": "ตำครกตีสอง", "en": "2 AM Mortar & Pestle" },
+        "desc": {
+          "th": "ตื่นมาตำพริกกระเทียม+เคี่ยวปลาร้าตีสองทุกคืน สะเทือนซ้าย-ขวา-ล่าง",
+          "en": "Pounds chili and simmers fermented fish at 2 AM nightly. Shakes sides and downstairs."
+        }
+      },
+      "adjacency": {
+        "emits": { "noise": 2, "smell": 3, "weird": 0, "safety": 1 },
+        "emitDirections": ["left", "right", "down"],
+        "sensitivities": { "noise": 0.8, "smell": 0.5, "weird": 1.5 },
+        "specialRule": "Emits mortar noise + fermented fish smell to left, right, and down at night."
+      },
+      "interview": {
+        "intro": {
+          "th": "ป้าอยู่คนเดียวลูก เรียบร้อย สะอาด มีส้มตำเหลือเดี๋ยวฝากป้อมยามนะ",
+          "en": "Just me, dear. Neat, tidy, and I'll share leftover papaya salad with you!"
+        },
+        "baitQuestions": [
+          {
+            "question": { "th": "ป้าเตรียมของขายตั้งแต่กี่โมงครับ?", "en": "What time do you prep ingredients?" },
+            "reply": { "th": "ก็... ตีสองนิดๆ เองลูก ตำกระเทียมเบาๆ ครกหินอ่างศิลามันหนักหน่อยนะ", "en": "Oh, around 2 AM, dear. Just gently pounding garlic in a heavy granite mortar." },
+            "clueLevel": "high"
+          },
+          {
+            "question": { "th": "ชอบห้องชั้นไหนเป็นพิเศษไหมครับ?", "en": "Any floor preference?" },
+            "reply": { "th": "ชั้นไหนก็ได้ ป้าแข็งแรง ยกไหปลาร้าขึ้นบันไดสบาย!", "en": "Any floor! I can haul my fish-sauce jars up stairs easy!" },
+            "clueLevel": "medium"
+          }
+        ]
+      },
+      "chatVoice": {
+        "nickname": { "th": "ป้าต้อย ส้มตำแซ่บ", "en": "Auntie Toi Spicy" },
+        "style": { "th": "ส่งสวัสดีวันจันทร์ + เรียกลูกหลาน + เอาของกินมาปิดปาก", "en": "Sends floral Good Morning stickers and bribes neighbors with grilled chicken" }
+      },
+      "oracleHint": {
+        "accurate": {
+          "th": "คุณป้าคนนี้มีกลิ่นโชคลาภ... เอ๊ะ หรือกลิ่นปลาร้าต้มสุก! ตีสองเมื่อไหร่พื้นสะเทือนนะน้องเจ้าของหอ จับลงชั้นล่างเถอะ",
+          "en": "I smell fortune on her... wait, that's boiled pla-ra! Put her on the ground floor before 2 AM shakes the ceiling."
+        },
+        "bluff": {
+          "th": "คนนี้เงียบเป็นเป่าสาก วันๆ กินแต่น้ำเปล่ากับสลัดคลีน!",
+          "en": "Silent as a monk! Lives strictly on kale salads and tap water!"
+        }
+      }
+    },
+    {
+      "id": "mind",
+      "batch": 2,
+      "group": "A_normal",
+      "name": { "th": "น้องมายด์", "en": "Mind" },
+      "role": { "th": "นักศึกษามหาลัย", "en": "College Student" },
+      "rentWeekly": 3000,
+      "deposit": 3000,
+      "visibleTraits": [
+        { "id": "honor_student", "th": "เรียนเก่ง", "en": "Honor Student" },
+        { "id": "frugal", "th": "ประหยัดมาก", "en": "Super Frugal" }
+      ],
+      "secretTrait": {
+        "id": "parcel_thief",
+        "name": { "th": "ขโมยพัสดุ", "en": "Porch Pirate" },
+        "desc": {
+          "th": "แอบหยิบพัสดุหน้าห้องข้างๆ ทุก 2 วัน ทำความสงบลดลงเรื่อยๆ (จับได้ด้วยกล้องวงจรปิด)",
+          "en": "Steals parcels from neighbors every 2 days, draining peace unless caught on CCTV."
+        }
+      },
+      "adjacency": {
+        "emits": { "noise": 0, "smell": 0, "weird": 1, "safety": -2 },
+        "emitDirections": ["left", "right"],
+        "sensitivities": { "noise": 1.2, "smell": 1.2, "weird": 1.5 },
+        "specialRule": "Drains adjacent rooms' peace every 2 days unless CCTV or Parcel Locker is installed."
+      },
+      "interview": {
+        "intro": {
+          "th": "หนูอยู่คนเดียวค่ะ เน้นอ่านหนังสือ ประหยัดค่าขนม ไม่สร้างปัญหาแน่นอนค่า",
+          "en": "Just me! I study hard, save every baht, and never cause trouble."
+        },
+        "baitQuestions": [
+          {
+            "question": { "th": "สั่งของออนไลน์บ่อยไหมครับ ที่นี่วางพัสดุหน้าห้องนะ", "en": "Order online much? Couriers leave parcels at the doors." },
+            "reply": { "th": "อุ๊ย ชอบเลยค่ะ! เอ๊ย หมายถึงสะดวกดีค่ะ จะได้ช่วยดูๆ พัสดุให้พี่ๆ ข้างห้องด้วย", "en": "Ooh I love that! I mean, so convenient! I'll totally 'watch over' my neighbors' boxes." },
+            "clueLevel": "high"
+          },
+          {
+            "question": { "th": "เรียนคณะอะไรครับเนี่ย?", "en": "What's your major?" },
+            "reply": { "th": "บัญชีค่ะ หนูถนัดเรื่อง 'จัดการของฟรี' เอ๊ย จัดการงบค่ะ", "en": "Accounting! I'm great at managing... freebies. I mean budgets." },
+            "clueLevel": "medium"
+          }
+        ]
+      },
+      "chatVoice": {
+        "nickname": { "th": "มายด์น้อย", "en": "LittleMind" },
+        "style": { "th": "แอ๊บใส ตีเนียน ส่งอิโมจิร้องไห้เวลาโดนจับได้", "en": "Innocent tone, plays dumb with crying emojis when suspected" }
+      },
+      "oracleHint": {
+        "accurate": {
+          "th": "หนูคนนี้มือไวกว่าแสง! ดวงได้ลาภลอยจากกล่องสีน้ำตาลหน้าห้องชาวบ้าน ติดกล้องดักไว้เลยคุณลูกดวง",
+          "en": "Faster hands than lightning! Her chart screams 'mystery cardboard boxes.' Install CCTV, darling."
+        },
+        "bluff": {
+          "th": "คนนี้ซื่อสัตย์ระดับสิบ! ขนาดปากกาหล่นยังไม่กล้าเก็บ!",
+          "en": "10/10 honesty! Wouldn't even pick up a dropped penny!"
+        }
+      }
+    },
+    {
+      "id": "ek",
+      "batch": 1,
+      "group": "A_normal",
+      "name": { "th": "พี่เอก", "en": "P'Ek" },
+      "role": { "th": "พนักงานออฟฟิศขี้ระแวง", "en": "Paranoid Office Worker" },
+      "rentWeekly": 4000,
+      "deposit": 4000,
+      "visibleTraits": [
+        { "id": "quiet", "th": "เงียบกริบ", "en": "Whisper Quiet" },
+        { "id": "punctual", "th": "ตรงเวลาเป๊ะ", "en": "Clockwork Routine" }
+      ],
+      "secretTrait": {
+        "id": "speed_dial_191",
+        "name": { "th": "สายแจ้งตำรวจ", "en": "191 Speed-Dialer" },
+        "desc": {
+          "th": "กด 191 ไวกว่ากดไลน์ ถ้าอยู่ติดลูกบ้านสายเทาจะเพิ่ม Heat ทุกคืน",
+          "en": "Dials police faster than chat. Adjacent to any Shady tenant increases Heat every night."
+        }
+      },
+      "adjacency": {
+        "emits": { "noise": 0, "smell": 0, "weird": 0, "safety": 2 },
+        "emitDirections": ["left", "right", "up", "down"],
+        "sensitivities": { "noise": 1.3, "smell": 1.2, "weird": 2.0 },
+        "specialRule": "Adds +8 Heat every night for each adjacent Group C (Shady) tenant."
+      },
+      "interview": {
+        "intro": {
+          "th": "ผมอยู่เงียบๆ ครับ แค่ขอให้หอปลอดภัย ไม่มีคนแปลกๆ มาทำเรื่องผิดกฎหมายก็พอ",
+          "en": "I keep to myself. I just expect a lawful, safe building with zero sketchy people."
+        },
+        "baitQuestions": [
+          {
+            "question": { "th": "ถ้าได้ยินห้องข้างๆ ทำอะไรแปลกๆ พี่จะทำไงครับ?", "en": "What do you do if a neighbor acts suspicious?" },
+            "reply": { "th": "ไม่คุยให้เสียเวลาครับ กด 191 ก่อนแล้วค่อยแจ้งในกลุ่มไลน์เพื่อความโปร่งใส", "en": "Why talk? I call 191 first, then post a timestamped log in the group chat." },
+            "clueLevel": "high"
+          },
+          {
+            "question": { "th": "กลับห้องกี่โมงครับปกติ?", "en": "What time do you usually get home?" },
+            "reply": { "th": "18.30 น. ตรงทุกวันครับ ล็อกกลอน 3 ชั้นแล้วเช็กตาแมวทุกชั่วโมง", "en": "6:30 PM sharp. Triple-lock the door and check the peephole hourly." },
+            "clueLevel": "medium"
+          }
+        ]
+      },
+      "chatVoice": {
+        "nickname": { "th": "เอก_ถูกต้องตามกฎ", "en": "Ek_ByTheBook" },
+        "style": { "th": "พิมพ์ยาวเป็นทางการ อ้าง พ.ร.บ. และมาตราตลอด", "en": "Formal walls of text citing municipal bylaws and noise ordinances" }
+      },
+      "oracleHint": {
+        "accurate": {
+          "th": "เฮียคนนี้เส้นลายมือเป็นรูปสายด่วน 191! อย่าเอาไปวางใกล้สายเทาเด็ดขาด เดี๋ยวไซเรนมาจอดหน้าหอนะจ๊ะ",
+          "en": "His palm lines literally spell 191! Keep him far from shady tenants or sirens will park outside."
+        },
+        "bluff": {
+          "th": "โอ๊ย คนนี้ชิลมาก อะไรก็ได้ไม่เคยยุ่งเรื่องชาวบ้านเลย!",
+          "en": "Super chill guy! Never notices a thing his neighbors do!"
+        }
+      }
+    },
+    {
+      "id": "beam",
+      "batch": 1,
+      "group": "B_chaos",
+      "name": { "th": "บีมเกมเมอร์", "en": "Beam the Streamer" },
+      "role": { "th": "สตรีมเมอร์แรงก์เดือด", "en": "Rage-Gaming Streamer" },
+      "rentWeekly": 5000,
+      "deposit": 5000,
+      "visibleTraits": [
+        { "id": "screen_glued", "th": "ติดจอ 24 ชม.", "en": "Screen-Glued" },
+        { "id": "late_delivery", "th": "สั่งแกร็บดึก", "en": "Midnight Delivery" }
+      ],
+      "secretTrait": {
+        "id": "desk_slammer",
+        "name": { "th": "ทุบโต๊ะตะโกน", "en": "Desk-Slamming Rager" },
+        "desc": {
+          "th": "หัวร้อนตอนแพ้แรงก์ ทุบโต๊ะ+ตะโกนระดับ 3 ทะลุพื้นลงล่างและซ้าย-ขวา",
+          "en": "Slams desk and screams at level-3 volume when losing ranked matches. Hits below and sides."
+        }
+      },
+      "adjacency": {
+        "emits": { "noise": 3, "smell": 0, "weird": 0, "safety": 0 },
+        "emitDirections": ["left", "right", "down"],
+        "sensitivities": { "noise": 0.5, "smell": 1.0, "weird": 1.2 },
+        "specialRule": "Emits heavy level-3 noise down, left, and right. Triggers Ceiling War if placed directly above Dr. Ton."
+      },
+      "interview": {
+        "intro": {
+          "th": "หวัดดีครับพี่ ผมทำงานสตรีมเกมในห้อง เน็ตหอแรงมั้ยครับ? ผมใช้หูฟังนะ",
+          "en": "Yo! I stream games from my room. Is the Wi-Fi fast? Don't worry, I wear headphones."
+        },
+        "baitQuestions": [
+          {
+            "question": { "th": "เวลาเล่นเกมแพ้ น้องคุมอารมณ์ได้ใช่มั้ย?", "en": "Do you stay calm when you lose a match?" },
+            "reply": { "th": "ก็... ปกติคีย์บอร์ดผมพังเดือนละอันเองครับพี่ ไม่ได้ดังขนาดนั้น!", "en": "Uh... I only break like one keyboard a month, bro. Not even that loud!" },
+            "clueLevel": "high"
+          },
+          {
+            "question": { "th": "สตรีมช่วงกี่โมงครับ?", "en": "What hours do you stream?" },
+            "reply": { "th": "สี่ทุ่มถึงตีสี่ครับ ช่วงไพรม์ไทม์คนดูเยอะ!", "en": "10 PM to 4 AM! Peak viewer hours!" },
+            "clueLevel": "medium"
+          }
+        ]
+      },
+      "chatVoice": {
+        "nickname": { "th": "BeamGG_TV", "en": "BeamGG_TV" },
+        "style": { "th": "พิมพ์ศัพท์เกม ชอบพิมพ์ 'โทษทีครับพี่ ลืมตัว' แล้วก็ทำอีก", "en": "Gamer slang, says 'my bad bro' then slams desk 5 minutes later" }
+      },
+      "oracleHint": {
+        "accurate": {
+          "th": "ไอ้หนุ่มหัวร้อนคนนี้พลังเสียงทะลุพื้นคอนกรีต! อย่าจับไปอยู่บนหัวหมอหรือคนนอนกลางวันเชียว เดี๋ยวมีมวยนะคุณน้อง",
+          "en": "This hothead's voice pierces concrete! Never put him above a light sleeper unless you want a brawl."
+        },
+        "bluff": {
+          "th": "ออร่านิ่งสงบเหมือนสาย ASMR กระซิบเบาๆ ทั้งคืนแน่นอน!",
+          "en": "Pure ASMR whisper vibes! You won't hear a peep!"
+        }
+      }
+    },
+    {
+      "id": "dj_kong",
+      "batch": 2,
+      "group": "B_chaos",
+      "name": { "th": "ดีเจก้อง", "en": "DJ Kong" },
+      "role": { "th": "ดีเจสายปาร์ตี้", "en": "Party DJ" },
+      "rentWeekly": 6000,
+      "deposit": 6000,
+      "visibleTraits": [
+        { "id": "friendly", "th": "เฟรนด์ลี่สุดๆ", "en": "Ultra Friendly" },
+        { "id": "flashy_style", "th": "แต่งตัวจัด", "en": "Flashy Drip" }
+      ],
+      "secretTrait": {
+        "id": "friday_house_party",
+        "name": { "th": "ชวนเพื่อน 10 คน", "en": "10-Friend Afterparty" },
+        "desc": {
+          "th": "เปิดตี้เบสแน่นทุกคืนศุกร์ สะเทือน 4 ทิศ แต่ยอมจ่ายค่าปรับไม่อั้น",
+          "en": "Throws 4-way bass-shaking parties every Friday, but gladly pays huge fines."
+        }
+      },
+      "adjacency": {
+        "emits": { "noise": 3, "smell": 1, "weird": 0, "safety": 0 },
+        "emitDirections": ["left", "right", "up", "down"],
+        "sensitivities": { "noise": 0.2, "smell": 0.8, "weird": 0.8 },
+        "specialRule": "Emits bass in all 4 directions on peak nights; fine action yields 2x cash."
+      },
+      "interview": {
+        "intro": {
+          "th": "โย่วพี่ชาย! หอนี้ไวบ์ดีมาก ผมทำงานกลางคืน จ่ายสดไม่งอแงครับ",
+          "en": "Yo boss! Love the vibe here. I work nights, pay cash, zero drama."
+        },
+        "baitQuestions": [
+          {
+            "question": { "th": "ลำโพงที่ถือมาด้วยนั่น... ไว้ฟังคนเดียวเหรอครับ?", "en": "That giant speaker... is that just for personal listening?" },
+            "reply": { "th": "โห ซ้อมมิกซ์เบาๆ ครับพี่! แต่ถ้าวันศุกร์เพื่อนแวะมาสักสิบคน พี่คิดค่าปรับเท่าไหร่บอกเลย ผมโอนไว!", "en": "Just light mixing! Though if 10 friends drop by Friday, name your fine—I transfer fast!" },
+            "clueLevel": "high"
+          },
+          {
+            "question": { "th": "ชอบห้องมุมไหมครับ?", "en": "Prefer a corner room?" },
+            "reply": { "th": "ห้องไหนก็ได้ที่ไฟไม่ตกเวลาเสียบมิกเซอร์ครับ!", "en": "Anywhere the breaker won't trip when I plug in my decks!" },
+            "clueLevel": "medium"
+          }
+        ]
+      },
+      "chatVoice": {
+        "nickname": { "th": "DJ_KONG_OFFICIAL", "en": "DJ_KONG_OFFICIAL" },
+        "style": { "th": "ร่าเริง แปะสลิปค่าปรับอย่างไว ชวนทั้งหอมากินหมูกระทะ", "en": "Upbeat, drops fine receipts instantly, invites the whole floor to party" }
+      },
+      "oracleHint": {
+        "accurate": {
+          "th": "พ่อหนุ่มคนนี้มาพร้อมเสียงเบส 4 ทิศ! แต่ดวงกระเป๋าตุง ปรับเงินได้เรื่อยๆ แค่ติดผนังกันเสียงไว้หน่อยก็รวยเละ",
+          "en": "4-way subwoofer energy! Deep pockets though—soundproof his room and farm those fines, darling."
+        },
+        "bluff": {
+          "th": "คนนี้สายอินโทรเวิร์ต ไม่คบเพื่อน ไม่เปิดเพลง เงียบเหงามาก!",
+          "en": "Total introvert! Zero friends, hates music!"
+        }
+      }
+    },
+    {
+      "id": "pam",
+      "batch": 2,
+      "group": "B_chaos",
+      "name": { "th": "เจ๊แพม", "en": "Pam the Influencer" },
+      "role": { "th": "อินฟลูสายรีวิว", "en": "Lifestyle Reviewer" },
+      "rentWeekly": 5500,
+      "deposit": 5500,
+      "visibleTraits": [
+        { "id": "always_filming", "th": "ถ่ายคลิปตลอด", "en": "Always Filming" },
+        { "id": "fast_payer", "th": "จ่ายไว", "en": "Instant Payer" }
+      ],
+      "secretTrait": {
+        "id": "viral_snitch",
+        "name": { "th": "ขี้ฟ้องลงเพจ", "en": "Viral Drama Snitch" },
+        "desc": {
+          "th": "ห้องดีรีวิวอวยจนคนแห่เช่า แต่ถ้าแอร์พังหรือสกปรก ถ่ายลงเพจแฉจนทัวร์ลง",
+          "en": "Upgraded room boosts hype; broken AC or filth triggers viral callout and Heat spike."
+        }
+      },
+      "adjacency": {
+        "emits": { "noise": 1, "smell": 0, "weird": 1, "safety": 0 },
+        "emitDirections": ["left", "right"],
+        "sensitivities": { "noise": 1.2, "smell": 1.8, "weird": 0.5 },
+        "specialRule": "Bonus peace/rent applicants if room upgraded; triggers Social Exposer event if AC breaks."
+      },
+      "interview": {
+        "intro": {
+          "th": "สวัสดีค่าทุกคน วันนี้แพมมาดูหอใหม่กันนะคะ! พี่เจ้าของหอยิ้มให้กล้องหน่อยค่า",
+          "en": "Hey besties, touring a new apartment today! Smile for the vlog, landlord!"
+        },
+        "baitQuestions": [
+          {
+            "question": { "th": "ถ้าในห้องมีอะไรเสียเล็กน้อย แจ้งผมในแชตส่วนตัวได้เลยนะครับ", "en": "If anything breaks, you'll message me privately first, right?" },
+            "reply": { "th": "แน่นอนค่า... หลังจากแพมลงรีล 60 วิถามความเห็นลูกเพจ 2 แสนคนก่อนนะค้า!", "en": "Of course! Right after I post a 60-second Reel asking my 200k followers!" },
+            "clueLevel": "high"
+          },
+          {
+            "question": { "th": "ปกติทำคอนเทนต์แนวไหนครับ?", "en": "What kind of content do you film?" },
+            "reply": { "th": "รีวิวหอ รีวิวอาหาร แล้วก็... ล่าท้าผีค่ะ ถ้าหอนี้มีเรื่องหลอนๆ บอกแพมเลยนะ!", "en": "Room tours, food reviews, and... ghost hunting! Tell me if this place is haunted!" },
+            "clueLevel": "medium"
+          }
+        ]
+      },
+      "chatVoice": {
+        "nickname": { "th": "PamReview แซ่บทุกซอย", "en": "PamReviewsAll" },
+        "style": { "th": "พูดเหมือนไลฟ์สดตลอดเวลา มีคำว่า 'ลูกเพจ' และแฮชแท็ก", "en": "Talks like she's livestreaming, uses hashtags in every message" }
+      },
+      "oracleHint": {
+        "accurate": {
+          "th": "คุณน้องคนนี้ปากเป็นสื่อ! เอาใจดีๆ หอจะดังเป็นพลุแตก แต่ถ้าแอร์เสียเมื่อไหร่ทัวร์ลงหน้าหอแน่นอน",
+          "en": "Walking megaphone! Treat her room right for free hype, let the AC die and Twitter mobs arrive."
+        },
+        "bluff": {
+          "th": "คนนี้ไม่เล่นโซเชียลเลยจ้า มือถือยังใช้รุ่นปุ่มกดอยู่เลย!",
+          "en": "Doesn't even use social media! Still rocks a flip phone!"
+        }
+      }
+    },
+    {
+      "id": "noey",
+      "batch": 1,
+      "group": "B_chaos",
+      "name": { "th": "น้องเนย", "en": "Noey" },
+      "role": { "th": "สาวหวานรักสัตว์", "en": "Sweet Animal Lover" },
+      "rentWeekly": 4500,
+      "deposit": 4500,
+      "visibleTraits": [
+        { "id": "polite_sweet", "th": "เรียบร้อย", "en": "Sweet & Polite" },
+        { "id": "animal_lover", "th": "รักสัตว์", "en": "Animal Lover" }
+      ],
+      "secretTrait": {
+        "id": "seven_secret_cats",
+        "name": { "th": "แอบเลี้ยงแมว 7 ตัว", "en": "7 Secret Cats" },
+        "desc": {
+          "th": "หอห้ามเลี้ยงสัตว์แต่แอบเลี้ยง 7 ตัว กลิ่นกระบะทราย+เสียงวิ่งลงล่าง แต่ช่วยไล่หนูทั้งชั้น",
+          "en": "Smuggles 7 cats despite no-pet rules. Litter smell + zoomies downstairs, but keeps rats away."
+        }
+      },
+      "adjacency": {
+        "emits": { "noise": 1, "smell": 2, "weird": 0, "safety": 1 },
+        "emitDirections": ["left", "right", "down"],
+        "sensitivities": { "noise": 1.0, "smell": 0.4, "weird": 1.3 },
+        "specialRule": "Emits cat litter smell + paw zoomies downward; triggers Stolen Som Tum combo next to Auntie Toi."
+      },
+      "interview": {
+        "intro": {
+          "th": "สวัสดีค่ะพี่ หนูอยู่คนเดียวเงียบๆ ไม่ค่อยออกไปไหนค่ะ",
+          "en": "Hello! I live alone, very quiet, rarely even go out."
+        },
+        "baitQuestions": [
+          {
+            "question": { "th": "เอ๊ะ ในกระเป๋าเป้ที่ขยับได้นั่น... เสียงอะไรร้องเหมียวครับ?", "en": "Uh, why is your backpack moving and meowing?" },
+            "reply": { "th": "อ๋อ! ริงโทนมือถือหนูเองค่ะพี่ รุ่นใหม่มันสั่นได้ด้วย แหะๆ", "en": "Oh! That's just my new ringtone! It vibrates really realistically, haha!" },
+            "clueLevel": "high"
+          },
+          {
+            "question": { "th": "ทำไมขนถุงทรายขึ้นมาตั้ง 4 กระสอบครับ?", "en": "Why are you carrying four bags of sand?" },
+            "reply": { "th": "หนู... เอาไว้ยกเวทออกกำลังกายในห้องค่ะ!", "en": "I... use them as dumbbells for home workouts!" },
+            "clueLevel": "high"
+          }
+        ]
+      },
+      "chatVoice": {
+        "nickname": { "th": "เนยเนย ✿", "en": "NoeyNoey ✿" },
+        "style": { "th": "น่ารัก ขี้เกรงใจ ชอบส่งรูปสติกเกอร์แมวแล้วรีบยกเลิกข้อความ", "en": "Sweet, apologetic, accidentally sends cat pics then unsends them" }
+      },
+      "oracleHint": {
+        "accurate": {
+          "th": "แม่หนูคนนี้ไม่ได้มาตัวคนเดียว! อาจารย์เห็นวิญญาณขนฟู 7 ดวงเดินตามต้อยๆ... ไม่ใช่ผีนะ แมวส้มล้วนๆ!",
+          "en": "She's not alone! I see 7 fluffy spirits trailing her... not ghosts, just chonky orange cats!"
+        },
+        "bluff": {
+          "th": "ดวงนี้แพ้ขนสัตว์ขั้นรุนแรง ห่างไกลสัตว์เลี้ยงร้อยเปอร์เซ็นต์!",
+          "en": "Severely allergic to fur! 100% pet-free aura!"
+        }
+      }
+    },
+    {
+      "id": "boss_k",
+      "batch": 1,
+      "group": "C_shady",
+      "name": { "th": "กลุ่มบอสเค", "en": "Boss K's Crew" },
+      "role": { "th": "ทีมงาน WFH ปิดม่าน", "en": "Curtains-Closed 'WFH' Team" },
+      "rentWeekly": 10000,
+      "deposit": 10000,
+      "visibleTraits": [
+        { "id": "wfh_team", "th": "ทำงาน WFH", "en": "WFH Crew" },
+        { "id": "blackout_curtains", "th": "ปิดม่านตลอด", "en": "Blackout Curtains" }
+      ],
+      "secretTrait": {
+        "id": "scam_call_center",
+        "name": { "th": "แก๊งสแกมเมอร์", "en": "Scam Call Center" },
+        "desc": {
+          "th": "จ่ายค่าเช่าแพงสุดในเกม แต่โทรหลอกคนทั้งวัน เพิ่ม Heat ทุกคืนและเสี่ยงตำรวจบุก",
+          "en": "Highest rent in the game, but runs a phone scam hub that raises Heat nightly."
+        }
+      },
+      "adjacency": {
+        "emits": { "noise": 1, "smell": 0, "weird": 3, "safety": -3 },
+        "emitDirections": ["left", "right", "up", "down"],
+        "sensitivities": { "noise": 0.5, "smell": 0.8, "weird": 0.2 },
+        "specialRule": "Adds +10 Heat/day while housed; triggers Sting Operation combo if adjacent to Sgt. Khem."
+      },
+      "interview": {
+        "intro": {
+          "th": "ผมเช่าทำออฟฟิศคอลเซ็นเตอร์เล็กๆ ครับ จ่ายล่วงหน้า 2 เดือนเลย ขอแค่ไม่ต้องยุ่งเรื่องส่วนตัว",
+          "en": "Renting for a small 'customer support' team. Cash upfront—just respect our privacy."
+        },
+        "baitQuestions": [
+          {
+            "question": { "th": "บริษัททำธุรกิจเกี่ยวกับอะไรเหรอครับ?", "en": "What industry is your company in?" },
+            "reply": { "th": "การเงินระหว่างประเทศครับ... เอ่อ โทรแจ้งพัสดุตกค้างด่วนให้ลูกค้าน่ะครับ ฮ่าๆ", "en": "International finance... mostly urgent 'unclaimed parcel' hotline calls, haha." },
+            "clueLevel": "high"
+          },
+          {
+            "question": { "th": "ทำไมขนมือถือมาตั้ง 40 เครื่องครับ?", "en": "Why do you have 40 smartphones?" },
+            "reply": { "th": "เทสต์แอปครับพี่ สายเทคก็งี้แหละ พี่รับทิปค่าดูแลความลับเพิ่มมั้ย?", "en": "App testing, boss. Tech startup life. Want a little discretion bonus?" },
+            "clueLevel": "high"
+          }
+        ]
+      },
+      "chatVoice": {
+        "nickname": { "th": "K_Trading", "en": "K_Trading" },
+        "style": { "th": "พูดน้อย เอะอะโอนเงินปิดปาก ใช้คำว่า 'บอสไม่สะดวก'", "en": "Terse, throws hush money at problems, never shows face" }
+      },
+      "oracleHint": {
+        "accurate": {
+          "th": "เฮียคนนี้ดวงเงินหนาแต่กลิ่นคุกคลุ้งเลยนะคุณน้อง! รับไว้ได้เงินปลดหนี้ไว แต่ระวังรถตำรวจจอดหน้าหอ",
+          "en": "Thick wallet, thick jail aura! Great for paying the bank fast, terrible if cops sniff around."
+        },
+        "bluff": {
+          "th": "ออร่าข้าราชการชั้นผู้ใหญ่ ซื่อตรงโปร่งใสสุดๆ!",
+          "en": "Pure civil-servant energy! Squeaky clean!"
+        }
+      }
+    },
+    {
+      "id": "ja_khem",
+      "batch": 1,
+      "group": "C_shady",
+      "name": { "th": "จ่าเข้ม", "en": "Sgt. Khem" },
+      "role": { "th": "พนักงานส่งของขรึมๆ", "en": "Stoic 'Delivery Guy'" },
+      "rentWeekly": 7500,
+      "deposit": 7500,
+      "visibleTraits": [
+        { "id": "stoic_quiet", "th": "เงียบขรึม", "en": "Dead-Serious" },
+        { "id": "early_riser", "th": "ตื่นเช้าทุกวัน", "en": "Early Riser" }
+      ],
+      "secretTrait": {
+        "id": "undercover_cop",
+        "name": { "th": "ตำรวจนอกเครื่องแบบ", "en": "Undercover Detective" },
+        "desc": {
+          "th": "ซุ่มสืบคดี ช่วยลด Heat ฟรีทุกวัน แต่ถ้าอยู่ติดสายเทาจะบุกจับทันที",
+          "en": "Lowers building Heat daily, but launches a raid if placed next to any Shady tenant."
+        }
+      },
+      "adjacency": {
+        "emits": { "noise": 0, "smell": 0, "weird": 0, "safety": 3 },
+        "emitDirections": ["left", "right", "up", "down"],
+        "sensitivities": { "noise": 0.7, "smell": 0.8, "weird": 0.5 },
+        "specialRule": "Reduces Heat by -6/day; adjacent to Boss K or Nuch triggers Sting Operation raid event."
+      },
+      "interview": {
+        "intro": {
+          "th": "ผมขับส่งของแถวนี้ อยากได้ห้องเงียบๆ มองเห็นทางเข้า-ออกหอชัดๆ ครับ",
+          "en": "Local courier. Need a quiet room with a clear view of the main entrance."
+        },
+        "baitQuestions": [
+          {
+            "question": { "th": "เอ๊ะ ที่เอวพี่นั่น... วิทยุสื่อสารเหรอครับ?", "en": "Uh, is that a police radio on your belt?" },
+            "reply": { "th": "ว.2... เอ๊ย วอล์กกี้ทอล์กกี้ไว้คุยกับร้านก๋วยเตี๋ยวครับ น้องไม่ต้องคิดมาก", "en": "Roger—I mean, walkie-talkie for noodle orders. Don't overthink it, kid." },
+            "clueLevel": "high"
+          },
+          {
+            "question": { "th": "พี่อยู่คนเดียวใช่ไหมครับ?", "en": "Living alone?" },
+            "reply": { "th": "คนเดียวครับ แต่อาจมี 'เพื่อนร่วมงาน' มาสับเปลี่ยนเวรบ้าง", "en": "Alone. Might have a 'coworker' swap shifts with me occasionally." },
+            "clueLevel": "medium"
+          }
+        ]
+      },
+      "chatVoice": {
+        "nickname": { "th": "เข้ม ส่งไว", "en": "Khem_Express" },
+        "style": { "th": "สั้น ห้วน เผลอพิมพ์ 'รับทราบครับ' 'ว.2' เป็นระยะ", "en": "Clipped, military-brief, accidentally types '10-4' in group chat" }
+      },
+      "oracleHint": {
+        "accurate": {
+          "th": "เฮียคนนี้ไม่ใช่เด็กส่งของธรรมดาหรอกคุณลูกดวง! ออร่าเครื่องแบบสีกากีสว่างจ้า เอาไว้กันเรื่องร้ายได้ แต่อย่าวางติดโจรนะ",
+          "en": "No ordinary courier! Badge aura is blinding. Great for keeping heat down—just don't seat him next to crooks."
+        },
+        "bluff": {
+          "th": "ดวงนี้ศิลปินอินดี้ชัดๆ ชอบวาดรูปสีน้ำตอนเช้า!",
+          "en": "Total indie artist! Loves painting watercolors at dawn!"
+        }
+      }
+    },
+    {
+      "id": "oat",
+      "batch": 2,
+      "group": "C_shady",
+      "name": { "th": "โอ๊ต", "en": "Oat" },
+      "role": { "th": "เซลส์หนุ่มใส่ทอง", "en": "Gold-Chain Salesman" },
+      "rentWeekly": 8000,
+      "deposit": 8000,
+      "visibleTraits": [
+        { "id": "smooth_talker", "th": "พูดเก่ง", "en": "Smooth Talker" },
+        { "id": "gold_chains", "th": "ใส่ทองเส้นโต", "en": "Flashy Gold" }
+      ],
+      "secretTrait": {
+        "id": "loan_shark_target",
+        "name": { "th": "หนีเจ้าหนี้นอกระบบ", "en": "Dodging Loan Sharks" },
+        "desc": {
+          "th": "แอบกบดานในห้อง เรียกแขกพิเศษ 'แก๊งเจ้าหนี้' มาทวงหน้าตึกเป็นระยะ",
+          "en": "Hiding out from loan sharks—periodically summons Debt Collectors to the lobby."
+        }
+      },
+      "adjacency": {
+        "emits": { "noise": 1, "smell": 0, "weird": 2, "safety": -2 },
+        "emitDirections": ["left", "right"],
+        "sensitivities": { "noise": 1.0, "smell": 1.0, "weird": 1.0 },
+        "specialRule": "Chance to summon Debt Collector visitor unless Room has Triple Steel Lock or Paper Oracle Anti-Debt Talisman."
+      },
+      "interview": {
+        "intro": {
+          "th": "เฮียครับ ผมเซลส์ขายรถ เงินดีจ่ายหนัก ขอห้องที่คนนอกมองไม่เห็นจากถนนนะเฮีย",
+          "en": "Boss, I sell luxury cars. Big money—just give me a room hidden from the street."
+        },
+        "baitQuestions": [
+          {
+            "question": { "th": "ทำไมตอนเดินเข้ามาต้องหันมองซ้ายขวาตลอดครับ?", "en": "Why did you keep looking over your shoulder?" },
+            "reply": { "th": "แฟนคลับเยอะครับเฮีย! เอ่อ... ช่วงนี้ถ้ามีคนใส่หมวกกันน็อกมาถามหาผม บอกว่าไม่มีคนชื่อโอ๊ตนะ", "en": "Too many fans, boss! Uh, if guys in bike helmets ask for Oat, you never saw me." },
+            "clueLevel": "high"
+          },
+          {
+            "question": { "th": "สร้อยทองเส้นนี้หนักกี่บาทครับเนี่ย?", "en": "How heavy is that gold chain?" },
+            "reply": { "th": "ของแท้... เอ๊ย ชุบหนาหน่อยครับ พอดีเอาไว้สร้างความน่าเชื่อถือ", "en": "100% real... plated! Gotta look trustworthy for clients." },
+            "clueLevel": "medium"
+          }
+        ]
+      },
+      "chatVoice": {
+        "nickname": { "th": "Oat_RichMan", "en": "Oat_RichMan" },
+        "style": { "th": "ขี้โม้ แกล้งรวย แต่พอมีคนเคาะประตูจะรีบพิมพ์ถามในกลุ่มไลน์ว่าใครมา", "en": "Braggy hustler, panics in group chat whenever someone knocks downstairs" }
+      },
+      "oracleHint": {
+        "accurate": {
+          "th": "พ่อหนุ่มทองปลอมคนนี้เจ้ากรรมนายเวรขี่มอเตอร์ไซค์ตามมาติดๆ! เตรียมกลอนเหล็กหรือเช่าผ้ายันต์กันเจ้าหนี้ไว้เลยนะคุณน้อง",
+          "en": "Fake gold, very real debt collectors on scooters! Get steel locks or my anti-debt talisman, fast."
+        },
+        "bluff": {
+          "th": "ลูกหลานเศรษฐีตัวจริง มีบอดี้การ์ดคอยคุ้มกันฟรีๆ!",
+          "en": "Genuine billionaire heir! Comes with free bodyguards!"
+        }
+      }
+    },
+    {
+      "id": "nuch",
+      "batch": 2,
+      "group": "C_shady",
+      "name": { "th": "เจ๊นุช", "en": "Sis Nuch" },
+      "role": { "th": "แม่ค้าออนไลน์กล่องล้น", "en": "Online 'Skincare' Seller" },
+      "rentWeekly": 8500,
+      "deposit": 8500,
+      "visibleTraits": [
+        { "id": "workaholic", "th": "ขยันแพ็กของ", "en": "Nonstop Hustler" },
+        { "id": "box_hoarder", "th": "กล่องพัสดุเยอะ", "en": "Mountain of Boxes" }
+      ],
+      "secretTrait": {
+        "id": "illegal_cream_lab",
+        "name": { "th": "ครีมเถื่อนไม่มี อย.", "en": "Bootleg Cream Lab" },
+        "desc": {
+          "th": "กวนครีมสารเคมีในห้อง ปล่อยกลิ่นฉุนซ้าย-ขวา แต่จ่ายโบนัสปิดปากหนักมาก",
+          "en": "Mixes unlicensed chemical creams. Emits sharp fumes to sides, but pays hefty hush bonuses."
+        }
+      },
+      "adjacency": {
+        "emits": { "noise": 1, "smell": 3, "weird": 2, "safety": -1 },
+        "emitDirections": ["left", "right"],
+        "sensitivities": { "noise": 0.8, "smell": 0.2, "weird": 0.8 },
+        "specialRule": "Emits chemical smell left/right; adds +5 Heat/day unless Exhaust Fan installed; pays hush money when fined."
+      },
+      "interview": {
+        "intro": {
+          "th": "เจ๊ขายสกินแคร์ออนไลน์จ้ะ กล่องเยอะนิดนึงแต่โอนค่าเช่าตรงเป๊ะ แถมโบนัสให้ด้วยนะ",
+          "en": "I sell online skincare, hon. Lots of boxes, always on time, plus generous tips!"
+        },
+        "baitQuestions": [
+          {
+            "question": { "th": "ในห้องมีกลิ่นน้ำยาอะไรแรงๆ มั้ยครับ?", "en": "Will there be any strong chemical smells?" },
+            "reply": { "th": "อุ๊ย กลิ่นสารสกัดธรรมชาติจ้ะ... แค่แสบจมูกนิดหน่อย เดี๋ยวเจ๊ติ๊ปค่าปิดจมูกให้เดือนละพัน!", "en": "Oh, just 'natural extracts'! Stings the nose a tiny bit—here's an extra thousand to ignore it!" },
+            "clueLevel": "high"
+          },
+          {
+            "question": { "th": "ครีมเจ๊มีเลข อย. ครบใช่มั้ยครับ?", "en": "Are your creams FDA-approved?" },
+            "reply": { "th": "เลข... เลขสวยทุกขวดจ้ะน้อง อย่าถามเยอะเดี๋ยวหน้าแก่!", "en": "Every jar has a... lucky number, darling. Don't ask too much!" },
+            "clueLevel": "high"
+          }
+        ]
+      },
+      "chatVoice": {
+        "nickname": { "th": "เจ๊นุช ขาวไว 3 วัน", "en": "Nuch_GlowIn3Days" },
+        "style": { "th": "ขายของแทรกทุกดราม่า เอะอะแจกครีมเทสเตอร์ปิดปากลูกบ้าน", "en": "Plugs her cream during every argument, offers free samples to quiet complaints" }
+      },
+      "oracleHint": {
+        "accurate": {
+          "th": "เจ๊คนนี้กลิ่นปรอทแรงจนธูปอาจารย์ดับ! ติดเครื่องดูดกลิ่นให้ห้องข้างๆ ด้วยนะ ไม่งั้นทั้งชั้นแสบตาแน่",
+          "en": "Her mercury fumes snuffed out my incense! Install an exhaust fan before the whole floor tears up."
+        },
+        "bluff": {
+          "th": "แม่ค้าขายดอกไม้สด กลิ่นหอมชื่นใจทั้งชั้นแน่นอน!",
+          "en": "Fresh flower vendor! The whole hall will smell like jasmine!"
+        }
+      }
+    },
+    {
+      "id": "ghost_404",
+      "batch": 2,
+      "group": "D_vip_supernatural",
+      "name": { "th": "น้องลดา (ผีสาว 404)", "en": "Lada (Room 404 Ghost)" },
+      "role": { "th": "ผู้เช่าหน้าซีดไม่เปิดไฟ", "en": "Pale Lights-Off Tenant" },
+      "rentWeekly": 0,
+      "deposit": 0,
+      "visibleTraits": [
+        { "id": "pale_face", "th": "หน้าซีดมาก", "en": "Ghostly Pale" },
+        { "id": "no_lights", "th": "ไม่เคยเปิดไฟ", "en": "Never Turns Lights On" }
+      ],
+      "secretTrait": {
+        "id": "actual_ghost",
+        "name": { "th": "ผีตัวจริง", "en": "Actual Ghost" },
+        "desc": {
+          "th": "จ่ายเป็นแบงก์กงเต๊กหรือของเก่าหายาก (ขายได้ 5,000) แผ่ไอเย็นประหยัดค่าแอร์ห้องข้างๆ แต่หลอนคนขวัญอ่อน",
+          "en": "Pays in antique relics (worth 5,000) and chills nearby rooms for free AC, but terrifies timid tenants."
+        }
+      },
+      "adjacency": {
+        "emits": { "noise": 0, "smell": 0, "weird": 3, "safety": 0 },
+        "emitDirections": ["left", "right", "down"],
+        "sensitivities": { "noise": 0.5, "smell": 0.5, "weird": 0.0 },
+        "specialRule": "Pays 5,000 via antique drop every week; cools adjacent secondhand AC (0% breakdown); triggers Ghost Hunt combo with Pam."
+      },
+      "interview": {
+        "intro": {
+          "th": "สวัสดีค่ะ... หนูขอนอนห้องใต้หลังคาได้ไหมคะ... ที่นี่เย็นสบายดี...",
+          "en": "Hello... may I stay in the attic room?... It feels so cool here..."
+        },
+        "baitQuestions": [
+          {
+            "question": { "th": "เอ่อ... ทำไมเดินไม่มีเสียงฝีเท้าเลยครับ?", "en": "Uh... why do your footsteps make no sound?" },
+            "reply": { "th": "หนูเกรงใจห้องข้างล่างค่ะ... เลยลอยเอา... แค่กๆ หมายถึงใส่สลิปเปอร์นุ่มๆ ค่ะ", "en": "Didn't want to bother downstairs... so I float... ahem, I mean soft slippers." },
+            "clueLevel": "high"
+          },
+          {
+            "question": { "th": "จ่ายค่าเช่าแบบโอนหรือเงินสดครับ?", "en": "Bank transfer or cash?" },
+            "reply": { "th": "หนูมีแต่แบงก์สีทองกับกำไลโบราณสมัยรัชกาลก่อน... รับไหมคะ?", "en": "I only have joss paper and antique bangles from a century ago... will those do?" },
+            "clueLevel": "high"
+          }
+        ]
+      },
+      "chatVoice": {
+        "nickname": { "th": "ลดา_404", "en": "Lada_404" },
+        "style": { "th": "พิมพ์ช้า เว้นวรรคหลอนๆ แต่จริงๆ นิสัยสุภาพขี้เหงา", "en": "Eerie ellipses... yet surprisingly polite and lonely" }
+      },
+      "oracleHint": {
+        "accurate": {
+          "th": "อุ๊ยต๊าย! คุณน้อง! นี่มันไม่ใช่คนแล้ว เท้าไม่แตะพื้นเลย! แต่อาจารย์ดูแล้วน้องเค้ามาดี แผ่ไอเย็นช่วยประหยัดค่าไฟได้นะจ๊ะ",
+          "en": "Whoa, honey! Her feet aren't touching the floor! Friendly spirit though—free air conditioning for the neighbors!"
+        },
+        "bluff": {
+          "th": "คนนี้แค่เป็นโลหิตจาง กินตับหวานสองจานก็หายซีดแล้ว!",
+          "en": "Just mild anemia! Two bowls of pork liver and she'll be rosy!"
+        }
+      }
+    },
+    {
+      "id": "aj_kong",
+      "batch": 2,
+      "group": "D_vip_supernatural",
+      "name": { "th": "อาจารย์คง", "en": "Master Kong" },
+      "role": { "th": "ร่างทรงสายโวยวาย", "en": "Loud Spirit Medium" },
+      "rentWeekly": 5500,
+      "deposit": 5500,
+      "visibleTraits": [
+        { "id": "white_robes", "th": "ใส่ชุดขาว", "en": "White Robes" },
+        { "id": "incense_burner", "th": "จุดธูปตลอด", "en": "Constant Incense" }
+      ],
+      "secretTrait": {
+        "id": "3am_exorcism",
+        "name": { "th": "สวดไล่ผีตีสาม", "en": "3 AM Exorcism Chants" },
+        "desc": {
+          "th": "สวดโหยหวนตีสามทั้งชั้น กลิ่นธูปคลุ้ง และปะทะตรงกับผีสาว 404 & อาจารย์หมอดูหน้าหอ",
+          "en": "Howls exorcism chants at 3 AM with heavy incense; clashes directly with Room 404 Ghost and Paper Oracle."
+        }
+      },
+      "adjacency": {
+        "emits": { "noise": 2, "smell": 2, "weird": 2, "safety": 1 },
+        "emitDirections": ["left", "right", "up", "down"],
+        "sensitivities": { "noise": 0.5, "smell": 0.2, "weird": 0.0 },
+        "specialRule": "Neutralizes ghost fear in adjacent rooms, but emits chant noise + incense smell; triggers rivalry event with Paper Oracle."
+      },
+      "interview": {
+        "intro": {
+          "th": "หอนี้ฮวงจุ้ยแรงนะเจ้าหนู ข้าขอเช่าไว้ตั้งหิ้งบูชา รับรองผีไม่กล้าหือ!",
+          "en": "Strong feng shui here, kid. Let me set up my altar—no ghost will dare blink!"
+        },
+        "baitQuestions": [
+          {
+            "question": { "th": "ปกติอาจารย์ทำพิธีช่วงกี่โมงครับ?", "en": "What time do you usually hold rituals?" },
+            "reply": { "th": "ยามวิกาลตีสามสิวะ! ยิ่งสวดดัง วิญญาณยิ่งเกรงใจ ฮ่าๆๆ!", "en": "3 AM sharp! The louder the chant, the faster spirits run, hahaha!" },
+            "clueLevel": "high"
+          },
+          {
+            "question": { "th": "รู้จักอาจารย์หมอดูตรงฟุตบาทหน้าหอไหมครับ?", "en": "Know the fortune teller on the sidewalk outside?" },
+            "reply": { "th": "ชิ! พวกสายมูต้มตุ๋นแย่งลูกค้าข้า อย่าให้เจอหน้าเชียว!", "en": "Tch! That sidewalk rival stealing my clients! Don't let me catch them!" },
+            "clueLevel": "medium"
+          }
+        ]
+      },
+      "chatVoice": {
+        "nickname": { "th": "อ.คง ศิษย์ปู่ฤๅษี", "en": "MasterKong_999" },
+        "style": { "th": "พิมพ์ตัวใหญ่ ชอบทักว่าลูกบ้านคนอื่นมีของ แล้วขายน้ำมนต์", "en": "ALL-CAPS drama, insists everyone is cursed, pitches holy water" }
+      },
+      "oracleHint": {
+        "accurate": {
+          "th": "โอ๊ย คู่แข่งเก่าอาจารย์เอง! ตาแก่นี่ชอบสวดตีสามเสียงดังลั่นหอ ควันธูปท่วมเหมือนไฟไหม้ คิดดีๆ นะน้องเจ้าของหอ",
+          "en": "Ugh, my old rival! Chants at 3 AM with enough incense to trigger fire alarms. Think twice, honey!"
+        },
+        "bluff": {
+          "th": "คนนี้ผู้ทรงศีลเงียบๆ ไม่จุดธูป ไม่ส่งเสียงเลยจ้า!",
+          "en": "Silent meditative sage! Zero incense, zero noise!"
+        }
+      }
+    },
+    {
+      "id": "prae",
+      "batch": 2,
+      "group": "D_vip_supernatural",
+      "name": { "th": "คุณหนูแพร", "en": "Lady Prae" },
+      "role": { "th": "ไฮโซหนีออกจากบ้าน", "en": "Runaway Heiress" },
+      "rentWeekly": 6000,
+      "deposit": 6000,
+      "visibleTraits": [
+        { "id": "designer_bags", "th": "แบรนด์เนมทั้งตัว", "en": "Head-to-Toe Luxury" },
+        { "id": "diva_attitude", "th": "เหวี่ยงวีนง่าย", "en": "High-Maintenance" }
+      ],
+      "secretTrait": {
+        "id": "ultra_generous_vip",
+        "name": { "th": "ใจป้ำสุดขีด", "en": "Ultra-Generous Tipper" },
+        "desc": {
+          "th": "ถ้าอยู่ห้องแอร์อินเวอร์เตอร์+เฟอร์หรู และรอบข้างสงบ จะจ่ายค่าเช่า 2 เท่า (12,000) + ทิปหนักทุกวีค",
+          "en": "In a luxury room with peaceful neighbors, pays 2x rent (12,000) plus massive weekly tips."
+        }
+      },
+      "adjacency": {
+        "emits": { "noise": 0, "smell": 0, "weird": 0, "safety": 1 },
+        "emitDirections": ["left", "right"],
+        "sensitivities": { "noise": 2.0, "smell": 2.0, "weird": 1.8 },
+        "specialRule": "Requires Luxury Room upgrade to stay happy; pays 2x rent + 2,000 tip when room peace >= 75."
+      },
+      "interview": {
+        "intro": {
+          "th": "อี๋... หอนี้มีห้องที่แอร์ไม่ดังแล้วก็เฟอร์สวยๆ มั้ยคะ? แพรทะเลาะกับป๊า จะอยู่เองให้ดู!",
+          "en": "Ew... do you have a room with quiet AC and decent furniture? I'm proving to Dad I can live alone!"
+        },
+        "baitQuestions": [
+          {
+            "question": { "th": "ค่าเช่าห้องหรูที่นี่ค่อนข้างสูงนะครับ ไหวไหม?", "en": "Our luxury room is pretty pricey. Are you sure?" },
+            "reply": { "th": "หกพัน? แค่ค่ากาแฟแพรเองค่ะ! ถ้าห้องดีเงียบสงบ แพรให้เบิ้ลสองเท่าเลย เอาป่ะล่ะ?", "en": "Six thousand? That's my coffee budget! Keep it quiet and plush and I'll pay double, deal?" },
+            "clueLevel": "high"
+          },
+          {
+            "question": { "th": "ทนกลิ่นอาหารหรือเสียงดังได้บ้างไหมครับ?", "en": "Can you handle a bit of cooking smell or noise?" },
+            "reply": { "th": "ไม่ได้ค่ะ! แค่กลิ่นปลาร้าติดกระเป๋าแอร์เมสแพรก็ย้ายออกทันที!", "en": "Absolutely not! One whiff of fish sauce on my Birkin and I'm gone!" },
+            "clueLevel": "medium"
+          }
+        ]
+      },
+      "chatVoice": {
+        "nickname": { "th": "Prae_Official", "en": "Prae_Official" },
+        "style": { "th": "จิกกัดแบบคุณหนู แต่พร้อมเปย์ค่าซ่อม/ค่าอัปเกรดทั้งหอถ้าถูกใจ", "en": "Snobby diva who casually pays for building perks when pampered" }
+      },
+      "oracleHint": {
+        "accurate": {
+          "th": "ว้าย! บ่อเงินบ่อทองเดินได้นะคุณน้อง! รีบอัปเกรดห้องหรู+ผนังกันเสียงรอเลย ถ้าคุณหนูแฮปปี้ ค่าเช่าเบิ้ลสองเท่า!",
+          "en": "Walking goldmine, darling! Upgrade a luxury quiet room fast—keep her happy and rent doubles!"
+        },
+        "bluff": {
+          "th": "คุณหนูกระเป๋าแบนจ้า หนีหนี้บัตรเครดิตมาแน่ๆ!",
+          "en": "Totally broke! Probably maxed out all her cards!"
+        }
+      }
+    },
+    {
+      "id": "lung_somchai",
+      "batch": 1,
+      "group": "D_vip_supernatural",
+      "name": { "th": "ลุงสมชาย", "en": "Uncle Somchai" },
+      "role": { "th": "ช่างไฟเก่าพกไขควง", "en": "Retired Electrician" },
+      "rentWeekly": 3500,
+      "deposit": 3500,
+      "visibleTraits": [
+        { "id": "low_profile", "th": "อยู่เงียบๆ", "en": "Low-Profile" },
+        { "id": "carries_tools", "th": "พกไขควงติดตัว", "en": "Always Has Tools" }
+      ],
+      "secretTrait": {
+        "id": "peephole_spy",
+        "name": { "th": "สายส่องตาแมว", "en": "Peephole Informant" },
+        "desc": {
+          "th": "รู้ความลับทั้งตึก ซ่อมไฟ/แอร์ห้องตัวเองและข้างๆ ฟรี + เฉลย [นิสัยลับ] ห้องติดกันฟรีใน 1 คืน",
+          "en": "Repairs nearby AC/power for free and reveals adjacent tenants' secret traits in 1 night."
+        }
+      },
+      "adjacency": {
+        "emits": { "noise": 0, "smell": 0, "weird": 1, "safety": 2 },
+        "emitDirections": ["left", "right", "up", "down"],
+        "sensitivities": { "noise": 0.6, "smell": 0.8, "weird": 0.4 },
+        "specialRule": "Auto-fixes secondhand AC breakdowns in adjacent rooms; reveals secretTrait of adjacent tenants after 1 night."
+      },
+      "interview": {
+        "intro": {
+          "th": "ลุงเกษียณแล้ว อยู่เงียบๆ ไฟช็อตแอร์เสียบอกลุงได้ ลุงซ่อมให้ฟรี",
+          "en": "I'm retired and quiet. If a breaker trips or AC dies, call me—I fix it free."
+        },
+        "baitQuestions": [
+          {
+            "question": { "th": "ลุงมีงานอดิเรกอะไรครับเวลาว่าง?", "en": "What do you do in your free time, Uncle?" },
+            "reply": { "th": "ก็... ชงกาแฟแล้วยืนส่องตาแมวหน้าประตูเพลินๆ แถวนี้มีอะไรสนุกๆ เยอะดีนะไอ้หนู", "en": "Oh, sip coffee and peek through my peephole. Plenty of juicy secrets in this hallway, kid." },
+            "clueLevel": "high"
+          },
+          {
+            "question": { "th": "อยู่ใกล้ห้องเสียงดังได้ไหมครับ?", "en": "Do you mind noisy neighbors?" },
+            "reply": { "th": "สบาย หูลุงตึงนิดหน่อย แต่ตาดีมาก!", "en": "No problem! Ears are a bit weak, but my eyes miss nothing!" },
+            "clueLevel": "medium"
+          }
+        ]
+      },
+      "chatVoice": {
+        "nickname": { "th": "สมชาย ช่างไฟ", "en": "Somchai_FixIt" },
+        "style": { "th": "โผล่มาปล่อยคำใบ้เด็ดสั้นๆ แล้วหายตัวไป", "en": "Drops one devastatingly accurate rumor in chat, then vanishes" }
+      },
+      "oracleHint": {
+        "accurate": {
+          "th": "คุณลุงคนนี้ตาวิเศษกว่าอาจารย์อีก! เอาไปวางติดห้องน่าสงสัยสิ คืนเดียวรู้ไส้รู้พุงหมด แถมซ่อมแอร์ฟรีด้วยนะ",
+          "en": "Better eyes than mine! Park him next to a suspicious room and he'll spill their secret overnight—plus free AC repairs!"
+        },
+        "bluff": {
+          "th": "ลุงแกสายตาสั้นมาก มองอะไรไม่ค่อยเห็นหรอก อย่าไปหวังพึ่งเลย!",
+          "en": "Blind as a bat! Won't notice a thing!"
+        }
+      }
+    }
+  ]
+}

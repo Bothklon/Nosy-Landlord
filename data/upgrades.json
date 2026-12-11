@@ -1,0 +1,3 @@
+[{"id":"sound1","name":"ผนังกันเสียง 50%","cost":2500,"milestone":1,"blocks":"noise","factor":0.5},
+{"id":"sound2","name":"ผนังกันเสียง 100%","cost":6000,"milestone":1,"requires":"sound1","blocks":"noise","factor":0},
+{"id":"vent","name":"เครื่องดูดกลิ่น","cost":2000,"milestone":1,"blocks":"smell","factor":0}]
