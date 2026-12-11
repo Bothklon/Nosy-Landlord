@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "milestone": "M2-M3",
+  "templates": [
+    {
+      "id": "chat_21_coin_washer_war",
+      "batch": 2,
+      "category": "upgrade_hook",
+      "trigger": { "type": "building_upgrade", "upgrade": "coin_washer" },
+      "messages": [
+        {
+          "sender": "neighbor",
+          "th": "ใครซักผ้าเครื่อง 2 เสร็จตั้งแต่สองชั่วโมงก่อนแล้วไม่ยอมมาเก็บครับ?! คิวต่อยาวถึงหน้าป้อมแล้ว!",
+          "en": "Who left their laundry in Machine #2 two hours ago?! There's a queue out to the lobby!"
+        },
+        {
+          "sender": "beam",
+          "th": "อุ๊ย ผ้าผมเองครับพี่! แรงก์กำลังขึ้น เดี๋ยวอีกตาเดียวลงไปเก็บ!",
+          "en": "Oops, mine! Mid ranked-game, I'll grab it after one more match!"
+        }
+      ],
+      "responses": {
+        "mediate": {
+          "reply": { "th": "เอาใส่ตะกร้าข้างเครื่องไว้ก่อนได้เลยครับ บีมจบตาแล้วรีบลงมาเก็บนะ", "en": "Pop it in the side basket—Beam, come grab it right after your match!" },
+          "effects": { "cash": 0, "peace": 8, "heat": 0 }
+        },
+        "stir": {
+          "reply": { "th": "ถ้าเกิน 15 นาทีไม่มาเก็บ อนุญาตให้ลูกบ้านหยิบเสื้อไปใส่ฟรีได้เลยนะครับ!", "en": "Unclaimed after 15 minutes? Free thrift-shop rules apply!" },
+          "effects": { "cash": 0, "peace": -10, "heat": 3 }
+        },
+        "fine": {
+          "reply": { "th": "ค่าจอดผ้าแช่ในถังชั่วโมงละ 200 บาท รวม 400 ครับบีม โอนเลย!", "en": "200 THB/hour drum parking fee—that's 400 THB, Beam!" },
+          "effects": { "cash": 400, "peace": 2, "heat": 0 }
+        },
+        "ghost": {
+          "reply": { "th": "(อ่านแล้ว 1 คน — เสื้อบีมถูกวางกองบนหลังเครื่องเรียบร้อย)", "en": "(Read by 1 — Beam's laundry mysteriously appears on top of the machine)" },
+          "effects": { "cash": 0, "peace": -5, "heat": 0 }
+        }
+      }
+    },
+    {
+      "id": "chat_22_cctv_busted",
+      "batch": 2,
+      "category": "upgrade_hook",
+      "trigger": { "type": "building_upgrade", "upgrade": "cctv_hallway" },
+      "messages": [
+        {
+          "sender": "ek",
+          "th": "เจ้าของหอครับ! ขอดูกล้องวงจรปิดทางเดินชั้น 2 หน่อย ใครแอบเอารองเท้าแตะผมไปใส่?!",
+          "en": "Landlord! Check Floor 2 CCTV—someone stole my hallway flip-flops!"
+        },
+        {
+          "sender": "neighbor",
+          "th": "เอ๊ะ ภาพกล้องชัดระดับ 4K เลยนะพี่เอก... นั่นมันแมวส้มคาบไปไม่ใช่เหรอครับ?!",
+          "en": "Whoa, 4K CCTV! Uh, P'Ek... isn't that an orange cat dragging them away?!"
+        }
+      ],
+      "responses": {
+        "mediate": {
+          "reply": { "th": "เจอตัวคนร้ายขนฟูแล้วครับ! เดี๋ยวผมไปตามรองเท้าคืนให้พี่เอกเอง", "en": "Fluffy culprit spotted on camera! I'll retrieve your flip-flops, P'Ek." },
+          "effects": { "cash": 0, "peace": 10, "heat": -2 }
+        },
+        "stir": {
+          "reply": { "th": "แปะคลิป 4K ลงกลุ่มเลยดีกว่าครับ ดูซิว่าแมวห้องไหนวิ่งออกมามุดประตู!", "en": "Dropping the 4K clip in chat—let's see which door that cat runs into!" },
+          "effects": { "cash": 0, "peace": -6, "heat": 2, "revealSecret": "noey" }
+        },
+        "fine": {
+          "reply": { "th": "ค่าเปิดดูกล้องย้อนหลัง 500 บาทครับพี่เอก คุ้มค่าความชัดเจน!", "en": "500 THB CCTV footage retrieval fee, P'Ek—4K quality ain't free!" },
+          "effects": { "cash": 500, "peace": -4, "heat": 2 }
+        },
+        "ghost": {
+          "reply": { "th": "(อ่านแล้ว 1 คน — ลูกบ้านพากันแคปภาพแมวคาบรองเท้าไปทำมีม)", "en": "(Read by 1 — Tenants turn the cat footage into a group sticker)" },
+          "effects": { "cash": 0, "peace": 4, "heat": 0 }
+        }
+      }
+    },
+    {
+      "id": "chat_23_burner_account_drama",
+      "batch": 2,
+      "category": "perk_hook",
+      "trigger": { "type": "landlord_perk", "perk": "burner_account" },
+      "messages": [
+        {
+          "sender": "neighbor",
+          "th": "เอ๊ะ ในกลุ่มเรามีแอคชื่อ 'ลูกบ้านผู้หวังดี007' โผล่มาเม้าท์ห้อง 201 ด้วย ใครอะครับ?!",
+          "en": "Wait, who is 'ConcernedTenant007' spilling tea about Room 201 in here?!"
+        },
+        {
+          "sender": "pam",
+          "th": "อุ๊ย! แอคหลุมแฉกันเองเหรอคะ?! ลูกเพจแพมชอบมาก เอาอีกค่ะๆ!",
+          "en": "Ooh, an anonymous burner spilling dorm tea?! My followers LOVE this!"
+        }
+      ],
+      "responses": {
+        "mediate": {
+          "reply": { "th": "ใจเย็นครับทุกคน น่าจะลูกบ้านใหม่ลืมเปลี่ยนชื่อไลน์ (เนียนกริบ)", "en": "Relax folks, probably a new tenant who forgot to rename their profile! (Smooth.)" },
+          "effects": { "cash": 0, "peace": 6, "heat": -3 }
+        },
+        "stir": {
+          "reply": { "th": "(สลับแอคหลุมพิมพ์ต่อ) 'ไม่ใช่แค่ 201 นะ ชั้นบนก็มีเรื่องเด็ดกว่านี้อีก!'", "en": "(Switches to burner) 'Not just 201—upstairs has even juicier secrets!'" },
+          "effects": { "cash": 800, "peace": -8, "heat": 2 }
+        },
+        "fine": {
+          "reply": { "th": "ใครปั่นดราม่าในกลุ่มปรับ 600 นะครับ... อ้าว โทษทีห้อง 201 ผิดจริง ปรับ 201 แทน!", "en": "Drama stirrers pay 600—oh wait, Room 201 actually broke rules, fining 201 instead!" },
+          "effects": { "cash": 1000, "peace": -6, "heat": 4 }
+        },
+        "ghost": {
+          "reply": { "th": "(เจ้าของหอนั่งกินป๊อปคอร์นดูลูกบ้านเดากันเองว่าใครคือ 007)", "en": "(Landlord eats popcorn watching tenants guess who 007 is)" },
+          "effects": { "cash": 0, "peace": -4, "heat": 0 }
+        }
+      }
+    },
+    {
+      "id": "chat_24_blame_shift_mastery",
+      "batch": 2,
+      "category": "perk_hook",
+      "trigger": { "type": "landlord_perk", "perk": "blame_shift_skill" },
+      "messages": [
+        {
+          "sender": "neighbor",
+          "th": "เจ้าของหอครับ! น้ำประปาไม่ไหล 10 นาทีแล้ว ท่อหอพังเหรอครับ?!",
+          "en": "Landlord! Water's been out for 10 minutes—did the building pipes burst?!"
+        }
+      ],
+      "responses": {
+        "mediate": {
+          "reply": { "th": "กำลังรีบเปิดปั๊มสำรองให้ครับ ขอโทษที 2 นาทีไหลแรงเหมือนเดิม!", "en": "Flipping the backup pump now—full pressure back in 2 minutes!" },
+          "effects": { "cash": -200, "peace": 10, "heat": 0 }
+        },
+        "stir": {
+          "reply": { "th": "ท่อไม่ได้พังครับ... น่าจะมีห้องไหนแอบเปิดน้ำล้างไหปลาร้าหรือล้างรถบนห้องมากกว่า!", "en": "Pipes are fine! Pretty sure someone upstairs is washing a motorcycle in their shower!" },
+          "effects": { "cash": 0, "peace": -8, "heat": -8 }
+        },
+        "fine": {
+          "reply": { "th": "พบห้องที่เปิดน้ำทิ้งไว้จนปั๊มตัด ปรับค่าน้ำส่วนกลาง 700 บาทครับ!", "en": "Found who drained the tank! Charging a 700 THB communal water fee!" },
+          "effects": { "cash": 700, "peace": -6, "heat": 3 }
+        },
+        "ghost": {
+          "reply": { "th": "(อ่านแล้ว 1 คน — อีก 5 นาทีน้ำก็ไหลเองตามปกติ)", "en": "(Read by 1 — Water magically returns 5 minutes later)" },
+          "effects": { "cash": 0, "peace": -5, "heat": 0 }
+        }
+      }
+    },
+    {
+      "id": "chat_25_floor3_grand_opening",
+      "batch": 2,
+      "category": "milestone",
+      "trigger": { "type": "building_upgrade", "upgrade": "floor_3" },
+      "messages": [
+        {
+          "sender": "pa_toi",
+          "th": "ยินดีด้วยนะลูก ต่อเติมชั้น 3 เสร็จแล้ว! หอเราใหญ่โตขึ้นเยอะเลย",
+          "en": "Congrats dear, Floor 3 is finally done! Our dorm is moving up in the world!"
+        },
+        {
+          "sender": "dr_ton",
+          "th": "ยินดีด้วยครับ... แต่ขอร้องอย่าเอาสตรีมเมอร์ไปอยู่ชั้น 3 ตรงหัวผมอีกคนนะครับ",
+          "en": "Congrats... just please don't put another streamer on Floor 3 above me."
+        }
+      ],
+      "responses": {
+        "mediate": {
+          "reply": { "th": "ขอบคุณครับทุกคน! ชั้น 3 เงียบสงบแน่นอน (ถ้าไม่รับดีเจก้องขึ้นไปนะ)", "en": "Thanks everyone! Floor 3 will be peaceful (unless DJ Kong moves in)." },
+          "effects": { "cash": 0, "peace": 12, "heat": 0 }
+        },
+        "stir": {
+          "reply": { "th": "ชั้น 3 วิวดีมากครับ แถมตอนนี้มีดีเจกับอินฟลูต่อคิวสมัครเพียบเลย!", "en": "Great views on Floor 3—and a DJ and influencer are already fighting for it!" },
+          "effects": { "cash": 0, "peace": -6, "heat": 2 }
+        },
+        "fine": {
+          "reply": { "th": "ฉลองเปิดชั้น 3 ขอเก็บค่าบำรุงบันไดใหม่ห้องละ 150 บาทนะครับ ฮ่าๆ!", "en": "Floor 3 opening celebration! Collecting a 150 THB fresh-staircase fee!" },
+          "effects": { "cash": 900, "peace": -10, "heat": 4 }
+        },
+        "ghost": {
+          "reply": { "th": "(เจ้าของหอส่งสติกเกอร์พลุฉลองแล้วไปเตรียมรับผู้เช่าใหม่)", "en": "(Landlord drops a confetti sticker and heads out to greet applicants)" },
+          "effects": { "cash": 0, "peace": 6, "heat": 0 }
+        }
+      }
+    },
+    {
+      "id": "chat_26_attic_404_unlock",
+      "batch": 2,
+      "category": "milestone",
+      "trigger": { "type": "building_upgrade", "upgrade": "attic_404" },
+      "messages": [
+        {
+          "sender": "lung_somchai",
+          "th": "ไอ้หนู เปิดห้องใต้หลังคา 404 แล้วเหรอ? เมื่อกี้ลุงเดินผ่านบันไดชั้น 3 รู้สึกเย็นวาบถึงต้นคอเลยนะ",
+          "en": "Kid, you unlocked Attic Room 404? Just walked past the stairs and got goosebumps."
+        },
+        {
+          "sender": "ghost_404",
+          "th": "ขอบคุณที่เปิดประตูให้หนูนะคะ... หนูจะอยู่เงียบๆ ไม่รบกวนใครค่ะ...",
+          "en": "Thank you for opening the door... I'll stay quiet and won't bother anyone..."
+        }
+      ],
+      "responses": {
+        "mediate": {
+          "reply": { "th": "ยินดีต้อนรับครับน้องลดา อยู่สบายๆ เลยนะ หอเรารักลูกบ้านทุกภพทุกภูมิ!", "en": "Welcome, Lada! Make yourself at home—we welcome tenants of every realm!" },
+          "effects": { "cash": 0, "peace": 10, "heat": 0 }
+        },
+        "stir": {
+          "reply": { "th": "เอ๊ะ ทำไมห้อง 404 มีคนพิมพ์แชตเข้ามาแล้วทั้งที่ยังไม่ได้ให้กุญแจ?!", "en": "Wait—how is Room 404 texting in the group before I even handed over the key?!" },
+          "effects": { "cash": 0, "peace": -12, "heat": 2, "revealSecret": "ghost_404" }
+        },
+        "fine": {
+          "reply": { "th": "ย้ายเข้าก่อนเซ็นสัญญา ขอเก็บมัดจำเป็นกำไลโบราณ 1 วงนะครับน้องลดา!", "en": "Moved in before signing? That'll be one antique bangle deposit, Lada!" },
+          "effects": { "cash": 1500, "peace": -4, "heat": 0, "revealSecret": "ghost_404" }
+        },
+        "ghost": {
+          "reply": { "th": "(เจ้าของหอกดอ่านแล้วขนลุกซู่ แต่เห็นค่าไฟลดเลยยิ้มออก)", "en": "(Landlord shivers, then smiles as the electric meter slows down)" },
+          "effects": { "cash": 500, "peace": 0, "heat": 0 }
+        }
+      }
+    },
+    {
+      "id": "chat_27_oracle_vs_ajkong_chat",
+      "batch": 2,
+      "category": "crossover",
+      "trigger": { "type": "crossover_chat", "tenant": "aj_kong", "upgrade": "oracle_stall_upgrade" },
+      "messages": [
+        {
+          "sender": "aj_kong",
+          "th": "เจ้าของหอ!! ทำไมเอาหมอดูโต๊ะผ้าแดงมาตั้งซุ้มถาวรหน้าตึก แย่งลูกดวงข้าหมดแล้ว!!",
+          "en": "LANDLORD!! Why did you give that red-table oracle a permanent booth?! Stealing my clients!!"
+        },
+        {
+          "sender": "paper_oracle_master",
+          "th": "อุ๊ยตายเฮีย! ซุ้มนี้อาจารย์จ่ายค่าเช่าวันละ 300 ถูกกฎหมายจ้า ไม่เหมือนบางคนสวดตีสามไม่เกรงใจห้องข้างๆ นะคุณน้องเจ้าของหอ!",
+          "en": "Oh please, mister! I pay 300 THB/day rent legally—unlike someone chanting at 3 AM!"
+        }
+      ],
+      "responses": {
+        "mediate": {
+          "reply": { "th": "แบ่งโซนกันนะครับ! อาจารย์หมอดูคุมฟุตบาท อาจารย์คงคุมชั้นบน ห้ามตีกันหน้าป้อม!", "en": "Split the turf! Sidewalk belongs to Paper Oracle, upstairs to Master Kong—no hexing in the lobby!" },
+          "effects": { "cash": 0, "peace": 10, "heat": 0 }
+        },
+        "stir": {
+          "reply": { "th": "ลองท้าดวลทายหวยงวดนี้กันเลยมั้ยครับ ใครแม่นกว่าได้ป้ายโปรโมตหน้าหอฟรี!", "en": "How about a lottery-number duel? Winner gets free front-gate banner space!" },
+          "effects": { "cash": 1200, "peace": 6, "heat": 2 }
+        },
+        "fine": {
+          "reply": { "th": "เก็บค่าป้ายโฆษณาสายมูคนละ 600 บาทครับ วิน-วินทั้งสองตำหนัก!", "en": "600 THB mystic billboard fee each! Win-win for both shrines!" },
+          "effects": { "cash": 1200, "peace": -6, "heat": 0 }
+        },
+        "ghost": {
+          "reply": { "th": "(อ่านแล้ว 1 คน — ลูกบ้านแห่ลงไปดูดวงหน้าหอจนแถวยาว)", "en": "(Read by 1 — Tenants line up outside for 99-baht readings)" },
+          "effects": { "cash": 300, "peace": 5, "heat": 0 }
+        }
+      }
+    },
+    {
+      "id": "chat_28_debt_free_party",
+      "batch": 2,
+      "category": "milestone",
+      "trigger": { "type": "day_reached", "day": 28 },
+      "messages": [
+        {
+          "sender": "pa_toi",
+          "th": "ได้ข่าวว่าวันนี้จ่ายงวดธนาคารงวดสุดท้ายแล้วเหรอลูก?! ป้าเตรียมส้มตำไก่ย่างเลี้ยงทั้งหอเลย!",
+          "en": "Heard today's your final bank payment, dear?! Auntie's making som tum and grilled chicken for the whole dorm!"
+        },
+        {
+          "sender": "paper_oracle_master",
+          "th": "ยินดีด้วยจ้าน้องเจ้าของหอ! อาจารย์ทักไว้ตั้งแต่วันแรกแล้วว่าดวงเศรษฐีหอพักมาแรง... ไว้แวะไปเที่ยวตำหนักใหญ่ด้วยนะคุณลูกดวง!",
+          "en": "Congrats, landlord! Called that tycoon aura on Day 1—drop by the Grand Karma Clinic anytime, darling!"
+        }
+      ],
+      "responses": {
+        "mediate": {
+          "reply": { "th": "ขอบคุณลูกบ้านทุกคน (และอาจารย์หมอดู) ที่อยู่สู้ดราม่าด้วยกันมา 28 วันครับ!", "en": "Thanks to every tenant (and Master Oracle) for surviving 28 days of chaos with me!" },
+          "effects": { "cash": 0, "peace": 20, "heat": -10 }
+        },
+        "stir": {
+          "reply": { "th": "คืนนี้เปิดตี้ปลดหนี้ถึงตีสามได้ 1 คืน! ใครจะตำครกหรือทุบโต๊ะจัดเต็มเลย!", "en": "Debt-free party until 3 AM tonight! Pound mortars and slam desks all you want!" },
+          "effects": { "cash": 0, "peace": 15, "heat": 5 }
+        },
+        "fine": {
+          "reply": { "th": "ฉลองปลดหนี้... แต่ค่าห้องงวดหน้ายังเก็บตรงเวลาเหมือนเดิมนะครับทุกคน ฮ่าๆ!", "en": "Debt-free celebration... and next week's rent is still due on time, folks! Haha!" },
+          "effects": { "cash": 1000, "peace": 5, "heat": 0 }
+        },
+        "ghost": {
+          "reply": { "th": "(เจ้าของหอถือโฉนดตึกยิ้มน้ำตาคลอ — พร้อมลุยโหมด Endless ต่อ!)", "en": "(Landlord hugs the building deed with happy tears — ready for Endless Mode!)" },
+          "effects": { "cash": 0, "peace": 10, "heat": 0 }
+        }
+      }
+    }
+  ]
+}

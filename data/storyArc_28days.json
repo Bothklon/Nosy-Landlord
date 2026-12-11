@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "dormNamePresets": [
+    { "th": "หอสุขใจ (แต่ไม่เคยสงบ)", "en": "Peaceful Dorm (Never Peaceful)" },
+    { "th": "เดอะ เสือก แมนชั่น", "en": "The Nosy Mansion" },
+    { "th": "บ้านป้าสมร เรสซิเดนซ์", "en": "Auntie Samorn Residence" },
+    { "th": "หอพักสี่ศูนย์สี่ พลาซ่า", "en": "Room 404 Plaza" },
+    { "th": "ตึกนี้มีดราม่า อพาร์ตเมนต์", "en": "Drama Tower Apartments" }
+  ],
+  "weeks": [
+    {
+      "week": 1,
+      "days": [1, 7],
+      "milestone": "M1",
+      "suggestedDebt": 22000,
+      "title": { "th": "สัปดาห์ที่ 1: หอใหม่กับโต๊ะหมอดูข้างตึก", "en": "Week 1: New Dorm & Sidewalk Oracle" },
+      "introBanner": {
+        "th": "เพิ่งเซ้งหอเก่า 2 ชั้นพร้อมหนี้ธนาคาร 4 งวด! โชคดีมีอาจารย์หมอดูจาก 'ตำหนักแก้กรรม' มาขอตั้งโต๊ะผ้าแดงข้างหอช่วยส่องโหงวเฮ้งผู้เช่า",
+        "en": "Freshly mortgaged a 2-floor dorm with 4 bank payments due! Good thing a layperson Oracle from Karma Clinic set up a red sidewalk table to read applicants."
+      },
+      "weekEndCleared": {
+        "th": "จ่ายงวดแรกผ่านฉลุย! อาจารย์หมอดูเก็บเงินครบไปเซ้งตึกเปิดตำหนักใหญ่แล้ว แต่ถ้าต่อเติม 'ซุ้มเช่าหน้าตึก' เมื่อไหร่ เชิญอาจารย์กลับมาได้เสมอนะ!",
+        "en": "First bank payment cleared! Master Oracle saved enough to open the Grand Karma Clinic—upgrade the Front Stall anytime to invite them back!"
+      }
+    },
+    {
+      "week": 2,
+      "days": [8, 14],
+      "milestone": "M2",
+      "suggestedDebt": 32000,
+      "title": { "th": "สัปดาห์ที่ 2: ขยายชั้น 3 & ดราม่าเริ่มบานปลาย", "en": "Week 2: Floor 3 & Escalating Chaos" },
+      "introBanner": {
+        "th": "ชื่อเสียงหอเริ่มดัง! ลูกบ้านสายปาร์ตี้ อินฟลู และสายเทาเริ่มแห่มาสมัคร พร้อมแขกไม่ได้รับเชิญอย่างแก๊งทวงหนี้และเพจแฉ",
+        "en": "Word is spreading! Party DJs, influencers, and shady crews are lining up—along with loan sharks and dorm-exposer pages."
+      },
+      "weekEndCleared": {
+        "th": "ครึ่งทางแล้ว! ตึกเริ่มคึกคัก เงินค่าปรับเริ่มหอมหวาน แต่ระวังชั้นบนสุดไว้ให้ดี... มีข่าวลือเรื่องห้องใต้หลังคาที่ไม่ได้อยู่ในโฉนด!",
+        "en": "Halfway there! Rent and fines are flowing, but rumors say there's an unlisted attic room above Floor 3..."
+      }
+    },
+    {
+      "week": 3,
+      "days": [15, 21],
+      "milestone": "M2",
+      "suggestedDebt": 44000,
+      "title": { "th": "สัปดาห์ที่ 3: ปริศนาห้อง 404 & ศึกสายมู", "en": "Week 3: Room 404 & The Mystic Rivalry" },
+      "introBanner": {
+        "th": "ปลดล็อกห้องใต้หลังคา 404 และห้องหรู! ทั้งผีสาวขี้เหงา ร่างทรงสวดตีสาม และคุณหนูไฮโซพร้อมย้ายเข้า—จัดการผัง 4 ทิศให้ดีล่ะ!",
+        "en": "Attic Room 404 and Luxury Upgrades are live! A chilly ghost, a 3 AM medium, and a runaway heiress are knocking."
+      },
+      "weekEndCleared": {
+        "th": "เหลืออีกแค่สัปดาห์เดียวจะปลดหนี้ธนาคารทั้งหมด! กลุ่มไลน์ลูกบ้านตอนนี้เดือดยิ่งกว่าละครหลังข่าว",
+        "en": "One last week until debt freedom! The tenant group chat is hotter than primetime soap operas."
+      }
+    },
+    {
+      "week": 4,
+      "days": [22, 28],
+      "milestone": "M3",
+      "suggestedDebt": 58000,
+      "title": { "th": "สัปดาห์ที่ 4: โค้งสุดท้ายปลดหนี้ธนาคาร", "en": "Week 4: Final Bank Showdown" },
+      "introBanner": {
+        "th": "งวดสุดท้าย 7 วันชี้ชะตา! คุมทั้งเงินสด ความสงบ และเกจตำรวจให้รอดจนครบวันที่ 28 เพื่อคว้าโฉนดหอพักเป็นของตัวเองเต็มตัว!",
+        "en": "Final 7 days! Balance cash, peace, and Police Heat through Day 28 to claim full ownership of your dorm!"
+      },
+      "weekEndCleared": {
+        "th": "ปลดหนี้ธนาคารครบ 4 งวดแล้ว!! ตึกนี้เป็นของคุณ 100% — พร้อมเปิดโหมด Endless เสือกดราม่าต่อแบบไร้ขีดจำกัด!",
+        "en": "All 4 bank payments CLEARED!! The building is 100% yours—Endless Drama Mode is now unlocked!"
+      }
+    }
+  ],
+  "endlessMode": {
+    "unlockTitle": { "th": "ปลดล็อกโหมด Endless: เจ้าพ่อหอพักอมตะ", "en": "Endless Mode Unlocked: Eternal Landlord" },
+    "desc": {
+      "th": "ไม่มีหนี้ธนาคารอีกต่อไป! ล่าคอมโบผังห้องลับให้ครบ 6 แบบ และสะสมสมุดทำเนียบลูกบ้านครบ 16 คน",
+      "en": "Debt-free at last! Hunt all 6 secret room combos and complete all 16 Tenant Almanac profiles."
+    }
+  },
+  "endings": {
+    "victory_28": {
+      "title": { "th": "ไทแล้วโว้ย! ปลดหนี้ 28 วันสำเร็จ", "en": "DEBT FREE! 28-Day Victory" },
+      "subtitle": { "th": "ค่าห้องไม่แพง แต่เจ้าของหอรวยเพราะดราม่าห้องข้างๆ", "en": "Cheap rent, priceless neighbor drama—you own the block now!" }
+    },
+    "gameover_bank": {
+      "title": { "th": "ธนาคารยึดตึก!", "en": "Foreclosed by the Bank!" },
+      "subtitle": { "th": "เงินสดไม่พอจ่ายค่างวด ลูกบ้านขนของย้ายหนี ส่วนอาจารย์หมอดูฝากบอกว่า 'ไว้เริ่มดวงใหม่รอบหน้านะคุณน้อง!'", "en": "Short on the bank payment! Tenants packed up, and Master Oracle says 'Better luck next timeline, darling!'" }
+    },
+    "gameover_police": {
+      "title": { "th": "ตำรวจลงปิดหอถาวร!", "en": "Shut Down by Police Raid!" },
+      "subtitle": { "th": "เกจความเพ่งเล็งทะลุ 100% สายตรวจติดป้ายแดงหน้าตึก จบตำนานหอพักสายเทา", "en": "Heat hit 100%! Patrol cars taped off the lobby—your shady dorm saga ends here." }
+    }
+  },
+  "shareCards": {
+    "chatCard": {
+      "headerBadge": { "th": "แชตหลุดจากกลุ่มไลน์ลูกบ้าน", "en": "Leaked Dorm Group Chat" },
+      "watermark": { "th": "หอนี้มีเรื่อง · Rent & Rumors", "en": "Rent & Rumors · หอนี้มีเรื่อง" },
+      "cta": { "th": "แคปแชตลงสตอรี่", "en": "Share Chat to Story" }
+    },
+    "reportCard": {
+      "headerBadge": { "th": "ใบสรุปปลดหนี้ 28 วัน", "en": "28-Day Landlord Report Card" },
+      "watermark": { "th": "ค่าห้องไม่แพง แต่ดราม่าห้องข้างๆ ฟรี 24 ชม.", "en": "Cheap rent, free 24/7 neighbor drama." },
+      "cta": { "th": "แชร์ใบสรุปเจ้าของหอ", "en": "Share Report Card" }
+    }
+  },
+  "almanacEntries": {
+    "dr_ton": {
+      "th": "หมอเข้าเวรผู้สุภาพที่สุดในตึก... จนกว่าห้องบนจะทุบโต๊ะตอนบ่ายสอง",
+      "en": "The politest doctor on earth... until upstairs slams a desk at 2 PM."
+    },
+    "pa_toi": {
+      "th": "ตำครกตีสองจนพื้นสั่น แต่ทุกคนให้อภัยเพราะไก่ย่างฟรีหน้าห้อง",
+      "en": "Shakes the floor at 2 AM, forgiven instantly thanks to free grilled chicken."
+    },
+    "mind": {
+      "th": "เกรดเฉลี่ย 3.98 และสถิติ 'เก็บพัสดุผิดกล่อง' 100% ก่อนติดกล้องวงจรปิด",
+      "en": "3.98 GPA and a 100% 'accidentally grabbed your parcel' rate until CCTV arrived."
+    },
+    "ek": {
+      "th": "นิ้วโป้งขวาผูกติดกับปุ่มโทรออก 191 ศัตรูธรรมชาติของลูกบ้านสายเทาทุกคน",
+      "en": "Right thumb permanently glued to 191—natural predator of every shady tenant."
+    },
+    "beam": {
+      "th": "ทำลายคีย์บอร์ดไปแล้ว 12 ตัว และทำให้หมอต้นซื้อไม้กวาดด้ามเหล็ก",
+      "en": "Destroyed 12 keyboards and forced Dr. Ton to upgrade to a steel broom."
+    },
+    "dj_kong": {
+      "th": "เปิดเบสสะเทือน 4 ทิศทุกคืนศุกร์ แต่โอนค่าปรับไวจนเจ้าของหออยากเปิดตี้ให้เอง",
+      "en": "4-way Friday subwoofer menace who wires fine money faster than PromptPay."
+    },
+    "pam": {
+      "th": "ห้องหรู = รีวิวอวย 5 ดาว / แอร์ดับ 5 นาที = แฮชแท็ก #หอนี้แอร์ทิพย์ ขึ้นเทรนด์",
+      "en": "Nice room = 5-star vlog. Broken AC for 5 mins = #FakeAC trending nationwide."
+    },
+    "noey": {
+      "th": "ยืนยันว่าอยู่คนเดียว ทั้งที่เสียงเหมียวประสานเสียงดังออกมา 7 คีย์ไม่ซ้ำกัน",
+      "en": "Swears she lives alone despite 7 distinct meows harmonizing behind the door."
+    },
+    "boss_k": {
+      "th": "จ่ายค่าเช่าแพงสุดในหอ แต่คำว่า 'สวัสดีจากกรมสรรพากร' ดังลอดประตูทั้งวัน",
+      "en": "Pays top rent while 'Hello from the Tax Office' echoes under the doorframe."
+    },
+    "ja_khem": {
+      "th": "เด็กส่งของที่พกวิทยุตำรวจ เผลอพิมพ์ ว.2 ในกลุ่มไลน์ และรวบตึงแก๊งข้างห้องในคืนเดียว",
+      "en": "Courier with a police radio who accidentally texts '10-4' and busts gangs overnight."
+    },
+    "oat": {
+      "th": "ใส่ทองเส้นโตแต่ซ่อนใต้เตียงทุกครั้งที่ได้ยินเสียงมอเตอร์ไซค์เบิ้ลหน้าหอ",
+      "en": "Flashes chunky gold chains, hides under the bed whenever scooters rev outside."
+    },
+    "nuch": {
+      "th": "กวนครีมหน้าขาวสูตรแสบตา แต่พร้อมเปย์ค่าปิดจมูกหนักกว่าค่าเช่า",
+      "en": "Brews eye-watering bootleg cream, but tips hush money heavier than rent."
+    },
+    "ghost_404": {
+      "th": "ผีสาวห้องใต้หลังคาผู้สุภาพขี้เหงา จ่ายเป็นของเก่าหายากและแถมแอร์ธรรมชาติ 18 องศา",
+      "en": "Polite, lonely attic ghost who pays in antiques and provides free 18°C cooling."
+    },
+    "aj_kong": {
+      "th": "ร่างทรงชุดขาวคู่ปรับตลอดกาลของอาจารย์หมอดูหน้าหอ ชอบสวดตีสามและขายน้ำมนต์ในกลุ่มไลน์",
+      "en": "3 AM chanting medium and eternal rival of our sidewalk Paper Oracle."
+    },
+    "prae": {
+      "th": "คุณหนูหนีออกจากบ้านที่จ่ายค่าเช่าเบิ้ลสองเท่า ขอแค่ห้องหรูและไม่มีกลิ่นปลาร้า",
+      "en": "Runaway heiress who doubles rent—just keep it posh and 100% pla-ra free."
+    },
+    "lung_somchai": {
+      "th": "ช่างไฟเกษียณสายส่องตาแมว ซ่อมแอร์ฟรีและรู้ความลับทุกห้องไวกว่ากล้องวงจรปิด",
+      "en": "Retired electrician and peephole spy who fixes AC free and knows every secret."
+    }
+  }
+}

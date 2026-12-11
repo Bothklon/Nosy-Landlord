@@ -1,0 +1,348 @@
+// กติกาเกมล้วนๆ ไม่แตะหน้าจอ: ใช้ร่วมกันทั้งเกม ชุดเทส และตัวจำลอง
+export const SAVE_VERSION = 2;
+const clamp = v => Math.max(0, Math.min(100, Math.round(v)));
+const ok = (extra) => ({ ok: true, ...extra }), no = error => ({ ok: false, error });
+const OPP = { left: 'right', right: 'left', up: 'down', down: 'up' };
+// ผลของอัปเกรดที่คิดในกติกา (ชื่อ ราคา คำอธิบายมาจาก upgrades_catalog_v1.json)
+const FX = { sound1: { blocks: 'noise', factor: .5 }, sound2: { blocks: 'noise', factor: 0 }, vent: { blocks: 'smell', factor: 0 }, ghost_ward: { blocks: 'weird', factor: 0 } };
+// ลูกบ้านชุด 2 ที่สร้างจากตารางหลัก: ความเพ่งเล็งต่อวัน
+const HEAT = { oat: 4, nuch: 5, aj_kong: 2 };
+
+export function createEngine({ tenants, adjacency, upgrades, chat, story, master, balance: B, events = { uninvitedVisitors: [] }, arc = null }) {
+  const fromMaster = m => {
+    const a = m.adjacency;
+    return { id: m.id, name: m.name.th, group: m.group[0], rent: m.rentWeekly, traits: m.visibleTraits.map(t => t.th), secret: m.secretTrait.name.th,
+      emits: Object.entries(a.emits).filter(([k, v]) => k === 'safety' ? v !== 0 : v > 0).map(([type, v]) => ({ type, level: type === 'safety' && v < 0 ? v / 2 : v, dirs: a.emitDirections })),
+      sens: a.sensitivities, heat: HEAT[m.id] || 0, qa: m.interview.baitQuestions.map(q => [q.question.th, q.reply.th]) };
+  };
+  const all = [...tenants, ...master.tenants.filter(m => !tenants.some(t => t.id === m.id)).map(fromMaster)];
+  const T = Object.fromEntries(all.map(t => [t.id, t]));
+  const items = Array.isArray(upgrades) ? upgrades : upgrades.items;
+  const U = Object.fromEntries(items.map(u => [u.id, { id: u.id, cat: u.category || 'room', name: u.name.th ?? u.name, cost: u.cost, requires: u.requires, desc: u.desc?.th ?? '', quip: u.installQuip?.th ?? '', ...FX[u.id], ...(u.blocks ? { blocks: u.blocks, factor: u.factor } : {}) }]));
+  const M = Object.fromEntries(master.tenants.map(t => [t.id, t]));
+  const S = Object.fromEntries((story.templates || story).map(t => [t.id, t]));
+  const STORY = { ceiling_war: 'chat_01_ceiling_war', fish_case: 'chat_09_plara_cat_heist', ghost_hunt: 'chat_15_ghost_hunt_viral', pa_toi: 'chat_02_2am_somtum', beam: 'chat_05_beam_rage_stream', noey: 'chat_08_noey_secret_cats', boss_k: 'chat_10_boss_k_scam_calls', ek: 'chat_04_ek_calls_191',
+    mind: 'chat_03_parcel_missing', dj_kong: 'chat_06_dj_friday_party', oat: 'chat_12_oat_loan_sharks', nuch: 'chat_13_nuch_chemical_fumes', ghost_404: 'chat_14_ghost_404_chill', aj_kong: 'chat_17_aj_kong_3am_chant', prae: 'chat_18_prae_luxury_complaint' };
+  // แชตที่เกิดจากการซื้อของหรือถึงวันสำคัญ
+  const ON_BUY = Object.fromEntries(Object.values(S).filter(t => t.trigger?.upgrade && t.trigger.type !== 'crossover_chat' || t.trigger?.perk).map(t => [t.trigger.upgrade || t.trigger.perk, t.id]));
+  const V = Object.fromEntries((events.uninvitedVisitors || []).map(v => [v.id.replace('visitor_', ''), v]));
+  const layout = Object.fromEntries(adjacency.rooms.map(r => [r.id, r]));
+  const neighbors = {};
+  for (const r of adjacency.rooms) {
+    neighbors[r.id] = {};
+    for (const n of adjacency.rooms) {
+      const dc = n.col - r.col, df = n.floor - r.floor;
+      const dir = df === 0 && dc === -1 ? 'left' : df === 0 && dc === 1 ? 'right' : dc === 0 && df === 1 ? 'up' : dc === 0 && df === -1 ? 'down' : null;
+      if (dir) neighbors[r.id][dir] = n.id;
+    }
+  }
+  // ตัวสุ่มเก็บเลขไว้ในเซฟ โหลดใหม่แล้วผลไม่เปลี่ยน
+  function rand(s) { s.seed = (s.seed + 0x6D2B79F5) | 0; let t = Math.imul(s.seed ^ s.seed >>> 15, 1 | s.seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+  const pick = (s, a) => a[Math.floor(rand(s) * a.length)];
+  const roomOf = (s, tid) => s.rooms.find(r => r.tenantId === tid);
+  const room = (s, id) => s.rooms.find(r => r.id === id);
+  const active = s => s.rooms.filter(r => r.tenantId);
+  const has = (s, id) => s.building.includes(id);
+  const isOpen = (s, id) => !layout[id].needs || has(s, layout[id].needs);
+  const oracleOpen = s => s.day <= 7 || has(s, 'oracle_stall_upgrade');
+  const say = (s, from, text) => { s.chat.push({ day: s.day, from, text }); if (s.chat.length > 120) s.chat.shift(); };
+  const info = (s, id) => s.people[id] ??= { mood: B.startMood, joined: 0, known: false, reading: null, asked: [] };
+  const fill = (text, src, vic, s) => text.replaceAll('{s}', T[src].name).replaceAll('{v}', T[vic].name).replaceAll('{sr}', roomOf(s, src)?.id ?? '');
+  const block = (r, type) => Math.min(1, ...r.upgrades.filter(u => U[u].blocks === type).map(u => U[u].factor));
+  const near = (s, r) => Object.values(neighbors[r.id]).map(n => room(s, n));
+  const found = (s, id) => { if (s.stats.combos.includes(id)) return false; s.stats.combos.push(id); return true; };
+
+  function newGame(dormName = 'หอสุขใจ', seed = Date.now()) {
+    const s = { saveVersion: SAVE_VERSION, seed: seed | 0, dormName: String(dormName).trim().slice(0, 24) || 'หอสุขใจ', day: 1, phase: 'morning', cash: B.startCash, peace: B.startPeace, heat: B.startHeat,
+      rooms: adjacency.rooms.map(r => ({ id: r.id, tenantId: null, upgrades: [], broken: 0 })), building: [], queue: [], visitor: null, vcool: {}, endless: false, weekFines: 0,
+      people: {}, gone: [], applicants: [], asksLeft: 0, oracleUsed: false, charm: null, freeIgnore: true, peeped: false, blamed: false, incidents: [], chat: [], seen: [], news: [], result: null, stats: { fines: 0, stirs: 0, combos: [], rent: 0, paid: 0, visitors: 0 } };
+    morning(s); return s;
+  }
+  function morning(s) {
+    s.phase = 'morning'; s.asksLeft = B.asksPerDay + (has(s, 'peephole_glass') ? 1 : 0); s.oracleUsed = false; s.charm = null; s.freeIgnore = true; s.peeped = s.blamed = false; s.incidents = []; s.visitor = null;
+    const pool = all.map(t => t.id).filter(id => !roomOf(s, id) && !s.gone.includes(id) && (id !== 'ghost_404' || isOpen(s, '404')));
+    s.applicants = [];
+    while (pool.length && s.applicants.length < B.applicantsPerDay) s.applicants.push(pool.splice(Math.floor(rand(s) * pool.length), 1)[0]);
+    // ผีห้อง 404 มาเคาะเองเมื่อห้องใต้หลังคาว่าง
+    if (pool.includes('ghost_404') && !roomOf(s, 'ghost_404') && !room(s, '404').tenantId && !s.applicants.includes('ghost_404')) s.applicants[s.applicants.length - 1] = 'ghost_404';
+    const w = (s.day - 1) / 7;
+    if (arc && Number.isInteger(w) && arc.weeks[w] && !s.endless) s.news.push(arc.weeks[w].title.th);
+  }
+  // แรงที่ส่งจากห้อง -> เพื่อนบ้าน
+  function waves(s) {
+    const out = [];
+    for (const r of active(s)) for (const e of T[r.tenantId].emits) for (const dir of e.dirs) {
+      const to = room(s, neighbors[r.id][dir]); if (!to || !isOpen(s, to.id)) continue;
+      const level = e.level * (e.type === 'safety' ? 1 : block(r, e.type) * block(to, e.type));
+      if (level !== 0 && (level > 0 || e.type === 'safety')) out.push({ from: r.id, to: to.id, dir, enters: OPP[dir], type: e.type, level });
+    }
+    return out;
+  }
+  function received(s, roomId) {
+    const r = { noise: 0, smell: 0, weird: 0, safety: 0 }, sens = T[room(s, roomId).tenantId]?.sens ?? {};
+    for (const w of waves(s)) if (w.to === roomId) r[w.type] += w.type === 'safety' ? w.level : w.level * (sens[w.type] ?? 1);
+    return r;
+  }
+  // คอมโบผังห้อง: above / adjacent / upgrade (ติดห้องที่มีของชิ้นนี้) / group (ติดลูกบ้านกลุ่มนี้)
+  function comboPairs(s) {
+    return adjacency.combos.filter(c => {
+      const a = roomOf(s, c.a); if (!a) return false;
+      if (c.relation === 'upgrade') return near(s, a).some(r => r.upgrades.includes(c.b));
+      if (c.relation === 'group') return near(s, a).some(r => T[r.tenantId]?.group === c.b);
+      const b = roomOf(s, c.b); if (!b) return false;
+      const n = neighbors[a.id];
+      return c.relation === 'above' ? n.down === b.id : Object.values(n).includes(b.id);
+    });
+  }
+  function ask(s, id, q) {
+    const p = info(s, id);
+    if (s.phase !== 'morning' || !s.applicants.includes(id) || !T[id].qa[q]) return no('ถามตอนนี้ไม่ได้');
+    if (s.asksLeft < 1) return no('วันนี้ถามครบแล้ว'); if (p.asked.includes(q)) return no('ถามไปแล้ว');
+    p.asked.push(q); s.asksLeft--; return ok();
+  }
+  function accept(s, id, roomId) {
+    const r = room(s, roomId);
+    if (s.phase !== 'morning' || !s.applicants.includes(id)) return no('รับคนนี้ตอนนี้ไม่ได้');
+    if (!r || !isOpen(s, roomId)) return no('ห้องนี้ยังไม่ได้สร้าง');
+    if (r.tenantId || r.broken) return no('ห้องไม่ว่าง');
+    if (id === 'ghost_404' && roomId !== '404') return no('น้องลดาอยู่ได้แค่ห้อง 404');
+    r.tenantId = id; const p = info(s, id); p.joined = s.day; p.mood = B.startMood;
+    s.applicants = s.applicants.filter(x => x !== id); say(s, id, 'ย้ายเข้าห้อง ' + roomId + ' แล้ว ฝากตัวด้วย');
+    if (id === 'aj_kong' && has(s, 'oracle_stall_upgrade')) queue(s, 'chat_27_oracle_vs_ajkong_chat');
+    return ok();
+  }
+  const queue = (s, id) => { if (S[id] && !s.seen.includes(id) && !s.queue.includes(id)) s.queue.push(id); };
+  function buy(s, roomId, uid) {
+    const u = U[uid];
+    if (s.phase !== 'morning' && s.phase !== 'evening') return no('ซื้อตอนนี้ไม่ได้');
+    if (u && u.cat !== 'room') return buyB(s, uid);
+    const r = room(s, roomId);
+    if (!r || !u || !isOpen(s, roomId) || r.upgrades.includes(uid) || u.requires && !r.upgrades.includes(u.requires)) return no('ซื้อชิ้นนี้ไม่ได้');
+    if (s.cash < u.cost) return no('เงินไม่พอ'); s.cash -= u.cost; r.upgrades.push(uid); return ok({ quip: u.quip });
+  }
+  // ของส่วนกลาง ขยายตึก และสกิลเจ้าของหอ
+  function buyB(s, uid) {
+    const u = U[uid];
+    if (s.phase !== 'morning' && s.phase !== 'evening') return no('ซื้อตอนนี้ไม่ได้');
+    if (!u || u.cat === 'room' || has(s, uid) || u.requires && !has(s, u.requires)) return no('ซื้อชิ้นนี้ไม่ได้');
+    if (s.cash < u.cost) return no('เงินไม่พอ'); s.cash -= u.cost; s.building.push(uid);
+    if (ON_BUY[uid]) queue(s, ON_BUY[uid]);
+    if (uid === 'oracle_stall_upgrade' && roomOf(s, 'aj_kong')) queue(s, 'chat_27_oracle_vs_ajkong_chat');
+    return ok({ quip: u.quip });
+  }
+  function oraclePeek(s, id) {
+    if (!oracleOpen(s)) return no('หมอดูย้ายไปแล้ว ต้องสร้างโต๊ะประจำก่อน');
+    if (s.phase !== 'morning' || !s.applicants.includes(id) || s.oracleUsed) return no('วันนี้ดูไม่ได้แล้ว');
+    if (s.cash < B.oracle.peek) return no('เงินไม่พอ');
+    s.cash -= B.oracle.peek; s.oracleUsed = true;
+    const wrong = rand(s) < B.oracle.wrongChance, text = M[id].oracleHint[wrong ? 'bluff' : 'accurate'].th;
+    info(s, id).reading = text;
+    if (wrong) { const r = active(s); if (r.length) say(s, pick(s, r).tenantId, chat.oracleWrong.replace('{t}', T[id].name).replace('{x}', 'จะ' + pick(s, all.filter(t => t.id !== id)).secret)); }
+    return ok({ text });
+  }
+  function oracleCharm(s, id) {
+    if (!oracleOpen(s)) return no('หมอดูย้ายไปแล้ว ต้องสร้างโต๊ะประจำก่อน');
+    if (s.phase !== 'morning' || s.oracleUsed || !B.charms[id]) return no('วันนี้เช่าไม่ได้แล้ว');
+    if (s.cash < B.oracle.charm) return no('เงินไม่พอ');
+    s.cash -= B.oracle.charm; s.oracleUsed = true; s.charm = id; if (id === 'toy') s.peace = clamp(s.peace + 8); return ok();
+  }
+  // กระจกส่องห้อง: เฉลยนิสัยลับวันละห้อง แลกความเพ่งเล็ง
+  function peep(s, id) {
+    if (!has(s, 'peephole_glass') || s.peeped || !roomOf(s, id) || s.phase === 'over') return no('ส่องตอนนี้ไม่ได้');
+    s.peeped = true; info(s, id).known = true; s.heat = clamp(s.heat + 4); return ok({ text: T[id].secret });
+  }
+  // โยนความผิดให้ห้องข้างๆ วันละครั้ง
+  function blame(s) {
+    if (!has(s, 'blame_shift_skill') || s.blamed || s.phase !== 'evening' || !active(s).length) return no('ใช้ตอนนี้ไม่ได้');
+    s.blamed = true; const id = pick(s, active(s)).tenantId; info(s, id).mood = clamp(info(s, id).mood - 10); s.heat = clamp(s.heat - 10);
+    say(s, 'me', 'เรื่องนี้ห้อง ' + roomOf(s, id).id + ' เป็นคนเริ่มนะครับ ไม่ใช่หอ'); return ok({ who: id });
+  }
+  function incident(s, x, sid) {
+    const tpl = S[sid]; s.incidents.push({ ...x, tpl: sid, done: null }); if (!s.seen.includes(sid)) s.seen.push(sid);
+    for (const m of tpl.messages) {
+      const from = m.sender === 'neighbor' ? x.victim : m.sender === 'paper_oracle_master' ? 'oracle' : T[m.sender] && roomOf(s, m.sender) ? m.sender : x.source;
+      say(s, from, m.th);
+    }
+  }
+  function toEvening(s) {
+    if (s.phase !== 'morning') return no('ยังไม่ถึงเวลา');
+    s.phase = 'evening'; let c = [];
+    for (const w of waves(s)) {
+      if (w.type === 'safety') continue;
+      const src = room(s, w.from).tenantId, vic = room(s, w.to).tenantId; if (!vic) continue;
+      c.push({ source: src, victim: vic, channel: w.type, severity: Math.min(3, Math.ceil(w.level * (T[vic].sens[w.type] ?? 1) / 2)), combo: null });
+    }
+    for (const k of comboPairs(s)) {
+      if (k.effect.bonus && found(s, k.id)) { const b = k.effect.bonus; s.cash += b.cash || 0; s.peace = clamp(s.peace + (b.peace || 0)); s.heat = clamp(s.heat + (b.heat || 0)); s.news.push('คอมโบลับ: ' + k.name); }
+      if (k.effect.story) { if (found(s, k.id)) s.news.push('คอมโบลับ: ' + k.name); queue(s, k.effect.story); }
+      if (!k.effect.channel) continue;
+      // ผนังกันเสียงเต็มต้องปิดสงครามเสียงได้จริง
+      if (k.effect.channel !== 'fish' && !c.some(x => x.source === k.a && x.victim === k.b)) continue;
+      c = c.filter(x => !(x.source === k.a && x.victim === k.b || x.source === k.b && x.victim === k.a));
+      c.push({ source: k.effect.channel === 'fish' ? k.b : k.a, victim: k.effect.channel === 'fish' ? k.a : k.b, channel: k.effect.channel, severity: k.effect.severity, combo: k.id });
+      found(s, k.id);
+    }
+    c = c.map(x => [x, !!x.combo, x.severity + rand(s)]).sort((a, b) => b[1] - a[1] || b[2] - a[2]).map(x => x[0]);
+    const limit = s.peace >= 90 ? 1 : 2;
+    for (const x of c) if (s.incidents.length < limit && !s.incidents.some(i => i.source === x.source)) {
+      // บทเต็มของทีมเนื้อเรื่องก่อน ถ้าเคยเห็นแล้วสลับกับบทสั้น
+      const sid = x.combo ? STORY[x.combo] : x.victim === 'ek' && T[x.source].group === 'C' ? STORY.ek : STORY[x.source];
+      if (sid && S[sid] && (!s.seen.includes(sid) || rand(s) < .5)) incident(s, x, sid);
+      else { s.incidents.push({ ...x, tpl: null, done: null }); const [a, b] = pick(s, chat.incidents[x.channel] || chat.incidents.weird); say(s, x.victim, fill(a, x.source, x.victim, s)); say(s, x.source, fill(b, x.source, x.victim, s)); }
+    }
+    if (s.day === B.days && !s.endless) queue(s, 'chat_28_debt_free_party');
+    // เรื่องจากของที่ซื้อหรือวันสำคัญ คืนละเรื่อง
+    const ids = active(s).map(r => r.tenantId), q = s.queue.findIndex(id => !S[id].trigger.tenant || ids.includes(S[id].trigger.tenant));
+    if (ids.length && q >= 0) {
+      const sid = s.queue.splice(q, 1)[0], who = S[sid].messages.map(m => m.sender).filter(id => ids.includes(id));
+      const src = who[0] || pick(s, ids), others = ids.filter(id => id !== src), vic = who.find(id => id !== src) || (others.length ? pick(s, others) : src);
+      incident(s, { source: src, victim: vic, channel: 'event', severity: 1, combo: null }, sid);
+    }
+    if (!s.incidents.length && active(s).length) say(s, pick(s, active(s)).tenantId, pick(s, chat.quiet));
+    visit(s);
+    return ok();
+  }
+  // แขกไม่ได้รับเชิญ: คืนละไม่เกินหนึ่งราย แต่ละรายพักอย่างน้อย 4 วัน
+  const COND = { police: s => s.heat >= 65, loan_shark: s => { const r = roomOf(s, 'oat'); return r && !r.upgrades.includes('steel_lock'); }, exorcist: s => !!roomOf(s, 'ghost_404'), exposer_page: s => s.peace <= 35 || has(s, 'overcharge_utilities') };
+  function visit(s) {
+    for (const id of Object.keys(COND)) if (V[id] && COND[id](s) && (s.vcool[id] || 0) <= s.day && (id === 'police' || rand(s) < .35)) { s.visitor = id; s.vcool[id] = s.day + 4; s.stats.visitors++; return; }
+  }
+  function visitorEffects(s, i) {
+    const d = { cash: 0, peace: 0, heat: 0, ...V[s.visitor].choices[i].effects };
+    if (d.heat > 0 && s.charm === 'talisman') d.heat = Math.ceil(d.heat / 2);
+    if (s.visitor === 'loan_shark' && s.charm === 'talisman') d.cash = Math.round(d.cash / 2);
+    return d;
+  }
+  function answerVisitor(s, i) {
+    if (s.phase !== 'evening' || !s.visitor || !V[s.visitor].choices[i]) return no('ไม่มีแขกรออยู่');
+    const d = visitorEffects(s, i); if (s.cash + d.cash < 0) return no('เงินไม่พอ');
+    s.cash += d.cash; s.peace = clamp(s.peace + d.peace); s.heat = clamp(s.heat + d.heat); s.visitor = null;
+    if (s.heat >= 100) finish(s, 'police'); return ok({ delta: d });
+  }
+  // ผลที่จะเกิดจริง ใช้ทั้งคิดเงินและโชว์บนปุ่ม
+  function effects(s, x, action) {
+    const d = { ...B.actions[action] }, st = x.tpl && S[x.tpl].responses[action === 'ignore' ? 'ghost' : action];
+    if (st) for (const k of ['cash', 'peace', 'heat']) d[k] = st.effects[k] ?? 0;
+    else { if (action === 'fine') d.cash *= x.severity; if (action === 'ignore') d.peace *= x.severity; }
+    if (action === 'fine') {
+      if (x.combo === 'ceiling_war') d.cash *= 1.5;
+      if (s.charm === 'wax') d.cash *= 1.5;
+      // ปรับถี่ในสัปดาห์เดียว ลูกบ้านเริ่มไม่จ่าย และตำรวจเริ่มสนใจ
+      if (d.cash > 0) d.cash = Math.round(d.cash * Math.max(.3, 1 - .15 * s.weekFines));
+      d.heat = Math.max(d.heat, 2 + Math.floor(s.weekFines / 2));
+    }
+    if (action === 'stir' && has(s, 'burner_account')) { d.peace = Math.max(0, d.peace); if (d.heat > 0) d.heat = Math.ceil(d.heat / 2); }
+    if (action === 'ignore' && (s.freeIgnore || has(s, 'free_ghost_mode') && d.peace < 0)) { if (s.freeIgnore) for (const k in d) d[k] = 0; else d.peace = 0; }
+    if (d.heat > 0 && s.charm === 'talisman') d.heat = Math.ceil(d.heat / 2);
+    return d;
+  }
+  function respond(s, i, action) {
+    const x = s.incidents[i];
+    if (s.phase !== 'evening' || !x || x.done || !B.actions[action]) return no('ตอบเรื่องนี้ไม่ได้');
+    const d = effects(s, x, action); if (s.cash + d.cash < 0) return no('เงินไม่พอ');
+    if (action === 'fine') { s.stats.fines++; s.weekFines++; s.stats.fineCash = (s.stats.fineCash || 0) + Math.max(0, d.cash); }
+    if (action === 'ignore') s.freeIgnore = false;
+    if (action === 'stir') { info(s, x.source).known = true; s.stats.stirs++; say(s, x.victim, T[x.source].name + 'น่ะเหรอ... ' + T[x.source].secret + '!'); }
+    s.cash += d.cash; s.peace = clamp(s.peace + d.peace); s.heat = clamp(s.heat + d.heat);
+    for (const k of ['source', 'victim']) info(s, x[k]).mood = clamp(info(s, x[k]).mood + d[k]);
+    x.done = action; say(s, 'me', x.tpl ? S[x.tpl].responses[action === 'ignore' ? 'ghost' : action].reply.th : chat.replies[action]); if (s.heat >= 100) finish(s, 'police'); return ok({ delta: d });
+  }
+  // ค่าเช่าต่อสัปดาห์ของห้องนี้ รวมของในห้องและสกิลขูดค่าน้ำไฟ
+  const rentOf = (s, id) => {
+    const r = roomOf(s, id), lux = r?.upgrades.includes('luxury_room');
+    let v = T[id].rent * (lux && id === 'prae' ? 2 : 1) + (lux ? 1500 : 0) + (r?.upgrades.includes('secondhand_ac') ? 500 : 0);
+    return has(s, 'overcharge_utilities') ? v * 1.25 : v;
+  };
+  const wk0 = s => s.day - (s.day - 1) % 7, share = (s, id) => Math.round(rentOf(s, id) * (s.day - Math.max(info(s, id).joined, wk0(s)) + 1) / 7);
+  function leave(s, id, why) {
+    const r = roomOf(s, id), p = info(s, id); if (!r) return;
+    const pay = why === 'sting' ? 0 : share(s, id);
+    s.cash += pay; s.stats.rent += pay; r.tenantId = null; s.gone.push(id);
+    s.news.push(T[id].name + (why === 'sting' ? ' โดนรวบคาห้อง' : ' ทนไม่ไหว ย้ายออก'));
+    s.incidents = s.incidents.filter(x => x.source !== id && x.victim !== id);
+  }
+  function endDay(s) {
+    if (s.phase !== 'evening') return no('ยังไม่จบวัน');
+    if (s.incidents.some(x => !x.done)) return no('ยังมีเรื่องค้างในกลุ่ม');
+    if (s.visitor) return no('มีแขกรออยู่หน้าตึก');
+    s.stats.peaceSum = (s.stats.peaceSum || 0) + s.peace; s.stats.peaceDays = (s.stats.peaceDays || 0) + 1; s.stats.heatMax = Math.max(s.stats.heatMax || 0, s.heat);
+    s.news = [];
+    let pain = 0, heat = 0; const mood = {};
+    const ghostAc = comboPairs(s).some(k => k.id === 'free_ghost_ac');
+    for (const r of active(s)) {
+      const t = T[r.tenantId], e = received(s, r.id), hurt = e.noise + e.smell + e.weird; pain += hurt;
+      let h = t.heat; const g = t.heatNextToGroup;
+      if (g && near(s, r).some(n => T[n.tenantId]?.group === g.group)) h += g.value;
+      heat += h > 0 && r.upgrades.includes('steel_lock') ? h / 2 : h;
+      mood[t.id] = 2 - 2 * hurt + 3 * e.safety + (r.upgrades.includes('luxury_room') ? 3 : 0);
+      // แอร์มือสองไฟตก ยกเว้นห้องที่ติดผี 404
+      if (r.upgrades.includes('secondhand_ac') && !near(s, r).some(n => n.tenantId === 'ghost_404') && rand(s) < .25) {
+        mood[t.id] -= 6; s.news.push('แอร์มือสองห้อง ' + r.id + ' ไฟตก ' + t.name + ' วีนลั่น');
+        if (t.id === 'pam') queue(s, 'chat_07_pam_ac_broken');
+      }
+    }
+    for (const id in mood) info(s, id).mood = clamp(info(s, id).mood + mood[id]);
+    // ส่วนกลางทำงานทุกวัน
+    if (has(s, 'coin_washer')) s.cash += 400;
+    if (has(s, 'oracle_stall_upgrade')) s.cash += 300;
+    if (has(s, 'parcel_booth')) s.peace = clamp(s.peace + 5);
+    if (has(s, 'cctv_hallway')) heat -= 2;
+    if (has(s, 'overcharge_utilities')) heat += 3;
+    heat -= B.dailyCool || 0;
+    s.peace = clamp(s.peace + 3 - pain / 2);
+    s.heat = clamp(s.heat + (s.charm === 'talisman' && heat > 0 ? Math.ceil(heat / 2) : heat));
+    const som = roomOf(s, 'lung_somchai');
+    if (som) for (const n of near(s, som)) { const id = n.tenantId; if (id && !info(s, id).known) { info(s, id).known = true; s.news.push('ลุงสมชายแอบเฉลย: ' + T[id].name + T[id].secret); } }
+    const sting = comboPairs(s).find(k => k.effect.evict);
+    if (sting && [sting.a, sting.b].every(id => info(s, id).joined < s.day)) {
+      const id = sting[sting.effect.evict], r = roomOf(s, id); leave(s, id, 'sting'); r.broken = sting.effect.breakDays + 1;
+      info(s, id).known = info(s, sting.a).known = true; s.cash += sting.effect.cash; s.heat = clamp(s.heat + sting.effect.heat); found(s, sting.id); queue(s, 'chat_11_sting_operation'); s.news.push(sting.name + ' ได้เงินนำจับ ' + sting.effect.cash);
+    }
+    for (const r of active(s)) { const id = r.tenantId; if (info(s, id).mood <= 0 || T[id].group === 'A' && s.peace < 25 && rand(s) < .5) leave(s, id, 'mad'); }
+    for (const r of s.rooms) if (r.broken) r.broken--;
+    if (s.heat >= 100) return finish(s, 'police');
+    if (s.day % 7 === 0) {
+      const w = s.day / 7, due = s.endless ? 0 : B.debt[w - 1]; let rent = ghostAc ? 1000 : 0; for (const r of active(s)) rent += share(s, r.tenantId);
+      s.cash += rent; s.stats.rent += rent; s.weekFines = 0;
+      if (s.cash < due) return finish(s, 'debt');
+      s.cash -= due; s.heat = clamp(s.heat - B.weeklyCool);
+      if (s.endless) s.news.push('เก็บค่าเช่าสัปดาห์นี้ ฿' + rent.toLocaleString());
+      else {
+        s.stats.paid = w;
+        if (s.day >= B.days) return finish(s, 'win');
+        s.news.push('จ่ายหนี้งวด ' + w + ' แล้ว ฿' + due.toLocaleString() + ' งวดหน้า ฿' + B.debt[w].toLocaleString() + ' วันที่ ' + (s.day + 7));
+      }
+    }
+    if (s.day === 7 && !has(s, 'oracle_stall_upgrade')) s.news.push('อาจารย์หมอดูเก็บโต๊ะไปแล้ว สร้างโต๊ะประจำเพื่อเชิญกลับมา');
+    s.day++; morning(s); return ok();
+  }
+  function finish(s, result) { s.phase = 'over'; s.result = result; return ok({ result }); }
+  // ปลดหนี้แล้วเล่นต่อได้ไม่จำกัด จบได้ทางเดียวคือโดนตำรวจปิด
+  function goEndless(s) {
+    if (s.phase !== 'over' || s.result !== 'win') return no('ยังเล่นต่อไม่ได้');
+    s.endless = true; s.result = null; s.day++; s.news = []; morning(s); return ok();
+  }
+  // ฉายาใบสรุป: เงื่อนไขตาม reportCardTitles ไล่จากบนลงล่าง อันแรกที่ผ่านได้ไป
+  function titleStats(s) {
+    const st = s.stats, housed = Object.keys(s.people).filter(id => s.people[id].joined);
+    return { finesCollected: st.fineCash || 0, stirCount: st.stirs, avgPeace: st.peaceDays ? st.peaceSum / st.peaceDays : s.peace, heatMax: Math.max(st.heatMax || 0, s.heat),
+      shadyTenantsHoused: s.rooms.filter(r => T[r.tenantId]?.group === 'C').length, combosUnlocked: st.combos.length, hasGhost404: housed.includes('ghost_404') };
+  }
+  const TITLE_RULES = { title_gossip_mogul: x => x.finesCollected >= 15000 && x.stirCount >= 5, title_saint_landlord: x => x.avgPeace >= 75 && x.heatMax < 40,
+    title_shady_kingpin: x => x.shadyTenantsHoused >= 3, title_ghost_whisperer: x => x.combosUnlocked >= 3 && x.hasGhost404 };
+  function reportTitle(s) {
+    const ts = events.reportCardTitles || [], x = titleStats(s);
+    return ['title_ghost_whisperer', 'title_gossip_mogul', 'title_saint_landlord', 'title_shady_kingpin'].map(id => ts.find(t => t.id === id)).find(t => t && TITLE_RULES[t.id](x)) || ts.find(t => t.condition === 'default') || ts[ts.length - 1] || null;
+  }
+  function load(raw) {
+    try {
+      const s = JSON.parse(raw), n = x => Number.isFinite(x), id = x => T[x] !== undefined;
+      const valid = s.saveVersion === SAVE_VERSION && ['cash', 'peace', 'heat', 'day', 'seed', 'weekFines'].every(k => n(s[k])) && s.day >= 1 && (s.endless || s.day <= B.days) && ['morning', 'evening', 'over'].includes(s.phase) && typeof s.dormName === 'string'
+        && s.rooms.length === adjacency.rooms.length && s.rooms.every((r, i) => r.id === adjacency.rooms[i].id && (r.tenantId === null || id(r.tenantId)) && Number.isInteger(r.broken) && r.broken >= 0 && Array.isArray(r.upgrades) && r.upgrades.every(u => U[u]))
+        && Array.isArray(s.building) && s.building.every(u => U[u]) && Array.isArray(s.queue) && s.queue.every(q => S[q]) && (s.visitor === null || V[s.visitor]) && s.vcool && typeof s.vcool === 'object'
+        && s.applicants.every(id) && s.gone.every(id) && Array.isArray(s.seen) && s.incidents.every(x => id(x.source) && id(x.victim) && (!x.tpl || S[x.tpl])) && Array.isArray(s.chat) && s.chat.every(c => c.from === 'me' || c.from === 'oracle' || id(c.from)) && Array.isArray(s.news) && s.people && Object.keys(s.people).every(id) && s.stats && Array.isArray(s.stats.combos);
+      return valid ? s : null;
+    } catch { return null; }
+  }
+  return { T, U, B, V, S, arc, combos: adjacency.combos, neighbors, layout, newGame, waves, received, comboPairs, ask, accept, buy, buyB, oraclePeek, oracleCharm, oracleOpen, isOpen, has, peep, blame, toEvening, effects, respond, visitorEffects, answerVisitor, endDay, goEndless, reportTitle, titleStats, TITLE_RULES, rentOf, load, roomOf, room, active, info };
+}
