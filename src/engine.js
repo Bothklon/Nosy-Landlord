@@ -106,11 +106,11 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
   function ask(s, id, q) {
     const p = info(s, id);
     if (s.phase !== 'morning' || !s.applicants.includes(id) || !T[id].qa[q]) return no('ถามตอนนี้ไม่ได้');
-    if (asksFor(s, id) < 1) return no('ถามคนนี้ครบแล้ว'); if (p.asked.includes(q)) return no('ถามไปแล้ว');
+    if (asksFor(s, id) < 1) return no('วันนี้ถามครบแล้ว'); if (p.asked.includes(q)) return no('ถามไปแล้ว');
     p.asked.push(q); (s.askUsed ||= {})[id] = (s.askUsed[id] || 0) + 1; return ok();
   }
-  // โควตาคำถามนับแยกรายคน: ถามคนหนึ่งครบแล้วยังถามอีกคนได้
-  function asksFor(s, id) { return Math.max(0, s.asksLeft - (s.askUsed?.[id] || 0));
+  // โควตาคำถามรวมทั้งวัน (ทีมเจ้าของเลือกกลับไปแบบเดิม) id เก็บไว้ให้ที่เรียกเดิมใช้ได้
+  function asksFor(s, id) { return Math.max(0, s.asksLeft - Object.values(s.askUsed || {}).reduce((a, b) => a + b, 0));
   }
   function accept(s, id, roomId) {
     const r = room(s, roomId);

@@ -77,11 +77,19 @@ function hud() {
   const g = (n, v, c) => `<div class="g"><span>${n} <b>${v}</b></span><i><u class="${c}" style="width:${v}%"></u></i></div>`;
   return `<header class="paper"><div class="top"><b>${esc(s.dormName)}</b><span>${s.tutorial ? 'วันสอน ' + s.day + '/' + E.TUT_DAYS : 'วันที่ ' + s.day + (s.endless ? '' : '/' + E.B.days)} ${s.phase === 'morning' ? 'เช้า' : s.phase === 'tutdone' ? '' : 'ค่ำ'}</span>${shopBtn()}${GEAR}</div><div class="gs"><div class="g money"><b>฿${fmt(s.cash)}</b><span>${s.tutorial ? 'ช่วงสอน ไม่มีหนี้ ไม่มีแพ้' : s.endless ? 'ปลดหนี้แล้ว คอมโบ ' + s.stats.combos.length + '/6' : `งวด ${Math.ceil(s.day / 7)}/4 วันที่ ${Math.ceil(s.day / 7) * 7} ฿${fmt(E.B.debt[Math.ceil(s.day / 7) - 1])}`}</span></div>${g('สงบ', s.peace, 'pe')}${g('เพ่งเล็ง', s.heat, 'he')}</div></header>`;
 }
+// แถบโควตาถาม: บอกกติกาตั้งแต่ก่อนถาม เหลือ 1 เตือน ครบแล้วบอกว่าทำอะไรต่อได้
+function askBar() {
+  const n = E.asksFor(s), all = s.asksLeft;
+  const msg = !n ? `<b>วันนี้ถามครบ ${all} ข้อแล้ว</b> พรุ่งนี้ถามใหม่ได้ ยังกด "ให้เช่า" หรือส่องหมอดูได้ตามปกติ`
+    : n === 1 && all > 1 ? '<b>เหลืออีก 1 ข้อ</b> เลือกคนที่สงสัยที่สุด'
+    : `<b>ถามได้วันละ ${all} ข้อ ใช้ร่วมกันทุกคน เหลือ ${n} ข้อ</b> แตะคำถาม 1 ครั้ง = ใช้ 1 ข้อ`;
+  return `<p class="news askout" role="status">${msg}</p>`;
+}
 function morning() {
-  return `<h2>คนมาขอเช่า <small>ถามได้คนละ ${s.asksLeft} ข้อ</small></h2>${s.news.map(n => n.startsWith('ประกาศหอ: ') ? `<p class="news board"><b>ประกาศหอ</b>${esc(n.slice(10))}</p>` : `<p class="news">${esc(n)}</p>`).join('')}
+  return `<h2>คนมาขอเช่า</h2>${s.applicants.length ? askBar() : ''}${s.news.map(n => n.startsWith('ประกาศหอ: ') ? `<p class="news board"><b>ประกาศหอ</b>${esc(n.slice(10))}</p>` : `<p class="news">${esc(n)}</p>`).join('')}
   ${s.applicants.map(id => { const t = E.T[id], p = E.info(s, id); return `<article class="card paper ${placing === id ? 'sel' : ''}"><div class="face">${portrait(id, !known(id))}</div><div class="cb"><h3>${nm(id)} <small>฿${fmt(t.rent)}/สัปดาห์</small></h3><p>${t.traits.join(', ')}</p>
    ${p.asked.map(q => `<p class="say">“${t.qa[q][1]}”</p>`).join('')}${p.reading ? `<p class="say">หมอดูว่า: ${p.reading}</p>` : ''}
-   <div class="row">${E.asksFor(s, id) ? t.qa.map((q, i) => p.asked.includes(i) ? '' : btn(`ask:${id}:${i}`, q[0], 'q')).join('') : '<small class="done">ถามคนนี้ครบแล้ว</small>'}</div>${btn('place:' + id, placing === id ? 'ยกเลิก' : 'ให้เช่า', 'go')}</div></article>`; }).join('') || '<p class="news">วันนี้ไม่มีคนมาขอเช่า</p>'}
+   <div class="row">${E.asksFor(s, id) ? t.qa.map((q, i) => p.asked.includes(i) ? '' : btn(`ask:${id}:${i}`, q[0], 'q')).join('') : '<small class="done">วันนี้ถามครบแล้ว</small>'}</div>${btn('place:' + id, placing === id ? 'ยกเลิก' : 'ให้เช่า', 'go')}</div></article>`; }).join('') || '<p class="news">วันนี้ไม่มีคนมาขอเช่า</p>'}
   ${btn('eve', 'เข้าสู่ตอนค่ำ', 'next')}`;
 }
 const comboName = id => E.combos.find(c => c.id === id)?.name || 'มีเรื่อง';
@@ -167,7 +175,7 @@ function tutStep() {
   if (s.phase === 'morning') {
     if (placing) return ['แตะห้องว่างที่กรอบกระพริบ ห้องติดกันจะได้ยินเสียง ได้กลิ่นกันนะ', '.room.can, [data-act="place:' + placing + '"]'];
     if (s.day === 1) {
-      if (!Object.keys(s.askUsed || {}).length) return ['คนมาขอเช่าบอกแค่ประวัติคร่าวๆ ลองถามสักข้อ ดูว่าตอบมีพิรุธไหม', '.card .q'];
+      if (!Object.keys(s.askUsed || {}).length) return ['ถามได้วันละ ' + s.asksLeft + ' ข้อ ใช้ร่วมกันทุกคน ลองถามสักข้อ ดูว่าตอบมีพิรุธไหม', '.card .q'];
       if (!lived) return ['ถูกใจก็กด "ให้เช่า" แล้วเลือกห้อง', '[data-act^="place:"]'];
       return ['พอแล้ว กด "เข้าสู่ตอนค่ำ" ไปดูกลุ่มไลน์ลูกบ้านกัน', '[data-act=eve]'];
     }
@@ -196,7 +204,7 @@ function tutMount() {
   // จอเตี้ย: ตัวที่ไฮไลต์อาจอยู่ใต้ขอบจอ เลื่อนไปหา (ห้องในตึกเลื่อนด้วยกล้องอยู่แล้ว)
   // ทำหลังตัวกดคืนตำแหน่งเลื่อนเดิม และเฉพาะตอนขึ้นขั้นใหม่ จะได้ไม่ดึงจอขณะผู้เล่นเลื่อนเอง
   const tgt = hi.find(e => !e.closest('.view'));
-  if (moved && tgt) requestAnimationFrame(() => { const rb = tgt.getBoundingClientRect(); if (tgt.isConnected && (rb.bottom > innerHeight || rb.top < 0)) tgt.scrollIntoView({ block: 'center', behavior: glide() }); });
+  if (moved && tgt) requestAnimationFrame(() => { const rb = tgt.getBoundingClientRect(); if (tgt.isConnected && (rb.bottom > innerHeight || rb.top < 0)) tgt.scrollIntoView({ block: 'nearest', behavior: glide() }); });
   for (const el of app.querySelectorAll('[data-act]')) if (!ALWAYS.test(el.dataset.act) && !hi.some(h => h.contains(el))) { el.classList.add('tut-off'); el.setAttribute('aria-disabled', 'true'); }
 }
 function tutDone() {
