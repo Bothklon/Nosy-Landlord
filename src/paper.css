@@ -86,3 +86,14 @@ a.po{display:inline-block;margin:10px auto 0;padding:8px 14px;background:#6e4a30
 a.po{min-height:44px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}.title a.po{display:flex}
 .lot.l{width:calc(var(--fh)*1.05 + 126px)}
 @media (max-width:420px){.top{flex-wrap:wrap;row-gap:4px}.top>b{flex:1 0 100%;white-space:normal;overflow:visible;line-height:1.25}}
+
+/* M4b ลาน: บอร์ดไม้อุปกรณ์สายเสือก + ของส่วนกลาง (ไม่รับแตะ) */
+.lot .yard{flex-direction:column;align-items:flex-end;gap:4px;max-width:46%}
+.yard .props{flex-wrap:wrap-reverse;justify-content:flex-end}
+.yard .board{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:2px;padding:7px 5px 5px;background:#8a5a34;border:3px solid #5a3a22;border-radius:3px 6px 2px 5px;box-shadow:0 4px 0 #0003,inset 0 0 0 2px #a8724a;transform:rotate(-1.5deg)}
+.yard .board:before,.yard .board:after{content:"";position:absolute;top:2px;width:5px;height:5px;border-radius:50%;background:#d8b25a}.yard .board:before{left:4px}.yard .board:after{right:4px}
+.yard .board .prop{width:30px;height:30px;filter:drop-shadow(0 2px 1px #0005)}
+.scene.night .yard{filter:brightness(.82)}
+@media (prefers-reduced-motion:reduce){.yard .prop.new{animation:none}}
+.lot.r:has(.yard){width:calc(var(--fh)*.98 + 90px)}.lot .yard{width:100px;max-width:none}.yard .props .prop{width:30px;height:30px}.yard .props{gap:3px}
+.yard .board{display:grid;grid-template-columns:repeat(3,24px);gap:2px}.yard .board .prop{width:24px;height:24px}.yard .board .prop b{font-size:9px;top:-8px}

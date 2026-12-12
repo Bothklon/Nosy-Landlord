@@ -134,7 +134,7 @@
       "milestone": 2,
       "cost": 5000,
       "name": { "th": "ซุ้มเช่าหน้าตึก (เชิญอาจารย์กลับ)", "en": "Front Rental Stall (Oracle Returns)" },
-      "desc": { "th": "เชิญอาจารย์หมอดู Paper Oracle กลับมาเปิดสาขา จ่ายค่าเช่าวันละ 300.- + ใช้บริการได้ตลอดเกม", "en": "Invites Paper Oracle back permanently for +300 THB/day rent and daily readings." },
+      "desc": { "th": "เชิญหมอดู Paper Oracle กลับมาเปิดสาขา หมอดูจ่ายค่าเช่าให้เรา วันละ 300 + ใช้บริการได้ตลอดเกม", "en": "Invites Paper Oracle back permanently for +300 THB/day rent and daily readings." },
       "installQuip": { "th": "ซุ้มผ้าแดงใหม่เอี่ยม! อาจารย์หอบลูกแก้วกับแมวกวักกลับมาประจำการแล้ว!", "en": "Brand-new red stall! Master Oracle and the lucky cat are back in business!" },
       "visualProp": "oracle_permanent_stall"
     },
