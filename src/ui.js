@@ -11,12 +11,13 @@ const KEY = 'rentrumors.save.v2', $ = q => document.querySelector(q), app = $('#
 const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const fmt = n => Math.round(n).toLocaleString('th-TH');
 // ชื่อเล่นตอนมาขอเช่า: ยังไม่บอกอาชีพหรือความลับ จนกว่าจะย้ายเข้าหรือรู้นิสัยลับ
-const ALIAS = { ja_khem: 'พี่เข้ม', dr_ton: 'พี่ต้น', aj_kong: 'ลุงคง', ghost_404: 'น้องลดา', boss_k: 'หนุ่มออฟฟิศสามคน', pam: 'พี่แพม', beam: 'น้องบีม', dj_kong: 'น้องก้อง', prae: 'น้องแพร', nuch: 'พี่นุช' };
+const ALIAS = { ja_khem: 'พี่เข้ม', dr_ton: 'พี่ต้น', aj_kong: 'ลุงคง', ghost_404: 'น้องลดา', boss_k: 'หนุ่มออฟฟิศสามคน', pam: 'พี่แพม', beam: 'น้องบีม', dj_kong: 'น้องก้อง', prae: 'คุณหนูแพร', nuch: 'พี่นุช' };
 const known = id => { const p = s?.people?.[id]; return !!(p && (p.joined || p.known)); };
 const nm = id => known(id) ? E.T[id].name : ALIAS[id] || E.T[id].name;
 let E, s = null, placing = null, held = null, chatOpen = true, popped = true;
 const store = { get() { try { return localStorage.getItem(KEY); } catch { return null; } }, set() { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { toast('เครื่องนี้บันทึกเกมไม่ได้'); } } };
-function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2600); }
+function toast(t) { const e = $('#toast'), h = $('header'); e.style.top = (h ? Math.max(12, h.getBoundingClientRect().bottom + 6) : 12) + 'px'; // วางใต้แถบสถานะ ไม่บังหลอด และไม่ลงไปบังปุ่มตัดสินด้านล่าง
+  e.replaceChildren(...String(t).split(/ {2,}/).map(p => { if (p.length > 18) return document.createTextNode(p + ' '); const w = document.createElement('span'); w.className = 'w'; w.textContent = p; return w; })); e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2600); }
 // จุดเสียบของทีมเสียง: ฟัง event 'rr:sfx' บน window
 const sfx = name => dispatchEvent(new CustomEvent('rr:sfx', { detail: name }));
 // เสียงบรรยากาศ/บทสอน: ดังหลังผู้เล่นแตะจอครั้งแรกเท่านั้น (ปิดเสียงแล้ว audio.js ไม่เล่นเอง)
@@ -34,7 +35,11 @@ function lifeSfx() {
   setTimeout(() => { const n = lifeOf(tid); if (n) amb(n, panOf(r.id)); }, 900);
 }
 const btn = (act, label, cls = '', dis = false) => `<button type="button" data-act="${act}" class="${cls}" ${dis ? 'disabled' : ''}>${label}</button>`;
+// ป้ายหัวเคส: บทเต็มใช้ชื่อเรื่องของบทก่อน ไม่งั้นใช้ป้ายตามช่องที่กระทบกัน
 const CH = { noise: 'เสียง', smell: 'กลิ่น', weird: 'แปลก', safety: 'สงบ' };
+const CASE = { noise: 'เสียงดังรบกวน', smell: 'กลิ่นรบกวน', weird: 'เรื่องแปลกในหอ', safety: 'ความปลอดภัย' };
+const TITLE = { chat_01_ceiling_war: 'สงครามเพดาน', chat_02_2am_somtum: 'ส้มตำตีสอง', chat_03_parcel_missing: 'พัสดุหาย', chat_04_ek_calls_191: 'แจ้ง 191', chat_05_beam_rage_stream: 'สตรีมเกมเดือด', chat_06_dj_friday_party: 'ปาร์ตี้คืนวันศุกร์', chat_07_pam_ac_broken: 'แอร์เสีย', chat_08_noey_secret_cats: 'แมวลับในห้อง', chat_09_plara_cat_heist: 'แมวขโมยปลาร้า', chat_10_boss_k_scam_calls: 'เสียงโทรศัพท์ไม่หยุด', chat_11_sting_operation: 'ล่อซื้อกลางหอ', chat_12_oat_loan_sharks: 'คนมาทวงหนี้', chat_13_nuch_chemical_fumes: 'กลิ่นสารเคมี', chat_14_ghost_404_chill: 'ห้อง 404 เย็นเฉียบ', chat_15_ghost_hunt_viral: 'ล่าผีออนไลน์', chat_16_free_ghost_ac: 'แอร์ฟรีจากห้องข้างๆ', chat_17_aj_kong_3am_chant: 'สวดตีสาม', chat_18_prae_luxury_complaint: 'คุณหนูแพรไม่พอใจ', chat_19_somchai_peephole: 'ลุงสมชายส่องตาแมว', chat_20_utility_bill_riot: 'ค่าน้ำค่าไฟเดือด' };
+const caseTitle = x => TITLE[x.tpl] || (x.combo ? comboName(x.combo) : CASE[x.channel] || 'เรื่องในหอ');
 const ACT = { mediate: 'ไกล่เกลี่ย', stir: 'ปั่นต่อ', fine: 'ปรับเงิน', ignore: 'แกล้งตาย' };
 
 // หน้าปก: ภาพหอกระดาษตัดทับหัวแผ่นชื่อ ตราสะสมนับจากทำเนียบลูกบ้านที่มีอยู่ (ไม่เพิ่มเซฟใหม่)
@@ -63,7 +68,7 @@ function roomHtml(r) {
   const t = E.T[r.tenantId], p = t && E.info(s, t.id), w = E.waves(s).filter(x => x.from === r.id);
   const got = t ? E.received(s, r.id) : {}, can = placing && !t && !r.broken && (placing === 'ghost_404') === (r.id === '404');
   return `<button class="room ${t ? 'lit g' + t.group : ''} ${can ? 'can' : ''}" style="grid-area:${top - L.floor + 1}/${L.col}" data-act="room:${r.id}" aria-label="ห้อง ${r.id} ${t ? t.name : r.broken ? 'ซ่อมอยู่' : 'ว่าง'}">${t && ACTV[t.id] ? `<i class="actv ${ACTV[t.id]}" aria-hidden="true">${actArt(ACTV[t.id])}</i>` : ''}${roomArt(t ? t.id : '', E.has(s, 'cctv_hallway') ? [...r.upgrades, 'cctv_hallway'] : r.upgrades, r.broken)}<b class="no">${r.id}</b>
-  ${t ? `<span class="nm">${t.name}</span><i class="mood"><u style="width:${p.mood}%"></u></i>` : `<span class="empty">${r.broken ? 'ซ่อม ' + r.broken + ' วัน' : can ? 'แตะเพื่อจัดลง' : 'ห้องว่าง'}</span>`}
+  ${t ? `<span class="nm">${t.name}</span><i class="mood"><u style="width:${p.mood}%"></u></i>` : `<span class="empty">${r.broken ? 'ซ่อม ' + r.broken + ' วัน' : can ? 'แตะจัดลง' : 'ห้องว่าง'}</span>`}
   <span class="tags">${Object.keys(CH).filter(k => got[k] > 0).map(k => `<em class="${k}">${CH[k]} ${+got[k].toFixed(1)}</em>`).join('')}</span>
   ${w.map(x => `<i class="wave ${x.type} ${x.dir}"></i>`).join('')}</button>`;
 }
@@ -102,10 +107,13 @@ function visitorCard() {
   const v = E.V[s.visitor];
   return `<article class="case paper visit"><span class="vf">${visitorFace('visitor_' + s.visitor)}</span><h3>แขกไม่ได้รับเชิญ: ${esc(v.name.th)}</h3><p class="say">“${esc(v.entryLine.th)}”</p><div class="acts">${v.choices.map((c, i) => { const d = E.visitorEffects(s, i); return btn('visit:' + i, `${esc(c.label.th)}<small>${[d.cash && '฿' + sg(d.cash), d.peace && 'สงบ ' + sg(d.peace), d.heat && 'เพ่งเล็ง ' + sg(d.heat)].filter(Boolean).join(' ')}</small>`, i ? 'stir' : 'mediate', s.cash + d.cash < 0); }).join('')}</div></article>`;
 }
+// แชตคืนนี้ปล่อยทีละเคส เรียงตามเคส คำตอบเจ้าของหอของเคสก่อนจึงอยู่ก่อนแชตเคสถัดไป
+const caseKey = c => c.day === s.day && c.k != null ? c.k : -1;
+const caseChat = cur => s.chat.filter(c => c.day >= s.day - 1 && !(caseKey(c) > cur)).map((c, n) => [c, n]).sort((a, b) => caseKey(a[0]) - caseKey(b[0]) || a[1] - b[1]).map(x => x[0]);
 function evening() {
-  const i = s.incidents.findIndex(x => !x.done), x = s.incidents[i];
-  return `<div class="sh"><h2>กลุ่มลูกบ้าน ${esc(s.dormName)}</h2>${btn('hide', 'ดูตึก', 'mini')}</div><div class="chat" id="chat">${s.chat.filter(c => c.day >= s.day - 1).map(c => `<div class="m ${c.from === 'me' ? 'me' : ''}">${c.from === 'me' ? '' : `<span class="av">${av(c.from)}</span>`}<div><small>${who(c.from)}</small><p>${esc(c.text)}</p></div></div>`).join('')}</div>
-  ${x ? `<article class="case paper"><h3>${x.combo ? comboName(x.combo) : x.channel === 'event' ? 'เรื่องในหอ' : CH[x.channel] + 'รบกวน'}: ${E.T[x.source].name}${x.victim === x.source ? '' : ' กับ ' + E.T[x.victim].name}</h3><div class="acts">${Object.keys(ACT).map(a => btn(`act:${i}:${a}`, `${ACT[a]}<small>${hint(a, x)}</small>`, a, s.cash + E.effects(s, x, a).cash < 0)).join('')}</div></article>` : s.visitor ? visitorCard() : btn('end', endLabel(), 'next')}`;
+  const i = s.incidents.findIndex(x => !x.done), x = s.incidents[i], n = s.incidents.length, cur = i < 0 ? Infinity : i;
+  return `<div class="sh"><h2>กลุ่มลูกบ้าน ${esc(s.dormName)}${x && n > 1 ? ` <small class="casen">เคส ${i + 1}/${n}</small>` : ''}</h2>${btn('hide', 'ดูตึก', 'mini')}</div><div class="chat" id="chat">${caseChat(cur).map(c => `<div class="m ${c.from === 'me' ? 'me' : ''}">${c.from === 'me' ? '' : `<span class="av">${av(c.from)}</span>`}<div><small>${who(c.from)}</small><p>${esc(c.text)}</p></div></div>`).join('')}</div>
+  ${x ? `<article class="case paper"><h3>${caseTitle(x)}: ${E.T[x.source].name}${x.victim === x.source ? '' : ' กับ ' + E.T[x.victim].name}</h3><div class="acts">${Object.keys(ACT).map(a => btn(`act:${i}:${a}`, `${ACT[a]}<small>${hint(a, x)}</small>`, a, s.cash + E.effects(s, x, a).cash < 0)).join('')}</div></article>` : s.visitor ? visitorCard() : btn('end', endLabel(), 'next')}`;
 }
 // ของฝาก: โปสการ์ดจากเฮียชัยตามฉายา เก็บสะสมข้ามรอบ
 const PKEY = 'rentrumors.postcards', CARDS = { title_survivor: 'ยังไม่ล้มละลายก็เก่งแล้ว เฮียนั่งกินส้มตำอยู่ทะเล ส่งกำลังใจมาให้', title_shady_kingpin: 'ได้ข่าวว่าหอเต็มไปด้วยคนแปลกๆ เฮียไม่ถามดีกว่า แต่ล็อกประตูดีๆ นะ', title_saint_landlord: 'ลูกบ้านโทรมาชมจนเฮียอาย หอสงบกว่าตอนเฮียดูแลอีก', title_gossip_mogul: 'ค่าปรับเยอะจนเฮียตกใจ อย่าลืมแบ่งค่าน้ำมันให้เฮียบ้าง', title_ghost_whisperer: 'ห้อง 404 ที่เฮียไม่กล้าเปิด เธอเปิดแล้วอยู่รอด ฝากสวัสดีน้องลดาด้วย' };
@@ -223,7 +231,7 @@ function yard() {
 function render() {
   if (!s) return title();
   markSeen();
-  app.innerHTML = `${hud()}<div class="stage"><section class="scene ${s.phase === 'evening' ? 'night' : ''}">${sky()}<div class="view" tabindex="0" aria-label="ตึก ปัดซ้ายขวาเพื่อดู"><div class="world"><div class="lot l">${street('l')}<button class="oracle ${E.oracleOpen(s) ? '' : 'shut'}" data-act="oracle" aria-label="โต๊ะหมอดู">${oracleArt()}<b>${E.oracleOpen(s) ? 'หมอดู 200.-' : 'ปิดร้าน'}</b></button></div><div class="bld"><div class="roof"><span>${esc(s.dormName)}</span><span>${esc(s.dormName)}</span></div><div class="rooms" style="--fl:${new Set(s.rooms.filter(r => E.isOpen(s, r.id)).map(r => E.layout[r.id].floor)).size}">${s.rooms.filter(r => E.isOpen(s, r.id)).map(roomHtml).join('')}</div></div><div class="lot r">${street('r')}${yard()}${s.visitor && s.phase === 'evening' ? `<div class="guest">${visitorDoll('visitor_' + s.visitor)}</div>` : ''}</div></div></div>${pan(-1)}${pan(1)}</section>${s.phase === 'evening' ? night() : `<section class="panel">${s.phase === 'over' ? over() : s.phase === 'tutdone' ? tutDone() : morning()}</section>`}</div>`;
+  app.innerHTML = `${hud()}<div class="stage"><section class="scene ${s.phase === 'evening' ? 'night' : ''}">${sky()}<div class="view" tabindex="0" aria-label="ตึก ปัดซ้ายขวาเพื่อดู"><div class="world"><div class="lot l">${street('l')}<button class="oracle ${E.oracleOpen(s) ? '' : 'shut'}" data-act="oracle" aria-label="โต๊ะหมอดู">${oracleArt()}<b>${E.oracleOpen(s) ? 'หมอดู 200.-' : 'ปิดร้าน'}</b></button></div><div class="bld"><div class="roof"><span>${esc(s.dormName)}</span></div><div class="rooms" style="--fl:${new Set(s.rooms.filter(r => E.isOpen(s, r.id)).map(r => E.layout[r.id].floor)).size}">${s.rooms.filter(r => E.isOpen(s, r.id)).map(roomHtml).join('')}</div></div><div class="lot r">${street('r')}${yard()}${s.visitor && s.phase === 'evening' ? `<div class="guest">${visitorDoll('visitor_' + s.visitor)}</div>` : ''}</div></div></div>${pan(-1)}${pan(1)}</section>${s.phase === 'evening' ? night() : `<section class="panel">${s.phase === 'over' ? over() : s.phase === 'tutdone' ? tutDone() : morning()}</section>`}</div>`;
   const scene = $('.scene'); if (s.phase === 'evening' && chatOpen) scene.inert = true;
   popped = false; mountView(); tutMount(); lifeSfx(); fresh = null;
   const c = $('#chat'); if (c) c.scrollTop = c.scrollHeight;
@@ -242,7 +250,7 @@ function roomDlg(r) {
 // ผลจริงในกติกา (ตรงกับ engine.js) แสดงใต้คำโปรยของแต่ละชิ้น
 const FXT = { sound1: 'เสียงเข้าห้องนี้ลดครึ่ง', sound2: 'เสียงเข้าห้องนี้เป็นศูนย์', secondhand_ac: 'ค่าเช่า +500/สัปดาห์ · ไฟตก 25% ทุกวัน อารมณ์ -6', luxury_room: 'ค่าเช่า +1,500/สัปดาห์ · อารมณ์ +3 ทุกวัน', vent: 'กลิ่นเข้าห้องนี้เป็นศูนย์', steel_lock: 'เพ่งเล็งจากห้องนี้ลดครึ่ง · กันเจ้าหนี้มาเคาะ', ghost_ward: 'เรื่องลี้ลับเข้าห้องนี้เป็นศูนย์',
   floor_3: 'ได้ห้องเพิ่ม 3 ห้อง (301-303)', attic_404: 'ได้ห้อง 404 และมีแขกพิเศษมาเคาะ', cctv_hallway: 'เพ่งเล็ง -2 ทุกวัน', coin_washer: 'เงิน +400 ทุกวัน', parcel_booth: 'สงบ +5 ทุกวัน · ไม่มีเรื่องพัสดุหาย', oracle_stall_upgrade: 'หมอดูอยู่ถาวร · เงิน +300 ทุกวัน',
-  peephole_glass: 'ถามคนมาขอเช่าได้ +1 ข้อ · ส่องเฉลยลูกบ้านวันละห้อง (เพ่งเล็ง +4)', burner_account: 'ปั่นแล้วไม่เสียความสงบ · เพ่งเล็งจากการปั่นครึ่งเดียว', free_ghost_mode: 'แกล้งตายไม่เสียความสงบทุกครั้ง', overcharge_utilities: 'ค่าเช่าทั้งตึก +25% · เพ่งเล็ง +3 ทุกวัน', blame_shift_skill: 'ตอนค่ำ เพ่งเล็ง -10 วันละครั้ง · ลูกบ้านที่โดนโยนอารมณ์ -10' };
+  peephole_glass: 'ถามคนมาขอเช่าได้ +1 ข้อ · ส่องเฉลยลูกบ้านวันละห้อง (เพ่งเล็ง +4)', burner_account: 'ปั่นแล้วไม่เสียความสงบ · เพ่งเล็งจากการปั่นครึ่งเดียว', free_ghost_mode: 'แกล้งตายครั้งที่ 2 ของวันเป็นต้นไปไม่เสียความสงบ', overcharge_utilities: 'ค่าเช่าทั้งตึก +25% · เพ่งเล็ง +3 ทุกวัน', blame_shift_skill: 'ตอนค่ำ เพ่งเล็ง -10 วันละครั้ง · ลูกบ้านที่โดนโยนอารมณ์ -10' };
 const g = (b) => `<svg viewBox="-3 -3 38 38" aria-hidden="true"><g filter="url(#pcut)">${b}</g></svg>`, P = '#f4ecd8', K = '#6b4426';
 // ฟิลเตอร์กระดาษตัด: ขอบครีมหนาแบบตัดกรรไกร + เงาหล่น + เกรนกระดาษ ใส่ครั้งเดียวทั้งหน้า
 const PCUT = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pcut" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="d"/><feFlood flood-color="#fbf4e2"/><feComposite in2="d" operator="in" result="edge"/><feOffset in="d" dx="1.2" dy="1.8" result="o"/><feFlood flood-color="#3b2a1c" flood-opacity=".35"/><feComposite in2="o" operator="in" result="sh"/><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .1  0 0 0 .18 0" result="gr"/><feComposite in="gr" in2="SourceGraphic" operator="in" result="g2"/><feMerge><feMergeNode in="sh"/><feMergeNode in="edge"/><feMergeNode in="SourceGraphic"/><feMergeNode in="g2"/></feMerge></filter></svg>';
@@ -331,7 +339,7 @@ const H = {
   peek(id) { const r = E.oraclePeek(s, id); if (!bad(r)) { open(`<h2>หมอดูเพ่งหน้า${nm(id)}</h2><p>“คนนี้น่ะ... ${r.text}” (แม่นประมาณ 85%)</p>`); sfx('oracle'); } },
   charm(id) { if (!bad(E.oracleCharm(s, id))) { dlg.close(); toast('ได้' + E.B.charms[id].name); sfx('oracle'); } },
   eve() { placing = null; if (!bad(E.toEvening(s))) { chatOpen = popped = true; aim = dramaRoom() || (s.visitor ? 'guest' : null); } sfx('chat'); },
-  act(i, a) { const r = E.respond(s, +i, a); if (bad(r)) return; const d = r.delta; toast([d.cash && `เงิน ${d.cash > 0 ? '+' : ''}${d.cash}`, d.peace && `สงบ ${d.peace > 0 ? '+' : ''}${d.peace}`, d.heat && `เพ่งเล็ง ${sg(d.heat)}`].filter(Boolean).join('  ') || 'รอดตัวไปหนึ่งเรื่อง'); sfx(a === 'fine' ? 'cash' : a === 'mediate' ? 'chat' : a); },
+  act(i, a) { const r = E.respond(s, +i, a); if (bad(r)) return; const d = r.delta; toast([d.cash && `เงิน ${sg(d.cash)}`, d.peace && `สงบ ${sg(d.peace)}`, d.heat && `เพ่งเล็ง ${sg(d.heat)}`].filter(Boolean).join('  ') || 'รอดตัวไปหนึ่งเรื่อง'); sfx(a === 'fine' ? 'cash' : a === 'mediate' ? 'chat' : a); },
   chat() { chatOpen = popped = true; sfx('chat'); }, hide() { chatOpen = false; aim = dramaRoom(); },
   pan(d) { const v = $('.view'); v.scrollBy({ left: d * v.clientWidth * .8, behavior: glide() }); return 1; },
   end() { bad(E.endDay(s)); sfx(s.result || 'morning'); },

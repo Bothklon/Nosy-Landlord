@@ -46,7 +46,9 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
   const isOpen = (s, id) => !layout[id].needs || has(s, layout[id].needs);
   const ORACLE_DAYS = B.oracleDays || 3;
   const oracleOpen = s => s.day <= ORACLE_DAYS || has(s, 'oracle_stall_upgrade');
-  const say = (s, from, text) => { s.chat.push({ day: s.day, from, text }); if (s.chat.length > 120) s.chat.shift(); };
+  // k = เลขเคสของคืนนี้ ให้หน้าแชตปล่อยข้อความทีละเคส
+  let tagK = null;
+  const say = (s, from, text) => { s.chat.push(tagK == null ? { day: s.day, from, text } : { day: s.day, from, text, k: tagK }); if (s.chat.length > 120) s.chat.shift(); };
   const info = (s, id) => s.people[id] ??= { mood: B.startMood, joined: 0, known: false, reading: null, asked: [] };
   const fill = (text, src, vic, s) => text.replaceAll('{s}', T[src].name).replaceAll('{v}', T[vic].name).replaceAll('{sr}', roomOf(s, src)?.id ?? '');
   const block = (r, type) => Math.min(1, ...r.upgrades.filter(u => U[u].blocks === type).map(u => U[u].factor));
@@ -171,11 +173,12 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
     say(s, 'me', 'เรื่องนี้ห้อง ' + roomOf(s, id).id + ' เป็นคนเริ่มนะ ไม่ใช่หอ'); return ok({ who: id });
   }
   function incident(s, x, sid) {
-    const tpl = S[sid]; s.incidents.push({ ...x, tpl: sid, done: null }); if (!s.seen.includes(sid)) s.seen.push(sid);
+    const tpl = S[sid]; tagK = s.incidents.length; s.incidents.push({ ...x, tpl: sid, done: null }); if (!s.seen.includes(sid)) s.seen.push(sid);
     for (const m of tpl.messages) {
       const from = m.sender === 'neighbor' ? x.victim : m.sender === 'paper_oracle_master' ? 'oracle' : T[m.sender] && roomOf(s, m.sender) ? m.sender : x.source;
       say(s, from, m.th);
     }
+    tagK = null;
   }
   function toEvening(s) {
     if (s.phase !== 'morning') return no('ยังไม่ถึงเวลา');
@@ -201,7 +204,7 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
       // บทเต็มของทีมเนื้อเรื่องก่อน ถ้าเคยเห็นแล้วสลับกับบทสั้น
       const sid = x.combo ? STORY[x.combo] : x.victim === 'ek' && T[x.source].group === 'C' ? STORY.ek : STORY[x.source];
       if (sid && S[sid] && !(sid === STORY.mind && has(s, 'parcel_booth')) && (!s.seen.includes(sid) || rand(s) < .5)) incident(s, x, sid);
-      else { s.incidents.push({ ...x, tpl: null, done: null }); const [a, b] = pick(s, chat.incidents[x.channel] || chat.incidents.weird); say(s, x.victim, fill(a, x.source, x.victim, s)); say(s, x.source, fill(b, x.source, x.victim, s)); }
+      else { tagK = s.incidents.length; s.incidents.push({ ...x, tpl: null, done: null }); const [a, b] = pick(s, chat.incidents[x.channel] || chat.incidents.weird); say(s, x.victim, fill(a, x.source, x.victim, s)); say(s, x.source, fill(b, x.source, x.victim, s)); tagK = null; }
     }
     if (s.day === B.days && !s.endless) queue(s, 'chat_28_debt_free_party');
     // เรื่องจากของที่ซื้อหรือวันสำคัญ คืนละเรื่อง
@@ -214,9 +217,9 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
     // ช่วงสอนวันแรก: รับประกันว่ามีเรื่องให้ตัดสินหนึ่งเรื่อง ไม่ใช้ rand() เกมจริงและซิมไม่โดน
     if (s.tutorial && s.day === 1 && !s.incidents.length && active(s).length) {
       const ids = active(s).map(r => r.tenantId), src = ids[0], vic = ids[1] || src;
-      s.incidents.push({ source: src, victim: vic, channel: 'event', severity: 1, combo: null, tpl: null, done: null });
+      tagK = s.incidents.length; s.incidents.push({ source: src, victim: vic, channel: 'event', severity: 1, combo: null, tpl: null, done: null });
       say(s, src, 'ห้องข้างๆ ว่างอยู่แท้ๆ ทำไมได้ยินเสียงเคาะผนังทั้งคืนเลย');
-      say(s, src, 'เจ้าของหอช่วยดูหน่อยได้ไหม นอนไม่หลับแล้วเนี่ย');
+      say(s, src, 'เจ้าของหอช่วยดูหน่อยได้ไหม นอนไม่หลับแล้วเนี่ย'); tagK = null;
     }
     if (!s.incidents.length && active(s).length) say(s, pick(s, active(s)).tenantId, pick(s, chat.quiet));
     visit(s);
@@ -262,10 +265,14 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
     const d = effects(s, x, action); if (s.cash + d.cash < 0) return no('เงินไม่พอ');
     if (action === 'fine') { s.stats.fines++; s.weekFines++; s.stats.fineCash = (s.stats.fineCash || 0) + Math.max(0, d.cash); }
     if (action === 'ignore') s.freeIgnore = false;
+    tagK = i;
     if (action === 'stir') { info(s, x.source).known = true; s.stats.stirs++; say(s, x.victim === x.source ? 'oracle' : x.victim, T[x.source].name + 'น่ะเหรอ... ' + T[x.source].secret + '!'); }
     s.cash += d.cash; s.peace = clamp(s.peace + d.peace); s.heat = clamp(s.heat + d.heat);
     for (const k of ['source', 'victim']) info(s, x[k]).mood = clamp(info(s, x[k]).mood + d[k]);
-    x.done = action; say(s, 'me', x.tpl ? S[x.tpl].responses[action === 'ignore' ? 'ghost' : action].reply.th : pickReply(s, action)); safe(s); if (s.heat >= 100) finish(s, 'police'); return ok({ delta: d });
+    // บทเขียนยอดตายตัว แต่ค่าปรับจริงลดตามจำนวนครั้ง ให้ตัวเลขในแชตตรงกับเงินที่ได้
+    let line = x.tpl ? S[x.tpl].responses[action === 'ignore' ? 'ghost' : action].reply.th : pickReply(s, action);
+    if (action === 'fine' && d.cash > 0) line = line.replace(/\d[\d,]*(?=\s*บาท)/, d.cash.toLocaleString('en-US'));
+    x.done = action; say(s, 'me', line); tagK = null; safe(s); if (s.heat >= 100) finish(s, 'police'); return ok({ delta: d });
   }
   // คำตอบเจ้าของหอ: สุ่มจาก repliesPool แบบคงที่ตามเซฟ (แฮช seed+วัน+จำนวนแชต) ไม่เรียก rand() จึงไม่เลื่อนลำดับสุ่มของเกม/ซิม
   function pickReply(s, action) {

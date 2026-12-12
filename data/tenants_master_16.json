@@ -5,7 +5,7 @@
     "1": {
       "milestone": "M1",
       "description": {
-        "th": "ตัวละครตั้งต้น 8 คน (เล่นได้ตั้งแต่วีค 1 ครบ 4 กลุ่ม)",
+        "th": "ตัวละครตั้งต้น 8 คน (เล่นได้ตั้งแต่สัปดาห์ที่ 1 ครบ 4 กลุ่ม)",
         "en": "8 starter tenants (playable from Week 1 across all 4 groups)"
       }
     },
@@ -233,7 +233,7 @@
         "id": "speed_dial_191",
         "name": { "th": "สายแจ้งตำรวจ", "en": "191 Speed-Dialer" },
         "desc": {
-          "th": "กด 191 ไวกว่ากดไลน์ ถ้าอยู่ติดลูกบ้านสายเทาจะเพิ่ม Heat ทุกคืน",
+          "th": "กด 191 ไวกว่ากดไลน์ ถ้าอยู่ติดลูกบ้านสายเทาจะเพิ่มเพ่งเล็งทุกคืน",
           "en": "Dials police faster than chat. Adjacent to any Shady tenant increases Heat every night."
         }
       },
@@ -528,7 +528,7 @@
         "id": "scam_call_center",
         "name": { "th": "แก๊งสแกมเมอร์", "en": "Scam Call Center" },
         "desc": {
-          "th": "จ่ายค่าเช่าแพงสุดในเกม แต่โทรหลอกคนทั้งวัน เพิ่ม Heat ทุกคืนและเสี่ยงตำรวจบุก",
+          "th": "จ่ายค่าเช่าแพงสุดในเกม แต่โทรหลอกคนทั้งวัน เพิ่มเพ่งเล็งทุกคืนและเสี่ยงตำรวจบุก",
           "en": "Highest rent in the game, but runs a phone scam hub that raises Heat nightly."
         }
       },
@@ -587,7 +587,7 @@
         "id": "undercover_cop",
         "name": { "th": "ตำรวจนอกเครื่องแบบ", "en": "Undercover Detective" },
         "desc": {
-          "th": "ซุ่มสืบคดี ช่วยลด Heat ฟรีทุกวัน แต่ถ้าอยู่ติดสายเทาจะบุกจับทันที",
+          "th": "ซุ่มสืบคดี ช่วยลดเพ่งเล็งฟรีทุกวัน แต่ถ้าอยู่ติดสายเทาจะบุกจับทันที",
           "en": "Lowers building Heat daily, but launches a raid if placed next to any Shady tenant."
         }
       },
@@ -882,7 +882,7 @@
         "id": "ultra_generous_vip",
         "name": { "th": "ใจป้ำสุดขีด", "en": "Ultra-Generous Tipper" },
         "desc": {
-          "th": "ถ้าอยู่ห้องแอร์อินเวอร์เตอร์+เฟอร์หรู และรอบข้างสงบ จะจ่ายค่าเช่า 2 เท่า (12,000) + ทิปหนักทุกวีค",
+          "th": "ถ้าอยู่ห้องแอร์อินเวอร์เตอร์+เฟอร์หรู และรอบข้างสงบ จะจ่ายค่าเช่า 2 เท่า (12,000) + ทิปหนักทุกสัปดาห์",
           "en": "In a luxury room with peaceful neighbors, pays 2x rent (12,000) plus massive weekly tips."
         }
       },

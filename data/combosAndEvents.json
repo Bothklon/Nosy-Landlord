@@ -18,7 +18,7 @@
       "name": { "th": "ปฏิบัติการรวบตึง", "en": "Sting Operation" },
       "condition": { "adjacentAny": ["ja_khem", "boss_k"] },
       "summary": {
-        "th": "จ่าเข้มซุ่มข้างห้องบอสเค บุกจับแก๊งคอลเซ็นเตอร์ ได้รางวัลนำจับก้อนโต + ลด Heat ฮวบ แต่ต้องซ่อมห้อง",
+        "th": "จ่าเข้มซุ่มข้างห้องบอสเค บุกจับแก๊งคอลเซ็นเตอร์ ได้รางวัลนำจับก้อนโต + ลดเพ่งเล็งฮวบ แต่ต้องซ่อมห้อง",
         "en": "Sgt. Khem busts Boss K next door. Huge bounty + massive Heat drop, minor door repair."
       },
       "effects": { "cashReward": 4000, "heatDelta": -25, "chatTemplateId": "chat_11_sting_operation" }
@@ -85,7 +85,7 @@
         },
         {
           "id": "bluff",
-          "label": { "th": "แถว่าลูกบ้านซ้อมละคร (เสี่ยง Heat พุ่ง)", "en": "Bluff 'Acting Rehearsal' (Risky)" },
+          "label": { "th": "แถว่าลูกบ้านซ้อมละคร (เสี่ยงเพ่งเล็งพุ่ง)", "en": "Bluff 'Acting Rehearsal' (Risky)" },
           "effects": { "cash": 0, "heat": 15, "peace": -5 }
         }
       ]
