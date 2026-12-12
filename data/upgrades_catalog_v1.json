@@ -185,7 +185,7 @@
       "cost": 4000,
       "name": { "th": "สกิลโยนขี้ใส่ห้องอื่น", "en": "Blame-Shift Mastery" },
       "desc": { "th": "ตอนโดนแขกพิเศษหรือลูกบ้านโวย โยนความผิดให้ห้องข้างๆ เพื่อลด Heat -10 (ใช้วันละ 1 ครั้ง)", "en": "Deflect complaints onto a neighbor room to drop -10 Heat once per day." },
-      "installQuip": { "th": "ไม่ใช่ผมนะครับ น่าจะห้องข้างๆ มากกว่า... เนียนกริบ!", "en": "'Wasn't me, pretty sure it was next door!' Works every time!" },
+      "installQuip": { "th": "ไม่ใช่เรานะ น่าจะห้องข้างๆ มากกว่า... เนียนกริบ!", "en": "'Wasn't me, pretty sure it was next door!' Works every time!" },
       "visualProp": "blame_arrow_icon"
     }
   ]

@@ -32,15 +32,15 @@
       ],
       "responses": {
         "mediate": {
-          "reply": { "th": "ใจเย็นๆ นะครับ เดี๋ยวพี่ซื้อที่อุดหูให้หมอ ส่วนบีมเบาเสียงหน่อยนะ", "en": "Easy guys! Free earplugs for Doc, and Beam keep it down!" },
+          "reply": { "th": "ใจเย็นๆ นะ เดี๋ยวพี่ซื้อที่อุดหูให้หมอ ส่วนบีมเบาเสียงหน่อยนะ", "en": "Easy guys! Free earplugs for Doc, and Beam keep it down!" },
           "effects": { "cash": -200, "peace": 12, "heat": -2 }
         },
         "stir": {
-          "reply": { "th": "เอ๊ะ ได้ยินว่าห้องบนบอกว่าหมอเคาะเบาไปนะครับ ลองเคาะแรงกว่านี้ดูมั้ย?", "en": "Heard upstairs say your broom taps were weak, Doc. Wanna test that?" },
+          "reply": { "th": "เอ๊ะ ได้ยินว่าห้องบนบอกว่าหมอเคาะเบาไปนะ ลองเคาะแรงกว่านี้ดูมั้ย?", "en": "Heard upstairs say your broom taps were weak, Doc. Wanna test that?" },
           "effects": { "cash": 0, "peace": -15, "heat": 8, "dramaBonus": 1 }
         },
         "fine": {
-          "reply": { "th": "เสียงดังยามวิกาล ปรับบีม 800 บาท ส่วนหมอค่าทำฝ้าเป็นรอย 500 ครับ โอนเลย!", "en": "Noise fine 800 THB for Beam, ceiling-dent fee 500 THB for Doc. Pay up!" },
+          "reply": { "th": "เสียงดังยามวิกาล ปรับบีม 800 บาท ส่วนหมอค่าทำฝ้าเป็นรอย 500 โอนเลย!", "en": "Noise fine 800 THB for Beam, ceiling-dent fee 500 THB for Doc. Pay up!" },
           "effects": { "cash": 1300, "peace": -8, "heat": 4 }
         },
         "ghost": {
@@ -57,7 +57,7 @@
       "messages": [
         {
           "sender": "neighbor",
-          "th": "ใครตำส้มตำตีสองครึ่งครับ?! เสียงครกสะเทือนเตียง กลิ่นปลาร้าทะลุแอร์!",
+          "th": "ใครตำส้มตำตีสองครึ่งเนี่ย?! เสียงครกสะเทือนเตียง กลิ่นปลาร้าทะลุแอร์!",
           "en": "Who is pounding papaya salad at 2:30 AM?! My bed is shaking and it reeks of pla-ra!"
         },
         {
@@ -68,15 +68,15 @@
       ],
       "responses": {
         "mediate": {
-          "reply": { "th": "ป้าต้อยหาผ้าหนาๆ รองครกหน่อยนะครับ ส่วนห้องข้างๆ รอรับไก่ย่างฟรีได้เลย", "en": "Put a thick towel under the mortar, Auntie—and enjoy the free chicken, everyone!" },
+          "reply": { "th": "ป้าต้อยหาผ้าหนาๆ รองครกหน่อยนะ ส่วนห้องข้างๆ รอรับไก่ย่างฟรีได้เลย", "en": "Put a thick towel under the mortar, Auntie—and enjoy the free chicken, everyone!" },
           "effects": { "cash": 0, "peace": 10, "heat": 0 }
         },
         "stir": {
-          "reply": { "th": "ปลาร้าสูตรนี้เค้าว่าหอมติดเสื้อทำงานทั้งอาทิตย์เลยนะครับ ลองดมดู!", "en": "Fun fact: that pla-ra aroma stays in office shirts for a whole week!" },
+          "reply": { "th": "ปลาร้าสูตรนี้เค้าว่าหอมติดเสื้อทำงานทั้งอาทิตย์เลยนะ ลองดมดู!", "en": "Fun fact: that pla-ra aroma stays in office shirts for a whole week!" },
           "effects": { "cash": 0, "peace": -12, "heat": 3 }
         },
         "fine": {
-          "reply": { "th": "ค่าทำความสะอาดกลิ่นทางเดิน 600 บาทครับป้า ขอไก่ย่างให้เจ้าของหอด้วย 1 ไม้", "en": "600 THB hallway odor fee, Auntie—plus one skewer for the landlord." },
+          "reply": { "th": "ค่าทำความสะอาดกลิ่นทางเดิน 600 บาท ป้า ขอไก่ย่างให้เจ้าของหอด้วย 1 ไม้", "en": "600 THB hallway odor fee, Auntie—plus one skewer for the landlord." },
           "effects": { "cash": 600, "peace": -4, "heat": 0 }
         },
         "ghost": {
@@ -93,7 +93,7 @@
       "messages": [
         {
           "sender": "neighbor",
-          "th": "พัสดุหน้าห้องผมหายอีกแล้วครับ! ไรเดอร์ถ่ายรูปวางไว้ชัดๆ ใครหยิบไป?!",
+          "th": "พัสดุหน้าห้องเราหายอีกแล้ว! ไรเดอร์ถ่ายรูปวางไว้ชัดๆ ใครหยิบไป?!",
           "en": "My parcel vanished again! The courier sent a delivery photo—who took it?!"
         },
         {
@@ -104,7 +104,7 @@
       ],
       "responses": {
         "mediate": {
-          "reply": { "th": "เดี๋ยวผมช่วยเช็กให้ครับ ใครหยิบผิดห้องรบกวนวางคืนหน้าป้อมยามนะ", "en": "I'll check into it—if anyone grabbed the wrong box, drop it at the desk." },
+          "reply": { "th": "เดี๋ยวพี่ช่วยเช็กให้ ใครหยิบผิดห้องรบกวนวางคืนหน้าป้อมยามนะ", "en": "I'll check into it—if anyone grabbed the wrong box, drop it at the desk." },
           "effects": { "cash": -300, "peace": 8, "heat": -2 }
         },
         "stir": {
@@ -112,7 +112,7 @@
           "effects": { "cash": 0, "peace": -10, "heat": 5, "revealSecret": "mind" }
         },
         "fine": {
-          "reply": { "th": "เปิดกล้องเห็นหมดแล้วครับ ปรับค่ามือไว 1,000 บาท ส่งคืนเจ้าของด้วย!", "en": "CCTV caught everything. 1,000 THB sticky-fingers fine and return the box!" },
+          "reply": { "th": "เปิดกล้องเห็นหมดแล้ว ปรับค่ามือไว 1,000 บาท ส่งคืนเจ้าของด้วย!", "en": "CCTV caught everything. 1,000 THB sticky-fingers fine and return the box!" },
           "effects": { "cash": 1000, "peace": 5, "heat": -3, "revealSecret": "mind" }
         },
         "ghost": {
@@ -140,15 +140,15 @@
       ],
       "responses": {
         "mediate": {
-          "reply": { "th": "ใจเย็นครับพี่เอก นั่นญาติเค้ามาส่งของดึก เดี๋ยวผมตักเตือนให้ อย่าเพิ่งโทรเลย", "en": "Relax P'Ek, just a late cousin drop-off! I'll warn them—please don't call 191." },
+          "reply": { "th": "ใจเย็นๆ พี่เอก นั่นญาติเค้ามาส่งของดึก เดี๋ยวทางหอตักเตือนให้ อย่าเพิ่งโทรเลย", "en": "Relax P'Ek, just a late cousin drop-off! I'll warn them—please don't call 191." },
           "effects": { "cash": 0, "peace": 6, "heat": -6 }
         },
         "stir": {
-          "reply": { "th": "ลองไปเคาะถามเองเลยครับพี่เอก เห็นเค้าถือกล่องหนักๆ น่าสงสัยจริงด้วย!", "en": "Go knock and ask them yourself, P'Ek! Those heavy boxes did look sketchy!" },
+          "reply": { "th": "ลองไปเคาะถามเองเลย พี่เอก เห็นเค้าถือกล่องหนักๆ น่าสงสัยจริงด้วย!", "en": "Go knock and ask them yourself, P'Ek! Those heavy boxes did look sketchy!" },
           "effects": { "cash": 0, "peace": -12, "heat": 14 }
         },
         "fine": {
-          "reply": { "th": "เดี๋ยวผมปรับห้องนั้นฐานพาคนนอกเข้าหลังเที่ยงคืนให้เลยครับ พี่เอกสบายใจได้", "en": "I'll fine them 1,200 THB for after-hours guests right now. All handled, P'Ek!" },
+          "reply": { "th": "เดี๋ยวทางหอปรับห้องนั้นฐานพาคนนอกเข้าหลังเที่ยงคืนให้เลย พี่เอกสบายใจได้", "en": "I'll fine them 1,200 THB for after-hours guests right now. All handled, P'Ek!" },
           "effects": { "cash": 1200, "peace": 4, "heat": -4 }
         },
         "ghost": {
@@ -165,7 +165,7 @@
       "messages": [
         {
           "sender": "neighbor",
-          "th": "ห้องไหนตะโกน 'ไอ้ป่าไม่แก๊ง!!' ตอนตีหนึ่งครับ ผมสะดุ้งตกเตียง!",
+          "th": "ห้องไหนตะโกน 'ไอ้ป่าไม่แก๊ง!!' ตอนตีหนึ่งเนี่ย เราสะดุ้งตกเตียง!",
           "en": "Who just screamed 'JUNGLE NO GANK!!' at 1 AM?! I fell out of bed!"
         },
         {
@@ -184,7 +184,7 @@
           "effects": { "cash": 0, "peace": -10, "heat": 4 }
         },
         "fine": {
-          "reply": { "th": "ปรับค่าเสียงดัง 700 บาทครับบีม ถือว่าโดเนตให้หอพักนะ", "en": "700 THB noise fine, Beam. Consider it a Twitch donation to your landlord." },
+          "reply": { "th": "ปรับค่าเสียงดัง 700 บาท บีม ถือว่าโดเนตให้หอพักนะ", "en": "700 THB noise fine, Beam. Consider it a Twitch donation to your landlord." },
           "effects": { "cash": 700, "peace": -3, "heat": 0 }
         },
         "ghost": {
@@ -248,15 +248,15 @@
       ],
       "responses": {
         "mediate": {
-          "reply": { "th": "อย่าเพิ่งโพสต์ครับเจ๊แพม! เดี๋ยวเรียกช่างด่วน + ลดค่าไฟให้ 500 เลยครับ!", "en": "Don't post yet, Pam! Calling an emergency tech + 500 THB off your bill!" },
+          "reply": { "th": "อย่าเพิ่งโพสต์ เจ๊แพม! เดี๋ยวเรียกช่างด่วน + ลดค่าไฟให้ 500 เลย!", "en": "Don't post yet, Pam! Calling an emergency tech + 500 THB off your bill!" },
           "effects": { "cash": -500, "peace": 12, "heat": -5 }
         },
         "stir": {
-          "reply": { "th": "ถ่ายให้ติดหน้าตอนเหงื่อออกด้วยนะครับเจ๊ จะได้เรียลๆ ยอดวิวพุ่ง!", "en": "Make sure to get your sweaty close-up, Pam—authenticity gets more views!" },
+          "reply": { "th": "ถ่ายให้ติดหน้าตอนเหงื่อออกด้วยนะ เจ๊ จะได้เรียลๆ ยอดวิวพุ่ง!", "en": "Make sure to get your sweaty close-up, Pam—authenticity gets more views!" },
           "effects": { "cash": 0, "peace": -15, "heat": 15, "revealSecret": "pam" }
         },
         "fine": {
-          "reply": { "th": "ถ่ายคลิปในพื้นที่หอไม่ได้ขออนุญาต ปรับค่าสถานที่ 1,000 บาทครับ!", "en": "Unauthorized commercial filming on premises—1,000 THB location fee!" },
+          "reply": { "th": "ถ่ายคลิปในพื้นที่หอไม่ได้ขออนุญาต ปรับค่าสถานที่ 1,000 บาท!", "en": "Unauthorized commercial filming on premises—1,000 THB location fee!" },
           "effects": { "cash": 1000, "peace": -12, "heat": 10 }
         },
         "ghost": {
@@ -273,7 +273,7 @@
       "messages": [
         {
           "sender": "neighbor",
-          "th": "ห้องน้องเนยมีเสียงวิ่งตึกตักเหมือนม้าแข่ง แถมกลิ่นทรายแมวลอยออกมานอกประตูครับ!",
+          "th": "ห้องน้องเนยมีเสียงวิ่งตึกตักเหมือนม้าแข่ง แถมกลิ่นทรายแมวลอยออกมานอกประตูเลย!",
           "en": "Noey's room sounds like a horse race and the hallway smells like a litter box!"
         },
         {
@@ -284,15 +284,15 @@
       ],
       "responses": {
         "mediate": {
-          "reply": { "th": "เอาเป็นว่าดูแลเรื่องกลิ่นให้ดีนะครับน้องเนย หอเราไม่เจอหนูก็เพราะ... เอ่อ คลิปแมวนี่แหละ", "en": "Keep the smell under control, Noey. At least those 'videos' keep rats away." },
+          "reply": { "th": "เอาเป็นว่าดูแลเรื่องกลิ่นให้ดีนะ น้องเนย หอเราไม่เจอหนูก็เพราะ... เอ่อ คลิปแมวนี่แหละ", "en": "Keep the smell under control, Noey. At least those 'videos' keep rats away." },
           "effects": { "cash": 0, "peace": 8, "heat": 0, "revealSecret": "noey" }
         },
         "stir": {
-          "reply": { "th": "คลิปอะไรร้องประสานเสียงได้ตั้ง 7 ตัวครับน้องเนย? ส่งรูปมาดูหน่อย!", "en": "What video has 7 cats meowing in surround sound, Noey? Send pics!" },
+          "reply": { "th": "คลิปอะไรร้องประสานเสียงได้ตั้ง 7 ตัว น้องเนย? ส่งรูปมาดูหน่อย!", "en": "What video has 7 cats meowing in surround sound, Noey? Send pics!" },
           "effects": { "cash": 0, "peace": -6, "heat": 2, "revealSecret": "noey" }
         },
         "fine": {
-          "reply": { "th": "คิดค่าเช่าแมวตัวละ 200 รวม 7 ตัว = 1,400 บาทครับ จ่ายแล้วอยู่ต่อได้!", "en": "Pet fee is 200 THB per cat × 7 = 1,400 THB. Pay up and they stay!" },
+          "reply": { "th": "คิดค่าเช่าแมวตัวละ 200 รวม 7 ตัว = 1,400 บาท จ่ายแล้วอยู่ต่อได้!", "en": "Pet fee is 200 THB per cat × 7 = 1,400 THB. Pay up and they stay!" },
           "effects": { "cash": 1400, "peace": 2, "heat": 0, "revealSecret": "noey" }
         },
         "ghost": {
@@ -325,11 +325,11 @@
           "effects": { "cash": 0, "peace": 14, "heat": 0, "revealSecret": "noey" }
         },
         "stir": {
-          "reply": { "th": "แมวตัวไหนขโมยไก่ ถ่ายรูปผู้ต้องหามาประจานในกลุ่มหน่อยครับป้า!", "en": "Post the furry culprit's mugshot in the group chat, Auntie!" },
+          "reply": { "th": "แมวตัวไหนขโมยไก่ ถ่ายรูปผู้ต้องหามาประจานในกลุ่มหน่อย ป้า!", "en": "Post the furry culprit's mugshot in the group chat, Auntie!" },
           "effects": { "cash": 0, "peace": 6, "heat": 0, "revealSecret": "noey" }
         },
         "fine": {
-          "reply": { "th": "ค่าปรับช่องลมชำรุด + ค่าปิดปากแมวเถื่อน 1,000 บาทครับน้องเนย!", "en": "Vent damage + contraband cat hush fee: 1,000 THB, Noey!" },
+          "reply": { "th": "ค่าปรับช่องลมชำรุด + ค่าปิดปากแมวเถื่อน 1,000 บาท น้องเนย!", "en": "Vent damage + contraband cat hush fee: 1,000 THB, Noey!" },
           "effects": { "cash": 1000, "peace": -4, "heat": 0, "revealSecret": "noey" }
         },
         "ghost": {
@@ -346,7 +346,7 @@
       "messages": [
         {
           "sender": "neighbor",
-          "th": "ห้องบอสเคคุยโทรศัพท์อะไรกันครับ 'สวัสดีครับจากกรมสรรพากร' ดังซ้ำๆ ตั้งแต่เช้า?",
+          "th": "ห้องบอสเคคุยโทรศัพท์อะไรกัน 'สวัสดีครับจากกรมสรรพากร' ดังซ้ำๆ ตั้งแต่เช้า?",
           "en": "Why is Boss K's room repeating 'Hello, this is the Tax Department' on speaker all morning?"
         },
         {
@@ -357,15 +357,15 @@
       ],
       "responses": {
         "mediate": {
-          "reply": { "th": "ปิดประตูหน้าต่างเวลาซ้อมบทด้วยนะครับบอส เพื่อนบ้านเค้าตกใจ", "en": "Please close the door during 'rehearsals,' Boss. Neighbors are jumpy." },
+          "reply": { "th": "ปิดประตูหน้าต่างเวลาซ้อมบทด้วยนะ บอส เพื่อนบ้านเค้าตกใจ", "en": "Please close the door during 'rehearsals,' Boss. Neighbors are jumpy." },
           "effects": { "cash": 0, "peace": 6, "heat": 4 }
         },
         "stir": {
-          "reply": { "th": "เอ๊ะ เหมือนเสียงคนที่โทรมาหลอกเงินป้าต้อยเมื่อวานเลยนะครับบอส?", "en": "Wait, isn't that the exact script that tried to scam Auntie Toi yesterday?" },
+          "reply": { "th": "เอ๊ะ เหมือนเสียงคนที่โทรมาหลอกเงินป้าต้อยเมื่อวานเลยนะ บอส?", "en": "Wait, isn't that the exact script that tried to scam Auntie Toi yesterday?" },
           "effects": { "cash": 0, "peace": -10, "heat": 14, "revealSecret": "boss_k" }
         },
         "fine": {
-          "reply": { "th": "ค่าดูแลความลับ + ค่าบำรุงสัญญาณเน็ต 2,500 บาทครับบอส ขอบคุณครับ!", "en": "2,500 THB 'network maintenance & privacy' fee, Boss. Pleasure doing business!" },
+          "reply": { "th": "ค่าดูแลความลับ + ค่าบำรุงสัญญาณเน็ต 2,500 บาท บอส ขอบคุณ!", "en": "2,500 THB 'network maintenance & privacy' fee, Boss. Pleasure doing business!" },
           "effects": { "cash": 2500, "peace": -4, "heat": 10, "revealSecret": "boss_k" }
         },
         "ghost": {
@@ -394,15 +394,15 @@
       ],
       "responses": {
         "mediate": {
-          "reply": { "th": "ใจเย็นครับจ่า! อย่าพังประตูหอผมนะ เดี๋ยวผมไขกุญแจสำรองให้เอง!", "en": "Easy Sergeant! Don't kick my door down—I'll unlock it with the master key!" },
+          "reply": { "th": "ใจเย็นๆ จ่า! อย่าพังประตูหอนะ เดี๋ยวไขกุญแจสำรองให้เอง!", "en": "Easy Sergeant! Don't kick my door down—I'll unlock it with the master key!" },
           "effects": { "cash": 3000, "peace": 8, "heat": -20, "revealSecret": "ja_khem" }
         },
         "stir": {
-          "reply": { "th": "ทางหนีไฟอยู่ท้ายตึกครับบอส! เอ๊ย จ่าครับดักตรงบันไดหนีไฟเลย!", "en": "Fire escape is at the back, Boss—uh, I mean Sergeant, block the fire escape!" },
+          "reply": { "th": "ทางหนีไฟอยู่ท้ายตึก บอส! เอ๊ย จ่าดักตรงบันไดหนีไฟเลย!", "en": "Fire escape is at the back, Boss—uh, I mean Sergeant, block the fire escape!" },
           "effects": { "cash": 4500, "peace": -10, "heat": -15, "revealSecret": "ja_khem" }
         },
         "fine": {
-          "reply": { "th": "จับเสร็จแล้วขอเบิกค่ารางวัลนำจับ + ค่าซ่อมประตูหอด้วยนะครับจ่า!", "en": "After the arrest, I'm claiming the informant bounty plus door repair costs, Sarge!" },
+          "reply": { "th": "จับเสร็จแล้วขอเบิกค่ารางวัลนำจับ + ค่าซ่อมประตูหอด้วยนะ จ่า!", "en": "After the arrest, I'm claiming the informant bounty plus door repair costs, Sarge!" },
           "effects": { "cash": 5000, "peace": -6, "heat": -25, "revealSecret": "ja_khem" }
         },
         "ghost": {
@@ -419,7 +419,7 @@
       "messages": [
         {
           "sender": "neighbor",
-          "th": "หน้าหอมีชายฉกรรจ์ใส่หมวกกันน็อก 3 คนมาตะโกนหา 'ไอ้โอ๊ต' ครับ น่ากลัวมาก!",
+          "th": "หน้าหอมีชายฉกรรจ์ใส่หมวกกันน็อก 3 คนมาตะโกนหา 'ไอ้โอ๊ต' น่ากลัวมาก!",
           "en": "Three guys in bike helmets are yelling for 'Oat' outside the lobby! Terrifying!"
         },
         {
@@ -430,11 +430,11 @@
       ],
       "responses": {
         "mediate": {
-          "reply": { "th": "ผมออกไปคุยให้แล้วครับ บอกว่าไม่มีคนชื่อโอ๊ต พวกนั้นกลับไปแล้วทุกคนไม่ต้องกลัว", "en": "Handled it. Told them no Oat lives here—they left, everyone relax." },
+          "reply": { "th": "พี่ออกไปคุยให้แล้ว บอกว่าไม่มีคนชื่อโอ๊ต พวกนั้นกลับไปแล้วทุกคนไม่ต้องกลัว", "en": "Handled it. Told them no Oat lives here—they left, everyone relax." },
           "effects": { "cash": 0, "peace": 10, "heat": 4 }
         },
         "stir": {
-          "reply": { "th": "โอ๊ตบอกอยู่ใต้เตียงห้องไหนนะ? ล้อเล่นน่า หรือจะให้ผมชี้เป้าดี?", "en": "Which room's bed are you under again, Oat? Kidding... unless?" },
+          "reply": { "th": "โอ๊ตบอกอยู่ใต้เตียงห้องไหนนะ? ล้อเล่นน่า หรือจะให้พี่ชี้เป้าดี?", "en": "Which room's bed are you under again, Oat? Kidding... unless?" },
           "effects": { "cash": 1500, "peace": -12, "heat": 8, "revealSecret": "oat" }
         },
         "fine": {
@@ -455,7 +455,7 @@
       "messages": [
         {
           "sender": "neighbor",
-          "th": "แสบตามากครับ! ห้องเจ๊นุชต้มอะไรกลิ่นเหมือนน้ำยาล้างห้องน้ำผสมมะนาว?!",
+          "th": "แสบตามาก! ห้องเจ๊นุชต้มอะไรกลิ่นเหมือนน้ำยาล้างห้องน้ำผสมมะนาว?!",
           "en": "My eyes are burning! What is Sis Nuch boiling—toilet cleaner and lime?!"
         },
         {
@@ -466,15 +466,15 @@
       ],
       "responses": {
         "mediate": {
-          "reply": { "th": "เจ๊นุชเปิดพัดลมระบายอากาศออกหน้าต่างหน่อยนะครับ ลูกบ้านน้ำตาไหลหมดแล้ว", "en": "Aim a fan out the window, Sis Nuch—the whole hall is crying." },
+          "reply": { "th": "เจ๊นุชเปิดพัดลมระบายอากาศออกหน้าต่างหน่อยนะ ลูกบ้านน้ำตาไหลหมดแล้ว", "en": "Aim a fan out the window, Sis Nuch—the whole hall is crying." },
           "effects": { "cash": 0, "peace": 8, "heat": 2 }
         },
         "stir": {
-          "reply": { "th": "สูตรนี้ทาแล้วขาวใน 3 วัน หรือหน้าพังใน 3 ชั่วโมงครับเจ๊?", "en": "Does it whiten in 3 days or melt faces in 3 hours, Sis?" },
+          "reply": { "th": "สูตรนี้ทาแล้วขาวใน 3 วัน หรือหน้าพังใน 3 ชั่วโมง เจ๊?", "en": "Does it whiten in 3 days or melt faces in 3 hours, Sis?" },
           "effects": { "cash": 0, "peace": -8, "heat": 10, "revealSecret": "nuch" }
         },
         "fine": {
-          "reply": { "th": "ค่าปรับกลิ่นสารเคมี + ค่าไม่แจ้ง อย. 2,000 บาทครับเจ๊ ไม่เอาครีมเทสเตอร์นะ!", "en": "2,000 THB chemical fume fee, Sis—and keep the sample jars!" },
+          "reply": { "th": "ค่าปรับกลิ่นสารเคมี + ค่าไม่แจ้ง อย. 2,000 บาท เจ๊ ไม่เอาครีมเทสเตอร์นะ!", "en": "2,000 THB chemical fume fee, Sis—and keep the sample jars!" },
           "effects": { "cash": 2000, "peace": -5, "heat": 6, "revealSecret": "nuch" }
         },
         "ghost": {
@@ -491,7 +491,7 @@
       "messages": [
         {
           "sender": "neighbor",
-          "th": "ชั้นบนหนาวผิดปกติครับ! เมื่อกี้เห็นผู้หญิงห้อง 404 ยืนยิ้มที่บันไดแล้ววาร์ปหายไป!",
+          "th": "ชั้นบนหนาวผิดปกติ! เมื่อกี้เห็นผู้หญิงห้อง 404 ยืนยิ้มที่บันไดแล้ววาร์ปหายไป!",
           "en": "Top floor is freezing! Just saw the Room 404 girl smile on the stairs and vanish!"
         },
         {
@@ -502,15 +502,15 @@
       ],
       "responses": {
         "mediate": {
-          "reply": { "th": "น้องลดาแค่ขี้อายและเดินไวครับทุกคน ไม่มีอะไรน่ากลัว ช่วยประหยัดแอร์ด้วยนะ!", "en": "Lada is just shy and fast, folks! Nothing scary—plus free hallway AC!" },
+          "reply": { "th": "น้องลดาแค่ขี้อายและเดินไวนะ ทุกคน ไม่มีอะไรน่ากลัว ช่วยประหยัดแอร์ด้วยนะ!", "en": "Lada is just shy and fast, folks! Nothing scary—plus free hallway AC!" },
           "effects": { "cash": 0, "peace": 10, "heat": 0 }
         },
         "stir": {
-          "reply": { "th": "เอ๊ะ หอนี้ห้อง 404 ไม่มีในผังตึกเดิมนะครับ... ทุกคนแน่ใจเหรอว่าเค้าเป็นคน?", "en": "Funny, Room 404 wasn't on the original blueprint... sure she's human?" },
+          "reply": { "th": "เอ๊ะ หอนี้ห้อง 404 ไม่มีในผังตึกเดิมนะ... ทุกคนแน่ใจเหรอว่าเค้าเป็นคน?", "en": "Funny, Room 404 wasn't on the original blueprint... sure she's human?" },
           "effects": { "cash": 0, "peace": -16, "heat": 4, "revealSecret": "ghost_404" }
         },
         "fine": {
-          "reply": { "th": "น้องลดาครับ ห้ามลอยในทางเดินหลังเที่ยงคืน ขอเก็บค่าปรับเป็นกำไลโบราณ 1 วงนะครับ", "en": "No floating in the hall after midnight, Lada—that'll be one antique bangle fine." },
+          "reply": { "th": "น้องลดา ห้ามลอยในทางเดินหลังเที่ยงคืน ขอเก็บค่าปรับเป็นกำไลโบราณ 1 วงนะ", "en": "No floating in the hall after midnight, Lada—that'll be one antique bangle fine." },
           "effects": { "cash": 1500, "peace": -4, "heat": 0, "revealSecret": "ghost_404" }
         },
         "ghost": {
@@ -539,15 +539,15 @@
       ],
       "responses": {
         "mediate": {
-          "reply": { "th": "ขอบคุณที่ช่วยโปรโมตหอนะครับ! ฝากปักหมุดว่ายังมีห้องว่างด้วยนะเจ๊แพม!", "en": "Thanks for the promo! Pin a comment that we still have vacancies, Pam!" },
+          "reply": { "th": "ขอบคุณที่ช่วยโปรโมตหอนะ! ฝากปักหมุดว่ายังมีห้องว่างด้วยนะเจ๊แพม!", "en": "Thanks for the promo! Pin a comment that we still have vacancies, Pam!" },
           "effects": { "cash": 2500, "peace": 10, "heat": 4, "revealSecret": "ghost_404" }
         },
         "stir": {
-          "reply": { "th": "ลองถามน้องลดาดูสิครับว่าเลขเด็ดงวดนี้ออกอะไร ยอดวิวทะลุล้านแน่!", "en": "Ask Lada for tonight's lottery numbers—guaranteed 1 million views!" },
+          "reply": { "th": "ลองถามน้องลดาดูสิ ว่าเลขเด็ดงวดนี้ออกอะไร ยอดวิวทะลุล้านแน่!", "en": "Ask Lada for tonight's lottery numbers—guaranteed 1 million views!" },
           "effects": { "cash": 3500, "peace": -8, "heat": 10, "revealSecret": "ghost_404" }
         },
         "fine": {
-          "reply": { "th": "ยอดวิวทะลุแสนแล้ว ขอเก็บค่าลิขสิทธิ์สถานที่ถ่ายทำ 3,000 บาทครับเจ๊แพม!", "en": "100k views! That'll be a 3,000 THB haunted-location licensing fee, Pam!" },
+          "reply": { "th": "ยอดวิวทะลุแสนแล้ว ขอเก็บค่าลิขสิทธิ์สถานที่ถ่ายทำ 3,000 บาท เจ๊แพม!", "en": "100k views! That'll be a 3,000 THB haunted-location licensing fee, Pam!" },
           "effects": { "cash": 3000, "peace": -6, "heat": 6, "revealSecret": "ghost_404" }
         },
         "ghost": {
@@ -565,7 +565,7 @@
       "messages": [
         {
           "sender": "neighbor",
-          "th": "แปลกมากครับ แอร์มือสองห้องผมไม่เคยตัดไฟเลย แถมเย็นฉ่ำ 18 องศาทั้งที่ปิดรีโมตไว้!",
+          "th": "แปลกมาก แอร์มือสองห้องเราไม่เคยตัดไฟเลย แถมเย็นฉ่ำ 18 องศาทั้งที่ปิดรีโมตไว้!",
           "en": "Weird! My secondhand AC never trips anymore—it's a crisp 18°C even when turned OFF!"
         },
         {
@@ -576,15 +576,15 @@
       ],
       "responses": {
         "mediate": {
-          "reply": { "th": "ขอบคุณน้องลดามากครับ! หอพักรักษ์โลก ประหยัดไฟเบอร์ 5 ของจริง!", "en": "Thank you, Lada! Certified eco-friendly paranormal cooling!" },
+          "reply": { "th": "ขอบคุณน้องลดามาก! หอพักรักษ์โลก ประหยัดไฟเบอร์ 5 ของจริง!", "en": "Thank you, Lada! Certified eco-friendly paranormal cooling!" },
           "effects": { "cash": 1000, "peace": 12, "heat": 0 }
         },
         "stir": {
-          "reply": { "th": "เย็นแบบขนลุกใช่มั้ยครับ? ลองเอาหูแนบผนังดูสิ เผื่อน้องเค้ากระซิบด้วย!", "en": "Spine-chillingly cool, huh? Put your ear to the wall and say thanks!" },
+          "reply": { "th": "เย็นแบบขนลุกใช่มั้ย? ลองเอาหูแนบผนังดูสิ เผื่อน้องเค้ากระซิบด้วย!", "en": "Spine-chillingly cool, huh? Put your ear to the wall and say thanks!" },
           "effects": { "cash": 500, "peace": -10, "heat": 0 }
         },
         "fine": {
-          "reply": { "th": "เย็นขนาดนี้ขอปรับขึ้นค่าส่วนกลางความเย็น 800 บาทนะครับลูกบ้าน!", "en": "With cooling this good, I'm adding an 800 THB 'chill surcharge'!" },
+          "reply": { "th": "เย็นขนาดนี้ขอปรับขึ้นค่าส่วนกลางความเย็น 800 บาทนะ ลูกบ้าน!", "en": "With cooling this good, I'm adding an 800 THB 'chill surcharge'!" },
           "effects": { "cash": 800, "peace": -6, "heat": 2 }
         },
         "ghost": {
@@ -601,7 +601,7 @@
       "messages": [
         {
           "sender": "neighbor",
-          "th": "ตีสามแล้วใครสวดโหยหวนกับจุดธูปควันท่วมทางเดินครับ?! นึกว่าไฟไหม้!",
+          "th": "ตีสามแล้วใครสวดโหยหวนกับจุดธูปควันท่วมทางเดินเนี่ย?! นึกว่าไฟไหม้!",
           "en": "It's 3 AM, who is howling chants with hallway smoke?! Thought the building was on fire!"
         },
         {
@@ -612,15 +612,15 @@
       ],
       "responses": {
         "mediate": {
-          "reply": { "th": "อาจารย์คงครับ รบกวนสวดในใจแล้วใช้ธูปไฟฟ้าแทนได้ไหมครับ เดี๋ยวสปริงเกลอร์ทำงาน", "en": "Master Kong, please chant silently and use LED incense before the sprinklers trigger." },
+          "reply": { "th": "อาจารย์คง รบกวนสวดในใจแล้วใช้ธูปไฟฟ้าแทนได้ไหม เดี๋ยวสปริงเกลอร์ทำงาน", "en": "Master Kong, please chant silently and use LED incense before the sprinklers trigger." },
           "effects": { "cash": 0, "peace": 8, "heat": -2 }
         },
         "stir": {
-          "reply": { "th": "อาจารย์หมอดูหน้าหอบอกว่าอาจารย์คงสวดผิดบทนะครับ จริงเหรอครับ?", "en": "The fortune teller outside said you're chanting the wrong verse, Master Kong!" },
+          "reply": { "th": "อาจารย์หมอดูหน้าหอบอกว่าอาจารย์คงสวดผิดบทนะ จริงเหรอ?", "en": "The fortune teller outside said you're chanting the wrong verse, Master Kong!" },
           "effects": { "cash": 0, "peace": -12, "heat": 6, "revealSecret": "aj_kong" }
         },
         "fine": {
-          "reply": { "th": "ปรับค่าควันธูป + ค่าขายของในกลุ่มไลน์โดยไม่ขออนุญาต 1,200 บาทครับอาจารย์!", "en": "1,200 THB smoke & unauthorized holy-water sales fine, Master!" },
+          "reply": { "th": "ปรับค่าควันธูป + ค่าขายของในกลุ่มไลน์โดยไม่ขออนุญาต 1,200 บาท อาจารย์!", "en": "1,200 THB smoke & unauthorized holy-water sales fine, Master!" },
           "effects": { "cash": 1200, "peace": -4, "heat": 0, "revealSecret": "aj_kong" }
         },
         "ghost": {
@@ -643,15 +643,15 @@
       ],
       "responses": {
         "mediate": {
-          "reply": { "th": "จัดให้เลยครับคุณหนูแพร! เดี๋ยวเปลี่ยนหลอดไฟวอร์มไวต์ให้สวยเหมือนโรงแรม 5 ดาวเลยครับ", "en": "Right away, Lady Prae! Installing 5-star warm hotel lighting today!" },
+          "reply": { "th": "จัดให้เลย คุณหนูแพร! เดี๋ยวเปลี่ยนหลอดไฟวอร์มไวต์ให้สวยเหมือนโรงแรม 5 ดาวเลย", "en": "Right away, Lady Prae! Installing 5-star warm hotel lighting today!" },
           "effects": { "cash": 1500, "peace": 10, "heat": 0 }
         },
         "stir": {
-          "reply": { "th": "โอ้โห คุณหนูเปย์หนักขนาดนี้ ลูกบ้านห้องอื่นมีใครอยากฝากคุณหนูเลี้ยงชาบูมั้ยครับ?", "en": "Whoa, Lady Prae's feeling generous! Anyone else want her to buy the floor shabu?" },
+          "reply": { "th": "โอ้โห คุณหนูเปย์หนักขนาดนี้ ลูกบ้านห้องอื่นมีใครอยากฝากคุณหนูเลี้ยงชาบูมั้ย?", "en": "Whoa, Lady Prae's feeling generous! Anyone else want her to buy the floor shabu?" },
           "effects": { "cash": 0, "peace": -8, "heat": 2 }
         },
         "fine": {
-          "reply": { "th": "ค่าบริการสั่งเปลี่ยนไฟด่วนระดับ VIP 3,000 บาทครับ โอนแล้วทำให้ทันที!", "en": "VIP express lighting service is 3,000 THB! Transfer and it's done!" },
+          "reply": { "th": "ค่าบริการสั่งเปลี่ยนไฟด่วนระดับ VIP 3,000 บาท โอนแล้วทำให้ทันที!", "en": "VIP express lighting service is 3,000 THB! Transfer and it's done!" },
           "effects": { "cash": 3000, "peace": -5, "heat": 0, "revealSecret": "prae" }
         },
         "ghost": {
@@ -674,21 +674,21 @@
         },
         {
           "sender": "neighbor",
-          "th": "เฮ้ย ลุงส่องตาแมวห้องผมเหรอครับ?!",
+          "th": "เฮ้ย ลุงส่องตาแมวห้องเราเหรอ?!",
           "en": "Wait—Uncle, were you spying on my door?!"
         }
       ],
       "responses": {
         "mediate": {
-          "reply": { "th": "ลุงสมชายแค่ช่วยเช็กสายไฟทางเดินครับ ไม่มีอะไรหรอก (ขอบคุณมากครับลุง!)", "en": "Uncle Somchai was just checking hallway wiring! (Huge thanks, Uncle!)" },
+          "reply": { "th": "ลุงสมชายแค่ช่วยเช็กสายไฟทางเดิน ไม่มีอะไรหรอก (ขอบคุณมาก ลุง!)", "en": "Uncle Somchai was just checking hallway wiring! (Huge thanks, Uncle!)" },
           "effects": { "cash": 0, "peace": 8, "heat": -4, "revealSecret": "adjacent_shady" }
         },
         "stir": {
-          "reply": { "th": "ลุงบอกเห็นหมดเลยนะว่าขนอะไรเข้ามา จะให้ลุงเล่าในกลุ่มนี้เลยมั้ยครับ?", "en": "Uncle saw everything you brought in. Want him to spill it right here?" },
+          "reply": { "th": "ลุงบอกเห็นหมดเลยนะว่าขนอะไรเข้ามา จะให้ลุงเล่าในกลุ่มนี้เลยมั้ย?", "en": "Uncle saw everything you brought in. Want him to spill it right here?" },
           "effects": { "cash": 1000, "peace": -10, "heat": 6, "revealSecret": "adjacent_shady" }
         },
         "fine": {
-          "reply": { "th": "ลุงครับค่าแอบดูชาวบ้าน 300 ส่วนห้องข้างๆ ค่าขนของผิดเวลา 1,200 ครับ!", "en": "300 THB peeping fine for Uncle, 1,200 THB late-night hauling fine for next door!" },
+          "reply": { "th": "ลุง ค่าแอบดูชาวบ้าน 300 ส่วนห้องข้างๆ ค่าขนของผิดเวลา 1,200!", "en": "300 THB peeping fine for Uncle, 1,200 THB late-night hauling fine for next door!" },
           "effects": { "cash": 1500, "peace": -6, "heat": 2, "revealSecret": "adjacent_shady" }
         },
         "ghost": {
@@ -705,7 +705,7 @@
       "messages": [
         {
           "sender": "neighbor",
-          "th": "เจ้าของหอครับ!! ค่าไฟหน่วยละ 9 บาทนี่มันเกินกฎหมายกำหนดนะครับ! เปิดพัดลมตัวเดียวเดือนละสามพัน?!",
+          "th": "เจ้าของหอ!! ค่าไฟหน่วยละ 9 บาทนี่มันเกินกฎหมายกำหนดนะ! เปิดพัดลมตัวเดียวเดือนละสามพัน?!",
           "en": "Landlord!! 9 THB per unit of electricity is highway robbery! 3,000 THB for one fan?!"
         },
         {
@@ -716,19 +716,19 @@
       ],
       "responses": {
         "mediate": {
-          "reply": { "th": "อุ๊ย ระบบคิดบิลผิดพลาดครับทุกคน! เดี๋ยวคืนส่วนต่างให้ห้องละ 200 นะครับ แหะๆ", "en": "Oops, billing system glitch! Refunding 200 THB per room, my bad!" },
+          "reply": { "th": "อุ๊ย ระบบคิดบิลผิดพลาดนะ ทุกคน! เดี๋ยวคืนส่วนต่างให้ห้องละ 200 นะ แหะๆ", "en": "Oops, billing system glitch! Refunding 200 THB per room, my bad!" },
           "effects": { "cash": -800, "peace": 12, "heat": -8 }
         },
         "stir": {
-          "reply": { "th": "ค่าไฟแพงเพราะมีบางห้องแอบขุดบิทคอยน์หรือเปล่าครับ? ลองเช็กกันเองดูนะ!", "en": "Maybe bills are high because someone's mining crypto? Check your neighbors!" },
+          "reply": { "th": "ค่าไฟแพงเพราะมีบางห้องแอบขุดบิทคอยน์หรือเปล่า? ลองเช็กกันเองดูนะ!", "en": "Maybe bills are high because someone's mining crypto? Check your neighbors!" },
           "effects": { "cash": 0, "peace": -14, "heat": 6 }
         },
         "fine": {
-          "reply": { "th": "มันเป็นค่าบำรุงหม้อแปลงและค่าดูแลหอครับ! ใครจ่ายช้าปรับวันละ 200 นะครับ", "en": "That includes transformer maintenance! Late payers get a 200 THB daily fine!" },
+          "reply": { "th": "มันเป็นค่าบำรุงหม้อแปลงและค่าดูแลหอ! ใครจ่ายช้าปรับวันละ 200 นะ", "en": "That includes transformer maintenance! Late payers get a 200 THB daily fine!" },
           "effects": { "cash": 1200, "peace": -15, "heat": 14 }
         },
         "ghost": {
-          "reply": { "th": "(อ่านแล้ว 1 คน — เจ้าของหอพิมพ์ 'เดี๋ยวตรวจสอบให้นะครับ' แล้วหายไปทั้งอาทิตย์)", "en": "(Read by 1 — Landlord typed 'Will check!' and vanished for a week)" },
+          "reply": { "th": "(อ่านแล้ว 1 คน — เจ้าของหอพิมพ์ 'เดี๋ยวตรวจสอบให้นะ' แล้วหายไปทั้งอาทิตย์)", "en": "(Read by 1 — Landlord typed 'Will check!' and vanished for a week)" },
           "effects": { "cash": 0, "peace": -10, "heat": 10 }
         }
       }

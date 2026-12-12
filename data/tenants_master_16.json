@@ -73,12 +73,12 @@
         },
         "baitQuestions": [
           {
-            "question": { "th": "ถ้าห้องข้างบนทำของหล่นตอนบ่าย หมอโอเคมั้ยครับ?", "en": "What if upstairs drops something in the afternoon?" },
+            "question": { "th": "ถ้าห้องข้างบนทำของหล่นตอนบ่าย หมอโอเคมั้ย?", "en": "What if upstairs drops something in the afternoon?" },
             "reply": { "th": "อ๋อ... ปกติผมใจเย็นครับ ยกเว้นตอนนอนไม่ครบ 6 ชม. มือมันจะลั่นไปคว้าด้ามไม้กวาดเอง", "en": "Oh, I'm calm... unless I get under 6 hours of sleep. Then my hand reaches for a broom." },
             "clueLevel": "high"
           },
           {
-            "question": { "th": "มีเพื่อนมาหาที่ห้องบ่อยไหมครับ?", "en": "Do you have friends over often?" },
+            "question": { "th": "มีเพื่อนมาหาที่ห้องบ่อยไหม?", "en": "Do you have friends over often?" },
             "reply": { "th": "ไม่มีครับ แค่เวลานอนยังไม่พอเลย", "en": "Never. I barely have time to sleep as is." },
             "clueLevel": "low"
           }
@@ -132,12 +132,12 @@
         },
         "baitQuestions": [
           {
-            "question": { "th": "ป้าเตรียมของขายตั้งแต่กี่โมงครับ?", "en": "What time do you prep ingredients?" },
+            "question": { "th": "ป้าเตรียมของขายตั้งแต่กี่โมง?", "en": "What time do you prep ingredients?" },
             "reply": { "th": "ก็... ตีสองนิดๆ เองลูก ตำกระเทียมเบาๆ ครกหินอ่างศิลามันหนักหน่อยนะ", "en": "Oh, around 2 AM, dear. Just gently pounding garlic in a heavy granite mortar." },
             "clueLevel": "high"
           },
           {
-            "question": { "th": "ชอบห้องชั้นไหนเป็นพิเศษไหมครับ?", "en": "Any floor preference?" },
+            "question": { "th": "ชอบห้องชั้นไหนเป็นพิเศษไหม?", "en": "Any floor preference?" },
             "reply": { "th": "ชั้นไหนก็ได้ ป้าแข็งแรง ยกไหปลาร้าขึ้นบันไดสบาย!", "en": "Any floor! I can haul my fish-sauce jars up stairs easy!" },
             "clueLevel": "medium"
           }
@@ -191,12 +191,12 @@
         },
         "baitQuestions": [
           {
-            "question": { "th": "สั่งของออนไลน์บ่อยไหมครับ ที่นี่วางพัสดุหน้าห้องนะ", "en": "Order online much? Couriers leave parcels at the doors." },
+            "question": { "th": "สั่งของออนไลน์บ่อยไหม ที่นี่วางพัสดุหน้าห้องนะ", "en": "Order online much? Couriers leave parcels at the doors." },
             "reply": { "th": "อุ๊ย ชอบเลยค่ะ! เอ๊ย หมายถึงสะดวกดีค่ะ จะได้ช่วยดูๆ พัสดุให้พี่ๆ ข้างห้องด้วย", "en": "Ooh I love that! I mean, so convenient! I'll totally 'watch over' my neighbors' boxes." },
             "clueLevel": "high"
           },
           {
-            "question": { "th": "เรียนคณะอะไรครับเนี่ย?", "en": "What's your major?" },
+            "question": { "th": "เรียนคณะอะไรเนี่ย?", "en": "What's your major?" },
             "reply": { "th": "บัญชีค่ะ หนูถนัดเรื่อง 'จัดการของฟรี' เอ๊ย จัดการงบค่ะ", "en": "Accounting! I'm great at managing... freebies. I mean budgets." },
             "clueLevel": "medium"
           }
@@ -250,12 +250,12 @@
         },
         "baitQuestions": [
           {
-            "question": { "th": "ถ้าได้ยินห้องข้างๆ ทำอะไรแปลกๆ พี่จะทำไงครับ?", "en": "What do you do if a neighbor acts suspicious?" },
+            "question": { "th": "ถ้าได้ยินห้องข้างๆ ทำอะไรแปลกๆ พี่จะทำไง?", "en": "What do you do if a neighbor acts suspicious?" },
             "reply": { "th": "ไม่คุยให้เสียเวลาครับ กด 191 ก่อนแล้วค่อยแจ้งในกลุ่มไลน์เพื่อความโปร่งใส", "en": "Why talk? I call 191 first, then post a timestamped log in the group chat." },
             "clueLevel": "high"
           },
           {
-            "question": { "th": "กลับห้องกี่โมงครับปกติ?", "en": "What time do you usually get home?" },
+            "question": { "th": "กลับห้องกี่โมงปกติ?", "en": "What time do you usually get home?" },
             "reply": { "th": "18.30 น. ตรงทุกวันครับ ล็อกกลอน 3 ชั้นแล้วเช็กตาแมวทุกชั่วโมง", "en": "6:30 PM sharp. Triple-lock the door and check the peephole hourly." },
             "clueLevel": "medium"
           }
@@ -314,7 +314,7 @@
             "clueLevel": "high"
           },
           {
-            "question": { "th": "สตรีมช่วงกี่โมงครับ?", "en": "What hours do you stream?" },
+            "question": { "th": "สตรีมช่วงกี่โมง?", "en": "What hours do you stream?" },
             "reply": { "th": "สี่ทุ่มถึงตีสี่ครับ ช่วงไพรม์ไทม์คนดูเยอะ!", "en": "10 PM to 4 AM! Peak viewer hours!" },
             "clueLevel": "medium"
           }
@@ -368,12 +368,12 @@
         },
         "baitQuestions": [
           {
-            "question": { "th": "ลำโพงที่ถือมาด้วยนั่น... ไว้ฟังคนเดียวเหรอครับ?", "en": "That giant speaker... is that just for personal listening?" },
+            "question": { "th": "ลำโพงที่ถือมาด้วยนั่น... ไว้ฟังคนเดียวเหรอ?", "en": "That giant speaker... is that just for personal listening?" },
             "reply": { "th": "โห ซ้อมมิกซ์เบาๆ ครับพี่! แต่ถ้าวันศุกร์เพื่อนแวะมาสักสิบคน พี่คิดค่าปรับเท่าไหร่บอกเลย ผมโอนไว!", "en": "Just light mixing! Though if 10 friends drop by Friday, name your fine—I transfer fast!" },
             "clueLevel": "high"
           },
           {
-            "question": { "th": "ชอบห้องมุมไหมครับ?", "en": "Prefer a corner room?" },
+            "question": { "th": "ชอบห้องมุมไหม?", "en": "Prefer a corner room?" },
             "reply": { "th": "ห้องไหนก็ได้ที่ไฟไม่ตกเวลาเสียบมิกเซอร์ครับ!", "en": "Anywhere the breaker won't trip when I plug in my decks!" },
             "clueLevel": "medium"
           }
@@ -427,12 +427,12 @@
         },
         "baitQuestions": [
           {
-            "question": { "th": "ถ้าในห้องมีอะไรเสียเล็กน้อย แจ้งผมในแชตส่วนตัวได้เลยนะครับ", "en": "If anything breaks, you'll message me privately first, right?" },
+            "question": { "th": "ถ้าในห้องมีอะไรเสียเล็กน้อย แจ้งเราในแชตส่วนตัวได้เลยนะ", "en": "If anything breaks, you'll message me privately first, right?" },
             "reply": { "th": "แน่นอนค่า... หลังจากแพมลงรีล 60 วิถามความเห็นลูกเพจ 2 แสนคนก่อนนะค้า!", "en": "Of course! Right after I post a 60-second Reel asking my 200k followers!" },
             "clueLevel": "high"
           },
           {
-            "question": { "th": "ปกติทำคอนเทนต์แนวไหนครับ?", "en": "What kind of content do you film?" },
+            "question": { "th": "ปกติทำคอนเทนต์แนวไหน?", "en": "What kind of content do you film?" },
             "reply": { "th": "รีวิวหอ รีวิวอาหาร แล้วก็... ล่าท้าผีค่ะ ถ้าหอนี้มีเรื่องหลอนๆ บอกแพมเลยนะ!", "en": "Room tours, food reviews, and... ghost hunting! Tell me if this place is haunted!" },
             "clueLevel": "medium"
           }
@@ -486,12 +486,12 @@
         },
         "baitQuestions": [
           {
-            "question": { "th": "เอ๊ะ ในกระเป๋าเป้ที่ขยับได้นั่น... เสียงอะไรร้องเหมียวครับ?", "en": "Uh, why is your backpack moving and meowing?" },
+            "question": { "th": "เอ๊ะ ในกระเป๋าเป้ที่ขยับได้นั่น... เสียงอะไรร้องเหมียว?", "en": "Uh, why is your backpack moving and meowing?" },
             "reply": { "th": "อ๋อ! ริงโทนมือถือหนูเองค่ะพี่ รุ่นใหม่มันสั่นได้ด้วย แหะๆ", "en": "Oh! That's just my new ringtone! It vibrates really realistically, haha!" },
             "clueLevel": "high"
           },
           {
-            "question": { "th": "ทำไมขนถุงทรายขึ้นมาตั้ง 4 กระสอบครับ?", "en": "Why are you carrying four bags of sand?" },
+            "question": { "th": "ทำไมขนถุงทรายขึ้นมาตั้ง 4 กระสอบ?", "en": "Why are you carrying four bags of sand?" },
             "reply": { "th": "หนู... เอาไว้ยกเวทออกกำลังกายในห้องค่ะ!", "en": "I... use them as dumbbells for home workouts!" },
             "clueLevel": "high"
           }
@@ -545,12 +545,12 @@
         },
         "baitQuestions": [
           {
-            "question": { "th": "บริษัททำธุรกิจเกี่ยวกับอะไรเหรอครับ?", "en": "What industry is your company in?" },
+            "question": { "th": "บริษัททำธุรกิจเกี่ยวกับอะไรเหรอ?", "en": "What industry is your company in?" },
             "reply": { "th": "การเงินระหว่างประเทศครับ... เอ่อ โทรแจ้งพัสดุตกค้างด่วนให้ลูกค้าน่ะครับ ฮ่าๆ", "en": "International finance... mostly urgent 'unclaimed parcel' hotline calls, haha." },
             "clueLevel": "high"
           },
           {
-            "question": { "th": "ทำไมขนมือถือมาตั้ง 40 เครื่องครับ?", "en": "Why do you have 40 smartphones?" },
+            "question": { "th": "ทำไมขนมือถือมาตั้ง 40 เครื่อง?", "en": "Why do you have 40 smartphones?" },
             "reply": { "th": "เทสต์แอปครับพี่ สายเทคก็งี้แหละ พี่รับทิปค่าดูแลความลับเพิ่มมั้ย?", "en": "App testing, boss. Tech startup life. Want a little discretion bonus?" },
             "clueLevel": "high"
           }
@@ -604,12 +604,12 @@
         },
         "baitQuestions": [
           {
-            "question": { "th": "เอ๊ะ ที่เอวพี่นั่น... วิทยุสื่อสารเหรอครับ?", "en": "Uh, is that a police radio on your belt?" },
+            "question": { "th": "เอ๊ะ ที่เอวพี่นั่น... วิทยุสื่อสารเหรอ?", "en": "Uh, is that a police radio on your belt?" },
             "reply": { "th": "ว.2... เอ๊ย วอล์กกี้ทอล์กกี้ไว้คุยกับร้านก๋วยเตี๋ยวครับ น้องไม่ต้องคิดมาก", "en": "Roger—I mean, walkie-talkie for noodle orders. Don't overthink it, kid." },
             "clueLevel": "high"
           },
           {
-            "question": { "th": "พี่อยู่คนเดียวใช่ไหมครับ?", "en": "Living alone?" },
+            "question": { "th": "พี่อยู่คนเดียวใช่ไหม?", "en": "Living alone?" },
             "reply": { "th": "คนเดียวครับ แต่อาจมี 'เพื่อนร่วมงาน' มาสับเปลี่ยนเวรบ้าง", "en": "Alone. Might have a 'coworker' swap shifts with me occasionally." },
             "clueLevel": "medium"
           }
@@ -663,12 +663,12 @@
         },
         "baitQuestions": [
           {
-            "question": { "th": "ทำไมตอนเดินเข้ามาต้องหันมองซ้ายขวาตลอดครับ?", "en": "Why did you keep looking over your shoulder?" },
+            "question": { "th": "ทำไมตอนเดินเข้ามาต้องหันมองซ้ายขวาตลอด?", "en": "Why did you keep looking over your shoulder?" },
             "reply": { "th": "แฟนคลับเยอะครับเฮีย! เอ่อ... ช่วงนี้ถ้ามีคนใส่หมวกกันน็อกมาถามหาผม บอกว่าไม่มีคนชื่อโอ๊ตนะ", "en": "Too many fans, boss! Uh, if guys in bike helmets ask for Oat, you never saw me." },
             "clueLevel": "high"
           },
           {
-            "question": { "th": "สร้อยทองเส้นนี้หนักกี่บาทครับเนี่ย?", "en": "How heavy is that gold chain?" },
+            "question": { "th": "สร้อยทองเส้นนี้หนักกี่บาทเนี่ย?", "en": "How heavy is that gold chain?" },
             "reply": { "th": "ของแท้... เอ๊ย ชุบหนาหน่อยครับ พอดีเอาไว้สร้างความน่าเชื่อถือ", "en": "100% real... plated! Gotta look trustworthy for clients." },
             "clueLevel": "medium"
           }
@@ -722,12 +722,12 @@
         },
         "baitQuestions": [
           {
-            "question": { "th": "ในห้องมีกลิ่นน้ำยาอะไรแรงๆ มั้ยครับ?", "en": "Will there be any strong chemical smells?" },
+            "question": { "th": "ในห้องมีกลิ่นน้ำยาอะไรแรงๆ มั้ย?", "en": "Will there be any strong chemical smells?" },
             "reply": { "th": "อุ๊ย กลิ่นสารสกัดธรรมชาติจ้ะ... แค่แสบจมูกนิดหน่อย เดี๋ยวเจ๊ติ๊ปค่าปิดจมูกให้เดือนละพัน!", "en": "Oh, just 'natural extracts'! Stings the nose a tiny bit—here's an extra thousand to ignore it!" },
             "clueLevel": "high"
           },
           {
-            "question": { "th": "ครีมเจ๊มีเลข อย. ครบใช่มั้ยครับ?", "en": "Are your creams FDA-approved?" },
+            "question": { "th": "ครีมเจ๊มีเลข อย. ครบใช่มั้ย?", "en": "Are your creams FDA-approved?" },
             "reply": { "th": "เลข... เลขสวยทุกขวดจ้ะน้อง อย่าถามเยอะเดี๋ยวหน้าแก่!", "en": "Every jar has a... lucky number, darling. Don't ask too much!" },
             "clueLevel": "high"
           }
@@ -781,12 +781,12 @@
         },
         "baitQuestions": [
           {
-            "question": { "th": "เอ่อ... ทำไมเดินไม่มีเสียงฝีเท้าเลยครับ?", "en": "Uh... why do your footsteps make no sound?" },
+            "question": { "th": "เอ่อ... ทำไมเดินไม่มีเสียงฝีเท้าเลย?", "en": "Uh... why do your footsteps make no sound?" },
             "reply": { "th": "หนูเกรงใจห้องข้างล่างค่ะ... เลยลอยเอา... แค่กๆ หมายถึงใส่สลิปเปอร์นุ่มๆ ค่ะ", "en": "Didn't want to bother downstairs... so I float... ahem, I mean soft slippers." },
             "clueLevel": "high"
           },
           {
-            "question": { "th": "จ่ายค่าเช่าแบบโอนหรือเงินสดครับ?", "en": "Bank transfer or cash?" },
+            "question": { "th": "จ่ายค่าเช่าแบบโอนหรือเงินสด?", "en": "Bank transfer or cash?" },
             "reply": { "th": "หนูมีแต่แบงก์สีทองกับกำไลโบราณสมัยรัชกาลก่อน... รับไหมคะ?", "en": "I only have joss paper and antique bangles from a century ago... will those do?" },
             "clueLevel": "high"
           }
@@ -840,12 +840,12 @@
         },
         "baitQuestions": [
           {
-            "question": { "th": "ปกติลุงตื่นมาทำอะไรช่วงกี่โมงครับ?", "en": "What time do you usually hold rituals?" },
+            "question": { "th": "ปกติลุงตื่นมาทำอะไรช่วงกี่โมง?", "en": "What time do you usually hold rituals?" },
             "reply": { "th": "ยามวิกาลตีสามสิวะ! ยิ่งสวดดัง วิญญาณยิ่งเกรงใจ ฮ่าๆๆ!", "en": "3 AM sharp! The louder the chant, the faster spirits run, hahaha!" },
             "clueLevel": "high"
           },
           {
-            "question": { "th": "รู้จักหมอดูตรงฟุตบาทหน้าหอไหมครับ?", "en": "Know the fortune teller on the sidewalk outside?" },
+            "question": { "th": "รู้จักหมอดูตรงฟุตบาทหน้าหอไหม?", "en": "Know the fortune teller on the sidewalk outside?" },
             "reply": { "th": "ชิ! พวกสายมูต้มตุ๋นแย่งลูกค้าข้า อย่าให้เจอหน้าเชียว!", "en": "Tch! That sidewalk rival stealing my clients! Don't let me catch them!" },
             "clueLevel": "medium"
           }
@@ -899,12 +899,12 @@
         },
         "baitQuestions": [
           {
-            "question": { "th": "ค่าเช่าห้องหรูที่นี่ค่อนข้างสูงนะครับ ไหวไหม?", "en": "Our luxury room is pretty pricey. Are you sure?" },
+            "question": { "th": "ค่าเช่าห้องหรูที่นี่ค่อนข้างสูงนะ ไหวไหม?", "en": "Our luxury room is pretty pricey. Are you sure?" },
             "reply": { "th": "หกพัน? แค่ค่ากาแฟแพรเองค่ะ! ถ้าห้องดีเงียบสงบ แพรให้เบิ้ลสองเท่าเลย เอาป่ะล่ะ?", "en": "Six thousand? That's my coffee budget! Keep it quiet and plush and I'll pay double, deal?" },
             "clueLevel": "high"
           },
           {
-            "question": { "th": "ทนกลิ่นอาหารหรือเสียงดังได้บ้างไหมครับ?", "en": "Can you handle a bit of cooking smell or noise?" },
+            "question": { "th": "ทนกลิ่นอาหารหรือเสียงดังได้บ้างไหม?", "en": "Can you handle a bit of cooking smell or noise?" },
             "reply": { "th": "ไม่ได้ค่ะ! แค่กลิ่นปลาร้าติดกระเป๋าแอร์เมสแพรก็ย้ายออกทันที!", "en": "Absolutely not! One whiff of fish sauce on my Birkin and I'm gone!" },
             "clueLevel": "medium"
           }
@@ -958,12 +958,12 @@
         },
         "baitQuestions": [
           {
-            "question": { "th": "ลุงมีงานอดิเรกอะไรครับเวลาว่าง?", "en": "What do you do in your free time, Uncle?" },
+            "question": { "th": "ลุงมีงานอดิเรกอะไรเวลาว่าง?", "en": "What do you do in your free time, Uncle?" },
             "reply": { "th": "ก็... ชงกาแฟแล้วยืนส่องตาแมวหน้าประตูเพลินๆ แถวนี้มีอะไรสนุกๆ เยอะดีนะไอ้หนู", "en": "Oh, sip coffee and peek through my peephole. Plenty of juicy secrets in this hallway, kid." },
             "clueLevel": "high"
           },
           {
-            "question": { "th": "อยู่ใกล้ห้องเสียงดังได้ไหมครับ?", "en": "Do you mind noisy neighbors?" },
+            "question": { "th": "อยู่ใกล้ห้องเสียงดังได้ไหม?", "en": "Do you mind noisy neighbors?" },
             "reply": { "th": "สบาย หูลุงตึงนิดหน่อย แต่ตาดีมาก!", "en": "No problem! Ears are a bit weak, but my eyes miss nothing!" },
             "clueLevel": "medium"
           }

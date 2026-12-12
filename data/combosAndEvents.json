@@ -80,7 +80,7 @@
       "choices": [
         {
           "id": "cooperate",
-          "label": { "th": "เชิญตรวจเลยครับ (เสียค่าปรับ 1,500)", "en": "Cooperate (Pay 1,500 fine)" },
+          "label": { "th": "เชิญตรวจเลย (เสียค่าปรับ 1,500)", "en": "Cooperate (Pay 1,500 fine)" },
           "effects": { "cash": -1500, "heat": -30, "peace": 5 }
         },
         {
@@ -137,7 +137,7 @@
       "name": { "th": "แอดมินเพจแฉหอพัก", "en": "Dorm-Exposer Page Admin" },
       "trigger": "peace <= 35 || overcharge_utilities",
       "entryLine": {
-        "th": "สวัสดีครับ จากเพจ 'แฉหอพักมหาภัย' มีลูกบ้านส่งบิลค่าไฟกับแชตมาฟ้อง ขอสัมภาษณ์หน่อยครับ!",
+        "th": "สวัสดี จากเพจ 'แฉหอพักมหาภัย' มีลูกบ้านส่งบิลค่าไฟกับแชตมาฟ้อง ขอสัมภาษณ์หน่อย!",
         "en": "Hi, from 'Nightmare Dorms Exposed' page! Tenants leaked your utility bills—care to comment?"
       },
       "choices": [
