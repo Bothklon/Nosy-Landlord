@@ -57,7 +57,7 @@
       "messages": [
         {
           "sender": "neighbor",
-          "th": "ใครตำส้มตำตีสองครึ่งครับ?! เสียงครกสะเทือนเตียง กลิ่นปลาร้าทะลุแอร์!",
+          "th": "ใครตำส้มตำตีสองครึ่งเนี่ย?! เสียงครกสะเทือนเตียง กลิ่นปลาร้าทะลุแอร์!",
           "en": "Who is pounding papaya salad at 2:30 AM?! My bed is shaking and it reeks of pla-ra!"
         },
         {
@@ -93,7 +93,7 @@
       "messages": [
         {
           "sender": "neighbor",
-          "th": "พัสดุหน้าห้องผมหายอีกแล้วครับ! ไรเดอร์ถ่ายรูปวางไว้ชัดๆ ใครหยิบไป?!",
+          "th": "พัสดุหน้าห้องเราหายอีกแล้ว! ไรเดอร์ถ่ายรูปวางไว้ชัดๆ ใครหยิบไป?!",
           "en": "My parcel vanished again! The courier sent a delivery photo—who took it?!"
         },
         {
@@ -140,7 +140,7 @@
       ],
       "responses": {
         "mediate": {
-          "reply": { "th": "ใจเย็นๆ พี่เอก นั่นญาติเค้ามาส่งของดึก เดี๋ยวพี่ตักเตือนให้ อย่าเพิ่งโทรเลย", "en": "Relax P'Ek, just a late cousin drop-off! I'll warn them—please don't call 191." },
+          "reply": { "th": "ใจเย็นๆ พี่เอก นั่นญาติเค้ามาส่งของดึก เดี๋ยวทางหอตักเตือนให้ อย่าเพิ่งโทรเลย", "en": "Relax P'Ek, just a late cousin drop-off! I'll warn them—please don't call 191." },
           "effects": { "cash": 0, "peace": 6, "heat": -6 }
         },
         "stir": {
@@ -148,7 +148,7 @@
           "effects": { "cash": 0, "peace": -12, "heat": 14 }
         },
         "fine": {
-          "reply": { "th": "เดี๋ยวพี่ปรับห้องนั้นฐานพาคนนอกเข้าหลังเที่ยงคืนให้เลย พี่เอกสบายใจได้", "en": "I'll fine them 1,200 THB for after-hours guests right now. All handled, P'Ek!" },
+          "reply": { "th": "เดี๋ยวทางหอปรับห้องนั้นฐานพาคนนอกเข้าหลังเที่ยงคืนให้เลย พี่เอกสบายใจได้", "en": "I'll fine them 1,200 THB for after-hours guests right now. All handled, P'Ek!" },
           "effects": { "cash": 1200, "peace": 4, "heat": -4 }
         },
         "ghost": {
@@ -165,7 +165,7 @@
       "messages": [
         {
           "sender": "neighbor",
-          "th": "ห้องไหนตะโกน 'ไอ้ป่าไม่แก๊ง!!' ตอนตีหนึ่งครับ ผมสะดุ้งตกเตียง!",
+          "th": "ห้องไหนตะโกน 'ไอ้ป่าไม่แก๊ง!!' ตอนตีหนึ่งเนี่ย เราสะดุ้งตกเตียง!",
           "en": "Who just screamed 'JUNGLE NO GANK!!' at 1 AM?! I fell out of bed!"
         },
         {
@@ -273,7 +273,7 @@
       "messages": [
         {
           "sender": "neighbor",
-          "th": "ห้องน้องเนยมีเสียงวิ่งตึกตักเหมือนม้าแข่ง แถมกลิ่นทรายแมวลอยออกมานอกประตูครับ!",
+          "th": "ห้องน้องเนยมีเสียงวิ่งตึกตักเหมือนม้าแข่ง แถมกลิ่นทรายแมวลอยออกมานอกประตูเลย!",
           "en": "Noey's room sounds like a horse race and the hallway smells like a litter box!"
         },
         {
@@ -346,7 +346,7 @@
       "messages": [
         {
           "sender": "neighbor",
-          "th": "ห้องบอสเคคุยโทรศัพท์อะไรกันครับ 'สวัสดีครับจากกรมสรรพากร' ดังซ้ำๆ ตั้งแต่เช้า?",
+          "th": "ห้องบอสเคคุยโทรศัพท์อะไรกัน 'สวัสดีครับจากกรมสรรพากร' ดังซ้ำๆ ตั้งแต่เช้า?",
           "en": "Why is Boss K's room repeating 'Hello, this is the Tax Department' on speaker all morning?"
         },
         {
@@ -394,7 +394,7 @@
       ],
       "responses": {
         "mediate": {
-          "reply": { "th": "ใจเย็นๆ จ่า! อย่าพังประตูหอพี่นะ เดี๋ยวพี่ไขกุญแจสำรองให้เอง!", "en": "Easy Sergeant! Don't kick my door down—I'll unlock it with the master key!" },
+          "reply": { "th": "ใจเย็นๆ จ่า! อย่าพังประตูหอนะ เดี๋ยวไขกุญแจสำรองให้เอง!", "en": "Easy Sergeant! Don't kick my door down—I'll unlock it with the master key!" },
           "effects": { "cash": 3000, "peace": 8, "heat": -20, "revealSecret": "ja_khem" }
         },
         "stir": {
@@ -419,7 +419,7 @@
       "messages": [
         {
           "sender": "neighbor",
-          "th": "หน้าหอมีชายฉกรรจ์ใส่หมวกกันน็อก 3 คนมาตะโกนหา 'ไอ้โอ๊ต' ครับ น่ากลัวมาก!",
+          "th": "หน้าหอมีชายฉกรรจ์ใส่หมวกกันน็อก 3 คนมาตะโกนหา 'ไอ้โอ๊ต' น่ากลัวมาก!",
           "en": "Three guys in bike helmets are yelling for 'Oat' outside the lobby! Terrifying!"
         },
         {
@@ -455,7 +455,7 @@
       "messages": [
         {
           "sender": "neighbor",
-          "th": "แสบตามากครับ! ห้องเจ๊นุชต้มอะไรกลิ่นเหมือนน้ำยาล้างห้องน้ำผสมมะนาว?!",
+          "th": "แสบตามาก! ห้องเจ๊นุชต้มอะไรกลิ่นเหมือนน้ำยาล้างห้องน้ำผสมมะนาว?!",
           "en": "My eyes are burning! What is Sis Nuch boiling—toilet cleaner and lime?!"
         },
         {
@@ -491,7 +491,7 @@
       "messages": [
         {
           "sender": "neighbor",
-          "th": "ชั้นบนหนาวผิดปกติครับ! เมื่อกี้เห็นผู้หญิงห้อง 404 ยืนยิ้มที่บันไดแล้ววาร์ปหายไป!",
+          "th": "ชั้นบนหนาวผิดปกติ! เมื่อกี้เห็นผู้หญิงห้อง 404 ยืนยิ้มที่บันไดแล้ววาร์ปหายไป!",
           "en": "Top floor is freezing! Just saw the Room 404 girl smile on the stairs and vanish!"
         },
         {
@@ -565,7 +565,7 @@
       "messages": [
         {
           "sender": "neighbor",
-          "th": "แปลกมากครับ แอร์มือสองห้องผมไม่เคยตัดไฟเลย แถมเย็นฉ่ำ 18 องศาทั้งที่ปิดรีโมตไว้!",
+          "th": "แปลกมาก แอร์มือสองห้องเราไม่เคยตัดไฟเลย แถมเย็นฉ่ำ 18 องศาทั้งที่ปิดรีโมตไว้!",
           "en": "Weird! My secondhand AC never trips anymore—it's a crisp 18°C even when turned OFF!"
         },
         {
@@ -601,7 +601,7 @@
       "messages": [
         {
           "sender": "neighbor",
-          "th": "ตีสามแล้วใครสวดโหยหวนกับจุดธูปควันท่วมทางเดินครับ?! นึกว่าไฟไหม้!",
+          "th": "ตีสามแล้วใครสวดโหยหวนกับจุดธูปควันท่วมทางเดินเนี่ย?! นึกว่าไฟไหม้!",
           "en": "It's 3 AM, who is howling chants with hallway smoke?! Thought the building was on fire!"
         },
         {
@@ -674,7 +674,7 @@
         },
         {
           "sender": "neighbor",
-          "th": "เฮ้ย ลุงส่องตาแมวห้องผมเหรอครับ?!",
+          "th": "เฮ้ย ลุงส่องตาแมวห้องเราเหรอ?!",
           "en": "Wait—Uncle, were you spying on my door?!"
         }
       ],
@@ -705,7 +705,7 @@
       "messages": [
         {
           "sender": "neighbor",
-          "th": "เจ้าของหอครับ!! ค่าไฟหน่วยละ 9 บาทนี่มันเกินกฎหมายกำหนดนะครับ! เปิดพัดลมตัวเดียวเดือนละสามพัน?!",
+          "th": "เจ้าของหอ!! ค่าไฟหน่วยละ 9 บาทนี่มันเกินกฎหมายกำหนดนะ! เปิดพัดลมตัวเดียวเดือนละสามพัน?!",
           "en": "Landlord!! 9 THB per unit of electricity is highway robbery! 3,000 THB for one fan?!"
         },
         {

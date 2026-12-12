@@ -247,7 +247,15 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
     if (action === 'stir') { info(s, x.source).known = true; s.stats.stirs++; say(s, x.victim, T[x.source].name + 'น่ะเหรอ... ' + T[x.source].secret + '!'); }
     s.cash += d.cash; s.peace = clamp(s.peace + d.peace); s.heat = clamp(s.heat + d.heat);
     for (const k of ['source', 'victim']) info(s, x[k]).mood = clamp(info(s, x[k]).mood + d[k]);
-    x.done = action; say(s, 'me', x.tpl ? S[x.tpl].responses[action === 'ignore' ? 'ghost' : action].reply.th : chat.replies[action]); if (s.heat >= 100) finish(s, 'police'); return ok({ delta: d });
+    x.done = action; say(s, 'me', x.tpl ? S[x.tpl].responses[action === 'ignore' ? 'ghost' : action].reply.th : pickReply(s, action)); if (s.heat >= 100) finish(s, 'police'); return ok({ delta: d });
+  }
+  // คำตอบเจ้าของหอ: สุ่มจาก repliesPool แบบคงที่ตามเซฟ (แฮช seed+วัน+จำนวนแชต) ไม่เรียก rand() จึงไม่เลื่อนลำดับสุ่มของเกม/ซิม
+  function pickReply(s, action) {
+    const p = chat.repliesPool?.[action];
+    if (!Array.isArray(p) || !p.length) return chat.replies[action];
+    const h = Math.imul((s.seed ^ Math.imul(s.day, 0x9E3779B1) ^ Math.imul(s.chat.length + 1, 0x85EBCA6B)) >>> 0, 0x27D4EB2F) >>> 0;
+    const v = p[((h ^ h >>> 15) >>> 0) % p.length];
+    return v ?? chat.replies[action];
   }
   // ค่าเช่าต่อสัปดาห์ของห้องนี้ รวมของในห้องและสกิลขูดค่าน้ำไฟ
   const rentOf = (s, id) => {
@@ -371,5 +379,5 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
       return valid ? s : null;
     } catch { return null; }
   }
-  return { T, U, B, V, S, arc, combos: adjacency.combos, neighbors, layout, newGame, waves, received, comboPairs, ask, accept, buy, buyB, oraclePeek, oracleCharm, oracleOpen, isOpen, has, peep, blame, toEvening, effects, respond, visitorEffects, answerVisitor, endDay, goEndless, reportTitle, titleStats, TITLE_RULES, rentOf, load, roomOf, room, active, info };
+  return { T, U, B, V, S, arc, pickReply, combos: adjacency.combos, neighbors, layout, newGame, waves, received, comboPairs, ask, accept, buy, buyB, oraclePeek, oracleCharm, oracleOpen, isOpen, has, peep, blame, toEvening, effects, respond, visitorEffects, answerVisitor, endDay, goEndless, reportTitle, titleStats, TITLE_RULES, rentOf, load, roomOf, room, active, info };
 }

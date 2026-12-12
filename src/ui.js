@@ -18,6 +18,20 @@ const store = { get() { try { return localStorage.getItem(KEY); } catch { return
 function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2600); }
 // จุดเสียบของทีมเสียง: ฟัง event 'rr:sfx' บน window
 const sfx = name => dispatchEvent(new CustomEvent('rr:sfx', { detail: name }));
+// เสียงบรรยากาศ/บทสอน: ดังหลังผู้เล่นแตะจอครั้งแรกเท่านั้น (ปิดเสียงแล้ว audio.js ไม่เล่นเอง)
+let tapped = false; for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => { tapped = true; }, { once: true, passive: true });
+const amb = (name, pan = 0) => { if (tapped) dispatchEvent(new CustomEvent('rr:sfx', { detail: { name, pan } })); };
+const LIFE = ['wash', 'noodle', 'swipe', 'tv', 'steps'];
+const lifeOf = id => !id ? null : LIFE[[...String(id)].reduce((a, ch) => a + ch.charCodeAt(0), 0) % LIFE.length];
+const panOf = id => Math.max(-1, Math.min(1, ((E.layout[id]?.col || 2) - 2) / 2));
+let lastLife = '', lastTut = '';
+// ห้องหนึ่งห้องมีกิจกรรมดังขึ้นครั้งเดียวต่อช่วง (เช้า/ค่ำ) ไม่ใช่ทุกเฟรม
+function lifeSfx() {
+  const k = s.day + s.phase; if (k === lastLife || s.phase === 'over') return; lastLife = k;
+  const lit = s.rooms.filter(r => r.tenantId); if (!lit.length) return;
+  const r = lit[Math.floor(Math.random() * lit.length)], tid = r.tenantId; if (!tid) return;
+  setTimeout(() => { const n = lifeOf(tid); if (n) amb(n, panOf(r.id)); }, 900);
+}
 const btn = (act, label, cls = '', dis = false) => `<button type="button" data-act="${act}" class="${cls}" ${dis ? 'disabled' : ''}>${label}</button>`;
 const CH = { noise: 'เสียง', smell: 'กลิ่น', weird: 'แปลก', safety: 'สงบ' };
 const ACT = { mediate: 'ไกล่เกลี่ย', stir: 'ปั่นต่อ', fine: 'ปรับเงิน', ignore: 'แกล้งตาย' };
@@ -150,7 +164,9 @@ function tutStep() {
 }
 function tutMount() {
   document.querySelectorAll('.tut-hi').forEach(e => e.classList.remove('tut-hi'));
-  const st = tutStep(); if (!st) return;
+  const st = tutStep();
+  if (!st) { if (lastTut && s?.tut && s.day > 3) amb('tutDone'); lastTut = ''; return; }
+  if (st[0] !== lastTut) { amb(lastTut ? 'tutStep' : 'tut'); lastTut = st[0]; }
   const box = document.createElement('div'); box.className = 'tut paper'; box.setAttribute('role', 'note');
   box.innerHTML = `<b>เฮียชัย เจ้าของเก่า <small>วันที่ ${s.day}/3</small></b><p>${esc(st[0])}</p>${btn('skiptut', 'ข้ามบทสอน', 'mini')}`;
   const host = $('.sheet') || $('.panel') || $('.dock'); if (!host) return;
@@ -172,7 +188,7 @@ function render() {
   markSeen();
   app.innerHTML = `${hud()}<div class="stage"><section class="scene ${s.phase === 'evening' ? 'night' : ''}">${sky()}<div class="view" tabindex="0" aria-label="ตึก ปัดซ้ายขวาเพื่อดู"><div class="world"><div class="lot l">${street('l')}<button class="oracle ${E.oracleOpen(s) ? '' : 'shut'}" data-act="oracle" aria-label="โต๊ะหมอดู">${oracleArt()}<b>${E.oracleOpen(s) ? 'หมอดู 200.-' : 'ปิดร้าน'}</b></button></div><div class="bld"><div class="roof"><span>${esc(s.dormName)}</span><span>${esc(s.dormName)}</span></div><div class="rooms" style="--fl:${new Set(s.rooms.filter(r => E.isOpen(s, r.id)).map(r => E.layout[r.id].floor)).size}">${s.rooms.filter(r => E.isOpen(s, r.id)).map(roomHtml).join('')}</div></div><div class="lot r">${street('r')}${yard()}${s.visitor && s.phase === 'evening' ? `<div class="guest">${visitorDoll('visitor_' + s.visitor)}</div>` : ''}</div></div></div>${pan(-1)}${pan(1)}</section>${s.phase === 'evening' ? night() : `<section class="panel">${s.phase === 'over' ? over() : morning()}</section>`}</div>`;
   const scene = $('.scene'); if (s.phase === 'evening' && chatOpen) scene.inert = true;
-  popped = false; mountView(); tutMount(); fresh = null;
+  popped = false; mountView(); tutMount(); lifeSfx(); fresh = null;
   const c = $('#chat'); if (c) c.scrollTop = c.scrollHeight;
 }
 function open(html) { dlg.innerHTML = `<div class="paper dl">${html}${btn('close', 'ปิด')}</div>`; if (!dlg.open) { dlg.tabIndex = -1; dlg.showModal(); } dlg.focus(); }
@@ -250,12 +266,12 @@ const bad = r => { if (!r.ok) { toast(r.error); return true; } };
 // คืน 1 = ไม่ต้องวาดจอใหม่
 const H = {
   new() { cam = null; s = E.newGame($('#nm').value); placing = null; s.tut = $('#tut').checked ? { oracle: 0 } : null; if (!s.tut) toast('กด "ให้เช่า" แล้วเลือกห้องว่าง'); },
-  skiptut() { s.tut = null; toast('เฮียชัยกลับบ้านแล้ว หอนี้เป็นของคุณเต็มตัว'); }, cont() { s = held; },
+  skiptut() { s.tut = null; lastTut = ''; amb('tutSkip'); toast('เฮียชัยกลับบ้านแล้ว หอนี้เป็นของคุณเต็มตัว'); }, cont() { s = held; },
   title() { s = held = null; try { localStorage.removeItem(KEY); } catch {} },
   help() { open('<h2>วิธีเล่น</h2><p>เช้า: คัดคน จัดลงห้อง<br>ค่ำ: ตัดสินเรื่องในกลุ่ม และรับมือแขกไม่ได้รับเชิญ<br>ทุก 7 วันเก็บค่าเช่าและจ่ายหนี้ ครบ 4 งวดในวันที่ 28 ชนะ<br>เพ่งเล็งเต็ม 100 หอโดนปิด<br>ปุ่มต่อเติม: สร้างชั้น 3 ห้อง 404 โต๊ะหมอดูประจำ และสกิลเจ้าของหอ</p><p>แถบเล็กใต้ลูกบ้านคืออารมณ์ หมดเมื่อไรย้ายออก</p>'); return 1; },
   alm() { almanacDlg(); return 1; }, report() { sharePng(reportCard(), 'rent-rumors-report.png'); return 1; },
   close() { dlg.close(); return 1; }, place(id) { placing = placing === id ? null : id; if (placing) aim = freeRooms()[0]; }, ask(id, q) { bad(E.ask(s, id, +q)); },
-  room(id) { if (placing) { if (!bad(E.accept(s, placing, id))) { placing = null; aim = id; sfx('door'); } } else { roomDlg(E.room(s, id)); return 1; } },
+  room(id) { if (placing) { if (!bad(E.accept(s, placing, id))) { placing = null; aim = id; sfx('door'); } } else { if (s.rooms.find(r => r.id === id)?.tenantId) amb('listen', panOf(id)); roomDlg(E.room(s, id)); return 1; } },
   buy(r, u) { const x = E.buy(s, r, u); if (!bad(x)) { sfx('cash'); roomDlg(E.room(s, r)); toast((x.quip ? x.quip + ' · ' : '') + (FXT[u] || '')); } },
   shop() { shopDlg(); return 1; }, tab(k) { shopTab = k; shopDlg(); return 1; }, buyb(u) { const x = E.buyB(s, u); if (!bad(x)) { sfx('cash'); dlg.close(); fresh = u; toast((x.quip ? x.quip + ' · ' : '') + (FXT[u] || 'สร้างเสร็จแล้ว')); if (u === 'floor_3') aim = '302'; if (u === 'attic_404') aim = '404'; } },
   peep(id) { const x = E.peep(s, id); if (!bad(x)) { roomDlg(E.roomOf(s, id)); toast(E.T[id].name + ': ' + x.text); } },

@@ -47,7 +47,9 @@ a.po{display:inline-block;margin:10px auto 0;padding:8px 14px;background:#6e4a30
 /* ลูกบ้านเดินไปมาในห้อง + ไอคอนกิจกรรม */
 .scene .room.lit .who{animation:stroll 16s ease-in-out infinite}.scene .room.lit.gB .who{animation-duration:9s}.scene .room.lit.gD .who{animation-duration:24s}
 .scene .room.lit:nth-child(2n) .who{animation-delay:-5s}.scene .room.lit:nth-child(3n) .who{animation-delay:-11s}
-@keyframes stroll{0%,18%{left:53%}38%,52%{left:34%}72%,86%{left:66%}100%{left:53%}}
+/* เดินด้วย translate (ไม่ทำให้คำนวณเลย์เอาต์ใหม่ทุกเฟรม) ระยะเป็น cqw ของห้อง = เท่ากับ left เดิม */
+.scene .room.lit{container-type:inline-size}
+@keyframes stroll{0%,18%{translate:0 0}38%,52%{translate:-19cqw 0}72%,86%{translate:13cqw 0}100%{translate:0 0}}
 .room .actv{position:absolute;left:60%;top:14%;width:26px;z-index:3;pointer-events:none;animation:rise 2.6s ease-out infinite}.room .actv svg{width:100%;display:block;filter:drop-shadow(0 1px 0 #f4ecd8)}
 .room .actv.flash{animation:pop 3.4s steps(1) infinite}.room .actv.zzz{animation-duration:3.6s}
 .night .room .actv.zzz{display:none}.scene:not(.night) .room .actv.notes{opacity:.55}
