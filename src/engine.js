@@ -127,6 +127,7 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
     if (s.phase !== 'morning' && s.phase !== 'evening') return no('ซื้อตอนนี้ไม่ได้');
     if (!u || u.cat === 'room' || has(s, uid) || u.requires && !has(s, u.requires)) return no('ซื้อชิ้นนี้ไม่ได้');
     if (s.cash < u.cost) return no('เงินไม่พอ'); s.cash -= u.cost; s.building.push(uid);
+    if (uid === 'oracle_stall_upgrade') s.news = s.news.filter(n => !n.startsWith('อาจารย์หมอดูเก็บโต๊ะ'));
     if (ON_BUY[uid]) queue(s, ON_BUY[uid]);
     if (uid === 'oracle_stall_upgrade' && roomOf(s, 'aj_kong')) queue(s, 'chat_27_oracle_vs_ajkong_chat');
     return ok({ quip: u.quip });

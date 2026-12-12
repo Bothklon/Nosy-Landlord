@@ -104,7 +104,7 @@
       "milestone": 2,
       "cost": 4500,
       "name": { "th": "กล้องวงจรปิดทางเดิน", "en": "Hallway CCTV System" },
-      "desc": { "th": "จับโป๊ะขโมยพัสดุทันที + ปลดล็อกหลักฐานโยนไฟในกลุ่มไลน์", "en": "Catches parcel thieves automatically and unlocks receipts in group chat." },
+      "desc": { "th": "มีกล้องคอยส่อง ตำรวจเพ่งเล็งลดลงวันละ 2", "en": "Cameras keep things in check: Heat -2 every day." },
       "installQuip": { "th": "ติดกล้องครบทุกมุม! ใครหยิบของหน้าห้องชาวบ้าน เตรียมโดนแคปลงกลุ่ม!", "en": "Cameras live! Porch pirates are about to get exposed in 4K!" },
       "visualProp": "cctv_camera"
     },
@@ -114,7 +114,7 @@
       "milestone": 2,
       "cost": 4000,
       "name": { "th": "เครื่องซักผ้าหยอดเหรียญ", "en": "Coin Laundry Row" },
-      "desc": { "th": "รับรายได้เสริมวันละ +400 บาท (แต่มีอีเวนต์แย่งคิวซักผ้าบ้าง)", "en": "+400 THB passive daily income (occasional laundry-queue drama)." },
+      "desc": { "th": "รับรายได้เสริมวันละ +400 บาท", "en": "+400 THB passive daily income." },
       "installQuip": { "th": "หยอดเหรียญดังกริ๊งๆ เงินไหลเข้ากระเป๋าทุกวัน!", "en": "Coins clinking all day—passive income unlocked!" },
       "visualProp": "coin_washers"
     },
@@ -134,7 +134,7 @@
       "milestone": 2,
       "cost": 5000,
       "name": { "th": "ซุ้มเช่าหน้าตึก (เชิญอาจารย์กลับ)", "en": "Front Rental Stall (Oracle Returns)" },
-      "desc": { "th": "เชิญอาจารย์หมอดู Paper Oracle กลับมาเปิดสาขา จ่ายค่าเช่าวันละ 300.- + ใช้บริการได้ตลอดเกม", "en": "Invites Paper Oracle back permanently for +300 THB/day rent and daily readings." },
+      "desc": { "th": "เชิญหมอดู Paper Oracle กลับมาเปิดสาขา หมอดูจ่ายค่าเช่าให้เรา วันละ 300 + ใช้บริการได้ตลอดเกม", "en": "Invites Paper Oracle back permanently for +300 THB/day rent and daily readings." },
       "installQuip": { "th": "ซุ้มผ้าแดงใหม่เอี่ยม! อาจารย์หอบลูกแก้วกับแมวกวักกลับมาประจำการแล้ว!", "en": "Brand-new red stall! Master Oracle and the lucky cat are back in business!" },
       "visualProp": "oracle_permanent_stall"
     },

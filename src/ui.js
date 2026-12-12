@@ -159,12 +159,13 @@ function tutMount() {
 }
 // ของที่ซื้อแล้วยังไม่มีภาพในห้อง/ตึก โผล่เป็นของจริงข้างตึก (ที่เหลือเห็นในห้องแล้ว)
 let fresh = null;
-const LOT_PROPS = ['coin_washer', 'parcel_booth'];
+const LOT_PROPS = ['coin_washer', 'parcel_booth', 'cctv_hallway'];
+const BOARD = ['peephole_glass', 'burner_account', 'free_ghost_mode', 'overcharge_utilities', 'blame_shift_skill'];
 function yard() {
-  const own = LOT_PROPS.filter(u => E.has(s, u));
-  if (!own.length) return '';
+  const own = LOT_PROPS.filter(u => E.has(s, u)), pin = BOARD.filter(u => E.has(s, u));
+  if (!own.length && !pin.length) return '';
   const it = u => `<span class="prop ${E.U[u].cat} ${u === fresh ? 'new' : ''}" role="img" aria-label="${esc(E.U[u].name)}" title="${esc(E.U[u].name)}">${ICO[u]}${u === fresh ? '<b>ใหม่</b>' : ''}</span>`;
-  return `<div class="yard"><div class="props">${own.map(it).join('')}</div></div>`;
+  return `<div class="yard">${pin.length ? `<div class="board" aria-label="บอร์ดเจ้าของหอ">${pin.map(it).join('')}</div>` : ''}${own.length ? `<div class="props">${own.map(it).join('')}</div>` : ''}</div>`;
 }
 function render() {
   if (!s) return title();
