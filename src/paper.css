@@ -38,7 +38,7 @@ button{border-radius:3px;background:var(--pap);box-shadow:0 4px 0 #c9b88f,0 6px 
 .world:has(.rooms[style*="--fl:3"]){--fh:min(calc((100cqh - 66px)/3),290px)}.world:has(.rooms[style*="--fl:4"]){--fh:min(calc((100cqh - 74px)/4),290px)}
 .lot .oracle.shut svg .seer,.lot .oracle.shut svg .desk{opacity:0}.lot .oracle.shut b{background:#6e4a30;color:#f4ecd8}
 .case.visit{border-left:6px solid #8b2626}.dl h3{margin:.7em 0 .3em;font-size:1rem}.dl button small{display:block;font-size:.78em;opacity:.8;font-weight:400}
-.m .av svg.oracle-puppet-svg{width:100%;height:100%}
+.m .av{flex:0 0 38px;width:38px}.m .av svg.oracle-puppet-svg{width:38px;height:38px;display:block;border-radius:50%}
 /* M3: แขกในฉาก ทำเนียบ ลิงก์ตำหนักใหญ่ */
 .lot .guest{position:absolute;left:14%;bottom:0;width:calc(var(--fh)*.5);animation:gin .5s ease-out}.lot .guest svg{width:100%;filter:drop-shadow(0 4px 3px #0006)}@keyframes gin{from{transform:translateX(40px);opacity:0}}
 .case.visit{display:grid;grid-template-columns:56px 1fr;gap:0 10px}.case.visit>.vf{grid-row:span 2;width:56px}.case.visit>.vf svg{width:56px}.case.visit>.acts{grid-column:1/-1}
