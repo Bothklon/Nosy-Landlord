@@ -48,7 +48,7 @@
         {
           "id": "charm_anti_debt",
           "name": { "th": "ผ้ายันต์กันเจ้าหนี้", "en": "Anti-Collector Cloth" },
-          "effectDesc": { "th": "บล็อกแขกเจ้าหนี้และลดความเสี่ยง Heat ลง 50% วันนี้", "en": "Blocks Debt Collectors and halves Heat gain today." },
+          "effectDesc": { "th": "บล็อกแขกเจ้าหนี้และลดความเสี่ยงเพ่งเล็งลง 50% วันนี้", "en": "Blocks Debt Collectors and halves Heat gain today." },
           "pitch": { "th": "ติดหน้าป้อมเลยน้องเจ้าของหอ! เจ้าหนี้เห็นผ้ายันต์นี้ปุ๊บ เลี้ยวรถกลับปากซอยปั๊บ!", "en": "Hang this on your booth, landlord! Debt collectors see it and U-turn instantly!" }
         },
         {
@@ -103,7 +103,7 @@
       "day": 5,
       "topic": "heat_and_shady",
       "line": {
-        "th": "แหม... เริ่มมีลูกบ้านสายเทาเดินผ่านหน้าหอแล้วนะน้องเจ้าของหอ ค่าเช่าแพงจริงแต่เกจ Heat พุ่งไว อย่าปล่อยให้เต็ม 100% เชียว เดี๋ยวตำรวจมาปิดหอ!",
+        "th": "แหม... เริ่มมีลูกบ้านสายเทาเดินผ่านหน้าหอแล้วนะน้องเจ้าของหอ ค่าเช่าแพงจริงแต่เกจเพ่งเล็งพุ่งไว อย่าปล่อยให้เต็ม 100% เชียว เดี๋ยวตำรวจมาปิดหอ!",
         "en": "Ooh, shady renters are eyeing your dorm! Juicy rent, sure, but if Heat hits 100%, cops will padlock your lobby!"
       }
     },

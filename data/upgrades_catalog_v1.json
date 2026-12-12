@@ -33,7 +33,7 @@
       "milestone": 2,
       "cost": 1500,
       "name": { "th": "แอร์มือสอง (รุ่นวัดใจ)", "en": "Secondhand AC (Sketchy)" },
-      "desc": { "th": "ค่าเช่า +500/วีค แต่สุ่มไฟตก 25% ให้ลูกบ้านวีน (ยกเว้นติดผี 404)", "en": "+500 weekly rent, 25% breakdown chance unless chilled by Room 404." },
+      "desc": { "th": "ค่าเช่า +500/สัปดาห์ แต่สุ่มไฟตก 25% ให้ลูกบ้านวีน (ยกเว้นติดผี 404)", "en": "+500 weekly rent, 25% breakdown chance unless chilled by Room 404." },
       "installQuip": { "th": "แอร์มือสองเสียงดังนิดหน่อย... แต่เย็นอยู่นะ (มั้ง)", "en": "Rattles like a tractor, but hey—cold air is cold air!" },
       "visualProp": "ac_old"
     },
@@ -43,7 +43,7 @@
       "milestone": 2,
       "cost": 7000,
       "name": { "th": "แอร์อินเวอร์เตอร์ + เฟอร์หรู", "en": "Inverter AC + Luxury Decor" },
-      "desc": { "th": "ค่าเช่า +1,500/วีค เย็นเงียบ ปลดล็อก 'คุณหนูแพร' จ่าย 2 เท่า", "en": "+1,500 weekly rent, whisper-quiet, unlocks Lady Prae's 2x rent." },
+      "desc": { "th": "ค่าเช่า +1,500/สัปดาห์ เย็นเงียบ ปลดล็อก 'คุณหนูแพร' จ่าย 2 เท่า", "en": "+1,500 weekly rent, whisper-quiet, unlocks Lady Prae's 2x rent." },
       "installQuip": { "th": "ห้องหรูระดับคอนโด! ถ่ายลงรีลเจ๊แพมหรือรับคุณหนูแพรได้สบาย", "en": "Condo-level glow-up! Ready for influencers and runaway heiresses." },
       "visualProp": "ac_luxury_bed"
     },
@@ -144,7 +144,7 @@
       "milestone": 2,
       "cost": 3000,
       "name": { "th": "แก้วแนบผนัง & ตาแมวส่องทะลุ", "en": "Wall-Cup & Spy Peephole" },
-      "desc": { "th": "แอบฟังห้องไหนก็ได้เพื่อเฉลย [นิสัยลับ] ใน 1 คืน (เสี่ยงเพิ่ม Heat +4)", "en": "Eavesdrop any room to reveal its secret trait overnight (+4 Heat risk)." },
+      "desc": { "th": "แอบฟังห้องไหนก็ได้เพื่อเฉลย [นิสัยลับ] ใน 1 คืน (เสี่ยงเพ่งเล็งเพิ่ม +4)", "en": "Eavesdrop any room to reveal its secret trait overnight (+4 Heat risk)." },
       "installQuip": { "th": "อุปกรณ์มาตรฐานเจ้าของหอสายเสือก! แนบปุ๊บรู้ปั๊บ!", "en": "Essential nosy-landlord gear! Press to wall, learn all secrets!" },
       "visualProp": "spy_glass_icon"
     },
@@ -154,7 +154,7 @@
       "milestone": 2,
       "cost": 3500,
       "name": { "th": "แอคหลุมในกลุ่มไลน์", "en": "Burner Account in Group Chat" },
-      "desc": { "th": "กด 'ปั่นให้ตีกัน' โดยไม่เสียความสงบฝั่งเจ้าของหอ และลด Heat ครึ่งหนึ่ง", "en": "Use 'Stir Drama' anonymously with zero landlord blame and half Heat." },
+      "desc": { "th": "กด 'ปั่นให้ตีกัน' โดยไม่เสียความสงบฝั่งเจ้าของหอ และลดเพ่งเล็งครึ่งหนึ่ง", "en": "Use 'Stir Drama' anonymously with zero landlord blame and half Heat." },
       "installQuip": { "th": "สร้างแอคชื่อ 'ลูกบ้านผู้หวังดี007' เรียบร้อย พร้อมโยนไฟแบบเนียนๆ!", "en": "Logged in as 'ConcernedTenant007'—time to stir the pot incognito!" },
       "visualProp": "burner_mask_icon"
     },
@@ -163,8 +163,8 @@
       "category": "perk",
       "milestone": 2,
       "cost": 2500,
-      "name": { "th": "สกิลอ่านไม่ตอบ (แกล้งตาย) ฟรี", "en": "Pro 'Read & Ghost' Mode" },
-      "desc": { "th": "กด 'แกล้งตาย' ฟรีวันละ 1 ครั้ง โดยไม่เสียความสงบของตึก", "en": "First 'Read & Ghost' each day costs zero Building Peace." },
+      "name": { "th": "สกิลอ่านไม่ตอบ (แกล้งตายไม่จำกัด)", "en": "Unlimited 'Read & Ghost' Mode" },
+      "desc": { "th": "แกล้งตายครั้งแรกของวันฟรีอยู่แล้ว ซื้อแล้วครั้งที่ 2 เป็นต้นไปของวันก็ไม่เสียความสงบของตึก", "en": "Your first 'Read & Ghost' each day is free anyway; this makes every extra one that day cost zero Building Peace too." },
       "installQuip": { "th": "ปิดสถานะอ่านแล้วเรียบร้อย ใครทักดึกๆ ก็ไม่เห็น!", "en": "Read receipts off! Midnight complaints simply cease to exist!" },
       "visualProp": "ghost_mode_icon"
     },
@@ -174,7 +174,7 @@
       "milestone": 2,
       "cost": 2000,
       "name": { "th": "บิลค่าน้ำไฟหน่วยละ 9 บาท", "en": "9-Baht Utility Markup" },
-      "desc": { "th": "เพิ่มรายได้ค่าเช่า +25% ทุกสัปดาห์ แต่เพิ่ม Heat +3/วัน และเสี่ยงโดนเพจแฉ", "en": "+25% weekly rent income, but +3 Heat/day and risks Exposer Page visits." },
+      "desc": { "th": "เพิ่มรายได้ค่าเช่า +25% ทุกสัปดาห์ แต่เพิ่มเพ่งเล็ง +3/วัน และเสี่ยงโดนเพจแฉ", "en": "+25% weekly rent income, but +3 Heat/day and risks Exposer Page visits." },
       "installQuip": { "th": "ค่าไฟหน่วยละ 9 บาท ค่าน้ำเหมา 300! รวยไวแต่ระวังทัวร์ลงนะ!", "en": "9 THB per unit! Cash pours in, just pray nobody screenshots the bill!" },
       "visualProp": "utility_bill_icon"
     },
@@ -184,7 +184,7 @@
       "milestone": 2,
       "cost": 4000,
       "name": { "th": "สกิลโยนขี้ใส่ห้องอื่น", "en": "Blame-Shift Mastery" },
-      "desc": { "th": "ตอนโดนแขกพิเศษหรือลูกบ้านโวย โยนความผิดให้ห้องข้างๆ เพื่อลด Heat -10 (ใช้วันละ 1 ครั้ง)", "en": "Deflect complaints onto a neighbor room to drop -10 Heat once per day." },
+      "desc": { "th": "ตอนโดนแขกพิเศษหรือลูกบ้านโวย โยนความผิดให้ห้องข้างๆ เพื่อลดเพ่งเล็ง -10 (ใช้วันละ 1 ครั้ง)", "en": "Deflect complaints onto a neighbor room to drop -10 Heat once per day." },
       "installQuip": { "th": "ไม่ใช่เรานะ น่าจะห้องข้างๆ มากกว่า... เนียนกริบ!", "en": "'Wasn't me, pretty sure it was next door!' Works every time!" },
       "visualProp": "blame_arrow_icon"
     }
