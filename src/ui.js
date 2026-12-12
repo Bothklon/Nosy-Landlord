@@ -10,10 +10,12 @@ const poLink = `<a class="po" href="${PO_URL}" target="_blank" rel="noopener">�
 const KEY = 'rentrumors.save.v2', $ = q => document.querySelector(q), app = $('#app'), dlg = $('#dlg');
 const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const fmt = n => Math.round(n).toLocaleString('th-TH');
-// ชื่อเล่นตอนมาขอเช่า: ยังไม่บอกอาชีพหรือความลับ จนกว่าจะย้ายเข้าหรือรู้นิสัยลับ
-const ALIAS = { ja_khem: 'พี่เข้ม', dr_ton: 'พี่ต้น', aj_kong: 'ลุงคง', ghost_404: 'น้องลดา', boss_k: 'หนุ่มออฟฟิศสามคน', pam: 'พี่แพม', beam: 'น้องบีม', dj_kong: 'น้องก้อง', prae: 'คุณหนูแพร', nuch: 'พี่นุช' };
+// ชื่อเดียวกันตลอดเกม ตั้งแต่มาขอเช่า ย้ายเข้า จนย้ายออก (ความลับยังซ่อนอยู่ที่นิสัยลับ ไม่ใช่ที่ชื่อ)
 const known = id => { const p = s?.people?.[id]; return !!(p && (p.joined || p.known)); };
-const nm = id => known(id) ? E.T[id].name : ALIAS[id] || E.T[id].name;
+const nm = id => E.T[id].name;
+// เหตุที่ห้องว่าง: จดไว้ที่ห้องตอนลูกบ้านออก
+const WHY = { sting: 'โดนรวบ', mad: 'อารมณ์หมด', calm: 'หอวุ่นเกิน', zero: 'สงบเหลือ 0' };
+const leftTxt = r => r.left && E.T[r.left.id] ? E.T[r.left.id].name + ' ' + (E.LEFT[r.left.why] || 'ย้ายออก') + ' (วันที่ ' + r.left.day + ')' : '';
 let E, s = null, placing = null, held = null, chatOpen = true, popped = true;
 const store = { get() { try { return localStorage.getItem(KEY); } catch { return null; } }, set() { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { toast('เครื่องนี้บันทึกเกมไม่ได้'); } } };
 function toast(t) { const e = $('#toast'), h = $('header'); e.style.top = (h ? Math.max(12, h.getBoundingClientRect().bottom + 6) : 12) + 'px'; // วางใต้แถบสถานะ ไม่บังหลอด และไม่ลงไปบังปุ่มตัดสินด้านล่าง
@@ -67,8 +69,8 @@ function roomHtml(r) {
   const L = E.layout[r.id], top = Math.max(...s.rooms.filter(x => E.isOpen(s, x.id)).map(x => E.layout[x.id].floor));
   const t = E.T[r.tenantId], p = t && E.info(s, t.id), w = E.waves(s).filter(x => x.from === r.id);
   const got = t ? E.received(s, r.id) : {}, can = placing && !t && !r.broken && (placing === 'ghost_404') === (r.id === '404');
-  return `<button class="room ${t ? 'lit g' + t.group : ''} ${can ? 'can' : ''}" style="grid-area:${top - L.floor + 1}/${L.col}" data-act="room:${r.id}" aria-label="ห้อง ${r.id} ${t ? t.name : r.broken ? 'ซ่อมอยู่' : 'ว่าง'}">${t && ACTV[t.id] ? `<i class="actv ${ACTV[t.id]}" aria-hidden="true">${actArt(ACTV[t.id])}</i>` : ''}${roomArt(t ? t.id : '', E.has(s, 'cctv_hallway') ? [...r.upgrades, 'cctv_hallway'] : r.upgrades, r.broken)}<b class="no">${r.id}</b>
-  ${t ? `<span class="nm">${t.name}</span><i class="mood"><u style="width:${p.mood}%"></u></i>` : `<span class="empty">${r.broken ? 'ซ่อม ' + r.broken + ' วัน' : can ? 'แตะจัดลง' : 'ห้องว่าง'}</span>`}
+  return `<button class="room ${t ? 'lit g' + t.group : ''} ${can ? 'can' : ''}" style="grid-area:${top - L.floor + 1}/${L.col}" data-act="room:${r.id}" aria-label="ห้อง ${r.id} ${t ? t.name : r.broken ? 'ซ่อมอยู่' : 'ว่าง' + (r.left ? ' ' + leftTxt(r) : '')}">${t && ACTV[t.id] ? `<i class="actv ${ACTV[t.id]}" aria-hidden="true">${actArt(ACTV[t.id])}</i>` : ''}${roomArt(t ? t.id : '', E.has(s, 'cctv_hallway') ? [...r.upgrades, 'cctv_hallway'] : r.upgrades, r.broken)}<b class="no">${r.id}</b>
+  ${t ? `<span class="nm">${t.name}</span><i class="mood"><u style="width:${p.mood}%"></u></i>` : `<span class="empty">${r.broken ? 'ซ่อม ' + r.broken + ' วัน' : can ? 'แตะจัดลง' : r.left && E.T[r.left.id] ? 'ว่าง: ' + E.T[r.left.id].name + ' ' + (WHY[r.left.why] || 'ย้ายออก') : 'ห้องว่าง'}</span>`}
   <span class="tags">${Object.keys(CH).filter(k => got[k] > 0).map(k => `<em class="${k}">${CH[k]} ${+got[k].toFixed(1)}</em>`).join('')}</span>
   ${w.map(x => `<i class="wave ${x.type} ${x.dir}"></i>`).join('')}</button>`;
 }
@@ -123,10 +125,12 @@ function postcard() {
   if (!got.includes(id)) try { localStorage.setItem(PKEY, JSON.stringify([...got, id])); } catch {}
   return `<div class="pcard"><i class="stamp"></i><small>โปสการ์ดจากเฮียชัย · ${esc(t?.title.th || '')}</small><p>“${CARDS[id]}”</p><small>สะสมแล้ว ${new Set([...got, id]).size}/${Object.keys(CARDS).length} ใบ</small></div>`;
 }
+// ห้องที่ว่างตอนจบเกม พร้อมเหตุที่ลูกบ้านออก
+const gone = () => { const g = s.rooms.filter(r => !r.tenantId && r.left && E.T[r.left.id]); return g.length ? '<p class="news">ห้องว่างตอนจบ:<br>' + g.map(r => 'ห้อง ' + r.id + ': ' + esc(leftTxt(r))).join('<br>') + '</p>' : ''; };
 function over() {
   const en = E.arc.endings, k = { win: 'victory_28', debt: 'gameover_bank', police: 'gameover_police' }[s.result];
   const h = en[k].title.th, p = (s.result === 'debt' ? `เงินไม่พอจ่ายงวดที่ ${(s.stats.paid || 0) + 1} ` : '') + en[k].subtitle.th;
-  return `<div class="end paper"><h2>${h}</h2><p>${p}</p><p>จ่ายหนี้ได้ ${s.stats.paid || 0}/4 งวด<br>เงินเหลือ <b>฿${fmt(s.cash)}</b><br>เก็บค่าเช่าได้ ฿${fmt(s.stats.rent)}<br>ปรับเงิน ${s.stats.fines} ครั้ง ปั่น ${s.stats.stirs} ครั้ง<br>คอมโบที่เจอ ${s.stats.combos.length}/6${s.endless ? '<br>อยู่รอดถึงวันที่ ' + s.day : ''}</p>${s.result === 'win' ? `<p class="news">${esc(E.arc.endlessMode.unlockTitle.th)}<br>${esc(E.arc.endlessMode.desc.th)}</p>` + postcard() + btn('endless', 'เล่นต่อไม่รู้จบ', 'go') : ''}${btn('report', 'แชร์ใบสรุปเจ้าของหอ', 'go')}${btn('alm', 'ทำเนียบลูกบ้าน')}${btn('title', 'เปิดหอใหม่')}</div>`;
+  return `<div class="end paper"><h2>${h}</h2><p>${p}</p><p>จ่ายหนี้ได้ ${s.stats.paid || 0}/4 งวด<br>เงินเหลือ <b>฿${fmt(s.cash)}</b><br>เก็บค่าเช่าได้ ฿${fmt(s.stats.rent)}<br>ปรับเงิน ${s.stats.fines} ครั้ง ปั่น ${s.stats.stirs} ครั้ง<br>คอมโบที่เจอ ${s.stats.combos.length}/6${s.endless ? '<br>อยู่รอดถึงวันที่ ' + s.day : ''}</p>${gone()}${s.result === 'win' ? `<p class="news">${esc(E.arc.endlessMode.unlockTitle.th)}<br>${esc(E.arc.endlessMode.desc.th)}</p>` + postcard() + btn('endless', 'เล่นต่อไม่รู้จบ', 'go') : ''}${btn('report', 'แชร์ใบสรุปเจ้าของหอ', 'go')}${btn('alm', 'ทำเนียบลูกบ้าน')}${btn('title', 'เปิดหอใหม่')}</div>`;
 }
 // ตอนค่ำ: ตึกเต็มจอ แชตเป็นป๊อปอัป
 function night() {
@@ -245,7 +249,7 @@ function setDlg() {
 function open(html) { dlg.innerHTML = `<div class="paper dl">${html}${btn('close', 'ปิด')}</div>`; if (!dlg.open) { dlg.tabIndex = -1; dlg.showModal(); } dlg.focus(); }
 function roomDlg(r) {
   const t = E.T[r.tenantId], p = t && E.info(s, t.id);
-  open(`<h2>ห้อง ${r.id}${t ? ' : ' + t.name : ''}</h2>${t ? `<p>${t.traits.join(', ')}<br>นิสัยลับ: ${p.known ? t.secret : '???'}<br>อารมณ์ ${p.mood}/100</p>` : '<p>ห้องว่าง ยังไม่มีคนเช่า</p>'}${t && E.has(s, 'peephole_glass') && !p.known ? btn('peep:' + t.id, 'ส่องกระจก เฉลยนิสัยลับ<small>เพ่งเล็ง +4 วันละครั้ง</small>', '', s.peeped) : ''}<h3>อัปเกรดห้อง</h3>${Object.values(E.U).filter(u => u.cat === 'room').map(u => upg(`buy:${r.id}:${u.id}`, u, r.upgrades.includes(u.id), u.requires && !r.upgrades.includes(u.requires) ? u.requires : null, s.phase === 'over' || s.cash < u.cost)).join('')}`);
+  open(`<h2>ห้อง ${r.id}${t ? ' : ' + t.name : ''}</h2>${t ? `<p>${t.traits.join(', ')}<br>นิสัยลับ: ${p.known ? t.secret : '???'}<br>อารมณ์ ${p.mood}/100</p>` : r.left ? '<p>ห้องว่าง: ' + esc(leftTxt(r)) + '</p>' : '<p>ห้องว่าง ยังไม่มีคนเช่า</p>'}${t && E.has(s, 'peephole_glass') && !p.known ? btn('peep:' + t.id, 'ส่องกระจก เฉลยนิสัยลับ<small>เพ่งเล็ง +4 วันละครั้ง</small>', '', s.peeped) : ''}<h3>อัปเกรดห้อง</h3>${Object.values(E.U).filter(u => u.cat === 'room').map(u => upg(`buy:${r.id}:${u.id}`, u, r.upgrades.includes(u.id), u.requires && !r.upgrades.includes(u.requires) ? u.requires : null, s.phase === 'over' || s.cash < u.cost, ba(r, u.id))).join('')}`);
 }
 // ผลจริงในกติกา (ตรงกับ engine.js) แสดงใต้คำโปรยของแต่ละชิ้น
 const FXT = { sound1: 'เสียงเข้าห้องนี้ลดครึ่ง', sound2: 'เสียงเข้าห้องนี้เป็นศูนย์', secondhand_ac: 'ค่าเช่า +500/สัปดาห์ · ไฟตก 25% ทุกวัน อารมณ์ -6', luxury_room: 'ค่าเช่า +1,500/สัปดาห์ · อารมณ์ +3 ทุกวัน', vent: 'กลิ่นเข้าห้องนี้เป็นศูนย์', steel_lock: 'เพ่งเล็งจากห้องนี้ลดครึ่ง · กันเจ้าหนี้มาเคาะ', ghost_ward: 'เรื่องลี้ลับเข้าห้องนี้เป็นศูนย์',
@@ -274,15 +278,37 @@ const ICO = {
   free_ghost_mode: g(`<rect x="5" y="5" width="22" height="16" rx="4" fill="${P}" stroke="${K}" stroke-width="2"/><path d="M10 21l-2 6 7-6" fill="${P}" stroke="${K}" stroke-width="2"/><text x="16" y="17" font-size="9" text-anchor="middle" fill="${K}">zZ</text>`),
   overcharge_utilities: g(`<rect x="7" y="3" width="18" height="26" fill="${P}" stroke="${K}" stroke-width="2"/><path d="M11 9h10M11 13h10M11 17h6" stroke="${K}"/><text x="16" y="27" font-size="9" text-anchor="middle" fill="#b33" font-weight="700">฿฿</text>`),
   blame_shift_skill: g(`<path d="M4 16h16" stroke="${K}" stroke-width="4"/><path d="M18 9l9 7-9 7z" fill="#b33"/><circle cx="7" cy="9" r="3" fill="${P}" stroke="${K}" stroke-width="1.5"/>`) };
-// ปุ่มของหนึ่งชิ้น: รูปเล็ก ชื่อ ราคา คำโปรย ผลจริง และตราติดตั้งแล้ว
-function upg(act, u, got, lock, off) {
+// ก่อน/หลังซื้อ: ลองใส่ของในสำเนาเซฟ แล้วเทียบตัวเลขที่เปลี่ยนจริงของห้องนี้
+const n1 = v => +(+v).toFixed(1);
+function ba(r, uid) {
+  if (r.upgrades.includes(uid) || s.phase === 'over') return '';
+  const c = structuredClone(s), cr = c.rooms.find(x => x.id === r.id), t = E.T[r.tenantId], out = [];
+  cr.upgrades.push(uid);
+  const a = E.received(s, r.id), b = E.received(c, r.id), sent = g => { const o = {}; for (const w of E.waves(g)) if (w.from === r.id) o[w.type] = (o[w.type] || 0) + w.level; return o; }, sa = sent(s), sb = sent(c);
+  for (const k of ['noise', 'smell', 'weird']) {
+    if (n1(a[k]) !== n1(b[k])) out.push(CH[k] + 'เข้า ' + n1(a[k]) + ' → ' + n1(b[k]));
+    if (n1(sa[k] || 0) !== n1(sb[k] || 0)) out.push(CH[k] + 'ออก ' + n1(sa[k] || 0) + ' → ' + n1(sb[k] || 0));
+  }
+  if (t) { const x = E.rentOf(s, t.id), y = E.rentOf(c, t.id); if (x !== y) out.push('ค่าเช่า ฿' + fmt(x) + ' → ฿' + fmt(y)); }
+  if (t && uid === 'steel_lock' && t.heat > 0) out.push('เพ่งเล็งต่อวัน ' + t.heat + ' → ' + n1(t.heat / 2));
+  return out.length ? '<em class="ba">ก่อน → หลัง: ' + out.join(' · ') + '</em>' : '';
+}
+// ของส่วนกลาง: ค่าเช่ารวมต่อสัปดาห์ก่อน/หลัง (เช่น ขูดค่าน้ำไฟ)
+function baB(uid) {
+  if (E.has(s, uid) || s.phase === 'over') return '';
+  const c = structuredClone(s); c.building.push(uid);
+  const sum = g => E.active(g).reduce((v, r) => v + E.rentOf(g, r.tenantId), 0), x = sum(s), y = sum(c);
+  return x !== y ? '<em class="ba">ก่อน → หลัง: ค่าเช่ารวม ฿' + fmt(x) + ' → ฿' + fmt(y) + '/สัปดาห์</em>' : '';
+}
+// ปุ่มของหนึ่งชิ้น: รูปเล็ก ชื่อ ราคา คำโปรย ผลจริง ก่อน/หลัง และตราติดตั้งแล้ว
+function upg(act, u, got, lock, off, extra = '') {
   const st = got ? '<b class="done">ติดตั้งแล้ว</b>' : lock ? `<small>ต้องมี${E.U[lock].name}ก่อน</small>` : `<b class="price">฿${fmt(u.cost)}</b>`;
-  return `<button class="upg ${got ? 'has' : ''}" data-act="${act}" ${off || got || lock ? 'disabled' : ''}><i>${ICO[u.id] || ''}</i><span><strong>${u.name}</strong>${st}<small>${esc(u.desc)}</small>${FXT[u.id] ? `<em>${FXT[u.id]}</em>` : ''}</span></button>`;
+  return `<button class="upg ${got ? 'has' : ''}" data-act="${act}" ${off || got || lock ? 'disabled' : ''}><i>${ICO[u.id] || ''}</i><span><strong>${u.name}</strong>${st}<small>${esc(u.desc)}</small>${FXT[u.id] ? `<em>${FXT[u.id]}</em>` : ''}${got || lock ? '' : extra}</span></button>`;
 }
 let shopTab = 'building';
 function shopDlg() {
   const tabs = [['building', 'ต่อเติมตึก'], ['perk', 'อุปกรณ์สายเสือก']];
-  const list = Object.values(E.U).filter(u => u.cat === shopTab).map(u => upg('buyb:' + u.id, u, E.has(s, u.id), u.requires && !E.has(s, u.requires) ? u.requires : null, s.phase === 'over' || s.cash < u.cost)).join('');
+  const list = Object.values(E.U).filter(u => u.cat === shopTab).map(u => upg('buyb:' + u.id, u, E.has(s, u.id), u.requires && !E.has(s, u.requires) ? u.requires : null, s.phase === 'over' || s.cash < u.cost, baB(u.id))).join('');
   open(`<h2>${shopTab === 'perk' ? 'อุปกรณ์สายเสือก' : 'ต่อเติมตึก'}</h2><div class="tabs">${tabs.map(([k, h]) => `<button class="tab ${k === shopTab ? 'on' : ''}" data-act="tab:${k}">${h}</button>`).join('')}</div><p class="hint">อัปเกรดห้อง: แตะที่ห้องในตึก</p>${list}`);
 }
 function oracleDlg() {
@@ -326,7 +352,7 @@ const H = {
   // หน้ายืนยันลบเซฟ ใช้ร่วมกันทั้งเมนูตั้งค่าและปุ่มลงหลักปักหอบนหน้าปก
   sure(k) { const g = s || held; open(`<h2>${k === 'tut' ? 'เล่นบทสอนอีกครั้ง' : 'เริ่มเกมใหม่'}</h2><p>เซฟหอ ${esc(g.dormName)} ${dayTxt(g, 'วันที่ ')} จะถูกลบ เล่นต่อจากเดิมไม่ได้อีก</p>${btn('wipe:' + k, 'ยืนยัน ลบเซฟแล้วเริ่ม', 'stir')}${k === 'cover' ? btn('shut', 'ไม่ลบ กลับ') : btn('set', 'ไม่ลบ กลับไปตั้งค่า')}`); return 1; }, shut() { dlg.close(); return 1; }, cont() { s = held; },
   title() { s = held = null; try { localStorage.removeItem(KEY); } catch {} },
-  help() { open('<h2>วิธีเล่น</h2><p>เช้า: คัดคน จัดลงห้อง<br>ค่ำ: ตัดสินเรื่องในกลุ่ม และรับมือแขกไม่ได้รับเชิญ<br>ทุก 7 วันเก็บค่าเช่าและจ่ายหนี้ ครบ 4 งวดในวันที่ 28 ชนะ<br>เพ่งเล็งเต็ม 100 หอโดนปิด<br>ปุ่มต่อเติม: สร้างชั้น 3 ห้อง 404 โต๊ะหมอดูประจำ และสกิลเจ้าของหอ</p><p>แถบเล็กใต้ลูกบ้านคืออารมณ์ หมดเมื่อไรย้ายออก</p>'); return 1; },
+  help() { open('<h2>วิธีเล่น</h2><p>เช้า: คัดคน จัดลงห้อง<br>ค่ำ: ตัดสินเรื่องในกลุ่ม และรับมือแขกไม่ได้รับเชิญ<br>ทุก 7 วันเก็บค่าเช่าและจ่ายหนี้ ครบ 4 งวดในวันที่ 28 ชนะ<br>เพ่งเล็งเต็ม 100 หอโดนปิด<br>สงบเหลือ 0 ลูกบ้านที่อารมณ์แย่สุดย้ายออกทุกคืน<br>ปุ่มต่อเติม: สร้างชั้น 3 ห้อง 404 โต๊ะหมอดูประจำ และสกิลเจ้าของหอ</p><p>แถบเล็กใต้ลูกบ้านคืออารมณ์ หมดเมื่อไรย้ายออก</p>'); return 1; },
   alm() { almanacDlg(); return 1; }, report() { sharePng(reportCard(), 'rent-rumors-report.png'); return 1; },
   close() { dlg.close(); return 1; }, place(id) { placing = placing === id ? null : id; if (placing) aim = freeRooms()[0]; }, ask(id, q) { bad(E.ask(s, id, +q)); },
   room(id) { if (placing) { if (!bad(E.accept(s, placing, id))) { placing = null; aim = id; sfx('door'); } } else { if (s.rooms.find(r => r.id === id)?.tenantId) amb('listen', panOf(id)); roomDlg(E.room(s, id)); return 1; } },
@@ -355,11 +381,14 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && !dlg.open && s?.pha
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 // ช่วงสอน: ปิดหน้าต่างแล้ววาดใหม่ ให้บทสอนเดินไปขั้นถัดไป
 dlg.addEventListener('close', () => { if (s?.tutorial && app.classList.contains('tutlock')) render(); });
+// รีโหลดแท็บกลางทางทำให้ fetch ถูกยกเลิก ("Failed to fetch") ไม่ใช่ข้อมูลเสีย: ไม่ต้องรายงาน และโหลดซ้ำหนึ่งรอบถ้าเน็ตสะดุด
+let leaving = false; addEventListener('pagehide', () => { leaving = true; });
 try {
-  const j = async f => { const r = await fetch('data/' + f + '.json'); if (!r.ok) throw Error(f); return r.json(); };
+  const get = async f => { const r = await fetch('data/' + f + '.json'); if (!r.ok) throw Error('โหลด data/' + f + '.json ไม่ได้ (' + r.status + ')'); return r.json(); };
+  const j = f => get(f).catch(e => { if (leaving) throw e; return new Promise(ok => setTimeout(ok, 400)).then(() => get(f)); });
   const [tenants, adjacency, upgrades, chat, story, extra, master, balance, events, arc] = await Promise.all(['tenants', 'adjacencyRules', 'upgrades_catalog_v1', 'runtimeChat', 'chatTemplates', 'chatTemplates_m2_extra', 'tenants_master_16', 'balance', 'combosAndEvents', 'storyArc_28days'].map(j));
   E = createEngine({ tenants, adjacency, upgrades, chat, story: { templates: [...story.templates, ...extra.templates] }, master, balance, events, arc }); const raw = store.get(); held = E.load(raw);
   if (raw && !held) { try { localStorage.setItem(KEY + '.bad', raw); } catch {} toast('เซฟเก่าเปิดไม่ได้ เริ่มใหม่ได้เลย'); }
   if (held?.phase === 'over') s = held;
   render();
-} catch (e) { console.error(e); app.innerHTML = '<section class="title"><div class="paper sign"><h2>เปิดหอไม่ได้</h2><p>โหลดข้อมูลไม่ครบ ลองรีเฟรชอีกครั้ง</p></div></section>'; }
+} catch (e) { if (!leaving) { console.error(e); app.innerHTML = '<section class="title"><div class="paper sign"><h2>เปิดหอไม่ได้</h2><p>โหลดข้อมูลไม่ครบ ลองรีเฟรชอีกครั้ง</p></div></section>'; } }

@@ -23,6 +23,8 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
   const S = Object.fromEntries((story.templates || story).map(t => [t.id, t]));
   const STORY = { ceiling_war: 'chat_01_ceiling_war', fish_case: 'chat_09_plara_cat_heist', ghost_hunt: 'chat_15_ghost_hunt_viral', pa_toi: 'chat_02_2am_somtum', beam: 'chat_05_beam_rage_stream', noey: 'chat_08_noey_secret_cats', boss_k: 'chat_10_boss_k_scam_calls', ek: 'chat_04_ek_calls_191',
     mind: 'chat_03_parcel_missing', dj_kong: 'chat_06_dj_friday_party', oat: 'chat_12_oat_loan_sharks', nuch: 'chat_13_nuch_chemical_fumes', ghost_404: 'chat_14_ghost_404_chill', aj_kong: 'chat_17_aj_kong_3am_chant', prae: 'chat_18_prae_luxury_complaint' };
+  // ช่องที่บทของลูกบ้านแต่ละคนเล่าถึง (ไม่มีในนี้ = ใช้ได้ทุกช่อง)
+  const STORY_CH = { pa_toi: ['smell', 'noise'], beam: ['noise'], noey: ['smell', 'noise'], boss_k: ['noise', 'weird'], mind: ['weird'], dj_kong: ['noise'], oat: ['weird', 'noise'], nuch: ['smell'], ghost_404: ['weird'] };
   // แชตที่เกิดจากการซื้อของหรือถึงวันสำคัญ
   const ON_BUY = Object.fromEntries(Object.values(S).filter(t => t.trigger?.upgrade && t.trigger.type !== 'crossover_chat' || t.trigger?.perk).map(t => [t.trigger.upgrade || t.trigger.perk, t.id]));
   const V = Object.fromEntries((events.uninvitedVisitors || []).map(v => [v.id.replace('visitor_', ''), v]));
@@ -44,7 +46,7 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
   const active = s => s.rooms.filter(r => r.tenantId);
   const has = (s, id) => s.building.includes(id);
   const isOpen = (s, id) => !layout[id].needs || has(s, layout[id].needs);
-  const ORACLE_DAYS = B.oracleDays || 3;
+  const ORACLE_DAYS = B.oracleDays || 3, SMALL_FINE = B.smallFine || 500;
   const oracleOpen = s => s.day <= ORACLE_DAYS || has(s, 'oracle_stall_upgrade');
   // k = เลขเคสของคืนนี้ ให้หน้าแชตปล่อยข้อความทีละเคส
   let tagK = null;
@@ -55,15 +57,18 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
   const near = (s, r) => Object.values(neighbors[r.id]).map(n => room(s, n));
   const found = (s, id) => { if (s.stats.combos.includes(id)) return false; s.stats.combos.push(id); return true; };
 
-  function newGame(dormName = 'หอสุขใจ', seed = Date.now()) {
+  function newGame(dormName = 'หอสุขใจ', seed = Date.now(), tut = false) {
     const s = { saveVersion: SAVE_VERSION, seed: seed | 0, dormName: String(dormName).trim().slice(0, 24) || 'หอสุขใจ', day: 1, phase: 'morning', cash: B.startCash, peace: B.startPeace, heat: B.startHeat,
       rooms: adjacency.rooms.map(r => ({ id: r.id, tenantId: null, upgrades: [], broken: 0 })), building: [], queue: [], visitor: null, vcool: {}, endless: false, weekFines: 0,
       people: {}, gone: [], applicants: [], notice: null, asksLeft: 0, oracleUsed: false, charm: null, freeIgnore: true, peeped: false, blamed: false, incidents: [], chat: [], seen: [], news: [], result: null, stats: { fines: 0, stirs: 0, combos: [], rent: 0, paid: 0, visitors: 0 } };
+    if (tut) s.tutorial = { oracle: 0, shop: 0 };
     morning(s); return s;
   }
   // ช่วงสอน 3 วัน: state แยกจากเกมจริง ไม่มีทางแพ้ จบแล้ว UI เริ่ม newGame ใหม่ทั้งหมด
   const TUT_DAYS = 3;
-  function newTutorial(dormName, seed) { const s = newGame(dormName, seed); s.tutorial = { oracle: 0, shop: 0 }; return s; }
+  // ช่วงสอนไม่สุ่มกลุ่มบอสเค: ชื่อเป็นกลุ่มหลายคน ประโยคบังคับวันแรกอ่านแปลก
+  const TUT_SKIP = ['boss_k'];
+  function newTutorial(dormName, seed) { return newGame(dormName, seed, true); }
   function safe(s) {
     if (!s.tutorial) return;
     s.cash = Math.max(500, s.cash); s.peace = Math.max(30, s.peace); s.heat = Math.min(60, s.heat);
@@ -71,7 +76,7 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
   }
   function morning(s) {
     s.phase = 'morning'; s.asksLeft = B.asksPerDay + (has(s, 'peephole_glass') ? 1 : 0); s.askUsed = {}; s.oracleUsed = false; s.charm = null; s.freeIgnore = true; s.peeped = s.blamed = false; s.incidents = []; s.visitor = null;
-    const pool = all.map(t => t.id).filter(id => !roomOf(s, id) && !s.gone.includes(id) && (id !== 'ghost_404' || isOpen(s, '404')));
+    const pool = all.map(t => t.id).filter(id => !roomOf(s, id) && !s.gone.includes(id) && (id !== 'ghost_404' || isOpen(s, '404')) && !(s.tutorial && TUT_SKIP.includes(id)));
     s.applicants = [];
     while (pool.length && s.applicants.length < B.applicantsPerDay) s.applicants.push(pool.splice(Math.floor(rand(s) * pool.length), 1)[0]);
     // ผีห้อง 404 มาเคาะเองเมื่อห้องใต้หลังคาว่าง
@@ -120,7 +125,7 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
     if (!r || !isOpen(s, roomId)) return no('ห้องนี้ยังไม่ได้สร้าง');
     if (r.tenantId || r.broken) return no('ห้องไม่ว่าง');
     if (id === 'ghost_404' && roomId !== '404') return no('น้องลดาอยู่ได้แค่ห้อง 404');
-    r.tenantId = id; const p = info(s, id); p.joined = s.day; p.mood = B.startMood;
+    r.tenantId = id; delete r.left; const p = info(s, id); p.joined = s.day; p.mood = B.startMood;
     s.applicants = s.applicants.filter(x => x !== id); say(s, id, 'ย้ายเข้าห้อง ' + roomId + ' แล้ว ฝากตัวด้วย');
     if (id === 'aj_kong' && has(s, 'oracle_stall_upgrade')) queue(s, 'chat_27_oracle_vs_ajkong_chat');
     return ok();
@@ -202,7 +207,9 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
     const limit = s.peace >= 90 ? 1 : 2;
     for (const x of c) if (s.incidents.length < limit && !s.incidents.some(i => i.source === x.source)) {
       // บทเต็มของทีมเนื้อเรื่องก่อน ถ้าเคยเห็นแล้วสลับกับบทสั้น
-      const sid = x.combo ? STORY[x.combo] : x.victim === 'ek' && T[x.source].group === 'C' ? STORY.ek : STORY[x.source];
+      // บทของลูกบ้านต้นเรื่องใช้ได้เฉพาะช่องที่บทเล่าถึง (กลิ่นจากห้องดีเจไม่ใช่ปาร์ตี้เสียงดัง) ไม่ตรงก็ใช้บทสั้นตามช่อง
+      const own = !x.combo && !(x.victim === 'ek' && T[x.source].group === 'C');
+      const sid = own && STORY_CH[x.source] && !STORY_CH[x.source].includes(x.channel) ? null : x.combo ? STORY[x.combo] : own ? STORY[x.source] : STORY.ek;
       if (sid && S[sid] && !(sid === STORY.mind && has(s, 'parcel_booth')) && (!s.seen.includes(sid) || rand(s) < .5)) incident(s, x, sid);
       else { tagK = s.incidents.length; s.incidents.push({ ...x, tpl: null, done: null }); const [a, b] = pick(s, chat.incidents[x.channel] || chat.incidents.weird); say(s, x.victim, fill(a, x.source, x.victim, s)); say(s, x.source, fill(b, x.source, x.victim, s)); tagK = null; }
     }
@@ -216,7 +223,7 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
     }
     // ช่วงสอนวันแรก: รับประกันว่ามีเรื่องให้ตัดสินหนึ่งเรื่อง ไม่ใช้ rand() เกมจริงและซิมไม่โดน
     if (s.tutorial && s.day === 1 && !s.incidents.length && active(s).length) {
-      const ids = active(s).map(r => r.tenantId), src = ids[0], vic = ids[1] || src;
+      const all = active(s).map(r => r.tenantId), ids = all.some(id => !TUT_SKIP.includes(id)) ? all.filter(id => !TUT_SKIP.includes(id)) : all, src = ids[0], vic = all.find(id => id !== src) || src;
       tagK = s.incidents.length; s.incidents.push({ source: src, victim: vic, channel: 'event', severity: 1, combo: null, tpl: null, done: null });
       say(s, src, 'ห้องข้างๆ ว่างอยู่แท้ๆ ทำไมได้ยินเสียงเคาะผนังทั้งคืนเลย');
       say(s, src, 'เจ้าของหอช่วยดูหน่อยได้ไหม นอนไม่หลับแล้วเนี่ย'); tagK = null;
@@ -251,8 +258,10 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
       if (x.combo === 'ceiling_war') d.cash *= 1.5;
       if (s.charm === 'wax') d.cash *= 1.5;
       // ปรับถี่ในสัปดาห์เดียว ลูกบ้านเริ่มไม่จ่าย และตำรวจเริ่มสนใจ
-      if (d.cash > 0) d.cash = Math.round(d.cash * Math.max(.3, 1 - .15 * s.weekFines));
-      d.heat = Math.max(d.heat, 2 + Math.floor(s.weekFines / 2));
+      // นับเฉพาะค่าปรับก้อนใหญ่ (SMALL_FINE ขึ้นไป) ค่าปรับเล็กๆ ไม่ทำให้ตำรวจสนใจเพิ่ม
+      d.big = d.cash >= SMALL_FINE;
+      if (d.cash > 0) d.cash = Math.round(d.cash * Math.max(.3, 1 - .15 * s.weekFines) / 10) * 10;
+      if (d.big) d.heat = Math.max(d.heat, 2 + Math.floor(s.weekFines / 2));
     }
     if (action === 'stir' && has(s, 'burner_account')) { d.peace = Math.max(0, d.peace); if (d.heat > 0) d.heat = Math.ceil(d.heat / 2); }
     if (action === 'ignore' && (s.freeIgnore || has(s, 'free_ghost_mode') && d.peace < 0)) { if (s.freeIgnore) for (const k in d) d[k] = 0; else d.peace = 0; }
@@ -263,7 +272,7 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
     const x = s.incidents[i];
     if (s.phase !== 'evening' || !x || x.done || !B.actions[action]) return no('ตอบเรื่องนี้ไม่ได้');
     const d = effects(s, x, action); if (s.cash + d.cash < 0) return no('เงินไม่พอ');
-    if (action === 'fine') { s.stats.fines++; s.weekFines++; s.stats.fineCash = (s.stats.fineCash || 0) + Math.max(0, d.cash); }
+    if (action === 'fine') { s.stats.fines++; if (d.big) s.weekFines++; s.stats.fineCash = (s.stats.fineCash || 0) + Math.max(0, d.cash); }
     if (action === 'ignore') s.freeIgnore = false;
     tagK = i;
     if (action === 'stir') { info(s, x.source).known = true; s.stats.stirs++; say(s, x.victim === x.source ? 'oracle' : x.victim, T[x.source].name + 'น่ะเหรอ... ' + T[x.source].secret + '!'); }
@@ -271,16 +280,30 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
     for (const k of ['source', 'victim']) info(s, x[k]).mood = clamp(info(s, x[k]).mood + d[k]);
     // บทเขียนยอดตายตัว แต่ค่าปรับจริงลดตามจำนวนครั้ง ให้ตัวเลขในแชตตรงกับเงินที่ได้
     let line = x.tpl ? S[x.tpl].responses[action === 'ignore' ? 'ghost' : action].reply.th : pickReply(s, action);
-    if (action === 'fine' && d.cash > 0) line = line.replace(/\d[\d,]*(?=\s*บาท)/, d.cash.toLocaleString('en-US'));
-    x.done = action; say(s, 'me', line); tagK = null; safe(s); if (s.heat >= 100) finish(s, 'police'); return ok({ delta: d });
+    if (action === 'fine' && d.cash > 0 && x.tpl) line = money(line, S[x.tpl].responses.fine.effects.cash, d.cash);
+    delete d.big; x.done = action; say(s, 'me', line); tagK = null; safe(s); if (s.heat >= 100) finish(s, 'police'); return ok({ delta: d });
+  }
+  // ยอดเงินในบทเขียนไว้ตายตัว: ปรับทุกยอดตามสัดส่วนเงินที่ได้จริง ยอดที่เท่ายอดรวมเดิมกลายเป็นยอดจริงพอดี
+  // ถ้ารวมทุกยอดแล้วได้ยอดรวมเดิม ยอดสุดท้ายรับเศษให้รวมตรงกับเงินจริง (นับเฉพาะเลขหลักร้อยลงท้าย 0 หรือ 50 กันเลขห้องอย่าง 201)
+  function money(line, from, to) {
+    if (!from || from === to) return line;
+    const re = /\d{1,3}(?:,\d{3})+|\d{3,}/g, nums = [...line.matchAll(re)].map(m => +m[0].replace(/,/g, '')).filter(v => v % 50 === 0);
+    if (!nums.length) return line;
+    const sum = nums.reduce((a, b) => a + b, 0), out = nums.map(v => v === from ? to : Math.max(10, Math.round(v * to / from / 10) * 10));
+    if (!nums.includes(from) && sum === from) out[out.length - 1] = to - out.slice(0, -1).reduce((a, b) => a + b, 0);
+    let i = 0;
+    return line.replace(re, m => { const v = +m.replace(/,/g, ''); return v % 50 === 0 ? out[i++].toLocaleString('en-US') : m; });
   }
   // คำตอบเจ้าของหอ: สุ่มจาก repliesPool แบบคงที่ตามเซฟ (แฮช seed+วัน+จำนวนแชต) ไม่เรียก rand() จึงไม่เลื่อนลำดับสุ่มของเกม/ซิม
   function pickReply(s, action) {
     const p = chat.repliesPool?.[action];
     if (!Array.isArray(p) || !p.length) return chat.replies[action];
     const h = Math.imul((s.seed ^ Math.imul(s.day, 0x9E3779B1) ^ Math.imul(s.chat.length + 1, 0x85EBCA6B)) >>> 0, 0x27D4EB2F) >>> 0;
-    const v = p[((h ^ h >>> 15) >>> 0) % p.length];
-    return v ?? chat.replies[action];
+    // ไม่ให้ซ้ำกับคำตอบเจ้าของหอสองข้อความล่าสุด: เลื่อนไปประโยคถัดไปในชุด
+    const last = s.chat.filter(c => c.from === 'me').slice(-2).map(c => c.text);
+    let n = ((h ^ h >>> 15) >>> 0) % p.length;
+    for (let t = 0; t < p.length && last.includes(p[n]); t++) n = (n + 1) % p.length;
+    return p[n] ?? chat.replies[action];
   }
   // ค่าเช่าต่อสัปดาห์ของห้องนี้ รวมของในห้องและสกิลขูดค่าน้ำไฟ
   const rentOf = (s, id) => {
@@ -289,11 +312,14 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
     return has(s, 'overcharge_utilities') ? v * 1.25 : v;
   };
   const wk0 = s => s.day - (s.day - 1) % 7, share = (s, id) => Math.round(rentOf(s, id) * (s.day - Math.max(info(s, id).joined, wk0(s)) + 1) / 7);
+  const LEFT = { sting: 'โดนรวบคาห้อง', mad: 'อารมณ์หมด ทนไม่ไหว ย้ายออก', calm: 'สายรักสงบ ทนหอวุ่นไม่ไหว ย้ายออก', zero: 'ย้ายออก เพราะความสงบในหอเหลือ 0' };
   function leave(s, id, why) {
     const r = roomOf(s, id), p = info(s, id); if (!r) return;
     const pay = why === 'sting' ? 0 : share(s, id);
     s.cash += pay; s.stats.rent += pay; r.tenantId = null; s.gone.push(id);
-    s.news.push(T[id].name + (why === 'sting' ? ' โดนรวบคาห้อง' : ' ทนไม่ไหว ย้ายออก'));
+    // จดไว้ที่ห้อง ให้ผู้เล่นเห็นว่าห้องว่างเพราะอะไร จนกว่าจะมีคนใหม่เข้า
+    r.left = { id, why, day: s.day };
+    s.news.push(T[id].name + ' ' + LEFT[why]);
     s.incidents = s.incidents.filter(x => x.source !== id && x.victim !== id);
   }
   function endDay(s) {
@@ -301,7 +327,7 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
     if (s.incidents.some(x => !x.done)) return no('ยังมีเรื่องค้างในกลุ่ม');
     if (s.visitor) return no('มีแขกรออยู่หน้าตึก');
     s.stats.peaceSum = (s.stats.peaceSum || 0) + s.peace; s.stats.peaceDays = (s.stats.peaceDays || 0) + 1; s.stats.heatMax = Math.max(s.stats.heatMax || 0, s.heat);
-    s.news = [];
+    s.news = []; const zero = s.peace <= 0; // สงบ 0 ตอนเข้านอน
     let pain = 0, heat = 0; const mood = {};
     const ghostAc = comboPairs(s).some(k => k.id === 'free_ghost_ac');
     for (const r of active(s)) {
@@ -333,7 +359,9 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
       const id = sting[sting.effect.evict], r = roomOf(s, id); leave(s, id, 'sting'); r.broken = sting.effect.breakDays + 1;
       info(s, id).known = info(s, sting.a).known = true; s.cash += sting.effect.cash; s.heat = clamp(s.heat + sting.effect.heat); found(s, sting.id); queue(s, 'chat_11_sting_operation'); s.news.push(sting.name + ' ได้เงินนำจับ ' + sting.effect.cash);
     }
-    if (!s.tutorial) for (const r of active(s)) { const id = r.tenantId; if (info(s, id).mood <= 0 || T[id].group === 'A' && s.peace < 25 && rand(s) < .5) leave(s, id, 'mad'); }
+    if (!s.tutorial) for (const r of active(s)) { const id = r.tenantId; if (info(s, id).mood <= 0) leave(s, id, 'mad'); else if (T[id].group === 'A' && s.peace < 25 && rand(s) < .5) leave(s, id, 'calm'); }
+    // สงบเหลือ 0: คนที่อารมณ์แย่ที่สุดย้ายออกทุกคืนจนกว่าความสงบจะกลับขึ้นมา
+    if (!s.tutorial && (zero || s.peace <= 0) && active(s).length) leave(s, active(s).map(r => r.tenantId).sort((a, b) => info(s, a).mood - info(s, b).mood)[0], 'zero');
     for (const r of s.rooms) if (r.broken) r.broken--;
     safe(s); if (s.tutorial && s.day >= TUT_DAYS) { s.phase = 'tutdone'; return ok(); }
     if (s.heat >= 100) return finish(s, 'police');
@@ -406,5 +434,5 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
       return valid ? s : null;
     } catch { return null; }
   }
-  return { T, U, B, V, S, arc, pickReply, asksFor, combos: adjacency.combos, neighbors, layout, newGame, newTutorial, TUT_DAYS, waves, received, comboPairs, ask, accept, buy, buyB, oraclePeek, oracleCharm, oracleOpen, isOpen, has, peep, blame, toEvening, effects, respond, visitorEffects, answerVisitor, endDay, goEndless, reportTitle, titleStats, TITLE_RULES, rentOf, load, roomOf, room, active, info };
+  return { T, U, B, V, S, arc, LEFT, money, pickReply, asksFor, combos: adjacency.combos, neighbors, layout, newGame, newTutorial, TUT_DAYS, waves, received, comboPairs, ask, accept, buy, buyB, oraclePeek, oracleCharm, oracleOpen, isOpen, has, peep, blame, toEvening, effects, respond, visitorEffects, answerVisitor, endDay, goEndless, reportTitle, titleStats, TITLE_RULES, rentOf, load, roomOf, room, active, info };
 }

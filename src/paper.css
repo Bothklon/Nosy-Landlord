@@ -72,7 +72,7 @@ a.po{display:inline-block;margin:10px auto 0;padding:8px 14px;background:#6e4a30
 .dl .tabs{display:flex;gap:6px}.dl .tab{flex:1;min-height:44px;font-weight:700;opacity:.7;box-shadow:0 2px 0 #0002}.dl .tab.on{opacity:1;background:#c8553d;color:#fff8ea;box-shadow:0 3px 0 #7a2e1c}.dl .tab:focus-visible{outline:3px solid #6b4426;outline-offset:2px}
 .dl .hint{margin:0;font-size:.82em;color:#5a4630}
 .dl .upg{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;text-align:left;padding:10px}.upg i{width:44px;height:44px;background:#efe2bf;border-radius:6px 10px 7px 9px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px #c9b48a}.upg i svg{width:32px;height:32px}
-.upg strong{display:block}.upg .price{display:inline-block;color:#7a2e1c}.upg em{display:block;font-style:normal;font-size:.78em;color:#2f6a5c;font-weight:700;margin-top:2px}
+.upg strong{display:block}.upg .price{display:inline-block;color:#7a2e1c}.upg em.ba{color:#7a2e1c;font-weight:600}.upg em{display:block;font-style:normal;font-size:.78em;color:#2f6a5c;font-weight:700;margin-top:2px}
 .upg.has{background:#e3efd9;opacity:1}.upg .done{display:inline-block;font-size:.75em;color:#fff;background:#2f7a6a;padding:0 6px;border-radius:3px;transform:rotate(-2deg)}
 
 /* ของที่ซื้อแล้วยังไม่มีภาพที่อื่น โผล่ข้างตึก */
@@ -95,7 +95,7 @@ a.po{min-height:44px;display:inline-flex;align-items:center;justify-content:cent
 .yard .props{flex-wrap:wrap-reverse;justify-content:flex-end}
 .yard .board{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:2px;padding:7px 5px 5px;background:#8a5a34;border:3px solid #5a3a22;border-radius:3px 6px 2px 5px;box-shadow:0 4px 0 #0003,inset 0 0 0 2px #a8724a;transform:rotate(-1.5deg)}
 .yard .board:before,.yard .board:after{content:"";position:absolute;top:2px;width:5px;height:5px;border-radius:50%;background:#d8b25a}.yard .board:before{left:4px}.yard .board:after{right:4px}
-.yard .board .prop{width:30px;height:30px;filter:drop-shadow(0 2px 1px #0005)}
+.yard .board .prop{filter:drop-shadow(0 2px 1px #0005)}
 .scene.night .yard{filter:brightness(.82)}
 @media (prefers-reduced-motion:reduce){.yard .prop.new{animation:none}}
 .lot.r:has(.yard){width:calc(var(--fh)*.98 + 90px)}.lot .yard{width:100px;max-width:none}.yard .props .prop{width:30px;height:30px}.yard .props{gap:3px}

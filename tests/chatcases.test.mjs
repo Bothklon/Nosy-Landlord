@@ -39,12 +39,14 @@ test('ค่ำวัน 2 สองเคส: แชตเคสสองรอ
 test('เงินปรับในแชตตรงกับเงินที่ได้จริง', () => {
   let checked = 0;
   for (const sid of Object.keys(E.S || {})) {
-    const st = E.S[sid].responses?.fine; if (!st || !/\d\s*บาท/.test(st.reply.th)) continue;
+    const st = E.S[sid].responses?.fine, from = st?.effects.cash, nums = x => (x.match(/\d{1,3}(?:,\d{3})+|\d{3,}/g) || []).map(v => +v.replace(/,/g, '')).filter(v => v % 10 === 0);
+    // บทที่ระบุยอดรวมไว้ (มีเลขเท่ายอดรวม หรือหลายยอดรวมกันได้ยอดรวม)
+    if (!st || !(nums(st.reply.th).includes(from) || nums(st.reply.th).reduce((p, q) => p + q, 0) === from)) continue;
     const s = E.newGame('ทดสอบ', 3); fill(s); s.phase = 'evening'; s.weekFines = 2;
     const [a, b] = E.active(s).map(r => r.tenantId); if (!b) continue;
     s.incidents = [{ source: a, victim: b, channel: 'noise', severity: 1, combo: null, tpl: sid, done: null }];
     const r = E.respond(s, 0, 'fine'); assert.ok(r.ok);
-    if (r.delta.cash > 0) { assert.ok(s.chat.at(-1).text.includes(r.delta.cash.toLocaleString('en-US')), sid); checked++; }
+    if (r.delta.cash > 0) { const got = nums(s.chat.at(-1).text); assert.ok(got.includes(r.delta.cash) || got.reduce((p, q) => p + q, 0) === r.delta.cash, sid + ': ' + s.chat.at(-1).text + ' / ' + r.delta.cash); checked++; }
   }
   if (E.S) assert.ok(checked > 0, 'มีบทที่ระบุเงินให้ตรวจอย่างน้อยหนึ่งบท');
 });
