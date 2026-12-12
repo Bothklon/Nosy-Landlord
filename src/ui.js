@@ -1,4 +1,5 @@
 import { createEngine } from './engine.js';
+import { toggleMute, getState as audioState } from './audio.js';
 import { portrait, oracleArt } from './art.js';
 import { roomArt, sky, street } from './scene.js';
 import { oraclePO } from './oraclePO.js';
@@ -36,10 +37,21 @@ const btn = (act, label, cls = '', dis = false) => `<button type="button" data-a
 const CH = { noise: 'เสียง', smell: 'กลิ่น', weird: 'แปลก', safety: 'สงบ' };
 const ACT = { mediate: 'ไกล่เกลี่ย', stir: 'ปั่นต่อ', fine: 'ปรับเงิน', ignore: 'แกล้งตาย' };
 
+// หน้าปก: ภาพหอกระดาษตัดทับหัวแผ่นชื่อ ตราสะสมนับจากทำเนียบลูกบ้านที่มีอยู่ (ไม่เพิ่มเซฟใหม่)
+const CV = 'src/assets/cover/', deco = f => `<img src="${CV}${f}.svg" alt="" aria-hidden="true"`;
+// วันของเซฟ: ช่วงสอนขึ้น วันสอน N/3 ไม่ให้สับสนกับวันที่ 1 ของเกมจริง
+const dayTxt = (g, w) => g.tutorial ? 'วันสอน ' + g.day + '/' + E.TUT_DAYS : w + g.day;
 function title() {
-  app.innerHTML = `<section class="title"><div class="sign paper"><h1>หอนี้มีเรื่อง</h1><p>ค่าห้องไม่แพง แต่ดราม่าห้องข้างๆ ฟรี 24 ชม.</p></div>
-  <form id="start" class="paper"><label for="nm">ตั้งชื่อหอของคุณ</label><input id="nm" maxlength="24" value="หอสุขใจ"><label class="tick"><input type="checkbox" id="tut" checked> ให้เฮียชัยเจ้าของเก่าสอนงาน 3 วันแรก</label>${btn('new', 'เปิดหอ', 'go')}${held ? btn('cont', 'เล่นต่อ ' + esc(held.dormName)) : ''}${btn('alm', 'ทำเนียบลูกบ้าน')}</form>${poLink}</section>`;
-  $('#start').onsubmit = e => { e.preventDefault(); $('[data-act=new]').click(); };
+  const ids = Object.keys(E.arc.almanacEntries), got = seen(), n = ids.filter(i => got.has(i)).length, all = ids.length;
+  const stamp = n === 0 ? 'ว่างอยู่ ' + all + ' ห้อง' : n >= all ? 'หอเต็ม ทุกห้องมีเรื่อง' : 'ลูกบ้านที่เจอแล้ว ' + n + '/' + all;
+  const fresh = btn('new', 'ลงหลักปักหอ', held ? 'cv-alt' : 'cv-main');
+  app.innerHTML = `<section class="title cover"><div class="cv-hero">${deco('cover_hero')} class="hero">${deco('chat_bubble_ellipse')} class="bub b1">${deco('chat_bubble_exclaim')} class="bub b2"></div>
+  <div class="cv-sheet paper"><h1>หอนี้มีเรื่อง</h1><p class="en">Rent &amp; Rumors</p><p class="slogan">ค่าห้องไม่แพง แต่ดราม่าแถมฟรีทุกห้อง</p>
+  <p class="cv-stamp">${deco('stamp_seal')} width="30" height="30"><span>${stamp}</span></p>
+  <form id="start"><label for="nm">ตั้งชื่อหอของเรา</label><input id="nm" maxlength="24" value="${esc(held?.dormName || 'หอสุขใจ')}"><label class="tick"><input type="checkbox" id="tut" checked> ให้เฮียชัยเจ้าของเก่าพาทำ 3 วันแรก</label>
+  ${held ? btn('cont', 'กลับเข้า' + esc(held.dormName) + ' · ' + dayTxt(held, 'วัน '), 'cv-main') + fresh : fresh}<div class="cv-row">${btn('alm', 'สมุดลูกบ้าน', 'cv-pap')}${btn('set', 'ตั้งค่า', 'cv-pap')}</div></form>
+  <a class="cv-po" href="${PO_URL}" target="_blank" rel="noopener">✦ ตึกเดียวกับตำหนักแก้กรรม ✦</a></div></section>`;
+  $('#start').onsubmit = e => { e.preventDefault(); $(held ? '[data-act=cont]' : '[data-act=new]').click(); };
 }
 // กิจกรรมเล็กๆ ในห้อง: โน้ตเพลง หลับ แฟลชกล้อง (ภาพตัดกระดาษ ไม่ใช้อีโมจิ)
 const ACTV = { dj_kong: 'notes', beam: 'notes', dr_ton: 'zzz', ek: 'zzz', ghost_404: 'zzz', pam: 'flash', prae: 'flash', oat: 'flash' };
@@ -55,15 +67,21 @@ function roomHtml(r) {
   <span class="tags">${Object.keys(CH).filter(k => got[k] > 0).map(k => `<em class="${k}">${CH[k]} ${+got[k].toFixed(1)}</em>`).join('')}</span>
   ${w.map(x => `<i class="wave ${x.type} ${x.dir}"></i>`).join('')}</button>`;
 }
+// ปุ่มต่อเติมหลัก: ค้อนกับบ้านตัดกระดาษ มีตราจุดเมื่อมีของที่ซื้อได้ตอนนี้
+const canBuy = () => s.phase !== 'over' && Object.values(E.U).some(u => (u.cat === 'building' || u.cat === 'perk') && !E.has(s, u.id) && !(u.requires && !E.has(s, u.requires)) && s.cash >= u.cost);
+const HAMMER = '<svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M3 16L16 5l13 11v12H3z" fill="#f4ecd8" stroke="#3a1f10" stroke-width="2"/><path d="M12 13l7-4 3 4-7 4z" fill="#c99a3b" stroke="#3a1f10" stroke-width="1.6"/><path d="M15 15l4 11" stroke="#3a1f10" stroke-width="3"/></svg>';
+const GEAR = '<button type="button" data-act="set" class="gear" aria-label="ตั้งค่า เสียง และวิธีเล่น"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 2l2 3 3.5-1 .5 3.5 3.5.5-1 3.5 3 2-3 2 1 3.5-3.5.5-.5 3.5-3.5-1-2 3-2-3-3.5 1-.5-3.5L2.5 17.5l1-3.5-3-2 3-2-1-3.5L6 6l.5-3.5L10 4z" fill="#e6dcbc" stroke="#231a14" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.6" fill="#8b2626" stroke="#231a14" stroke-width="1.4"/></svg></button>';
+const shopLocked = () => !!s.tutorial && !(s.day === E.TUT_DAYS && s.phase === 'morning');
+const shopBtn = () => { const dot = !shopLocked() && canBuy(); return `<button type="button" data-act="shop" class="shop-main" aria-label="ต่อเติม${dot ? ' มีของที่ซื้อได้' : ''}">${HAMMER}<span>ต่อเติม</span>${dot ? '<i class="dot" aria-hidden="true"></i>' : ''}</button>`; };
 function hud() {
   const g = (n, v, c) => `<div class="g"><span>${n} <b>${v}</b></span><i><u class="${c}" style="width:${v}%"></u></i></div>`;
-  return `<header class="paper"><div class="top"><b>${esc(s.dormName)}</b><span>วันที่ ${s.day}${s.endless ? '' : '/' + E.B.days} ${s.phase === 'morning' ? 'เช้า' : 'ค่ำ'}</span>${btn('shop', 'ต่อเติม', 'mini')}${btn('help', 'วิธีเล่น', 'mini')}</div><div class="gs"><div class="g money"><b>฿${fmt(s.cash)}</b><span>${s.endless ? 'ปลดหนี้แล้ว คอมโบ ' + s.stats.combos.length + '/6' : `งวด ${Math.ceil(s.day / 7)}/4 วันที่ ${Math.ceil(s.day / 7) * 7} ฿${fmt(E.B.debt[Math.ceil(s.day / 7) - 1])}`}</span></div>${g('สงบ', s.peace, 'pe')}${g('เพ่งเล็ง', s.heat, 'he')}</div></header>`;
+  return `<header class="paper"><div class="top"><b>${esc(s.dormName)}</b><span>${s.tutorial ? 'วันสอน ' + s.day + '/' + E.TUT_DAYS : 'วันที่ ' + s.day + (s.endless ? '' : '/' + E.B.days)} ${s.phase === 'morning' ? 'เช้า' : s.phase === 'tutdone' ? '' : 'ค่ำ'}</span>${shopBtn()}${GEAR}</div><div class="gs"><div class="g money"><b>฿${fmt(s.cash)}</b><span>${s.tutorial ? 'ช่วงสอน ไม่มีหนี้ ไม่มีแพ้' : s.endless ? 'ปลดหนี้แล้ว คอมโบ ' + s.stats.combos.length + '/6' : `งวด ${Math.ceil(s.day / 7)}/4 วันที่ ${Math.ceil(s.day / 7) * 7} ฿${fmt(E.B.debt[Math.ceil(s.day / 7) - 1])}`}</span></div>${g('สงบ', s.peace, 'pe')}${g('เพ่งเล็ง', s.heat, 'he')}</div></header>`;
 }
 function morning() {
-  return `<h2>คนมาขอเช่า <small>ถามได้อีก ${s.asksLeft}</small></h2>${s.news.map(n => n.startsWith('ประกาศหอ: ') ? `<p class="news board"><b>ประกาศหอ</b>${esc(n.slice(10))}</p>` : `<p class="news">${esc(n)}</p>`).join('')}
+  return `<h2>คนมาขอเช่า <small>ถามได้คนละ ${s.asksLeft} ข้อ</small></h2>${s.news.map(n => n.startsWith('ประกาศหอ: ') ? `<p class="news board"><b>ประกาศหอ</b>${esc(n.slice(10))}</p>` : `<p class="news">${esc(n)}</p>`).join('')}
   ${s.applicants.map(id => { const t = E.T[id], p = E.info(s, id); return `<article class="card paper ${placing === id ? 'sel' : ''}"><div class="face">${portrait(id, !known(id))}</div><div class="cb"><h3>${nm(id)} <small>฿${fmt(t.rent)}/สัปดาห์</small></h3><p>${t.traits.join(', ')}</p>
    ${p.asked.map(q => `<p class="say">“${t.qa[q][1]}”</p>`).join('')}${p.reading ? `<p class="say">หมอดูว่า: ${p.reading}</p>` : ''}
-   <div class="row">${s.asksLeft ? t.qa.map((q, i) => p.asked.includes(i) ? '' : btn(`ask:${id}:${i}`, q[0], 'q')).join('') : ''}</div>${btn('place:' + id, placing === id ? 'ยกเลิก' : 'ให้เช่า', 'go')}</div></article>`; }).join('') || '<p class="news">วันนี้ไม่มีคนมาขอเช่า</p>'}
+   <div class="row">${E.asksFor(s, id) ? t.qa.map((q, i) => p.asked.includes(i) ? '' : btn(`ask:${id}:${i}`, q[0], 'q')).join('') : '<small class="done">ถามคนนี้ครบแล้ว</small>'}</div>${btn('place:' + id, placing === id ? 'ยกเลิก' : 'ให้เช่า', 'go')}</div></article>`; }).join('') || '<p class="news">วันนี้ไม่มีคนมาขอเช่า</p>'}
   ${btn('eve', 'เข้าสู่ตอนค่ำ', 'next')}`;
 }
 const comboName = id => E.combos.find(c => c.id === id)?.name || 'มีเรื่อง';
@@ -79,7 +97,7 @@ function visitorCard() {
 function evening() {
   const i = s.incidents.findIndex(x => !x.done), x = s.incidents[i];
   return `<div class="sh"><h2>กลุ่มลูกบ้าน ${esc(s.dormName)}</h2>${btn('hide', 'ดูตึก', 'mini')}</div><div class="chat" id="chat">${s.chat.filter(c => c.day >= s.day - 1).map(c => `<div class="m ${c.from === 'me' ? 'me' : ''}">${c.from === 'me' ? '' : `<span class="av">${av(c.from)}</span>`}<div><small>${who(c.from)}</small><p>${esc(c.text)}</p></div></div>`).join('')}</div>
-  ${x ? `<article class="case paper"><h3>${x.combo ? comboName(x.combo) : x.channel === 'event' ? 'เรื่องในหอ' : CH[x.channel] + 'รบกวน'}: ${E.T[x.source].name} กับ ${E.T[x.victim].name}</h3><div class="acts">${Object.keys(ACT).map(a => btn(`act:${i}:${a}`, `${ACT[a]}<small>${hint(a, x)}</small>`, a, s.cash + E.effects(s, x, a).cash < 0)).join('')}</div></article>` : s.visitor ? visitorCard() : btn('end', endLabel(), 'next')}`;
+  ${x ? `<article class="case paper"><h3>${x.combo ? comboName(x.combo) : x.channel === 'event' ? 'เรื่องในหอ' : CH[x.channel] + 'รบกวน'}: ${E.T[x.source].name}${x.victim === x.source ? '' : ' กับ ' + E.T[x.victim].name}</h3><div class="acts">${Object.keys(ACT).map(a => btn(`act:${i}:${a}`, `${ACT[a]}<small>${hint(a, x)}</small>`, a, s.cash + E.effects(s, x, a).cash < 0)).join('')}</div></article>` : s.visitor ? visitorCard() : btn('end', endLabel(), 'next')}`;
 }
 // ของฝาก: โปสการ์ดจากเฮียชัยตามฉายา เก็บสะสมข้ามรอบ
 const PKEY = 'rentrumors.postcards', CARDS = { title_survivor: 'ยังไม่ล้มละลายก็เก่งแล้ว เฮียนั่งกินส้มตำอยู่ทะเล ส่งกำลังใจมาให้', title_shady_kingpin: 'ได้ข่าวว่าหอเต็มไปด้วยคนแปลกๆ เฮียไม่ถามดีกว่า แต่ล็อกประตูดีๆ นะ', title_saint_landlord: 'ลูกบ้านโทรมาชมจนเฮียอาย หอสงบกว่าตอนเฮียดูแลอีก', title_gossip_mogul: 'ค่าปรับเยอะจนเฮียตกใจ อย่าลืมแบ่งค่าน้ำมันให้เฮียบ้าง', title_ghost_whisperer: 'ห้อง 404 ที่เฮียไม่กล้าเปิด เธอเปิดแล้วอยู่รอด ฝากสวัสดีน้องลดาด้วย' };
@@ -141,37 +159,48 @@ function mountView() {
   parallax();
 }
 addEventListener('resize', parallax);
-// บทสอนของเฮียชัย เจ้าของเก่า: 3 วันแรก คำแนะนำทีละขั้นตามสถานะเกม
+// บทสอนของเฮียชัย: ช่วงสอนแยก 3 วัน (s.tutorial) บังคับทีละขั้น ปุ่มอื่นเบาลงและกดไม่ได้
+const ALWAYS = /^(skiptut|set|pan:)/;
 function tutStep() {
-  if (!s?.tut || s.phase === 'over' || s.day > 3) return null;
-  const lived = s.rooms.filter(r => r.tenantId).length, left = s.incidents.findIndex(x => !x.done) >= 0;
+  if (!s?.tutorial || s.phase !== 'morning' && s.phase !== 'evening') return null;
+  const lived = s.rooms.filter(r => r.tenantId).length, left = s.incidents.findIndex(x => !x.done) >= 0, room = freeRooms().length > 0;
   if (s.phase === 'morning') {
-    if (placing) return ['แตะห้องว่างที่กรอบกระพริบ ห้องติดกันจะได้ยินเสียง ได้กลิ่นกันนะ', '.room.can'];
+    if (placing) return ['แตะห้องว่างที่กรอบกระพริบ ห้องติดกันจะได้ยินเสียง ได้กลิ่นกันนะ', '.room.can, [data-act="place:' + placing + '"]'];
     if (s.day === 1) {
-      if (!lived && s.asksLeft === E.B.asksPerDay) return ['คนมาขอเช่าบอกแค่ประวัติคร่าวๆ ลองถามสักข้อ ดูว่าตอบมีพิรุธไหม', '.card .q'];
+      if (!Object.keys(s.askUsed || {}).length) return ['คนมาขอเช่าบอกแค่ประวัติคร่าวๆ ลองถามสักข้อ ดูว่าตอบมีพิรุธไหม', '.card .q'];
       if (!lived) return ['ถูกใจก็กด "ให้เช่า" แล้วเลือกห้อง', '[data-act^="place:"]'];
-      if (s.applicants.length && lived < 2) return ['ป้ายสีบนห้องคือสิ่งที่ห้องข้างๆ ส่งมา เสียง กลิ่น ความแปลก รับอีกคนก็ได้ เลือกห้องให้ดี', '[data-act^="place:"]'];
       return ['พอแล้ว กด "เข้าสู่ตอนค่ำ" ไปดูกลุ่มไลน์ลูกบ้านกัน', '[data-act=eve]'];
     }
-    if (s.day === 2 && !s.tut.oracle) return ['โต๊ะหมอดูข้างหอ 200 บาท ส่องนิสัยลับคนมาขอเช่าได้ ลองแตะดู', '.lot .oracle'];
-    if (s.day === 2) return ['ทุก 7 วันเก็บค่าเช่าแล้วจ่ายหนี้ ยอดอยู่มุมซ้ายบน ห้องว่างเท่ากับเงินหาย', '.g.money'];
-    return ['ปุ่ม "ต่อเติม" ซื้อของช่วยงาน ขยายชั้น 3 หรือเชิญหมอดูกลับมาประจำ', '[data-act=shop]'];
+    if (s.day === 2 && !s.tutorial.oracle) return ['โต๊ะหมอดูข้างหอ 200 บาท ส่องนิสัยลับคนมาขอเช่าได้ ลองแตะดู', '.lot .oracle'];
+    if (s.day === 2 && room && s.applicants.length >= E.B.applicantsPerDay) return ['ป้ายสีบนห้องคือสิ่งที่ห้องข้างๆ ส่งมา เสียง กลิ่น ความแปลก ลองรับอีกคน แล้วเลือกห้องให้ดี', '[data-act^="place:"]'];
+    if (s.day === 3 && !s.tutorial.shop) return ['ปุ่ม "ต่อเติม" ซื้อของช่วยงาน สร้างชั้น 3 หรือเชิญหมอดูประจำ ลองเปิดดู', '[data-act=shop]'];
+    if (s.day === 3) return ['วันสุดท้ายแล้ว ลองเองเลย จะถามหรือรับคนเพิ่มก็ได้ พร้อมแล้วกด "เข้าสู่ตอนค่ำ"', '[data-act=eve], [data-act^="place:"], .card .q, .lot .oracle, [data-act=shop]'];
+    return ['พอแล้ว กด "เข้าสู่ตอนค่ำ" ไปดูกลุ่มไลน์ลูกบ้านกัน', '[data-act=eve]'];
   }
   if (!chatOpen) return [left || s.visitor ? 'มีเรื่องในกลุ่ม เปิดแชตไปจัดการ' : 'กดนอน จบวัน', left || s.visitor ? '[data-act=chat]' : '.dock [data-act=end]'];
-  if (left) return [s.day === 1 ? 'ไกล่เกลี่ย = เสียเงินแต่หอสงบ  ปรับเงิน = ได้เงินแต่คนไม่ชอบ  ปั่นต่อ = รู้นิสัยลับ  แกล้งตาย = ปล่อยไป' : s.day === 2 ? 'ระวังแถบเพ่งเล็ง ปรับเงินหรือปั่นบ่อยมันจะขึ้น เต็ม 100 ตำรวจปิดหอ' : 'สงบต่ำลูกบ้านหงุดหงิด อารมณ์หมดเมื่อไรย้ายออก', '.sheet .case .acts'];
+  if (left) return [s.day === 1 ? 'เลือกได้ 4 ทาง: ไกล่เกลี่ย เสียเงินแต่หอสงบ / ปรับเงิน ได้เงินแต่คนไม่ชอบ / ปั่นต่อ รู้นิสัยลับ / แกล้งตาย ปล่อยผ่าน คืนละครั้งฟรี' : s.day === 2 ? 'ในเกมจริง ระวังแถบเพ่งเล็ง ปรับเงินหรือปั่นบ่อยมันจะขึ้น เต็ม 100 ตำรวจปิดหอ' : 'ในเกมจริง สงบต่ำลูกบ้านจะหงุดหงิด อารมณ์หมดเมื่อไรเขาย้ายออก', '.sheet .case .acts'];
   if (s.visitor) return ['แขกไม่ได้รับเชิญ ตอบให้ดี ทางหนึ่งเสียเงิน อีกทางเสี่ยงเพ่งเล็ง', '.sheet .case.visit .acts'];
-  return [s.day === 3 ? 'สามวันพอแล้ว อาจารย์หมอดูก็เก็บโต๊ะคืนนี้ ต่อจากนี้หอเป็นของคุณ งวดแรกวันที่ 7' : 'จัดการครบแล้ว กดจบวัน', '.sheet [data-act=end]'];
+  return [s.day === E.TUT_DAYS ? 'สามวันพอแล้ว กดนอน แล้วไปเปิดหอของจริงวันที่ 1 กัน' : 'จัดการครบแล้ว กดจบวัน', '.sheet [data-act=end]'];
 }
 function tutMount() {
-  document.querySelectorAll('.tut-hi').forEach(e => e.classList.remove('tut-hi'));
-  const st = tutStep();
-  if (!st) { if (lastTut && s?.tut && s.day > 3) amb('tutDone'); lastTut = ''; return; }
-  if (st[0] !== lastTut) { amb(lastTut ? 'tutStep' : 'tut'); lastTut = st[0]; }
+  document.querySelectorAll('.tut-hi,.tut-off').forEach(e => { e.classList.remove('tut-hi', 'tut-off'); e.removeAttribute('aria-disabled'); });
+  const st = tutStep(); app.classList.toggle('tutlock', !!st);
+  if (!st) { lastTut = ''; return; }
+  const moved = st[0] !== lastTut;
+  if (moved) { amb(lastTut ? 'tutStep' : 'tut'); lastTut = st[0]; }
   const box = document.createElement('div'); box.className = 'tut paper'; box.setAttribute('role', 'note');
-  box.innerHTML = `<b>เฮียชัย เจ้าของเก่า <small>วันที่ ${s.day}/3</small></b><p>${esc(st[0])}</p>${btn('skiptut', 'ข้ามบทสอน', 'mini')}`;
+  box.innerHTML = `<b>เฮียชัย เจ้าของเก่า <small>วันสอน ${s.day}/${E.TUT_DAYS}</small></b><p>${esc(st[0])}</p>${btn('skiptut', 'ข้ามบทสอน', 'mini')}`;
   const host = $('.sheet') || $('.panel') || $('.dock'); if (!host) return;
   host.prepend(box); if ($('.sheet')) $('.sheet .sh')?.after(box);
-  $(st[1])?.classList.add('tut-hi');
+  const hi = [...app.querySelectorAll(st[1])]; hi.forEach(e => e.classList.add('tut-hi'));
+  // จอเตี้ย: ตัวที่ไฮไลต์อาจอยู่ใต้ขอบจอ เลื่อนไปหา (ห้องในตึกเลื่อนด้วยกล้องอยู่แล้ว)
+  // ทำหลังตัวกดคืนตำแหน่งเลื่อนเดิม และเฉพาะตอนขึ้นขั้นใหม่ จะได้ไม่ดึงจอขณะผู้เล่นเลื่อนเอง
+  const tgt = hi.find(e => !e.closest('.view'));
+  if (moved && tgt) requestAnimationFrame(() => { const rb = tgt.getBoundingClientRect(); if (tgt.isConnected && (rb.bottom > innerHeight || rb.top < 0)) tgt.scrollIntoView({ block: 'center', behavior: glide() }); });
+  for (const el of app.querySelectorAll('[data-act]')) if (!ALWAYS.test(el.dataset.act) && !hi.some(h => h.contains(el))) { el.classList.add('tut-off'); el.setAttribute('aria-disabled', 'true'); }
+}
+function tutDone() {
+  return `<div class="end paper"><h2>จบบทสอน เริ่มเกมจริง</h2><p>ครบ ${E.TUT_DAYS} วันแล้ว คัดคน จัดห้อง ตัดสินแชต ส่องหมอดู ต่อเติมตึก ทำเป็นหมดแล้ว</p><p>ลูกบ้านกับเงินช่วงสอน เฮียชัยเก็บคืนไปนะ</p><p>ของจริงเริ่มวันที่ 1/${E.B.days} เงิน ฿${fmt(E.B.startCash)} ถึงวันที่ 7 ต้องจ่ายหนี้งวดแรก ฿${fmt(E.B.debt[0])}</p>${btn('real', 'เริ่มเกมจริง วันที่ 1', 'go')}</div>`;
 }
 // ของที่ซื้อแล้วยังไม่มีภาพในห้อง/ตึก โผล่เป็นของจริงข้างตึก (ที่เหลือเห็นในห้องแล้ว)
 let fresh = null;
@@ -186,10 +215,16 @@ function yard() {
 function render() {
   if (!s) return title();
   markSeen();
-  app.innerHTML = `${hud()}<div class="stage"><section class="scene ${s.phase === 'evening' ? 'night' : ''}">${sky()}<div class="view" tabindex="0" aria-label="ตึก ปัดซ้ายขวาเพื่อดู"><div class="world"><div class="lot l">${street('l')}<button class="oracle ${E.oracleOpen(s) ? '' : 'shut'}" data-act="oracle" aria-label="โต๊ะหมอดู">${oracleArt()}<b>${E.oracleOpen(s) ? 'หมอดู 200.-' : 'ปิดร้าน'}</b></button></div><div class="bld"><div class="roof"><span>${esc(s.dormName)}</span><span>${esc(s.dormName)}</span></div><div class="rooms" style="--fl:${new Set(s.rooms.filter(r => E.isOpen(s, r.id)).map(r => E.layout[r.id].floor)).size}">${s.rooms.filter(r => E.isOpen(s, r.id)).map(roomHtml).join('')}</div></div><div class="lot r">${street('r')}${yard()}${s.visitor && s.phase === 'evening' ? `<div class="guest">${visitorDoll('visitor_' + s.visitor)}</div>` : ''}</div></div></div>${pan(-1)}${pan(1)}</section>${s.phase === 'evening' ? night() : `<section class="panel">${s.phase === 'over' ? over() : morning()}</section>`}</div>`;
+  app.innerHTML = `${hud()}<div class="stage"><section class="scene ${s.phase === 'evening' ? 'night' : ''}">${sky()}<div class="view" tabindex="0" aria-label="ตึก ปัดซ้ายขวาเพื่อดู"><div class="world"><div class="lot l">${street('l')}<button class="oracle ${E.oracleOpen(s) ? '' : 'shut'}" data-act="oracle" aria-label="โต๊ะหมอดู">${oracleArt()}<b>${E.oracleOpen(s) ? 'หมอดู 200.-' : 'ปิดร้าน'}</b></button></div><div class="bld"><div class="roof"><span>${esc(s.dormName)}</span><span>${esc(s.dormName)}</span></div><div class="rooms" style="--fl:${new Set(s.rooms.filter(r => E.isOpen(s, r.id)).map(r => E.layout[r.id].floor)).size}">${s.rooms.filter(r => E.isOpen(s, r.id)).map(roomHtml).join('')}</div></div><div class="lot r">${street('r')}${yard()}${s.visitor && s.phase === 'evening' ? `<div class="guest">${visitorDoll('visitor_' + s.visitor)}</div>` : ''}</div></div></div>${pan(-1)}${pan(1)}</section>${s.phase === 'evening' ? night() : `<section class="panel">${s.phase === 'over' ? over() : s.phase === 'tutdone' ? tutDone() : morning()}</section>`}</div>`;
   const scene = $('.scene'); if (s.phase === 'evening' && chatOpen) scene.inert = true;
   popped = false; mountView(); tutMount(); lifeSfx(); fresh = null;
   const c = $('#chat'); if (c) c.scrollTop = c.scrollHeight;
+}
+// ค่ากาแฟผู้พัฒนา: ลิงก์ตัวเล็กท้ายหน้าตั้งค่า โผล่เฉพาะเมื่อมีไฟล์ QR จริง ไม่เด้ง ไม่มีในหน้าเกม
+const QR = 'src/assets/support/qr.png'; let hasQR = false; fetch(QR, { method: 'HEAD' }).then(r => { hasQR = r.ok; }).catch(() => {});
+function setDlg() {
+  const m = audioState().muted;
+  open(`<h2>ตั้งค่า</h2>${btn('mute', m ? 'เสียง: ปิดอยู่ แตะเพื่อเปิด' : 'เสียง: เปิดอยู่ แตะเพื่อปิด', 'q')}${btn('help', 'วิธีเล่น', 'q')}${s && s.phase !== 'over' ? btn('sure:tut', 'เล่นบทสอนอีกครั้ง') + btn('sure:new', 'เริ่มเกมใหม่') : ''}${hasQR ? '<p class="tip"><button type="button" data-act="coffee" class="link">เลี้ยงกาแฟผู้พัฒนา</button></p>' : ''}`);
 }
 function open(html) { dlg.innerHTML = `<div class="paper dl">${html}${btn('close', 'ปิด')}</div>`; if (!dlg.open) { dlg.tabIndex = -1; dlg.showModal(); } dlg.focus(); }
 function roomDlg(r) {
@@ -265,19 +300,26 @@ window.rrCards = { report: () => reportCard(), png: sharePng };
 const bad = r => { if (!r.ok) { toast(r.error); return true; } };
 // คืน 1 = ไม่ต้องวาดจอใหม่
 const H = {
-  new() { cam = null; s = E.newGame($('#nm').value); placing = null; s.tut = $('#tut').checked ? { oracle: 0 } : null; if (!s.tut) toast('กด "ให้เช่า" แล้วเลือกห้องว่าง'); },
-  skiptut() { s.tut = null; lastTut = ''; amb('tutSkip'); toast('เฮียชัยกลับบ้านแล้ว หอนี้เป็นของคุณเต็มตัว'); }, cont() { s = held; },
+  new() { if (held && !s) return H.sure('cover');
+    cam = null; placing = null; lastTut = ''; s = $('#tut').checked ? E.newTutorial($('#nm').value) : E.newGame($('#nm').value); if (!s.tutorial) toast('กด "ให้เช่า" แล้วเลือกห้องว่าง'); },
+  skiptut() { fresh = placing = null; cam = null; lastTut = ''; s = E.newGame(s.dormName); amb('tutSkip'); toast('เฮียชัยกลับบ้านแล้ว หอนี้เป็นของคุณเต็มตัว เริ่มวันที่ 1'); },
+  real() { placing = null; cam = null; lastTut = ''; s = E.newGame(s.dormName); amb('tutDone'); toast('วันที่ 1 ของจริง หอนี้เป็นของคุณเต็มตัว'); },
+  set() { setDlg(); return 1; }, coffee() { open('<h2>ค่ากาแฟผู้พัฒนา</h2><p>เล่นฟรีทั้งเกม ถ้าชอบอยากเลี้ยงกาแฟสักแก้วก็สแกนได้ ไม่เลี้ยงก็เล่นต่อได้เหมือนเดิม</p><img class="qr" src="' + QR + '" alt="QR พร้อมเพย์ ค่ากาแฟผู้พัฒนา" width="180" height="180">' + btn('set', 'กลับไปตั้งค่า')); return 1; }, mute() { toggleMute(); setDlg(); return 1; },
+  wipe(k) { if (k === 'cover') { dlg.close(); held = null; try { localStorage.removeItem(KEY); } catch {} return H.new(); }
+    if (k !== 'ask') { dlg.close(); held = null; cam = placing = null; lastTut = ''; s = k === 'tut' ? E.newTutorial(s.dormName) : E.newGame(s.dormName); try { localStorage.removeItem(KEY); } catch {} return; } return 1; },
+  // หน้ายืนยันลบเซฟ ใช้ร่วมกันทั้งเมนูตั้งค่าและปุ่มลงหลักปักหอบนหน้าปก
+  sure(k) { const g = s || held; open(`<h2>${k === 'tut' ? 'เล่นบทสอนอีกครั้ง' : 'เริ่มเกมใหม่'}</h2><p>เซฟหอ ${esc(g.dormName)} ${dayTxt(g, 'วันที่ ')} จะถูกลบ เล่นต่อจากเดิมไม่ได้อีก</p>${btn('wipe:' + k, 'ยืนยัน ลบเซฟแล้วเริ่ม', 'stir')}${k === 'cover' ? btn('shut', 'ไม่ลบ กลับ') : btn('set', 'ไม่ลบ กลับไปตั้งค่า')}`); return 1; }, shut() { dlg.close(); return 1; }, cont() { s = held; },
   title() { s = held = null; try { localStorage.removeItem(KEY); } catch {} },
   help() { open('<h2>วิธีเล่น</h2><p>เช้า: คัดคน จัดลงห้อง<br>ค่ำ: ตัดสินเรื่องในกลุ่ม และรับมือแขกไม่ได้รับเชิญ<br>ทุก 7 วันเก็บค่าเช่าและจ่ายหนี้ ครบ 4 งวดในวันที่ 28 ชนะ<br>เพ่งเล็งเต็ม 100 หอโดนปิด<br>ปุ่มต่อเติม: สร้างชั้น 3 ห้อง 404 โต๊ะหมอดูประจำ และสกิลเจ้าของหอ</p><p>แถบเล็กใต้ลูกบ้านคืออารมณ์ หมดเมื่อไรย้ายออก</p>'); return 1; },
   alm() { almanacDlg(); return 1; }, report() { sharePng(reportCard(), 'rent-rumors-report.png'); return 1; },
   close() { dlg.close(); return 1; }, place(id) { placing = placing === id ? null : id; if (placing) aim = freeRooms()[0]; }, ask(id, q) { bad(E.ask(s, id, +q)); },
   room(id) { if (placing) { if (!bad(E.accept(s, placing, id))) { placing = null; aim = id; sfx('door'); } } else { if (s.rooms.find(r => r.id === id)?.tenantId) amb('listen', panOf(id)); roomDlg(E.room(s, id)); return 1; } },
   buy(r, u) { const x = E.buy(s, r, u); if (!bad(x)) { sfx('cash'); roomDlg(E.room(s, r)); toast((x.quip ? x.quip + ' · ' : '') + (FXT[u] || '')); } },
-  shop() { shopDlg(); return 1; }, tab(k) { shopTab = k; shopDlg(); return 1; }, buyb(u) { const x = E.buyB(s, u); if (!bad(x)) { sfx('cash'); dlg.close(); fresh = u; toast((x.quip ? x.quip + ' · ' : '') + (FXT[u] || 'สร้างเสร็จแล้ว')); if (u === 'floor_3') aim = '302'; if (u === 'attic_404') aim = '404'; } },
+  shop() { if (s.tutorial && !s.tutorial.shop) { s.tutorial.shop = 1; store.set(); } shopTab = ['building', 'perk'].find(k => Object.values(E.U).some(u => u.cat === k && !E.has(s, u.id) && !(u.requires && !E.has(s, u.requires)) && s.cash >= u.cost)) || 'building'; shopDlg(); return 1; }, tab(k) { shopTab = k; shopDlg(); return 1; }, buyb(u) { const x = E.buyB(s, u); if (!bad(x)) { sfx('cash'); dlg.close(); fresh = u; toast((x.quip ? x.quip + ' · ' : '') + (FXT[u] || 'สร้างเสร็จแล้ว')); if (u === 'floor_3') aim = '302'; if (u === 'attic_404') aim = '404'; } },
   peep(id) { const x = E.peep(s, id); if (!bad(x)) { roomDlg(E.roomOf(s, id)); toast(E.T[id].name + ': ' + x.text); } },
   blame() { if (!bad(E.blame(s))) { toast('โยนความผิดสำเร็จ เพ่งเล็ง -10'); sfx('stir'); } },
   visit(i) { const r = E.answerVisitor(s, +i); if (!bad(r)) { toast('แขกกลับไปแล้ว'); sfx('door'); } },
-  endless() { if (!bad(E.goEndless(s))) { held = s; chatOpen = false; toast('โหมดไม่รู้จบ: ไม่มีหนี้แล้ว ระวังตำรวจอย่างเดียว'); } }, oracle() { if (s.tut) s.tut.oracle = 1; oracleDlg(); if (s.tut) store.set(); return 1; },
+  endless() { if (!bad(E.goEndless(s))) { held = s; chatOpen = false; toast('โหมดไม่รู้จบ: ไม่มีหนี้แล้ว ระวังตำรวจอย่างเดียว'); } }, oracle() { if (s.tutorial && !s.tutorial.oracle) { s.tutorial.oracle = 1; store.set(); } oracleDlg(); return 1; },
   peek(id) { const r = E.oraclePeek(s, id); if (!bad(r)) { open(`<h2>หมอดูเพ่งหน้า${nm(id)}</h2><p>“คนนี้น่ะ... ${r.text}” (แม่นประมาณ 85%)</p>`); sfx('oracle'); } },
   charm(id) { if (!bad(E.oracleCharm(s, id))) { dlg.close(); toast('ได้' + E.B.charms[id].name); sfx('oracle'); } },
   eve() { placing = null; if (!bad(E.toEvening(s))) { chatOpen = popped = true; aim = dramaRoom() || (s.visitor ? 'guest' : null); } sfx('chat'); },
@@ -287,7 +329,7 @@ const H = {
   end() { bad(E.endDay(s)); sfx(s.result || 'morning'); },
 };
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-act]'); if (!b || b.disabled || dragged) return;
+  const b = e.target.closest('[data-act]'); if (!b || b.disabled || dragged || b.classList.contains('tut-off')) return;
   const f = b.dataset.act, [k, ...a] = f.split(':'), key = () => s?.phase + '' + s?.day, y = $('.panel')?.scrollTop ?? 0, ph = key();
   if (H[k](...a)) return; if (s) store.set(); render();
   const p = $('.panel'); if (p) p.scrollTop = key() === ph ? y : 0;
@@ -295,6 +337,8 @@ document.addEventListener('click', e => {
 });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !dlg.open && s?.phase === 'evening' && chatOpen) { chatOpen = false; render(); $('[data-act=chat]').focus(); } });
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+// ช่วงสอน: ปิดหน้าต่างแล้ววาดใหม่ ให้บทสอนเดินไปขั้นถัดไป
+dlg.addEventListener('close', () => { if (s?.tutorial && app.classList.contains('tutlock')) render(); });
 try {
   const j = async f => { const r = await fetch('data/' + f + '.json'); if (!r.ok) throw Error(f); return r.json(); };
   const [tenants, adjacency, upgrades, chat, story, extra, master, balance, events, arc] = await Promise.all(['tenants', 'adjacencyRules', 'upgrades_catalog_v1', 'runtimeChat', 'chatTemplates', 'chatTemplates_m2_extra', 'tenants_master_16', 'balance', 'combosAndEvents', 'storyArc_28days'].map(j));
