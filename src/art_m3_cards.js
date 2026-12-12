@@ -1,5 +1,4 @@
-// กรอบการ์ดแคปแชร์ 2 แบบสไตล์ Paper Oracle (แนวตั้ง 540x960 สำหรับ M3)
-// 1. chatShareCardSVG  — การ์ดแคปแชตกลุ่มไลน์ลูกบ้านพร้อมลายน้ำชื่อเกมและชื่อหอ
+// การ์ดแชร์สไตล์ Paper Oracle (แนวตั้ง 540x960)
 // 2. reportCard28SVG   — ใบสรุปปลดหนี้ 28 วัน (Landlord Report Card: ผังตึก 10 ห้อง + ฉายา + สถิติคดี)
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
@@ -57,62 +56,6 @@ export function wrapLines(text, maxW, fs, maxLines) {
   while (last && textW(last + '…', fs) > maxW) last = [...last].slice(0, -1).join('');
   out[maxLines - 1] = last.trimEnd() + '…';
   return out;
-}
-
-/**
- * 1. การ์ดแคปแชตกลุ่มไลน์ลูกบ้าน (แนวตั้ง 540x960)
- * ข้อความยาวจะตัดบรรทัดเอง (สูงสุด 4 บรรทัด/บับเบิล ตัดท้ายด้วย …) และบับเบิลสูงตามจำนวนบรรทัด
- * ถ้าพื้นที่แชตไม่พอ จะตัดข้อความเก่าสุดออกให้เหลือชุดล่าสุดที่พอดีกรอบ
- * @param {object} opts { dormName, day, title, messages: [{ sender, text, isLandlord }], verdictLabel, statsText }
- */
-export function chatShareCardSVG(opts = {}) {
-  const dormName = opts.dormName || 'หอพักสายเสือก';
-  const day = opts.day ?? 1;
-  const title = opts.title || 'ดราม่าประจำคืน';
-  const FS = 16, LH = 22, MAXW = 340, MAXL = 4, AREA_TOP = 158, AREA_BOT = 762;
-  const laid = (opts.messages || []).slice(-5).map(m => {
-    const lines = wrapLines(m.text, MAXW, FS, MAXL);
-    const sender = String(m.sender || 'ลูกบ้าน');
-    return { m, sender, lines: lines.length ? lines : [''], h: 20 + Math.max(1, lines.length) * LH + 14 };
-  });
-  const need = ms => ms.reduce((a, b) => a + 20 + b.h + 10, 0);
-  while (laid.length > 1 && need(laid) > AREA_BOT - AREA_TOP) laid.shift();
-  let cy = AREA_TOP;
-  const verdictLabel = opts.verdictLabel || 'เจ้าของหอเลือก: ปั่นให้ตีกัน';
-  const statsText = opts.statsText || '';
-
-  const bubbles = laid.map(({ m, sender, lines, h }) => {
-    const y = cy + 20; cy += 20 + h + 10;
-    const isMe = Boolean(m.isLandlord);
-    const bx = isMe ? 112 : 56;
-    const fill = isMe ? '#dce9d5' : '#fffaf0';
-    const stroke = isMe ? '#4a6b5d' : '#c9b38c';
-    const senderT = wrapLines(sender, 340, 14, 1)[0] || '';
-    return `<g filter="url(#card-sh)">
-      <text x="${bx + 6}" y="${y - 6}" font-family="sans-serif" font-size="14" font-weight="700" fill="#5a3a26">${esc(senderT)}</text>
-      <rect x="${bx}" y="${y}" width="372" height="${h}" rx="12" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
-      ${lines.map((ln, k) => `<text x="${bx + 16}" y="${y + 28 + k * LH}" font-family="sans-serif" font-size="${FS}" fill="#231a14">${esc(ln)}</text>`).join('')}
-    </g>`;
-  }).join('');
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 960" role="img" aria-label="การ์ดแคปแชตกลุ่มไลน์ลูกบ้าน">
-  ${PAPER_DEFS}
-  ${FRAME_BG('กลุ่มไลน์ลูกบ้าน')}
-  <!-- หัวแชตกลุ่มไลน์ -->
-  <rect x="44" y="48" width="452" height="82" rx="10" fill="#8b2626"/>
-  <rect x="44" y="122" width="452" height="8" fill="#c99a3b"/>
-  <text x="270" y="82" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="800" fill="#f4ecd8">กลุ่มไลน์: ${esc(dormName)}</text>
-  <text x="270" y="110" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#f2d29a">วันที่ ${esc(day)} · ${esc(title)}</text>
-  <!-- พื้นหลังแชต -->
-  <rect x="44" y="146" width="452" height="624" rx="10" fill="#efe4cc" stroke="#d5c29e" stroke-width="2"/>
-  ${bubbles}
-  <!-- แถบสรุปคำตัดสินเจ้าของหอ -->
-  <g filter="url(#card-sh)">
-    <rect x="56" y="786" width="428" height="74" rx="10" fill="#fffaf0" stroke="#8b2626" stroke-width="2.5"/>
-    <text x="270" y="818" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="800" fill="#8b2626">${esc(verdictLabel)}</text>
-    ${statsText ? `<text x="270" y="844" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5a3a26">${esc(statsText)}</text>` : ''}
-  </g>
-</svg>`;
 }
 
 /**

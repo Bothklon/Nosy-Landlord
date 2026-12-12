@@ -2,7 +2,7 @@ import { createEngine } from './engine.js';
 import { portrait, oracleArt } from './art.js';
 import { roomArt, sky, street } from './scene.js';
 import { oraclePO } from './oraclePO.js';
-import { chatShareCardSVG, reportCard28SVG } from './art_m3_cards.js';
+import { reportCard28SVG } from './art_m3_cards.js';
 import { visitorDoll, visitorFace } from './art_m2_visitors.js';
 const PO_URL = 'https://bothklon.github.io/Paper-Oracle/', AKEY = 'rentrumors.almanac';
 const poLink = `<a class="po" href="${PO_URL}" target="_blank" rel="noopener">แวะไปตำหนักใหญ่</a>`;
@@ -64,7 +64,7 @@ function visitorCard() {
 }
 function evening() {
   const i = s.incidents.findIndex(x => !x.done), x = s.incidents[i];
-  return `<div class="sh"><h2>กลุ่มลูกบ้าน ${esc(s.dormName)}</h2>${btn('snap', 'แคปแชต', 'mini')}${btn('hide', 'ดูตึก', 'mini')}</div><div class="chat" id="chat">${s.chat.filter(c => c.day >= s.day - 1).map(c => `<div class="m ${c.from === 'me' ? 'me' : ''}">${c.from === 'me' ? '' : `<span class="av">${av(c.from)}</span>`}<div><small>${who(c.from)}</small><p>${esc(c.text)}</p></div></div>`).join('')}</div>
+  return `<div class="sh"><h2>กลุ่มลูกบ้าน ${esc(s.dormName)}</h2>${btn('hide', 'ดูตึก', 'mini')}</div><div class="chat" id="chat">${s.chat.filter(c => c.day >= s.day - 1).map(c => `<div class="m ${c.from === 'me' ? 'me' : ''}">${c.from === 'me' ? '' : `<span class="av">${av(c.from)}</span>`}<div><small>${who(c.from)}</small><p>${esc(c.text)}</p></div></div>`).join('')}</div>
   ${x ? `<article class="case paper"><h3>${x.combo ? comboName(x.combo) : x.channel === 'event' ? 'เรื่องในหอ' : CH[x.channel] + 'รบกวน'}: ${E.T[x.source].name} กับ ${E.T[x.victim].name}</h3><div class="acts">${Object.keys(ACT).map(a => btn(`act:${i}:${a}`, `${ACT[a]}<small>${hint(a, x)}</small>`, a, s.cash + E.effects(s, x, a).cash < 0)).join('')}</div></article>` : s.visitor ? visitorCard() : btn('end', endLabel(), 'next')}`;
 }
 // ของฝาก: โปสการ์ดจากเฮียชัยตามฉายา เก็บสะสมข้ามรอบ
@@ -241,16 +241,11 @@ async function sharePng(svg, name) {
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('บันทึกรูปแล้ว'); return blob;
   } catch (e) { console.error(e); toast('ทำรูปไม่สำเร็จ'); }
 }
-function chatCard() {
-  const x = [...s.incidents].reverse().find(i => i.done) || s.incidents[0];
-  const msgs = s.chat.filter(c => c.day === s.day).slice(-5).map(c => ({ sender: who(c.from), text: c.text, isLandlord: c.from === 'me' }));
-  return chatShareCardSVG({ dormName: s.dormName, day: s.day, title: x ? (x.combo ? comboName(x.combo) : 'ดราม่าประจำคืน') : 'คืนนี้หอเงียบผิดปกติ', messages: msgs, verdictLabel: x?.done ? 'เจ้าของหอเลือก: ' + ACT[x.done] : 'เจ้าของหอยังไม่ตัดสิน', statsText: `เงิน ฿${fmt(s.cash)} · สงบ ${s.peace} · เพ่งเล็ง ${s.heat}` });
-}
 function reportCard() {
   const k = { win: 'victory_28', debt: 'gameover_bank', police: 'gameover_police' }[s.result];
   return reportCard28SVG({ dormName: s.dormName, titleBadge: s.result === 'win' ? reportTitle() : 'เจ้าของหอที่ไปไม่รอด', lost: s.result !== 'win', endingLabel: E.arc.endings[k].title.th, rooms: s.rooms.map(r => ({ code: r.id, name: r.tenantId ? E.T[r.tenantId].name : '', occupied: !!r.tenantId, built: E.isOpen(s, r.id) })), unbuiltRooms: s.rooms.filter(r => !E.isOpen(s, r.id)).map(r => r.id), cash: s.cash, peace: s.peace, heat: s.heat, combosCount: s.stats.combos.length, fineCount: s.stats.fines, days: s.day });
 }
-window.rrCards = { chat: () => chatCard(), report: () => reportCard(), png: sharePng };
+window.rrCards = { report: () => reportCard(), png: sharePng };
 const bad = r => { if (!r.ok) { toast(r.error); return true; } };
 // คืน 1 = ไม่ต้องวาดจอใหม่
 const H = {
@@ -258,7 +253,7 @@ const H = {
   skiptut() { s.tut = null; toast('เฮียชัยกลับบ้านแล้ว หอนี้เป็นของคุณเต็มตัว'); }, cont() { s = held; },
   title() { s = held = null; try { localStorage.removeItem(KEY); } catch {} },
   help() { open('<h2>วิธีเล่น</h2><p>เช้า: คัดคน จัดลงห้อง<br>ค่ำ: ตัดสินเรื่องในกลุ่ม และรับมือแขกไม่ได้รับเชิญ<br>ทุก 7 วันเก็บค่าเช่าและจ่ายหนี้ ครบ 4 งวดในวันที่ 28 ชนะ<br>เพ่งเล็งเต็ม 100 หอโดนปิด<br>ปุ่มต่อเติม: สร้างชั้น 3 ห้อง 404 โต๊ะหมอดูประจำ และสกิลเจ้าของหอ</p><p>แถบเล็กใต้ลูกบ้านคืออารมณ์ หมดเมื่อไรย้ายออก</p>'); return 1; },
-  alm() { almanacDlg(); return 1; }, snap() { sharePng(chatCard(), `rent-rumors-day${s.day}.png`); return 1; }, report() { sharePng(reportCard(), 'rent-rumors-report.png'); return 1; },
+  alm() { almanacDlg(); return 1; }, report() { sharePng(reportCard(), 'rent-rumors-report.png'); return 1; },
   close() { dlg.close(); return 1; }, place(id) { placing = placing === id ? null : id; if (placing) aim = freeRooms()[0]; }, ask(id, q) { bad(E.ask(s, id, +q)); },
   room(id) { if (placing) { if (!bad(E.accept(s, placing, id))) { placing = null; aim = id; sfx('door'); } } else { roomDlg(E.room(s, id)); return 1; } },
   buy(r, u) { const x = E.buy(s, r, u); if (!bad(x)) { sfx('cash'); roomDlg(E.room(s, r)); toast((x.quip ? x.quip + ' · ' : '') + (FXT[u] || '')); } },
