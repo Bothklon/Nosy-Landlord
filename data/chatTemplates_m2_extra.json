@@ -101,7 +101,7 @@
           "effects": { "cash": 800, "peace": -8, "heat": 2 }
         },
         "fine": {
-          "reply": { "th": "ใครปั่นดราม่าในกลุ่มปรับ 600 นะ... อ้าว โทษทีห้อง 201 ผิดจริง ปรับ 201 แทน!", "en": "Drama stirrers pay 600—oh wait, Room 201 actually broke rules, fining 201 instead!" },
+          "reply": { "th": "ใครปั่นดราม่าในกลุ่มโดนปรับนะ... อ้าว โทษทีห้อง 201 ผิดจริง ปรับ 201 แทน!", "en": "Drama stirrers get fined—oh wait, Room 201 actually broke rules, fining 201 instead!" },
           "effects": { "cash": 1000, "peace": -6, "heat": 4 }
         },
         "ghost": {

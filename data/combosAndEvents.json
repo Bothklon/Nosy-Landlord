@@ -101,7 +101,7 @@
       "choices": [
         {
           "id": "pay_off",
-          "label": { "th": "จ่ายค่าน้ำชาไล่ไป (1,200 บาท)", "en": "Pay 'Tea Money' (1,200 THB)" },
+          "label": { "th": "จ่ายค่าน้ำชาไล่ไป", "en": "Pay 'Tea Money'" },
           "effects": { "cash": -1200, "peace": 5, "heat": -5 }
         },
         {
@@ -122,7 +122,7 @@
       "choices": [
         {
           "id": "charge_ticket",
-          "label": { "th": "เก็บค่าสถานที่ถ่ายทำ 2,000 บาท", "en": "Charge 2,000 THB Filming Fee" },
+          "label": { "th": "เก็บค่าสถานที่ถ่ายทำ", "en": "Charge a Filming Fee" },
           "effects": { "cash": 2000, "peace": -10, "heat": 6 }
         },
         {
@@ -143,7 +143,7 @@
       "choices": [
         {
           "id": "pr_apology",
-          "label": { "th": "แจกคูปองลดค่าห้องปิดข่าว (1,800 บาท)", "en": "Issue Rent Vouchers (1,800 THB)" },
+          "label": { "th": "แจกคูปองลดค่าห้องปิดข่าว", "en": "Issue Rent Vouchers" },
           "effects": { "cash": -1800, "peace": 15, "heat": -15 }
         },
         {
