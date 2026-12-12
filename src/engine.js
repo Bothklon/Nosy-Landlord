@@ -157,7 +157,7 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
   function blame(s) {
     if (!has(s, 'blame_shift_skill') || s.blamed || s.phase !== 'evening' || !active(s).length) return no('ใช้ตอนนี้ไม่ได้');
     s.blamed = true; const id = pick(s, active(s)).tenantId; info(s, id).mood = clamp(info(s, id).mood - 10); s.heat = clamp(s.heat - 10);
-    say(s, 'me', 'เรื่องนี้ห้อง ' + roomOf(s, id).id + ' เป็นคนเริ่มนะครับ ไม่ใช่หอ'); return ok({ who: id });
+    say(s, 'me', 'เรื่องนี้ห้อง ' + roomOf(s, id).id + ' เป็นคนเริ่มนะ ไม่ใช่หอ'); return ok({ who: id });
   }
   function incident(s, x, sid) {
     const tpl = S[sid]; s.incidents.push({ ...x, tpl: sid, done: null }); if (!s.seen.includes(sid)) s.seen.push(sid);
