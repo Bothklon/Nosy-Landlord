@@ -840,12 +840,12 @@
         },
         "baitQuestions": [
           {
-            "question": { "th": "ปกติอาจารย์ทำพิธีช่วงกี่โมงครับ?", "en": "What time do you usually hold rituals?" },
+            "question": { "th": "ปกติลุงตื่นมาทำอะไรช่วงกี่โมงครับ?", "en": "What time do you usually hold rituals?" },
             "reply": { "th": "ยามวิกาลตีสามสิวะ! ยิ่งสวดดัง วิญญาณยิ่งเกรงใจ ฮ่าๆๆ!", "en": "3 AM sharp! The louder the chant, the faster spirits run, hahaha!" },
             "clueLevel": "high"
           },
           {
-            "question": { "th": "รู้จักอาจารย์หมอดูตรงฟุตบาทหน้าหอไหมครับ?", "en": "Know the fortune teller on the sidewalk outside?" },
+            "question": { "th": "รู้จักหมอดูตรงฟุตบาทหน้าหอไหมครับ?", "en": "Know the fortune teller on the sidewalk outside?" },
             "reply": { "th": "ชิ! พวกสายมูต้มตุ๋นแย่งลูกค้าข้า อย่าให้เจอหน้าเชียว!", "en": "Tch! That sidewalk rival stealing my clients! Don't let me catch them!" },
             "clueLevel": "medium"
           }

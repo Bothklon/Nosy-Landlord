@@ -139,11 +139,11 @@ export function reportCard28SVG(opts = {}) {
   const drawRoom = (code, x, y, w = 132, h = 58) => {
     const rm = roomMap.get(code);
     if (unbuilt.has(code) || (rm && rm.built === false)) {
-      return `<g opacity=".7">
+      return `<g opacity=".9">
       <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#e6dec9" stroke="#b9b2a0" stroke-width="2" stroke-dasharray="6 5"/>
       <path d="M${x + 8} ${y + h - 8}L${x + w - 8} ${y + 8}" stroke="#cfc7b3" stroke-width="1.5" stroke-dasharray="4 5"/>
       <text x="${x + 25}" y="${y + 19}" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#a39c8a">${code}</text>
-      <text x="${x + w / 2}" y="${y + 44}" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#a39c8a">ยังไม่สร้าง</text>
+      <text x="${x + w / 2}" y="${y + 44}" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#5e4e3a">ยังไม่สร้าง</text>
     </g>`;
     }
     const occ = rm && rm.occupied;

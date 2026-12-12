@@ -30,12 +30,12 @@ button{border-radius:3px;background:var(--pap);box-shadow:0 4px 0 #c9b88f,0 6px 
 @media(prefers-reduced-motion:reduce){.bk0,.fr,.sky svg{transform:none!important}}
 .scene{flex-basis:48%}
 .lot.l{width:calc(var(--fh)*1.05 + 70px)}.lot .oracle{width:calc(var(--fh)*1.05);right:4px}.lot .oracle>svg{width:100%;filter:drop-shadow(0 4px 3px #0006)}.lot .oracle b{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);white-space:nowrap;padding:0 8px}
-.seer .up{transform-origin:50px 130px;animation:sway 3.6s ease-in-out infinite alternate}.seer .armR{transform-origin:66px 84px;animation:arm 2.2s ease-in-out infinite alternate}.seer .eyes{transform-origin:50px 47px;animation:blink 3.9s infinite}.stall .sign{transform-origin:135px 50px;animation:swing 3s ease-in-out infinite alternate}@keyframes swing{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+.seer .up{transform-origin:50px 130px;animation:sway 3.6s ease-in-out infinite alternate}.seer .armR{transform-origin:66px 84px;animation:arm 2.2s ease-in-out infinite alternate}.seer .eyes{transform-origin:50px 47px;animation:blink 3.9s infinite}
 .seer .po-layer-head,.seer .po-layer-hat,.seer .po-layer-glasses{transform-origin:100px 130px;animation:nod 3.4s ease-in-out infinite alternate}
 
 /* M2: ตึกสูงขึ้นตามชั้นที่สร้าง ห้องเล็กลงให้พอดีจอ */
 .world:has(.rooms[style*="--fl:3"]){--fh:min(calc((100cqh - 66px)/3),290px)}.world:has(.rooms[style*="--fl:4"]){--fh:min(calc((100cqh - 74px)/4),290px)}
-.lot .oracle.shut svg .seer{opacity:0}.lot .oracle.shut b{background:#6e4a30;color:#f4ecd8}
+.lot .oracle.shut svg .seer,.lot .oracle.shut svg .desk{opacity:0}.lot .oracle.shut b{background:#6e4a30;color:#f4ecd8}
 .case.visit{border-left:6px solid #8b2626}.dl h3{margin:.7em 0 .3em;font-size:1rem}.dl button small{display:block;font-size:.78em;opacity:.8;font-weight:400}
 .m .av svg.oracle-puppet-svg{width:100%;height:100%}
 /* M3: แขกในฉาก ทำเนียบ ลิงก์ตำหนักใหญ่ */
@@ -81,3 +81,8 @@ a.po{display:inline-block;margin:10px auto 0;padding:8px 14px;background:#6e4a30
 @media (prefers-reduced-motion:reduce){.yard .prop.new{animation:none}}
 .upg i{background:#e7d3a8;border-radius:3px 9px 4px 8px;box-shadow:0 2px 0 #0002}
 #dlg:focus{outline:none}
+
+/* M4b มือถือ: ชื่อหอไม่ถูกตัด, ปุ่มตำหนักใหญ่ 44px, เว้นที่ให้ลูกศรซ้าย */
+a.po{min-height:44px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}.title a.po{display:flex}
+.lot.l{width:calc(var(--fh)*1.05 + 126px)}
+@media (max-width:420px){.top{flex-wrap:wrap;row-gap:4px}.top>b{flex:1 0 100%;white-space:normal;overflow:visible;line-height:1.25}}
