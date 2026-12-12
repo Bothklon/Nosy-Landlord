@@ -1,27 +1,39 @@
-import { E } from './load.mjs';
-const N = +process.argv[2] || 500, acts = Object.keys(E.B.actions), any = a => a[Math.floor(Math.random() * a.length)];
-export function run(kind, seed) {
+import { E as E0, data } from './load.mjs';
+import { createEngine } from '../src/engine.js';
+const M = Object.fromEntries(data.master.tenants.map(t => [t.id, t]));
+// สาย smart+oracle: ส่องหมอดูเมื่อเปิดและเงินพอ ถ้าคำทำนายตรง (85%) และเป็นกลุ่ม B จะไม่รับคนนั้น
+// สาย smart+oracle+booth: เหมือนกัน และสร้างซุ้มประจำเมื่อมีเงินเหลือหลังสำรองหนี้งวดหน้า
+export const stats = { peek: 0, booth: 0 };
+export const engineWith = oracleDays => oracleDays ? createEngine({ ...data, balance: { ...data.balance, oracleDays } }) : E0;
+const N = +process.argv[2] || 500, acts = Object.keys(E0.B.actions), any = a => a[Math.floor(Math.random() * a.length)];
+export function run(kind, seed, E = E0) {
+  const ora = kind.startsWith('smart+oracle'), booth = kind === 'smart+oracle+booth', base = ora ? 'smart' : kind;
   const s = E.newGame('ทดสอบ', seed);
   while (s.phase !== 'over') {
-    if (kind !== 'idle' && kind !== 'stir' && s.cash > 16000 && !s.building.includes('floor_3') && s.day % 7 !== 0 && s.day % 7 < 4) E.buyB(s, 'floor_3');
+    if (booth && !E.has(s, 'oracle_stall_upgrade') && s.cash >= E.U.oracle_stall_upgrade.cost + 2000 && s.day % 7 !== 0 && s.day % 7 < 4 && (s.building.includes('floor_3') || s.cash > 16000 + E.U.oracle_stall_upgrade.cost)) { if (E.buyB(s, 'oracle_stall_upgrade').ok) stats.booth++; }
+    if (base !== 'idle' && base !== 'stir' && s.cash > 16000 && !s.building.includes('floor_3') && s.day % 7 !== 0 && s.day % 7 < 4) E.buyB(s, 'floor_3');
     for (const id of [...s.applicants]) {
-      const free = s.rooms.filter(r => !r.tenantId && !r.broken && E.isOpen(s, r.id) && (id === 'ghost_404') === (r.id === '404')); if (!free.length || kind === 'idle') break;
-      if (kind === 'picky' && E.T[id].group === 'B') continue;
-      if (kind === 'greedy' && E.T[id].rent < 4500) continue;
-      if (kind === 'random' && Math.random() < .3) continue;
+      const free = s.rooms.filter(r => !r.tenantId && !r.broken && E.isOpen(s, r.id) && (id === 'ghost_404') === (r.id === '404')); if (!free.length || base === 'idle') break;
+      if (base === 'picky' && E.T[id].group === 'B') continue;
+      if (base === 'greedy' && E.T[id].rent < 4500) continue;
+      if (base === 'random' && Math.random() < .3) continue;
+      if (ora && E.oracleOpen(s) && !s.oracleUsed && s.cash >= E.B.oracle.peek + 1000) { const r = E.oraclePeek(s, id); if (r.ok) { stats.peek++; if (r.text === M[id].oracleHint.accurate.th && E.T[id].group === 'B') continue; } }
       let best = any(free);
-      if (kind === 'smart') { const score = r => { const c = structuredClone(s); E.accept(c, id, r.id); let p = 0; for (const x of E.active(c)) { const e = E.received(c, x.id); p += e.noise + e.smell + e.weird; } return p + E.comboPairs(c).length * 5; }; best = free.sort((a, b) => score(a) - score(b))[0]; }
+      if (base === 'smart') { const score = r => { const c = structuredClone(s); E.accept(c, id, r.id); let p = 0; for (const x of E.active(c)) { const e = E.received(c, x.id); p += e.noise + e.smell + e.weird; } return p + E.comboPairs(c).length * 5; }; best = free.sort((a, b) => score(a) - score(b))[0]; }
       E.accept(s, id, best.id);
     }
     E.toEvening(s);
-    s.incidents.forEach((x, i) => { const a = kind === 'random' || kind === 'greedy' ? any(acts) : kind === 'stir' ? 'stir' : kind === 'fine' ? 'fine' : s.peace < 50 ? 'mediate' : 'fine'; if (!E.respond(s, i, a).ok && s.phase !== 'over') E.respond(s, i, 'ignore'); });
-    if (s.visitor && s.phase !== 'over') { const p = kind === 'smart' || kind === 'picky' ? 0 : Math.random() < .5 ? 0 : 1; if (!E.answerVisitor(s, p).ok) E.answerVisitor(s, 1); }
+    s.incidents.forEach((x, i) => { const a = base === 'random' || base === 'greedy' ? any(acts) : base === 'stir' ? 'stir' : base === 'fine' ? 'fine' : s.peace < 50 ? 'mediate' : 'fine'; if (!E.respond(s, i, a).ok && s.phase !== 'over') E.respond(s, i, 'ignore'); });
+    if (s.visitor && s.phase !== 'over') { const p = base === 'smart' || base === 'picky' ? 0 : Math.random() < .5 ? 0 : 1; if (!E.answerVisitor(s, p).ok) E.answerVisitor(s, 1); }
     if (s.phase !== 'over') { const r = E.endDay(s); if (!r.ok) throw Error(r.error); }
   }
   return s;
 }
-if (process.argv[1]?.endsWith('sim.mjs')) for (const k of ['idle', 'random', 'picky', 'greedy', 'fine', 'stir', 'smart']) {
-  const all = Array.from({ length: N }, (_, i) => run(k, i * 7919)), c = r => (all.filter(s => s.result === r).length / N * 100).toFixed(0) + '%';
+const OD = +(process.argv.find(a => a.startsWith('--oracleDays='))?.split('=')[1] || 0), EE = engineWith(OD), ONLY = process.argv.includes('--oracle');
+if (OD) console.log('oracleDays =', OD);
+if (process.argv[1]?.endsWith('sim.mjs')) for (const k of ONLY ? ['smart', 'smart+oracle', 'smart+oracle+booth'] : ['idle', 'random', 'picky', 'greedy', 'fine', 'stir', 'smart', 'smart+oracle', 'smart+oracle+booth']) {
+  stats.peek = stats.booth = 0;
+  const all = Array.from({ length: N }, (_, i) => run(k, i * 7919, EE)), c = r => (all.filter(s => s.result === r).length / N * 100).toFixed(0) + '%';
   const total = all.map(s => s.cash + (s.result === 'win' ? 0 : 0)).sort((a, b) => a - b);
-  console.log(k.padEnd(7), 'win', c('win'), 'debt', c('debt'), 'police', c('police'), 'cash p10/50/90', total[N * .1 | 0], total[N >> 1], total[N * .9 | 0], 'left', (all.reduce((n, s) => n + s.gone.length, 0) / N).toFixed(1));
+  console.log(k.padEnd(7), 'win', c('win'), 'debt', c('debt'), 'police', c('police'), 'cash p10/50/90', total[N * .1 | 0], total[N >> 1], total[N * .9 | 0], 'left', (all.reduce((n, s) => n + s.gone.length, 0) / N).toFixed(1), ...(k.includes('oracle') ? ['peek/game', (stats.peek / N).toFixed(2), 'booth%', (stats.booth / N * 100).toFixed(0)] : []));
 }
