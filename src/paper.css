@@ -64,3 +64,20 @@ a.po{display:inline-block;margin:10px auto 0;padding:8px 14px;background:#6e4a30
 .news.board{background:#efe2bf;border:2px dashed #8a6a3e;border-radius:3px 9px 4px 8px;padding:6px 8px;transform:rotate(-.6deg);box-shadow:0 3px 0 #0002}.news.board b{display:block;font-size:12px;color:#7a2e1c}
 .pcard{position:relative;margin:10px 0;padding:10px 12px;background:#fbf4e2;border:1px solid #c9b48a;border-radius:4px 10px 5px 9px;box-shadow:0 4px 0 #0002;transform:rotate(.8deg);text-align:left}.pcard p{margin:6px 0;font-size:14px}.pcard small{display:block;color:#5a4630}
 .pcard .stamp{position:absolute;right:8px;top:8px;width:30px;height:36px;background:#c8553d;border:3px dotted #fbf4e2;outline:1px solid #c8553d;transform:rotate(6deg)}
+
+/* ร้านต่อเติม: แท็บแยกเมนู ปุ่มมีรูปเล็กและผลจริง */
+.dl .tabs{display:flex;gap:6px}.dl .tab{flex:1;min-height:44px;font-weight:700;opacity:.7;box-shadow:0 2px 0 #0002}.dl .tab.on{opacity:1;background:#c8553d;color:#fff8ea;box-shadow:0 3px 0 #7a2e1c}.dl .tab:focus-visible{outline:3px solid #6b4426;outline-offset:2px}
+.dl .hint{margin:0;font-size:.82em;color:#5a4630}
+.dl .upg{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;text-align:left;padding:10px}.upg i{width:44px;height:44px;background:#efe2bf;border-radius:6px 10px 7px 9px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px #c9b48a}.upg i svg{width:32px;height:32px}
+.upg strong{display:block}.upg .price{display:inline-block;color:#7a2e1c}.upg em{display:block;font-style:normal;font-size:.78em;color:#2f6a5c;font-weight:700;margin-top:2px}
+.upg.has{background:#e3efd9;opacity:1}.upg .done{display:inline-block;font-size:.75em;color:#fff;background:#2f7a6a;padding:0 6px;border-radius:3px;transform:rotate(-2deg)}
+
+/* ของที่ซื้อแล้วยังไม่มีภาพที่อื่น โผล่ข้างตึก */
+.lot .yard{position:absolute;right:2px;bottom:0;display:flex;align-items:flex-end;pointer-events:none;z-index:2}
+.yard .props{display:flex;gap:2px;align-items:flex-end}
+.yard .prop{position:relative;width:46px;height:46px;filter:drop-shadow(0 4px 2px #0004)}.yard .prop svg{width:100%;height:100%}
+.yard .prop.new{animation:pnew .6s cubic-bezier(.3,1.6,.5,1)}.yard .prop b{position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-6deg);background:#c8553d;color:#fff8ea;font-size:10px;padding:0 4px;border-radius:2px;white-space:nowrap}
+@keyframes pnew{from{transform:translateY(-30px) scale(.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.yard .prop.new{animation:none}}
+.upg i{background:#e7d3a8;border-radius:3px 9px 4px 8px;box-shadow:0 2px 0 #0002}
+#dlg:focus{outline:none}

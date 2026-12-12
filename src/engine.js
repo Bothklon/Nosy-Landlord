@@ -188,7 +188,7 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
     for (const x of c) if (s.incidents.length < limit && !s.incidents.some(i => i.source === x.source)) {
       // บทเต็มของทีมเนื้อเรื่องก่อน ถ้าเคยเห็นแล้วสลับกับบทสั้น
       const sid = x.combo ? STORY[x.combo] : x.victim === 'ek' && T[x.source].group === 'C' ? STORY.ek : STORY[x.source];
-      if (sid && S[sid] && (!s.seen.includes(sid) || rand(s) < .5)) incident(s, x, sid);
+      if (sid && S[sid] && !(sid === STORY.mind && has(s, 'parcel_booth')) && (!s.seen.includes(sid) || rand(s) < .5)) incident(s, x, sid);
       else { s.incidents.push({ ...x, tpl: null, done: null }); const [a, b] = pick(s, chat.incidents[x.channel] || chat.incidents.weird); say(s, x.victim, fill(a, x.source, x.victim, s)); say(s, x.source, fill(b, x.source, x.victim, s)); }
     }
     if (s.day === B.days && !s.endless) queue(s, 'chat_28_debt_free_party');
