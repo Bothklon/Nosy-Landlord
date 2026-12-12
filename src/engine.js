@@ -1,5 +1,5 @@
 // กติกาเกมล้วนๆ ไม่แตะหน้าจอ: ใช้ร่วมกันทั้งเกม ชุดเทส และตัวจำลอง
-export const SAVE_VERSION = 3;
+export const SAVE_VERSION = 4;
 const clamp = v => Math.max(0, Math.min(100, Math.round(v)));
 const ok = (extra) => ({ ok: true, ...extra }), no = error => ({ ok: false, error });
 const OPP = { left: 'right', right: 'left', up: 'down', down: 'up' };
@@ -8,7 +8,7 @@ const FX = { sound1: { blocks: 'noise', factor: .5 }, sound2: { blocks: 'noise',
 // ลูกบ้านชุด 2 ที่สร้างจากตารางหลัก: ความเพ่งเล็งต่อวัน
 const HEAT = { oat: 4, nuch: 5, aj_kong: 2 };
 
-export function createEngine({ tenants, adjacency, upgrades, chat, story, master, balance: B, events = { uninvitedVisitors: [] }, arc = null }) {
+export function createEngine({ tenants, adjacency, upgrades, chat, story, master, balance: B, events = { uninvitedVisitors: [] }, arc = null, followUps: FU = null }) {
   const fromMaster = m => {
     const a = m.adjacency;
     return { id: m.id, name: m.name.th, group: m.group[0], rent: m.rentWeekly, traits: m.visibleTraits.map(t => t.th), secret: m.secretTrait.name.th,
@@ -55,12 +55,23 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
   const fill = (text, src, vic, s) => text.replaceAll('{s}', T[src].name).replaceAll('{v}', T[vic].name).replaceAll('{sr}', roomOf(s, src)?.id ?? '');
   const block = (r, type) => Math.min(1, ...r.upgrades.filter(u => U[u].blocks === type).map(u => U[u].factor));
   const near = (s, r) => Object.values(neighbors[r.id]).map(n => room(s, n));
+  // M5 ผลตามหลังการปรับ: นิสัยจาก tenants_master_16 (trait) สัดส่วนและบทจาก data/followUps.json
+  const FR = { maxOwed: 2, selfPayDays: 3, selfPayShare: .3, perDay: 2, actPerDay: 1, maxDelay: 2, noFine: [], ...FU?.rules };
+  const traitOf = id => M[id]?.trait || T[id]?.trait || 'polite';
+  const canFine = x => !FR.noFine.includes(x.source);
+  // บทตามลำดับ: ของตัวละคร > ของนิสัย > กลาง เลือกแบบแฮชตายตัว ไม่เรียก rand() ลำดับสุ่มของเกมไม่เลื่อน
+  const fuLine = (s, set, id, amount) => {
+    const p = set && (set[id]?.length ? set[id] : set[traitOf(id)]?.length ? set[traitOf(id)] : set.any) || [];
+    if (!p.length) return null;
+    const h = Math.imul((s.seed ^ Math.imul(s.day, 0x9E3779B1) ^ Math.imul(s.chat.length + 7, 0x85EBCA6B)) >>> 0, 0x27D4EB2F) >>> 0;
+    return p[((h ^ h >>> 15) >>> 0) % p.length].replaceAll('{fine}', Math.round(amount).toLocaleString('en-US'));
+  };
   const found = (s, id) => { if (s.stats.combos.includes(id)) return false; s.stats.combos.push(id); return true; };
 
   function newGame(dormName = 'หอสุขใจ', seed = Date.now(), tut = false) {
     const s = { saveVersion: SAVE_VERSION, seed: seed | 0, dormName: String(dormName).trim().slice(0, 24) || 'หอสุขใจ', day: 1, phase: 'morning', cash: B.startCash, peace: B.startPeace, heat: B.startHeat,
       rooms: adjacency.rooms.map(r => ({ id: r.id, tenantId: null, upgrades: [], broken: 0 })), building: [], queue: [], visitor: null, vcool: {}, endless: false, weekFines: 0,
-      people: {}, gone: [], applicants: [], notice: null, asksLeft: 0, oracleUsed: false, charm: null, freeIgnore: true, peeped: false, blamed: false, incidents: [], chat: [], seen: [], news: [], result: null, stats: { fines: 0, stirs: 0, combos: [], rent: 0, paid: 0, visitors: 0 } };
+      people: {}, gone: [], followUps: [], owed: [], pageRisk: 0, fuSeq: 0, applicants: [], notice: null, asksLeft: 0, oracleUsed: false, charm: null, freeIgnore: true, peeped: false, blamed: false, incidents: [], chat: [], seen: [], news: [], result: null, stats: { fines: 0, stirs: 0, combos: [], rent: 0, paid: 0, visitors: 0 } };
     if (tut) s.tutorial = { oracle: 0, shop: 0 };
     morning(s); return s;
   }
@@ -228,6 +239,7 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
       say(s, src, 'ห้องข้างๆ ว่างอยู่แท้ๆ ทำไมได้ยินเสียงเคาะผนังทั้งคืนเลย');
       say(s, src, 'เจ้าของหอช่วยดูหน่อยได้ไหม นอนไม่หลับแล้วเนี่ย'); tagK = null;
     }
+    followCases(s);
     if (!s.incidents.length && active(s).length) say(s, pick(s, active(s)).tenantId, pick(s, chat.quiet));
     visit(s);
     return ok();
@@ -270,9 +282,13 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
   }
   function respond(s, i, action) {
     const x = s.incidents[i];
-    if (s.phase !== 'evening' || !x || x.done || !B.actions[action]) return no('ตอบเรื่องนี้ไม่ได้');
+    if (s.phase !== 'evening' || !x || x.done || x.kind || !B.actions[action]) return no('ตอบเรื่องนี้ไม่ได้');
+    if (action === 'fine' && !canFine(x)) return no(T[x.source].name + 'ไม่มีเงินให้ปรับ');
     const d = effects(s, x, action); if (s.cash + d.cash < 0) return no('เงินไม่พอ');
-    if (action === 'fine') { s.stats.fines++; if (d.big) s.weekFines++; s.stats.fineCash = (s.stats.fineCash || 0) + Math.max(0, d.cash); }
+    // ผลหลังปรับทอยตามนิสัยคนต้นเรื่อง: จ่ายเลย หรือค้าง (ค้างแล้วเงินยังไม่เข้า รอทวงค่ำถัดไป)
+    const out = action === 'fine' && d.cash > 0 && FU?.fine && !s.tutorial ? fineOut(s, x.source) : null, amt = d.cash;
+    if (action === 'fine') { s.stats.fines++; if (d.big) s.weekFines++; if (out !== 'owed') s.stats.fineCash = (s.stats.fineCash || 0) + Math.max(0, amt); }
+    if (out === 'owed') { d.cash = 0; d.owed = amt; }
     if (action === 'ignore') s.freeIgnore = false;
     tagK = i;
     if (action === 'stir') { info(s, x.source).known = true; s.stats.stirs++; say(s, x.victim === x.source ? 'oracle' : x.victim, T[x.source].name + 'น่ะเหรอ... ' + T[x.source].secret + '!'); }
@@ -280,8 +296,70 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
     for (const k of ['source', 'victim']) info(s, x[k]).mood = clamp(info(s, x[k]).mood + d[k]);
     // บทเขียนยอดตายตัว แต่ค่าปรับจริงลดตามจำนวนครั้ง ให้ตัวเลขในแชตตรงกับเงินที่ได้
     let line = x.tpl ? S[x.tpl].responses[action === 'ignore' ? 'ghost' : action].reply.th : pickReply(s, action);
-    if (action === 'fine' && d.cash > 0 && x.tpl) line = money(line, S[x.tpl].responses.fine.effects.cash, d.cash);
-    delete d.big; x.done = action; say(s, 'me', line); tagK = null; safe(s); if (s.heat >= 100) finish(s, 'police'); return ok({ delta: d });
+    if (action === 'fine' && amt > 0 && x.tpl) line = money(line, S[x.tpl].responses.fine.effects.cash, amt);
+    delete d.big; x.done = action; say(s, 'me', line);
+    if (out && FU) { const l = fuLine(s, FU.fine.outcomes[out].lines, x.source, amt); if (l) say(s, x.source, l); if (out === 'owed') owe(s, x.source, amt); }
+    tagK = null; safe(s); if (s.heat >= 100) finish(s, 'police'); return ok({ delta: d });
+  }
+  // ทอยผลหลังปรับ: ช่วงสอน ไม่มีไฟล์ผลตามหลัง หรือค้างครบเพดานแล้ว = จ่ายทันทีเสมอ
+  // รอบ 1 ยังไม่มีเพจแฉ: ผล threat ใช้กติกาของ owed ไปก่อน
+  function fineOut(s, id) {
+    if (s.owed.length >= FR.maxOwed) return 'paid';
+    const o = FU.fine.odds[traitOf(id)] || { paid: 1 }, sum = Object.values(o).reduce((a, b) => a + b, 0);
+    let r = rand(s) * sum; const k = Object.keys(o).find(k => (r -= o[k]) < 0) || 'paid';
+    return k === 'threat' ? 'owed' : k;
+  }
+  function owe(s, tenant, amount) {
+    const id = ++s.fuSeq;
+    s.owed.push({ id, tenant, amount, since: s.day, nag: 0 });
+    s.followUps.push({ id, kind: 'owed', tenant, due: s.day + 1, late: 0 });
+  }
+  // ตอนต่อของวันนี้: ต่อท้ายเคสปกติ (ไม่แทรกกลางเคส) วันละไม่เกิน perDay ตอน ตอนที่ต้องกดได้ actPerDay เรื่อง
+  // ที่เหลือเลื่อนวันละครั้ง เกิน maxDelay วันใช้ผลปริยาย (ค้างต่อ ไปเข้ากติกาจ่ายเอง 30%)
+  function followCases(s) {
+    if (!FU) return;
+    s.followUps = s.followUps.filter(f => roomOf(s, f.tenant) && (f.kind !== 'owed' || s.owed.some(o => o.id === f.id)));
+    let shown = 0, acted = 0; const keep = [];
+    for (const f of [...s.followUps].sort((a, b) => a.due - b.due || a.id - b.id)) {
+      if (f.due > s.day) { keep.push(f); continue; }
+      const act = f.kind === 'owed';
+      if (shown < FR.perDay && (!act || acted < FR.actPerDay)) {
+        shown++; tagK = s.incidents.length;
+        if (act) { const o = s.owed.find(o => o.id === f.id); acted++; s.incidents.push({ kind: 'fu', fu: f.id, source: f.tenant, victim: f.tenant, channel: 'fu', severity: 0, combo: null, tpl: null, done: null, amount: o.amount }); say(s, f.tenant, fuLine(s, FU.remind, f.tenant, o.amount) || 'ค่าปรับยังค้างอยู่นะ'); }
+        else { const l = fuLine(s, FU.selfPay, f.tenant, f.amount); if (l) say(s, f.tenant, l); }
+        tagK = null;
+      } else if (f.late < FR.maxDelay) keep.push({ ...f, due: s.day + 1, late: f.late + 1 });
+    }
+    s.followUps = keep;
+  }
+  // ปุ่มทวง: soft ทวงดีๆ (ลุ้นจ่าย) / hard ทวงแรง (จ่ายแน่ เสียสงบ อารมณ์) / drop ช่างมัน (ตัดหนี้ ได้สงบ)
+  const FU_ACTS = ['soft', 'hard', 'drop'];
+  function followFx(choice) { const c = FU?.collect?.[choice] || {}; return { peace: c.peace || 0, mood: c.mood || 0, chance: c.chance ?? 1 }; }
+  function respondFollow(s, i, choice) {
+    const x = s.incidents[i];
+    if (s.phase !== 'evening' || !x || x.done || x.kind !== 'fu' || !FU_ACTS.includes(choice)) return no('ตอบเรื่องนี้ไม่ได้');
+    const o = s.owed.find(o => o.id === x.fu), c = followFx(choice), d = { cash: 0, peace: c.peace, heat: 0 };
+    tagK = i; say(s, 'me', fuLine(s, FU.owner, choice, 0) || 'เรื่องค่าปรับนะ');
+    let paid = false;
+    if (o) {
+      if (choice !== 'drop') paid = choice === 'hard' || rand(s) < c.chance;
+      if (paid) { d.cash = o.amount; s.stats.fineCash = (s.stats.fineCash || 0) + o.amount; }
+      if (paid || choice === 'drop') s.owed = s.owed.filter(v => v !== o); else o.nag++;
+      const l = fuLine(s, FU.answer?.[choice === 'drop' ? 'drop' : paid ? choice + 'Paid' : 'softStall'], x.source, o.amount); if (l) say(s, x.source, l);
+      if (roomOf(s, x.source)) info(s, x.source).mood = clamp(info(s, x.source).mood + c.mood);
+    }
+    s.cash += d.cash; s.peace = clamp(s.peace + d.peace); x.done = choice; tagK = null; safe(s);
+    return ok({ delta: d, paid });
+  }
+  // ค้างครบ selfPayDays วันไม่ได้เงิน: จ่ายเอง selfPayShare ที่เหลือหาย ไม่หักเงินสดที่มี
+  function selfPay(s) {
+    for (const o of [...s.owed]) if (s.day - o.since >= FR.selfPayDays) {
+      const part = Math.round(o.amount * FR.selfPayShare / 10) * 10;
+      s.cash += part; s.stats.fineCash = (s.stats.fineCash || 0) + part; s.owed = s.owed.filter(v => v !== o);
+      s.followUps = s.followUps.filter(f => f.id !== o.id);
+      s.news.push(T[o.tenant].name + ' โอนค่าปรับที่ค้างมาเอง ฿' + part.toLocaleString('en-US') + ' ที่เหลือหายเงียบ');
+      s.followUps.push({ id: ++s.fuSeq, kind: 'selfPay', tenant: o.tenant, amount: part, due: s.day + 1, late: 0 });
+    }
   }
   // ยอดเงินในบทเขียนไว้ตายตัว: ปรับทุกยอดตามสัดส่วนเงินที่ได้จริง ยอดที่เท่ายอดรวมเดิมกลายเป็นยอดจริงพอดี
   // ถ้ารวมทุกยอดแล้วได้ยอดรวมเดิม ยอดสุดท้ายรับเศษให้รวมตรงกับเงินจริง (นับเฉพาะเลขหลักร้อยลงท้าย 0 หรือ 50 กันเลขห้องอย่าง 201)
@@ -321,6 +399,7 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
     r.left = { id, why, day: s.day };
     s.news.push(T[id].name + ' ' + LEFT[why]);
     s.incidents = s.incidents.filter(x => x.source !== id && x.victim !== id);
+    s.owed = (s.owed || []).filter(o => o.tenant !== id); s.followUps = (s.followUps || []).filter(f => f.tenant !== id);
   }
   function endDay(s) {
     if (s.phase !== 'evening') return no('ยังไม่จบวัน');
@@ -328,6 +407,7 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
     if (s.visitor) return no('มีแขกรออยู่หน้าตึก');
     s.stats.peaceSum = (s.stats.peaceSum || 0) + s.peace; s.stats.peaceDays = (s.stats.peaceDays || 0) + 1; s.stats.heatMax = Math.max(s.stats.heatMax || 0, s.heat);
     s.news = []; const zero = s.peace <= 0; // สงบ 0 ตอนเข้านอน
+    selfPay(s);
     let pain = 0, heat = 0; const mood = {};
     const ghostAc = comboPairs(s).some(k => k.id === 'free_ghost_ac');
     for (const r of active(s)) {
@@ -398,7 +478,8 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
   // เซฟเก่า: เติมช่องที่ขาดจากเกมเปล่า แทนที่จะทิ้งทั้งเซฟ
   function migrate(s) {
     if (!s || typeof s !== 'object' || !(s.saveVersion >= 2) || s.saveVersion > SAVE_VERSION) return s;
-    const base = { building: [], queue: [], visitor: null, vcool: {}, endless: false, weekFines: 0, people: {}, gone: [], applicants: [], seen: [], news: [], chat: [], incidents: [], notice: null, result: null };
+    // v4 (M5): ผลตามหลัง ค้างปรับ เสี่ยงเพจ ตัวนับ เซฟ v2/v3 ไม่มีก็เริ่มว่าง
+    const base = { followUps: [], owed: [], pageRisk: 0, fuSeq: 0, building: [], queue: [], visitor: null, vcool: {}, endless: false, weekFines: 0, people: {}, gone: [], applicants: [], seen: [], news: [], chat: [], incidents: [], notice: null, result: null };
     for (const k in base) if (s[k] === undefined) s[k] = base[k];
     s.stats = { fines: 0, stirs: 0, combos: [], rent: 0, paid: 0, visitors: 0, ...s.stats };
     if (Array.isArray(s.rooms)) for (const r of adjacency.rooms) if (!s.rooms.some(x => x.id === r.id)) s.rooms.push({ id: r.id, tenantId: null, upgrades: [], broken: 0 });
@@ -430,9 +511,13 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
       const valid = s.saveVersion === SAVE_VERSION && ['cash', 'peace', 'heat', 'day', 'seed', 'weekFines'].every(k => n(s[k])) && s.day >= 1 && (s.endless || s.day <= B.days) && ['morning', 'evening', 'over', 'tutdone'].includes(s.phase) && (s.phase !== 'tutdone' || !!s.tutorial) && typeof s.dormName === 'string'
         && s.rooms.length === adjacency.rooms.length && s.rooms.every((r, i) => r.id === adjacency.rooms[i].id && (r.tenantId === null || id(r.tenantId)) && Number.isInteger(r.broken) && r.broken >= 0 && Array.isArray(r.upgrades) && r.upgrades.every(u => U[u]))
         && Array.isArray(s.building) && s.building.every(u => U[u]) && Array.isArray(s.queue) && s.queue.every(q => S[q]) && (s.visitor === null || V[s.visitor]) && s.vcool && typeof s.vcool === 'object'
-        && s.applicants.every(id) && s.gone.every(id) && Array.isArray(s.seen) && s.incidents.every(x => id(x.source) && id(x.victim) && (!x.tpl || S[x.tpl])) && Array.isArray(s.chat) && s.chat.every(c => c.from === 'me' || c.from === 'oracle' || id(c.from)) && Array.isArray(s.news) && s.people && Object.keys(s.people).every(id) && s.stats && Array.isArray(s.stats.combos);
+        && s.applicants.every(id) && s.gone.every(id) && Array.isArray(s.seen) && s.incidents.every(x => id(x.source) && id(x.victim) && (!x.tpl || S[x.tpl])) && Array.isArray(s.chat) && s.chat.every(c => c.from === 'me' || c.from === 'oracle' || id(c.from)) && Array.isArray(s.news) && s.people && Object.keys(s.people).every(id) && s.stats && Array.isArray(s.stats.combos)
+        && Number.isInteger(s.fuSeq) && s.fuSeq >= 0 && n(s.pageRisk) && s.pageRisk >= 0 && s.pageRisk <= 1
+        && Array.isArray(s.owed) && s.owed.every(o => o && Number.isInteger(o.id) && id(o.tenant) && n(o.amount) && o.amount > 0 && n(o.since) && Number.isInteger(o.nag))
+        && Array.isArray(s.followUps) && s.followUps.every(f => f && Number.isInteger(f.id) && id(f.tenant) && ['owed', 'selfPay'].includes(f.kind) && n(f.due) && Number.isInteger(f.late) && (f.kind !== 'selfPay' || n(f.amount)))
+        && s.incidents.every(x => !x.kind || x.kind === 'fu' && Number.isInteger(x.fu) && n(x.amount));
       return valid ? s : null;
     } catch { return null; }
   }
-  return { T, U, B, V, S, arc, LEFT, money, pickReply, asksFor, combos: adjacency.combos, neighbors, layout, newGame, newTutorial, TUT_DAYS, waves, received, comboPairs, ask, accept, buy, buyB, oraclePeek, oracleCharm, oracleOpen, isOpen, has, peep, blame, toEvening, effects, respond, visitorEffects, answerVisitor, endDay, goEndless, reportTitle, titleStats, TITLE_RULES, rentOf, load, roomOf, room, active, info };
+  return { T, U, B, V, S, arc, LEFT, money, FU, FR, traitOf, canFine, fineOut, respondFollow, followFx, FU_ACTS, pickReply, asksFor, combos: adjacency.combos, neighbors, layout, newGame, newTutorial, TUT_DAYS, waves, received, comboPairs, ask, accept, buy, buyB, oraclePeek, oracleCharm, oracleOpen, isOpen, has, peep, blame, toEvening, effects, respond, visitorEffects, answerVisitor, endDay, goEndless, reportTitle, titleStats, TITLE_RULES, rentOf, load, roomOf, room, active, info };
 }

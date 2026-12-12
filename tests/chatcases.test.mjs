@@ -46,7 +46,9 @@ test('เงินปรับในแชตตรงกับเงินท�
     const [a, b] = E.active(s).map(r => r.tenantId); if (!b) continue;
     s.incidents = [{ source: a, victim: b, channel: 'noise', severity: 1, combo: null, tpl: sid, done: null }];
     const r = E.respond(s, 0, 'fine'); assert.ok(r.ok);
-    if (r.delta.cash > 0) { const got = nums(s.chat.at(-1).text); assert.ok(got.includes(r.delta.cash) || got.reduce((p, q) => p + q, 0) === r.delta.cash, sid + ': ' + s.chat.at(-1).text + ' / ' + r.delta.cash); checked++; }
+    // M5: ค้างปรับ = ยอดเดียวกันแต่ยังไม่เข้า (delta.owed) และหลังคำตอบเจ้าของหอมีบทลูกบ้านต่อท้าย
+    const amt = r.delta.cash || r.delta.owed || 0, me = s.chat.filter(c => c.from === 'me').at(-1).text;
+    if (amt > 0) { const got = nums(me); assert.ok(got.includes(amt) || got.reduce((p, q) => p + q, 0) === amt, sid + ': ' + me + ' / ' + amt); checked++; }
   }
   if (E.S) assert.ok(checked > 0, 'มีบทที่ระบุเงินให้ตรวจอย่างน้อยหนึ่งบท');
 });

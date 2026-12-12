@@ -43,6 +43,9 @@ const CASE = { noise: 'เสียงดังรบกวน', smell: 'กล�
 const TITLE = { chat_01_ceiling_war: 'สงครามเพดาน', chat_02_2am_somtum: 'ส้มตำตีสอง', chat_03_parcel_missing: 'พัสดุหาย', chat_04_ek_calls_191: 'แจ้ง 191', chat_05_beam_rage_stream: 'สตรีมเกมเดือด', chat_06_dj_friday_party: 'ปาร์ตี้คืนวันศุกร์', chat_07_pam_ac_broken: 'แอร์เสีย', chat_08_noey_secret_cats: 'แมวลับในห้อง', chat_09_plara_cat_heist: 'แมวขโมยปลาร้า', chat_10_boss_k_scam_calls: 'เสียงโทรศัพท์ไม่หยุด', chat_11_sting_operation: 'ล่อซื้อกลางหอ', chat_12_oat_loan_sharks: 'คนมาทวงหนี้', chat_13_nuch_chemical_fumes: 'กลิ่นสารเคมี', chat_14_ghost_404_chill: 'ห้อง 404 เย็นเฉียบ', chat_15_ghost_hunt_viral: 'ล่าผีออนไลน์', chat_16_free_ghost_ac: 'แอร์ฟรีจากห้องข้างๆ', chat_17_aj_kong_3am_chant: 'สวดตีสาม', chat_18_prae_luxury_complaint: 'คุณหนูแพรไม่พอใจ', chat_19_somchai_peephole: 'ลุงสมชายส่องตาแมว', chat_20_utility_bill_riot: 'ค่าน้ำค่าไฟเดือด' };
 const caseTitle = x => TITLE[x.tpl] || (x.combo ? comboName(x.combo) : CASE[x.channel] || 'เรื่องในหอ');
 const ACT = { mediate: 'ไกล่เกลี่ย', stir: 'ปั่นต่อ', fine: 'ปรับเงิน', ignore: 'แกล้งตาย' };
+// ตอนต่อค้างปรับ: ปุ่มทวง 3 แบบ ไม่บอกเปอร์เซ็นต์ บอกแค่ผลที่แน่นอน
+const FUA = { soft: 'ทวงดีๆ', hard: 'ทวงแรง', drop: 'ช่างมัน' }, FUC = { soft: 'mediate', hard: 'fine', drop: 'ignore' };
+const fuHint = (c, x) => { const d = E.followFx(c); return [c === 'soft' ? 'ลุ้นได้ ฿' + fmt(x.amount) : c === 'hard' ? 'ได้ ฿' + fmt(x.amount) : '', d.peace && 'สงบ ' + sg(d.peace), d.mood < 0 && 'คนค้างไม่ปลื้ม'].filter(Boolean).join(' '); };
 
 // หน้าปก: ภาพหอกระดาษตัดทับหัวแผ่นชื่อ ตราสะสมนับจากทำเนียบลูกบ้านที่มีอยู่ (ไม่เพิ่มเซฟใหม่)
 const CV = 'src/assets/cover/', deco = f => `<img src="${CV}${f}.svg" alt="" aria-hidden="true"`;
@@ -103,7 +106,7 @@ const comboName = id => E.combos.find(c => c.id === id)?.name || 'มีเร�
 const who = id => id === 'me' ? 'เจ้าของหอ' : id === 'oracle' ? 'อาจารย์หมอดู' : E.T[id].name;
 const av = id => id === 'oracle' ? oraclePO(undefined, '40 10 120 120') : portrait(id);
 const sg = n => (n > 0 ? '+' : '') + fmt(n);
-const hint = (a, x) => { const d = E.effects(s, x, a); return (a === 'stir' ? 'รู้นิสัยลับ ' : a === 'ignore' && s.freeIgnore ? 'ฟรีวันละครั้ง' : '') + [d.cash && '฿' + sg(d.cash), d.peace && 'สงบ ' + sg(d.peace), d.heat && 'เพ่งเล็ง ' + sg(d.heat)].filter(Boolean).join(' '); };
+const hint = (a, x) => { if (a === 'fine' && !E.canFine(x)) return 'ไม่มีเงินให้ปรับ'; const d = E.effects(s, x, a); return (a === 'stir' ? 'รู้นิสัยลับ ' : a === 'ignore' && s.freeIgnore ? 'ฟรีวันละครั้ง' : '') + [d.cash && '฿' + sg(d.cash), d.peace && 'สงบ ' + sg(d.peace), d.heat && 'เพ่งเล็ง ' + sg(d.heat)].filter(Boolean).join(' '); };
 const endLabel = () => s.day % 7 === 0 ? (s.endless ? 'เก็บค่าเช่า' : 'เก็บค่าเช่า จ่ายหนี้') : 'นอน จบวัน';
 function visitorCard() {
   const v = E.V[s.visitor];
@@ -115,7 +118,8 @@ const caseChat = cur => s.chat.filter(c => c.day >= s.day - 1 && !(caseKey(c) > 
 function evening() {
   const i = s.incidents.findIndex(x => !x.done), x = s.incidents[i], n = s.incidents.length, cur = i < 0 ? Infinity : i;
   return `<div class="sh"><h2>กลุ่มลูกบ้าน ${esc(s.dormName)}${x && n > 1 ? ` <small class="casen">เคส ${i + 1}/${n}</small>` : ''}</h2>${btn('hide', 'ดูตึก', 'mini')}</div><div class="chat" id="chat">${caseChat(cur).map(c => `<div class="m ${c.from === 'me' ? 'me' : ''}">${c.from === 'me' ? '' : `<span class="av">${av(c.from)}</span>`}<div><small>${who(c.from)}</small><p>${esc(c.text)}</p></div></div>`).join('')}</div>
-  ${x ? `<article class="case paper"><h3>${caseTitle(x)}: ${E.T[x.source].name}${x.victim === x.source ? '' : ' กับ ' + E.T[x.victim].name}</h3><div class="acts">${Object.keys(ACT).map(a => btn(`act:${i}:${a}`, `${ACT[a]}<small>${hint(a, x)}</small>`, a, s.cash + E.effects(s, x, a).cash < 0)).join('')}</div></article>` : s.visitor ? visitorCard() : btn('end', endLabel(), 'next')}`;
+  ${x && x.kind === 'fu' ? `<article class="case paper"><h3>ค้างปรับ: ${E.T[x.source].name} ฿${fmt(x.amount)}</h3><div class="acts">${E.FU_ACTS.map(c => btn(`fu:${i}:${c}`, `${FUA[c]}<small>${fuHint(c, x)}</small>`, FUC[c])).join('')}</div></article>`
+  : x ? `<article class="case paper"><h3>${caseTitle(x)}: ${E.T[x.source].name}${x.victim === x.source ? '' : ' กับ ' + E.T[x.victim].name}</h3><div class="acts">${Object.keys(ACT).map(a => btn(`act:${i}:${a}`, `${ACT[a]}<small>${hint(a, x)}</small>`, a, s.cash + E.effects(s, x, a).cash < 0 || a === 'fine' && !E.canFine(x))).join('')}</div></article>` : s.visitor ? visitorCard() : btn('end', endLabel(), 'next')}`;
 }
 // ของฝาก: โปสการ์ดจากเฮียชัยตามฉายา เก็บสะสมข้ามรอบ
 const PKEY = 'rentrumors.postcards', CARDS = { title_survivor: 'ยังไม่ล้มละลายก็เก่งแล้ว เฮียนั่งกินส้มตำอยู่ทะเล ส่งกำลังใจมาให้', title_shady_kingpin: 'ได้ข่าวว่าหอเต็มไปด้วยคนแปลกๆ เฮียไม่ถามดีกว่า แต่ล็อกประตูดีๆ นะ', title_saint_landlord: 'ลูกบ้านโทรมาชมจนเฮียอาย หอสงบกว่าตอนเฮียดูแลอีก', title_gossip_mogul: 'ค่าปรับเยอะจนเฮียตกใจ อย่าลืมแบ่งค่าน้ำมันให้เฮียบ้าง', title_ghost_whisperer: 'ห้อง 404 ที่เฮียไม่กล้าเปิด เธอเปิดแล้วอยู่รอด ฝากสวัสดีน้องลดาด้วย' };
@@ -352,7 +356,7 @@ const H = {
   // หน้ายืนยันลบเซฟ ใช้ร่วมกันทั้งเมนูตั้งค่าและปุ่มลงหลักปักหอบนหน้าปก
   sure(k) { const g = s || held; open(`<h2>${k === 'tut' ? 'เล่นบทสอนอีกครั้ง' : 'เริ่มเกมใหม่'}</h2><p>เซฟหอ ${esc(g.dormName)} ${dayTxt(g, 'วันที่ ')} จะถูกลบ เล่นต่อจากเดิมไม่ได้อีก</p>${btn('wipe:' + k, 'ยืนยัน ลบเซฟแล้วเริ่ม', 'stir')}${k === 'cover' ? btn('shut', 'ไม่ลบ กลับ') : btn('set', 'ไม่ลบ กลับไปตั้งค่า')}`); return 1; }, shut() { dlg.close(); return 1; }, cont() { s = held; },
   title() { s = held = null; try { localStorage.removeItem(KEY); } catch {} },
-  help() { open('<h2>วิธีเล่น</h2><p>เช้า: คัดคน จัดลงห้อง<br>ค่ำ: ตัดสินเรื่องในกลุ่ม และรับมือแขกไม่ได้รับเชิญ<br>ทุก 7 วันเก็บค่าเช่าและจ่ายหนี้ ครบ 4 งวดในวันที่ 28 ชนะ<br>เพ่งเล็งเต็ม 100 หอโดนปิด<br>สงบเหลือ 0 ลูกบ้านที่อารมณ์แย่สุดย้ายออกทุกคืน<br>ปุ่มต่อเติม: สร้างชั้น 3 ห้อง 404 โต๊ะหมอดูประจำ และสกิลเจ้าของหอ</p><p>แถบเล็กใต้ลูกบ้านคืออารมณ์ หมดเมื่อไรย้ายออก</p>'); return 1; },
+  help() { open('<h2>วิธีเล่น</h2><p>เช้า: คัดคน จัดลงห้อง<br>ค่ำ: ตัดสินเรื่องในกลุ่ม และรับมือแขกไม่ได้รับเชิญ<br>ทุก 7 วันเก็บค่าเช่าและจ่ายหนี้ ครบ 4 งวดในวันที่ 28 ชนะ<br>เพ่งเล็งเต็ม 100 หอโดนปิด<br>สงบเหลือ 0 ลูกบ้านที่อารมณ์แย่สุดย้ายออกทุกคืน<br>ปรับเงินแล้วบางคนขอค้างไว้ก่อน ค่ำถัดไปเลือกทวงหรือปล่อยได้ ค้างนานเกิน 3 วันได้คืนแค่บางส่วน<br>ปุ่มต่อเติม: สร้างชั้น 3 ห้อง 404 โต๊ะหมอดูประจำ และสกิลเจ้าของหอ</p><p>แถบเล็กใต้ลูกบ้านคืออารมณ์ หมดเมื่อไรย้ายออก</p>'); return 1; },
   alm() { almanacDlg(); return 1; }, report() { sharePng(reportCard(), 'rent-rumors-report.png'); return 1; },
   close() { dlg.close(); return 1; }, place(id) { placing = placing === id ? null : id; if (placing) aim = freeRooms()[0]; }, ask(id, q) { bad(E.ask(s, id, +q)); },
   room(id) { if (placing) { if (!bad(E.accept(s, placing, id))) { placing = null; aim = id; sfx('door'); } } else { if (s.rooms.find(r => r.id === id)?.tenantId) amb('listen', panOf(id)); roomDlg(E.room(s, id)); return 1; } },
@@ -365,7 +369,8 @@ const H = {
   peek(id) { const r = E.oraclePeek(s, id); if (!bad(r)) { open(`<h2>หมอดูเพ่งหน้า${nm(id)}</h2><p>“คนนี้น่ะ... ${r.text}” (แม่นประมาณ 85%)</p>`); sfx('oracle'); } },
   charm(id) { if (!bad(E.oracleCharm(s, id))) { dlg.close(); toast('ได้' + E.B.charms[id].name); sfx('oracle'); } },
   eve() { placing = null; if (!bad(E.toEvening(s))) { chatOpen = popped = true; aim = dramaRoom() || (s.visitor ? 'guest' : null); } sfx('chat'); },
-  act(i, a) { const r = E.respond(s, +i, a); if (bad(r)) return; const d = r.delta; toast([d.cash && `เงิน ${sg(d.cash)}`, d.peace && `สงบ ${sg(d.peace)}`, d.heat && `เพ่งเล็ง ${sg(d.heat)}`].filter(Boolean).join('  ') || 'รอดตัวไปหนึ่งเรื่อง'); sfx(a === 'fine' ? 'cash' : a === 'mediate' ? 'chat' : a); },
+  act(i, a) { const r = E.respond(s, +i, a); if (bad(r)) return; const d = r.delta; toast([d.owed && `ค้างปรับ ฿${fmt(d.owed)}`, d.cash && `เงิน ${sg(d.cash)}`, d.peace && `สงบ ${sg(d.peace)}`, d.heat && `เพ่งเล็ง ${sg(d.heat)}`].filter(Boolean).join('  ') || 'รอดตัวไปหนึ่งเรื่อง'); sfx(a === 'fine' ? 'cash' : a === 'mediate' ? 'chat' : a); },
+  fu(i, c) { const r = E.respondFollow(s, +i, c); if (bad(r)) return; const d = r.delta; toast([r.paid ? `ได้ค่าปรับ ${sg(d.cash)}` : c === 'drop' ? 'ปล่อยค่าปรับไปแล้ว' : 'ยังไม่ยอมจ่าย', d.peace && `สงบ ${sg(d.peace)}`].filter(Boolean).join('  ')); sfx(r.paid ? 'cash' : 'chat'); },
   chat() { chatOpen = popped = true; sfx('chat'); }, hide() { chatOpen = false; aim = dramaRoom(); },
   pan(d) { const v = $('.view'); v.scrollBy({ left: d * v.clientWidth * .8, behavior: glide() }); return 1; },
   end() { bad(E.endDay(s)); sfx(s.result || 'morning'); },
@@ -386,8 +391,8 @@ let leaving = false; addEventListener('pagehide', () => { leaving = true; });
 try {
   const get = async f => { const r = await fetch('data/' + f + '.json'); if (!r.ok) throw Error('โหลด data/' + f + '.json ไม่ได้ (' + r.status + ')'); return r.json(); };
   const j = f => get(f).catch(e => { if (leaving) throw e; return new Promise(ok => setTimeout(ok, 400)).then(() => get(f)); });
-  const [tenants, adjacency, upgrades, chat, story, extra, master, balance, events, arc] = await Promise.all(['tenants', 'adjacencyRules', 'upgrades_catalog_v1', 'runtimeChat', 'chatTemplates', 'chatTemplates_m2_extra', 'tenants_master_16', 'balance', 'combosAndEvents', 'storyArc_28days'].map(j));
-  E = createEngine({ tenants, adjacency, upgrades, chat, story: { templates: [...story.templates, ...extra.templates] }, master, balance, events, arc }); const raw = store.get(); held = E.load(raw);
+  const [tenants, adjacency, upgrades, chat, story, extra, master, balance, events, arc, followUps] = await Promise.all(['tenants', 'adjacencyRules', 'upgrades_catalog_v1', 'runtimeChat', 'chatTemplates', 'chatTemplates_m2_extra', 'tenants_master_16', 'balance', 'combosAndEvents', 'storyArc_28days', 'followUps'].map(j));
+  E = createEngine({ tenants, adjacency, upgrades, chat, story: { templates: [...story.templates, ...extra.templates] }, master, balance, events, arc, followUps }); const raw = store.get(); held = E.load(raw);
   if (raw && !held) { try { localStorage.setItem(KEY + '.bad', raw); } catch {} toast('เซฟเก่าเปิดไม่ได้ เริ่มใหม่ได้เลย'); }
   if (held?.phase === 'over') s = held;
   render();
