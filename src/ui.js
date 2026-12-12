@@ -139,7 +139,7 @@ function tutStep() {
       if (s.applicants.length && lived < 2) return ['ป้ายสีบนห้องคือสิ่งที่ห้องข้างๆ ส่งมา เสียง กลิ่น ความแปลก รับอีกคนก็ได้ เลือกห้องให้ดี', '[data-act^="place:"]'];
       return ['พอแล้ว กด "เข้าสู่ตอนค่ำ" ไปดูกลุ่มไลน์ลูกบ้านกัน', '[data-act=eve]'];
     }
-    if (s.day === 2 && !s.tut.oracle) return ['โต๊ะหมอดูข้างหอ 99 บาท ส่องนิสัยลับคนมาขอเช่าได้ ลองแตะดู', '.lot .oracle'];
+    if (s.day === 2 && !s.tut.oracle) return ['โต๊ะหมอดูข้างหอ 200 บาท ส่องนิสัยลับคนมาขอเช่าได้ ลองแตะดู', '.lot .oracle'];
     if (s.day === 2) return ['ทุก 7 วันเก็บค่าเช่าแล้วจ่ายหนี้ ยอดอยู่มุมซ้ายบน ห้องว่างเท่ากับเงินหาย', '.g.money'];
     return ['ปุ่ม "ต่อเติม" ซื้อของช่วยงาน ขยายชั้น 3 หรือเชิญหมอดูกลับมาประจำ', '[data-act=shop]'];
   }
@@ -157,22 +157,65 @@ function tutMount() {
   host.prepend(box); if ($('.sheet')) $('.sheet .sh')?.after(box);
   $(st[1])?.classList.add('tut-hi');
 }
+// ของที่ซื้อแล้วยังไม่มีภาพในห้อง/ตึก โผล่เป็นของจริงข้างตึก (ที่เหลือเห็นในห้องแล้ว)
+let fresh = null;
+const LOT_PROPS = ['coin_washer', 'parcel_booth'];
+function yard() {
+  const own = LOT_PROPS.filter(u => E.has(s, u));
+  if (!own.length) return '';
+  const it = u => `<span class="prop ${E.U[u].cat} ${u === fresh ? 'new' : ''}" role="img" aria-label="${esc(E.U[u].name)}" title="${esc(E.U[u].name)}">${ICO[u]}${u === fresh ? '<b>ใหม่</b>' : ''}</span>`;
+  return `<div class="yard"><div class="props">${own.map(it).join('')}</div></div>`;
+}
 function render() {
   if (!s) return title();
   markSeen();
-  app.innerHTML = `${hud()}<div class="stage"><section class="scene ${s.phase === 'evening' ? 'night' : ''}">${sky()}<div class="view" tabindex="0" aria-label="ตึก ปัดซ้ายขวาเพื่อดู"><div class="world"><div class="lot l">${street('l')}<button class="oracle ${E.oracleOpen(s) ? '' : 'shut'}" data-act="oracle" aria-label="โต๊ะหมอดู">${oracleArt()}<b>${E.oracleOpen(s) ? 'หมอดู 99.-' : 'ปิดร้าน'}</b></button></div><div class="bld"><div class="roof"><span>${esc(s.dormName)}</span><span>${esc(s.dormName)}</span></div><div class="rooms" style="--fl:${new Set(s.rooms.filter(r => E.isOpen(s, r.id)).map(r => E.layout[r.id].floor)).size}">${s.rooms.filter(r => E.isOpen(s, r.id)).map(roomHtml).join('')}</div></div><div class="lot r">${street('r')}${s.visitor && s.phase === 'evening' ? `<div class="guest">${visitorDoll('visitor_' + s.visitor)}</div>` : ''}</div></div></div>${pan(-1)}${pan(1)}</section>${s.phase === 'evening' ? night() : `<section class="panel">${s.phase === 'over' ? over() : morning()}</section>`}</div>`;
+  app.innerHTML = `${hud()}<div class="stage"><section class="scene ${s.phase === 'evening' ? 'night' : ''}">${sky()}<div class="view" tabindex="0" aria-label="ตึก ปัดซ้ายขวาเพื่อดู"><div class="world"><div class="lot l">${street('l')}<button class="oracle ${E.oracleOpen(s) ? '' : 'shut'}" data-act="oracle" aria-label="โต๊ะหมอดู">${oracleArt()}<b>${E.oracleOpen(s) ? 'หมอดู 200.-' : 'ปิดร้าน'}</b></button></div><div class="bld"><div class="roof"><span>${esc(s.dormName)}</span><span>${esc(s.dormName)}</span></div><div class="rooms" style="--fl:${new Set(s.rooms.filter(r => E.isOpen(s, r.id)).map(r => E.layout[r.id].floor)).size}">${s.rooms.filter(r => E.isOpen(s, r.id)).map(roomHtml).join('')}</div></div><div class="lot r">${street('r')}${yard()}${s.visitor && s.phase === 'evening' ? `<div class="guest">${visitorDoll('visitor_' + s.visitor)}</div>` : ''}</div></div></div>${pan(-1)}${pan(1)}</section>${s.phase === 'evening' ? night() : `<section class="panel">${s.phase === 'over' ? over() : morning()}</section>`}</div>`;
   const scene = $('.scene'); if (s.phase === 'evening' && chatOpen) scene.inert = true;
-  popped = false; mountView(); tutMount();
+  popped = false; mountView(); tutMount(); fresh = null;
   const c = $('#chat'); if (c) c.scrollTop = c.scrollHeight;
 }
-function open(html) { dlg.innerHTML = `<div class="paper dl">${html}${btn('close', 'ปิด')}</div>`; if (!dlg.open) dlg.showModal(); }
+function open(html) { dlg.innerHTML = `<div class="paper dl">${html}${btn('close', 'ปิด')}</div>`; if (!dlg.open) { dlg.tabIndex = -1; dlg.showModal(); } dlg.focus(); }
 function roomDlg(r) {
   const t = E.T[r.tenantId], p = t && E.info(s, t.id);
-  open(`<h2>ห้อง ${r.id}${t ? ' : ' + t.name : ''}</h2>${t ? `<p>${t.traits.join(', ')}<br>นิสัยลับ: ${p.known ? t.secret : '???'}<br>อารมณ์ ${p.mood}/100</p>` : ''}${t && E.has(s, 'peephole_glass') && !p.known ? btn('peep:' + t.id, 'ส่องกระจก เฉลยนิสัยลับ<small>เพ่งเล็ง +4 วันละครั้ง</small>', '', s.peeped) : ''}<h3>อัปเกรดห้อง</h3>${Object.values(E.U).filter(u => u.cat === 'room').map(u => btn(`buy:${r.id}:${u.id}`, (r.upgrades.includes(u.id) ? u.name + ' (มีแล้ว)' : `${u.name} ฿${fmt(u.cost)}`) + `<small>${esc(u.desc)}</small>`, '', s.phase === 'over' || r.upgrades.includes(u.id) || u.requires && !r.upgrades.includes(u.requires) || s.cash < u.cost)).join('')}`);
+  open(`<h2>ห้อง ${r.id}${t ? ' : ' + t.name : ''}</h2>${t ? `<p>${t.traits.join(', ')}<br>นิสัยลับ: ${p.known ? t.secret : '???'}<br>อารมณ์ ${p.mood}/100</p>` : '<p>ห้องว่าง ยังไม่มีคนเช่า</p>'}${t && E.has(s, 'peephole_glass') && !p.known ? btn('peep:' + t.id, 'ส่องกระจก เฉลยนิสัยลับ<small>เพ่งเล็ง +4 วันละครั้ง</small>', '', s.peeped) : ''}<h3>อัปเกรดห้อง</h3>${Object.values(E.U).filter(u => u.cat === 'room').map(u => upg(`buy:${r.id}:${u.id}`, u, r.upgrades.includes(u.id), u.requires && !r.upgrades.includes(u.requires) ? u.requires : null, s.phase === 'over' || s.cash < u.cost)).join('')}`);
 }
+// ผลจริงในกติกา (ตรงกับ engine.js) แสดงใต้คำโปรยของแต่ละชิ้น
+const FXT = { sound1: 'เสียงเข้าห้องนี้ลดครึ่ง', sound2: 'เสียงเข้าห้องนี้เป็นศูนย์', secondhand_ac: 'ค่าเช่า +500/สัปดาห์ · ไฟตก 25% ทุกวัน อารมณ์ -6', luxury_room: 'ค่าเช่า +1,500/สัปดาห์ · อารมณ์ +3 ทุกวัน', vent: 'กลิ่นเข้าห้องนี้เป็นศูนย์', steel_lock: 'เพ่งเล็งจากห้องนี้ลดครึ่ง · กันเจ้าหนี้มาเคาะ', ghost_ward: 'เรื่องลี้ลับเข้าห้องนี้เป็นศูนย์',
+  floor_3: 'ได้ห้องเพิ่ม 3 ห้อง (301-303)', attic_404: 'ได้ห้อง 404 และมีแขกพิเศษมาเคาะ', cctv_hallway: 'เพ่งเล็ง -2 ทุกวัน', coin_washer: 'เงิน +400 ทุกวัน', parcel_booth: 'สงบ +5 ทุกวัน · ไม่มีเรื่องพัสดุหาย', oracle_stall_upgrade: 'หมอดูอยู่ถาวร · เงิน +300 ทุกวัน',
+  peephole_glass: 'ถามคนมาขอเช่าได้ +1 ข้อ · ส่องเฉลยลูกบ้านวันละห้อง (เพ่งเล็ง +4)', burner_account: 'ปั่นแล้วไม่เสียความสงบ · เพ่งเล็งจากการปั่นครึ่งเดียว', free_ghost_mode: 'แกล้งตายไม่เสียความสงบทุกครั้ง', overcharge_utilities: 'ค่าเช่าทั้งตึก +25% · เพ่งเล็ง +3 ทุกวัน', blame_shift_skill: 'ตอนค่ำ เพ่งเล็ง -10 วันละครั้ง · ลูกบ้านที่โดนโยนอารมณ์ -10' };
+const g = (b) => `<svg viewBox="-3 -3 38 38" aria-hidden="true"><g filter="url(#pcut)">${b}</g></svg>`, P = '#f4ecd8', K = '#6b4426';
+// ฟิลเตอร์กระดาษตัด: ขอบครีมหนาแบบตัดกรรไกร + เงาหล่น + เกรนกระดาษ ใส่ครั้งเดียวทั้งหน้า
+const PCUT = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pcut" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="d"/><feFlood flood-color="#fbf4e2"/><feComposite in2="d" operator="in" result="edge"/><feOffset in="d" dx="1.2" dy="1.8" result="o"/><feFlood flood-color="#3b2a1c" flood-opacity=".35"/><feComposite in2="o" operator="in" result="sh"/><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .1  0 0 0 .18 0" result="gr"/><feComposite in="gr" in2="SourceGraphic" operator="in" result="g2"/><feMerge><feMergeNode in="sh"/><feMergeNode in="edge"/><feMergeNode in="SourceGraphic"/><feMergeNode in="g2"/></feMerge></filter></svg>';
+document.body.insertAdjacentHTML('beforeend', PCUT);
+const ICO = {
+  sound1: g(`<rect x="5" y="4" width="22" height="24" rx="2" fill="#c9a86a"/><path d="M9 9h14M9 14h14M9 19h14M9 24h14" stroke="#8a6a3e" stroke-width="2"/>`),
+  sound2: g(`<rect x="5" y="4" width="22" height="24" rx="2" fill="#7a5a3a"/><path d="M9 9h14M9 14h14M9 19h14M9 24h14" stroke="#c9a86a" stroke-width="2.5"/><path d="M4 4l24 24" stroke="#b33" stroke-width="3"/>`),
+  secondhand_ac: g(`<rect x="3" y="8" width="26" height="12" rx="3" fill="${P}" stroke="${K}" stroke-width="2"/><path d="M7 16h18" stroke="${K}"/><path d="M16 21l-3 5h4l-2 4" stroke="#e8a317" stroke-width="2" fill="none"/>`),
+  luxury_room: g(`<path d="M4 26V14h24v12M6 14v-4h20v4" fill="#c8553d" stroke="${K}" stroke-width="2"/><path d="M9 6l3 3 4-5 4 5 3-3" stroke="#e8b54a" stroke-width="2" fill="none"/>`),
+  vent: g(`<circle cx="16" cy="16" r="12" fill="${P}" stroke="${K}" stroke-width="2"/><path d="M16 16c0-6 6-6 6-2M16 16c6 0 6 6 2 6M16 16c0 6-6 6-6 2M16 16c-6 0-6-6-2-6" stroke="${K}" stroke-width="2" fill="none"/>`),
+  steel_lock: g(`<path d="M10 14v-4a6 6 0 0 1 12 0v4" stroke="${K}" stroke-width="3" fill="none"/><rect x="7" y="14" width="18" height="14" rx="2" fill="#8d8d8d" stroke="${K}" stroke-width="2"/><circle cx="16" cy="21" r="2" fill="${K}"/>`),
+  ghost_ward: g(`<rect x="9" y="3" width="14" height="26" fill="#e8c547" stroke="#b33" stroke-width="2"/><path d="M12 9h8M16 7v14M12 15l8 4M12 19l8-4" stroke="#b33" stroke-width="1.6"/>`),
+  floor_3: g(`<path d="M5 28V12l11-8 11 8v16z" fill="${P}" stroke="${K}" stroke-width="2"/><path d="M5 18h22" stroke="${K}"/><path d="M16 8v8M12 12h8" stroke="#2f7a6a" stroke-width="3"/>`),
+  attic_404: g(`<path d="M4 18L16 5l12 13z" fill="#7a5a3a" stroke="${K}" stroke-width="2"/><rect x="12" y="12" width="8" height="6" fill="#ffe9a6"/><path d="M8 28c0-6 3-9 8-9s8 3 8 9l-3-2-2 2-3-2-3 2-2-2z" fill="${P}" stroke="${K}" stroke-width="1.5"/>`),
+  cctv_hallway: g(`<path d="M4 10l18-4 3 8-18 4z" fill="${P}" stroke="${K}" stroke-width="2"/><circle cx="21" cy="11" r="2" fill="#b33"/><path d="M12 17l2 9h-6" stroke="${K}" stroke-width="2" fill="none"/>`),
+  coin_washer: g(`<rect x="5" y="3" width="22" height="26" rx="3" fill="${P}" stroke="${K}" stroke-width="2"/><circle cx="16" cy="18" r="7" fill="#8fc4d6" stroke="${K}" stroke-width="2"/><circle cx="21" cy="7" r="2.5" fill="#e8b54a"/>`),
+  parcel_booth: g(`<path d="M4 11l12-6 12 6v14l-12 6-12-6z" fill="#c9a86a" stroke="${K}" stroke-width="2"/><path d="M4 11l12 6 12-6M16 17v14" stroke="${K}" stroke-width="2" fill="none"/>`),
+  oracle_stall_upgrade: g(`<path d="M5 28V14q11-10 22 0v14" fill="#c8553d" stroke="#e8b54a" stroke-width="2"/><circle cx="16" cy="21" r="5" fill="#bfe1f0" stroke="${K}" stroke-width="1.5"/><path d="M9 28h14" stroke="${K}" stroke-width="3"/>`),
+  peephole_glass: g(`<path d="M2 16q14-12 28 0q-14 12-28 0z" fill="${P}" stroke="${K}" stroke-width="2"/><circle cx="16" cy="16" r="5" fill="#2f7a6a"/><circle cx="16" cy="16" r="2" fill="${K}"/>`),
+  burner_account: g(`<rect x="9" y="3" width="14" height="26" rx="3" fill="${K}"/><rect x="11" y="7" width="10" height="16" fill="#9ad48a"/><path d="M13 13h6M13 17h4" stroke="${K}" stroke-width="1.5"/><path d="M24 8l4-3" stroke="#b33" stroke-width="2"/>`),
+  free_ghost_mode: g(`<rect x="5" y="5" width="22" height="16" rx="4" fill="${P}" stroke="${K}" stroke-width="2"/><path d="M10 21l-2 6 7-6" fill="${P}" stroke="${K}" stroke-width="2"/><text x="16" y="17" font-size="9" text-anchor="middle" fill="${K}">zZ</text>`),
+  overcharge_utilities: g(`<rect x="7" y="3" width="18" height="26" fill="${P}" stroke="${K}" stroke-width="2"/><path d="M11 9h10M11 13h10M11 17h6" stroke="${K}"/><text x="16" y="27" font-size="9" text-anchor="middle" fill="#b33" font-weight="700">฿฿</text>`),
+  blame_shift_skill: g(`<path d="M4 16h16" stroke="${K}" stroke-width="4"/><path d="M18 9l9 7-9 7z" fill="#b33"/><circle cx="7" cy="9" r="3" fill="${P}" stroke="${K}" stroke-width="1.5"/>`) };
+// ปุ่มของหนึ่งชิ้น: รูปเล็ก ชื่อ ราคา คำโปรย ผลจริง และตราติดตั้งแล้ว
+function upg(act, u, got, lock, off) {
+  const st = got ? '<b class="done">ติดตั้งแล้ว</b>' : lock ? `<small>ต้องมี${E.U[lock].name}ก่อน</small>` : `<b class="price">฿${fmt(u.cost)}</b>`;
+  return `<button class="upg ${got ? 'has' : ''}" data-act="${act}" ${off || got || lock ? 'disabled' : ''}><i>${ICO[u.id] || ''}</i><span><strong>${u.name}</strong>${st}<small>${esc(u.desc)}</small>${FXT[u.id] ? `<em>${FXT[u.id]}</em>` : ''}</span></button>`;
+}
+let shopTab = 'building';
 function shopDlg() {
-  const sec = (cat, h) => `<h3>${h}</h3>` + Object.values(E.U).filter(u => u.cat === cat).map(u => { const got = E.has(s, u.id), lock = u.requires && !E.has(s, u.requires); return btn('buyb:' + u.id, `${u.name} ${got ? '(มีแล้ว)' : '฿' + fmt(u.cost)}<small>${lock ? 'ต้องมี' + E.U[u.requires].name + 'ก่อน' : esc(u.desc)}</small>`, '', s.phase === 'over' || got || lock || s.cash < u.cost); }).join('');
-  open(`<h2>ต่อเติมหอ</h2>${sec('building', 'ส่วนกลางและขยายตึก')}${sec('perk', 'อุปกรณ์สายเสือก')}`);
+  const tabs = [['building', 'ต่อเติมตึก'], ['perk', 'อุปกรณ์สายเสือก']];
+  const list = Object.values(E.U).filter(u => u.cat === shopTab).map(u => upg('buyb:' + u.id, u, E.has(s, u.id), u.requires && !E.has(s, u.requires) ? u.requires : null, s.phase === 'over' || s.cash < u.cost)).join('');
+  open(`<h2>${shopTab === 'perk' ? 'อุปกรณ์สายเสือก' : 'ต่อเติมตึก'}</h2><div class="tabs">${tabs.map(([k, h]) => `<button class="tab ${k === shopTab ? 'on' : ''}" data-act="tab:${k}">${h}</button>`).join('')}</div><p class="hint">อัปเกรดห้อง: แตะที่ห้องในตึก</p>${list}`);
 }
 function oracleDlg() {
   if (!E.oracleOpen(s)) return open(`<h2>โต๊ะหมอดูว่างเปล่า</h2><p>อาจารย์ไปเปิดสาขาอื่นแล้ว สร้าง “${E.U.oracle_stall_upgrade.name}” ในเมนูต่อเติม แล้วอาจารย์จะกลับมาประจำข้างหอ</p>${poLink}`);
@@ -217,8 +260,8 @@ const H = {
   alm() { almanacDlg(); return 1; }, snap() { sharePng(chatCard(), `rent-rumors-day${s.day}.png`); return 1; }, report() { sharePng(reportCard(), 'rent-rumors-report.png'); return 1; },
   close() { dlg.close(); return 1; }, place(id) { placing = placing === id ? null : id; if (placing) aim = freeRooms()[0]; }, ask(id, q) { bad(E.ask(s, id, +q)); },
   room(id) { if (placing) { if (!bad(E.accept(s, placing, id))) { placing = null; aim = id; sfx('door'); } } else { roomDlg(E.room(s, id)); return 1; } },
-  buy(r, u) { const x = E.buy(s, r, u); if (!bad(x)) { sfx('cash'); roomDlg(E.room(s, r)); if (x.quip) toast(x.quip); } },
-  shop() { shopDlg(); return 1; }, buyb(u) { const x = E.buyB(s, u); if (!bad(x)) { sfx('cash'); dlg.close(); toast(x.quip || 'สร้างเสร็จแล้ว'); if (u === 'floor_3') aim = '302'; if (u === 'attic_404') aim = '404'; } },
+  buy(r, u) { const x = E.buy(s, r, u); if (!bad(x)) { sfx('cash'); roomDlg(E.room(s, r)); toast((x.quip ? x.quip + ' · ' : '') + (FXT[u] || '')); } },
+  shop() { shopDlg(); return 1; }, tab(k) { shopTab = k; shopDlg(); return 1; }, buyb(u) { const x = E.buyB(s, u); if (!bad(x)) { sfx('cash'); dlg.close(); fresh = u; toast((x.quip ? x.quip + ' · ' : '') + (FXT[u] || 'สร้างเสร็จแล้ว')); if (u === 'floor_3') aim = '302'; if (u === 'attic_404') aim = '404'; } },
   peep(id) { const x = E.peep(s, id); if (!bad(x)) { roomDlg(E.roomOf(s, id)); toast(E.T[id].name + ': ' + x.text); } },
   blame() { if (!bad(E.blame(s))) { toast('โยนความผิดสำเร็จ เพ่งเล็ง -10'); sfx('stir'); } },
   visit(i) { const r = E.answerVisitor(s, +i); if (!bad(r)) { toast('แขกกลับไปแล้ว'); sfx('door'); } },
