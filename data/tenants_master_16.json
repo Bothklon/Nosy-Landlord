@@ -42,6 +42,7 @@
   "tenants": [
     {
       "id": "dr_ton",
+      "trait": "polite",
       "batch": 1,
       "group": "A_normal",
       "name": { "th": "หมอต้น", "en": "Dr. Ton" },
@@ -101,6 +102,7 @@
     },
     {
       "id": "pa_toi",
+      "trait": "grumbler",
       "batch": 1,
       "group": "A_normal",
       "name": { "th": "ป้าต้อย", "en": "Auntie Toi" },
@@ -160,6 +162,7 @@
     },
     {
       "id": "mind",
+      "trait": "broke",
       "batch": 2,
       "group": "A_normal",
       "name": { "th": "น้องมายด์", "en": "Mind" },
@@ -219,6 +222,7 @@
     },
     {
       "id": "ek",
+      "trait": "proud",
       "batch": 1,
       "group": "A_normal",
       "name": { "th": "พี่เอก", "en": "P'Ek" },
@@ -278,6 +282,7 @@
     },
     {
       "id": "beam",
+      "trait": "hothead",
       "batch": 1,
       "group": "B_chaos",
       "name": { "th": "บีมเกมเมอร์", "en": "Beam the Streamer" },
@@ -337,6 +342,7 @@
     },
     {
       "id": "dj_kong",
+      "trait": "polite",
       "batch": 2,
       "group": "B_chaos",
       "name": { "th": "ดีเจก้อง", "en": "DJ Kong" },
@@ -396,6 +402,7 @@
     },
     {
       "id": "pam",
+      "trait": "hothead",
       "batch": 2,
       "group": "B_chaos",
       "name": { "th": "เจ๊แพม", "en": "Pam the Influencer" },
@@ -455,6 +462,7 @@
     },
     {
       "id": "noey",
+      "trait": "polite",
       "batch": 1,
       "group": "B_chaos",
       "name": { "th": "น้องเนย", "en": "Noey" },
@@ -514,6 +522,7 @@
     },
     {
       "id": "boss_k",
+      "trait": "hush",
       "batch": 1,
       "group": "C_shady",
       "name": { "th": "กลุ่มบอสเค", "en": "Boss K's Crew" },
@@ -573,6 +582,7 @@
     },
     {
       "id": "ja_khem",
+      "trait": "proud",
       "batch": 1,
       "group": "C_shady",
       "name": { "th": "จ่าเข้ม", "en": "Sgt. Khem" },
@@ -632,6 +642,7 @@
     },
     {
       "id": "oat",
+      "trait": "broke",
       "batch": 2,
       "group": "C_shady",
       "name": { "th": "โอ๊ต", "en": "Oat" },
@@ -691,6 +702,7 @@
     },
     {
       "id": "nuch",
+      "trait": "grumbler",
       "batch": 2,
       "group": "C_shady",
       "name": { "th": "เจ๊นุช", "en": "Sis Nuch" },
@@ -750,6 +762,7 @@
     },
     {
       "id": "ghost_404",
+      "trait": "polite",
       "batch": 2,
       "group": "D_vip_supernatural",
       "name": { "th": "น้องลดา (ผีสาว 404)", "en": "Lada (Room 404 Ghost)" },
@@ -809,6 +822,7 @@
     },
     {
       "id": "aj_kong",
+      "trait": "hothead",
       "batch": 2,
       "group": "D_vip_supernatural",
       "name": { "th": "อาจารย์คง", "en": "Master Kong" },
@@ -868,6 +882,7 @@
     },
     {
       "id": "prae",
+      "trait": "proud",
       "batch": 2,
       "group": "D_vip_supernatural",
       "name": { "th": "คุณหนูแพร", "en": "Lady Prae" },
@@ -927,6 +942,7 @@
     },
     {
       "id": "lung_somchai",
+      "trait": "grumbler",
       "batch": 1,
       "group": "D_vip_supernatural",
       "name": { "th": "ลุงสมชาย", "en": "Uncle Somchai" },
