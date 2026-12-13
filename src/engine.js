@@ -270,15 +270,19 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
   const COND = { police: s => s.heat >= 65, loan_shark: s => { const r = roomOf(s, 'oat'); return r && !r.upgrades.includes('steel_lock'); }, exorcist: s => !!roomOf(s, 'ghost_404'), exposer_page: s => s.peace <= 35 || has(s, 'overcharge_utilities') };
   // เพจแฉจากคำขู่: ทอยก่อนแขกปกติ ไม่ติดเงื่อนไขสงบ ทอยไม่ออกความเสี่ยงลดลง decay ต่อวัน
   function visit(s) {
-    if (s.pageRisk > 0 && V.exposer_page) {
-      if ((s.vcool.exposer_page || 0) <= s.day && rand(s) < s.pageRisk) {
+    delete s.visitorNote;
+    const cool = (s.vcool.exposer_page || 0) > s.day, rolled = s.pageRisk > 0 && !!V.exposer_page;
+    // ติดคูลดาวน์ (เพจเพิ่งมา): ความเสี่ยงค้างไว้ ไม่ทอยและไม่ลด รอพ้นคูลดาวน์ค่อยทอย กันขู่ฟรีช่วงพัก
+    if (rolled && !cool) {
+      if (rand(s) < s.pageRisk) {
         s.visitor = 'exposer_page'; s.vcool.exposer_page = s.day + 4; s.stats.visitors++; s.pageRisk = 0; s.heat = clamp(s.heat + (PAGE.heat || 0));
         const cap = PAGE.caption?.length ? PAGE.caption[(s.seed >>> 0) % PAGE.caption.length] : null; if (cap) s.visitorNote = cap;
         return;
       }
       s.pageRisk = clamp01(s.pageRisk - PAGE.decay);
     }
-    for (const id of Object.keys(COND)) if (V[id] && COND[id](s) && (s.vcool[id] || 0) <= s.day && (id === 'police' || rand(s) < .35)) { s.visitor = id; s.vcool[id] = s.day + 4; s.stats.visitors++; return; }
+    // คืนที่ทอย pageRisk ไปแล้ว ไม่ทอยเพจแฉซ้ำผ่านเงื่อนไขเดิม ถ้ามาทางเงื่อนไขเดิม ถือว่าความเสี่ยงถูกใช้หมด
+    for (const id of Object.keys(COND)) if (V[id] && !(rolled && id === 'exposer_page') && COND[id](s) && (s.vcool[id] || 0) <= s.day && (id === 'police' || rand(s) < .35)) { s.visitor = id; s.vcool[id] = s.day + 4; s.stats.visitors++; if (id === 'exposer_page') s.pageRisk = 0; return; }
   }
   function visitorEffects(s, i) {
     const d = { cash: 0, peace: 0, heat: 0, ...V[s.visitor].choices[i].effects };
@@ -370,7 +374,7 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
     if (parts.length) s.news.push('สรุปเมื่อวาน: ' + parts.join(' / '));
   }
   // ขู่เพจแฉ: ขึ้นเคสต่อท้ายคืนนี้ ต้องเลือกตัดบทก่อนนอน
-  const clamp01 = v => Math.min(1, Math.max(0, Math.round(v * 100) / 100));
+  const clamp01 = v => Number.isFinite(v) ? Math.min(1, Math.max(0, Math.round(v * 100) / 100)) : 0;
   function threaten(s, tenant, amount) {
     s.incidents.push({ kind: 'fu', sub: 'threat', fu: ++s.fuSeq, source: tenant, victim: tenant, channel: 'fu', severity: 0, combo: null, tpl: null, done: null, amount });
   }
@@ -576,6 +580,7 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
     // v4 (M5): ผลตามหลัง ค้างปรับ เสี่ยงเพจ ตัวนับ เซฟ v2/v3 ไม่มีก็เริ่มว่าง
     const base = { followUps: [], owed: [], pageRisk: 0, fuSeq: 0, building: [], queue: [], visitor: null, vcool: {}, endless: false, weekFines: 0, people: {}, gone: [], applicants: [], seen: [], news: [], chat: [], incidents: [], notice: null, result: null };
     for (const k in base) if (s[k] === undefined) s[k] = base[k];
+    if (typeof s.visitorNote !== 'string' || !s.visitor) delete s.visitorNote;
     s.stats = { fines: 0, stirs: 0, combos: [], rent: 0, paid: 0, visitors: 0, ...s.stats };
     if (Array.isArray(s.rooms)) for (const r of adjacency.rooms) if (!s.rooms.some(x => x.id === r.id)) s.rooms.push({ id: r.id, tenantId: null, upgrades: [], broken: 0 });
     if (Array.isArray(s.rooms)) s.rooms.sort((a, b) => adjacency.rooms.findIndex(r => r.id === a.id) - adjacency.rooms.findIndex(r => r.id === b.id));

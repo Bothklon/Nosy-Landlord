@@ -116,7 +116,7 @@ const hint = (a, x) => { if (a === 'fine' && !E.canFine(x)) return 'ไม่ม
 const endLabel = () => s.day % 7 === 0 ? (s.endless ? 'เก็บค่าเช่า' : 'เก็บค่าเช่า จ่ายหนี้') : 'นอน จบวัน';
 function visitorCard() {
   const v = E.V[s.visitor];
-  return `<article class="case paper visit"><span class="vf">${visitorFace('visitor_' + s.visitor)}</span><h3>แขกไม่ได้รับเชิญ: ${esc(v.name.th)}</h3>${s.visitorNote ? `<p class="news">${esc(s.visitorNote)}</p>` : ''}<p class="say">“${esc(v.entryLine.th)}”</p><div class="acts">${v.choices.map((c, i) => { const d = E.visitorEffects(s, i); return btn('visit:' + i, `${esc(c.label.th)}<small>${[d.cash && '฿' + sg(d.cash), d.peace && 'สงบ ' + sg(d.peace), d.heat && 'เพ่งเล็ง ' + sg(d.heat)].filter(Boolean).join(' ')}</small>`, i ? 'stir' : 'mediate', s.cash + d.cash < 0); }).join('')}</div></article>`;
+  return `<article class="case paper visit"><span class="vf">${visitorFace('visitor_' + s.visitor)}</span><h3>แขกไม่ได้รับเชิญ: ${esc(v.name.th)}</h3>${s.visitorNote ? `<p class="news">${esc(s.visitorNote)}${E.FU?.page?.heat ? ` <small>(เพ่งเล็ง +${E.FU.page.heat})</small>` : ''}</p>` : ''}<p class="say">“${esc(v.entryLine.th)}”</p><div class="acts">${v.choices.map((c, i) => { const d = E.visitorEffects(s, i); return btn('visit:' + i, `${esc(c.label.th)}<small>${[d.cash && '฿' + sg(d.cash), d.peace && 'สงบ ' + sg(d.peace), d.heat && 'เพ่งเล็ง ' + sg(d.heat)].filter(Boolean).join(' ')}</small>`, i ? 'stir' : 'mediate', s.cash + d.cash < 0); }).join('')}</div></article>`;
 }
 // แชตคืนนี้ปล่อยทีละเคส เรียงตามเคส คำตอบเจ้าของหอของเคสก่อนจึงอยู่ก่อนแชตเคสถัดไป
 const caseKey = c => c.day === s.day && c.k != null ? c.k : -1;

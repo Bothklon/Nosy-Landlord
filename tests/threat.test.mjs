@@ -87,11 +87,42 @@ test('ปรับซ้ำคนที่ยังค้างอยู่ โ�
   assert.ok(a < 30, 'สุภาพปกติขู่น้อย ' + a); assert.ok(b > a + 40, 'ค้างอยู่แล้วโดนปรับซ้ำขู่บ่อยขึ้น ' + a + ' -> ' + b);
 });
 
-test('pageRisk: ทอยไม่ออกหรือติดคูลดาวน์ ความเสี่ยงลดลงวันละ decay จนหมด', () => {
-  const s = set({ 201: 'beam', 202: 'dr_ton' }); s.peace = 90; s.pageRisk = .5; s.vcool.exposer_page = 99;
-  assert.ok(E.toEvening(s).ok); assert.notEqual(s.visitor, 'exposer_page');
-  assert.equal(s.pageRisk, .2);
-  s.phase = 'morning'; s.visitor = null; assert.ok(E.toEvening(s).ok); assert.equal(s.pageRisk, 0);
+test('pageRisk: ทอยไม่ออก ความเสี่ยงลดลงวันละ decay จนหมด', () => {
+  let n = 0;
+  for (let seed = 1; seed <= 60 && n < 3; seed++) {
+    const s = set({ 201: 'beam', 202: 'dr_ton' }, seed); s.peace = 90; s.pageRisk = .5;
+    assert.ok(E.toEvening(s).ok); if (s.visitor === 'exposer_page') continue; n++;
+    assert.equal(s.pageRisk, .2);
+    s.phase = 'morning'; s.visitor = null; assert.ok(E.toEvening(s).ok);
+    if (s.visitor !== 'exposer_page') assert.equal(s.pageRisk, 0);
+  }
+  assert.ok(n >= 1);
+});
+
+test('คูลดาวน์เพจแฉ: ความเสี่ยงค้างไว้ ไม่ลดและไม่ทอย พ้นคูลดาวน์ค่อยทอย', () => {
+  const s = set({ 201: 'beam', 202: 'dr_ton' }); s.peace = 90; s.pageRisk = .6; s.vcool.exposer_page = s.day + 3;
+  assert.ok(E.toEvening(s).ok); assert.notEqual(s.visitor, 'exposer_page'); assert.equal(s.pageRisk, .6);
+  const t = set({ 201: 'beam', 202: 'dr_ton' }); t.peace = 90; t.pageRisk = 1; t.vcool.exposer_page = t.day;
+  assert.ok(E.toEvening(t).ok); assert.equal(t.visitor, 'exposer_page');
+});
+
+test('ทอย pageRisk ไม่ออกแล้ว ไม่ทอยเพจแฉซ้ำผ่านเงื่อนไขสงบต่ำ / มาทางเงื่อนไขเดิมแล้วความเสี่ยงถูกใช้หมด', () => {
+  let missed = 0, viaCond = 0;
+  for (let seed = 1; seed <= 300; seed++) {
+    const s = set({ 201: 'beam', 202: 'dr_ton' }, seed); s.peace = 10; s.pageRisk = .05;
+    assert.ok(E.toEvening(s).ok);
+    if (s.visitor === 'exposer_page') { assert.ok(!s.visitorNote && s.pageRisk === 0 || s.visitorNote); if (!s.visitorNote) viaCond++; } else missed++;
+  }
+  assert.ok(missed > 0 && viaCond === 0, 'ทอยแล้วไม่ออกในคืนเดียวกันต้องไม่ทอยซ้ำ ' + viaCond);
+  const c = set({ 201: 'beam', 202: 'dr_ton' }, 3); c.peace = 10; c.pageRisk = 0;
+  for (let k = 0; k < 40 && c.visitor !== 'exposer_page'; k++) { c.phase = 'morning'; c.visitor = null; c.vcool = {}; E.toEvening(c); }
+  assert.equal(c.visitor, 'exposer_page'); assert.equal(c.pageRisk, 0);
+});
+
+test('เซฟแปลก: pageRisk NaN ถูกปฏิเสธ visitorNote ที่ไม่มีแขกถูกล้าง', () => {
+  const s = set({ 201: 'beam', 202: 'dr_ton' }); s.visitorNote = 'ค้าง';
+  assert.equal(E.load(JSON.stringify({ ...s, pageRisk: null })), null);
+  const l = E.load(JSON.stringify(s)); assert.ok(l); assert.equal(l.visitorNote, undefined);
 });
 
 test('ไม่มีความเสี่ยง ไม่ทอยเพิ่ม ลำดับสุ่มของเกมเหมือนเดิม', () => {
