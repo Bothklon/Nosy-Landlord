@@ -107,7 +107,7 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
   function newGame(dormName = 'หอสุขใจ', seed = Date.now(), tut = false) {
     const s = { saveVersion: SAVE_VERSION, seed: seed | 0, dormName: String(dormName).trim().slice(0, 24) || 'หอสุขใจ', day: 1, phase: 'morning', cash: B.startCash, peace: B.startPeace, heat: B.startHeat,
       rooms: adjacency.rooms.map(r => ({ id: r.id, tenantId: null, upgrades: [], broken: 0 })), building: [], queue: [], visitor: null, bill: null, cut: null, vcool: {}, endless: false, weekFines: 0,
-      people: {}, gone: [], followUps: [], owed: [], pageRisk: 0, fuSeq: 0, arcs: {}, rel: {}, taleDay: -99, applicants: [], notice: null, asksLeft: 0, oracleUsed: false, charm: null, freeIgnore: true, peeped: false, blamed: false, incidents: [], chat: [], seen: [], news: [], result: null, stats: { fines: 0, stirs: 0, combos: [], rent: 0, paid: 0, visitors: 0 } };
+      people: {}, gone: [], followUps: [], owed: [], pageRisk: 0, fuSeq: 0, arcs: {}, rel: {}, taleDay: -99, applicants: [], notice: null, asksLeft: 0, oracleUsed: false, charm: null, freeIgnore: true, peeped: false, blamed: false, evicted: false, incidents: [], chat: [], seen: [], news: [], result: null, stats: { fines: 0, stirs: 0, combos: [], rent: 0, paid: 0, visitors: 0 } };
     if (tut) s.tutorial = { oracle: 0, shop: 0 };
     morning(s); return s;
   }
@@ -122,7 +122,7 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
     for (const r of active(s)) info(s, r.tenantId).mood = Math.max(20, info(s, r.tenantId).mood);
   }
   function morning(s) {
-    s.phase = 'morning'; s.asksLeft = B.asksPerDay + (has(s, 'peephole_glass') ? 1 : 0); s.askUsed = {}; s.oracleUsed = false; s.charm = null; s.freeIgnore = true; s.peeped = s.blamed = false; s.incidents = []; s.visitor = null; s.bill = null;
+    s.phase = 'morning'; s.asksLeft = B.asksPerDay + (has(s, 'peephole_glass') ? 1 : 0); s.askUsed = {}; s.oracleUsed = false; s.charm = null; s.freeIgnore = true; s.peeped = s.blamed = s.evicted = false; s.incidents = []; s.visitor = null; s.bill = null;
     // ลูกบ้านที่ย้ายออกกลับมาสมัครได้หลังพัก 3 วัน ป้องกันผู้สมัครหมดในเกมยาว 28 วัน
     const pool = all.map(t => t.id).filter(id => !roomOf(s, id) && (M[id]?.minDay || 1) <= s.day && (!s.gone.includes(id) || s.day - (info(s, id).leftDay ?? 0) >= 3) && (id !== 'ghost_404' || isOpen(s, '404')) && !(s.tutorial && TUT_SKIP.includes(id)));
     // สุ่มผู้สมัครตามเดิมก่อน แล้วแทนช่องสุดท้ายด้วยตัวใหม่ที่เปิดรับวันนี้ เพื่อให้เจอแน่นอน
@@ -654,7 +654,21 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
     return perDay(has(s, 'overcharge_utilities') ? v * 1.25 : v);
   };
   const rentToday = s => active(s).reduce((v, r) => v + rentOf(s, r.tenantId), comboPairs(s).some(k => k.id === 'free_ghost_ac') ? perDay(1000) : 0);
-  const LEFT = { sting: 'โดนรวบคาห้อง', mad: 'อารมณ์หมด ทนไม่ไหว ย้ายออก', calm: 'สายรักสงบ ทนหอวุ่นไม่ไหว ย้ายออก', zero: 'ย้ายออก เพราะความสงบในหอเหลือ 0' };
+  const LEFT = { sting: 'โดนรวบคาห้อง', mad: 'อารมณ์หมด ทนไม่ไหว ย้ายออก', calm: 'สายรักสงบ ทนหอวุ่นไม่ไหว ย้ายออก', zero: 'ย้ายออก เพราะความสงบในหอเหลือ 0', evict: 'ถูกเชิญออก เก็บของกลับบ้านพร้อมบ่นอุบ' };
+  // เชิญลูกบ้านออก (ตอนเช้า วันละ 1 คน): คืนค่ามัดจำ 2 วัน + เพ่งเล็ง +5 แล้วให้ leave() จัดการห้องว่าง คูลดาวน์ หนี้/เคส และความสัมพันธ์
+  const evictCost = (s, id) => T[id] ? dayRent(id) * 2 : 0;
+  function evict(s, roomId) {
+    if (s.phase !== 'morning') return no('เชิญออกได้เฉพาะตอนเช้า');
+    if (s.tutorial) return no('ช่วงสอนยังเชิญออกไม่ได้');
+    if (s.evicted) return no('วันนี้เชิญออกไปแล้ว');
+    const r = room(s, roomId); if (!r || !r.tenantId) return no('ห้องนี้ไม่มีลูกบ้านอยู่');
+    const id = r.tenantId, cost = evictCost(s, id);
+    if (s.cash < cost) return no('เงินไม่พอคืนค่ามัดจำ');
+    s.cash -= cost; s.heat = clamp(s.heat + 5); s.evicted = true;
+    leave(s, id, 'evict');
+    if (s.heat >= 100) finish(s, 'police');
+    return ok({ id, cost, heat: 5 });
+  }
   function leave(s, id, why) {
     const r = roomOf(s, id); if (!r) return;
     // ค่าเช่าจ่ายรายวันตอนนอนแล้ว ย้ายออกไม่ต้องคิดเศษสัปดาห์ จดวันออกไว้นับพักก่อนกลับมาสมัคร
@@ -776,7 +790,7 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
   function migrate(s) {
     if (!s || typeof s !== 'object' || !(s.saveVersion >= 2) || s.saveVersion > SAVE_VERSION) return s;
     // v4 (M5): ผลตามหลัง ค้างปรับ เสี่ยงเพจ ตัวนับ เซฟ v2/v3 ไม่มีก็เริ่มว่าง
-    const base = { followUps: [], owed: [], pageRisk: 0, fuSeq: 0, arcs: {}, rel: {}, taleDay: -99, building: [], queue: [], visitor: null, bill: null, cut: null, vcool: {}, endless: false, weekFines: 0, people: {}, gone: [], applicants: [], seen: [], news: [], chat: [], incidents: [], notice: null, result: null };
+    const base = { followUps: [], owed: [], pageRisk: 0, fuSeq: 0, arcs: {}, rel: {}, taleDay: -99, evicted: false, building: [], queue: [], visitor: null, bill: null, cut: null, vcool: {}, endless: false, weekFines: 0, people: {}, gone: [], applicants: [], seen: [], news: [], chat: [], incidents: [], notice: null, result: null };
     for (const k in base) if (s[k] === undefined) s[k] = base[k];
     s.stats = { fines: 0, stirs: 0, combos: [], rent: 0, paid: 0, visitors: 0, ...s.stats };
     if (Array.isArray(s.rooms)) for (const r of adjacency.rooms) if (!s.rooms.some(x => x.id === r.id)) s.rooms.push({ id: r.id, tenantId: null, upgrades: [], broken: 0 });
@@ -815,9 +829,9 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
           && (f.kind !== 'social' || SOC.includes(f.act) && !!FU?.[f.act]?.outcomes?.[f.out] && id(f.src) && id(f.vic) && typeof f.sum === 'boolean'))
         && s.arcs && typeof s.arcs === 'object' && Object.entries(s.arcs).every(([k, v]) => id(k) && v && Number.isInteger(v.ep) && v.ep >= 0) && n(s.taleDay)
         && s.rel && typeof s.rel === 'object' && Object.entries(s.rel).every(([k, v]) => v && Number.isInteger(v.ep) && v.ep >= 0 && (!ST || REL[k] && !!RT[v.type]))
-        && s.incidents.every(x => !x.kind || x.kind === 'story' && typeof x.sid === 'string' && Number.isInteger(x.ep) && (!ST || !!storyEp(x)) && (!x.done || Number.isInteger(x.pick)) || x.kind === 'fu' &&Number.isInteger(x.fu) && (x.sub === 'social' ? SOC.includes(x.act) && !!FU?.[x.act]?.outcomes?.[x.out] : n(x.amount) && (x.sub === undefined || x.sub === 'threat')));
+        && typeof s.evicted === 'boolean' && s.incidents.every(x => !x.kind || x.kind === 'story' && typeof x.sid === 'string' && Number.isInteger(x.ep) && (!ST || !!storyEp(x)) && (!x.done || Number.isInteger(x.pick)) || x.kind === 'fu' &&Number.isInteger(x.fu) && (x.sub === 'social' ? SOC.includes(x.act) && !!FU?.[x.act]?.outcomes?.[x.out] : n(x.amount) && (x.sub === undefined || x.sub === 'threat')));
       return valid ? s : null;
     } catch { return null; }
   }
-  return { T, U, B, V, S, arc, LEFT, ST, TR, ARC, REL, RT, storyEp, storyFx, respondStory, storyCase, storyDue, relOf, relsOf, money, FU, FR, traitOf, canFine, fineOut, respondFollow, followFx, FU_ACTS, THREAT, threatFx, SOC, socOn, socialOut, socialSummary, pickReply, asksFor, combos: adjacency.combos, neighbors, layout, newGame, newTutorial, TUT_DAYS, waves, received, comboPairs, ask, accept, buy, buyB, oraclePeek, oracleCharm, oracleOpen, isOpen, has, peep, blame, toEvening, effects, respond, visitorEffects, visitorAvailable, visitorLine, answerVisitor, endDay, goEndless, reportTitle, titleStats, TITLE_RULES, rentOf, dayRent, rentToday, BILL, billOf, billFx, payBill, UT, UL, utilCost, utilCut, utilDue, restoreCost, restoreUtil, load, roomOf, room, active, info };
+  return { T, U, B, V, S, arc, LEFT, ST, TR, ARC, REL, RT, storyEp, storyFx, respondStory, storyCase, storyDue, relOf, relsOf, money, FU, FR, traitOf, canFine, fineOut, respondFollow, followFx, FU_ACTS, THREAT, threatFx, SOC, socOn, socialOut, socialSummary, pickReply, asksFor, combos: adjacency.combos, neighbors, layout, newGame, newTutorial, TUT_DAYS, waves, received, comboPairs, ask, accept, evictCost, evict, buy, buyB, oraclePeek, oracleCharm, oracleOpen, isOpen, has, peep, blame, toEvening, effects, respond, visitorEffects, visitorAvailable, visitorLine, answerVisitor, endDay, goEndless, reportTitle, titleStats, TITLE_RULES, rentOf, dayRent, rentToday, BILL, billOf, billFx, payBill, UT, UL, utilCost, utilCut, utilDue, restoreCost, restoreUtil, load, roomOf, room, active, info };
 }
