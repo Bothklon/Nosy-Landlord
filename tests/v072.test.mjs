@@ -102,7 +102,8 @@ test('เบราว์เซอร์จริง: ตึก 3 ชั้นห
     const tids = Object.keys(E.T).filter(k => k !== 'ghost_404').slice(0, 9);
     s.rooms.filter(r => E.isOpen(s, r.id) && r.id !== '404').forEach((r, idx) => { r.tenantId = tids[idx]; });
     s.phase = 'morning';
-    await ev(`(localStorage.setItem('rentrumors.seenVersion','0.7.2'), localStorage.setItem('rentrumors.save.v2', ${JSON.stringify(JSON.stringify(s))}), 1)`);
+    const curVer = JSON.parse(fs.readFileSync(new URL('../version.json', import.meta.url), 'utf8')).version;
+    await ev(`(localStorage.setItem('rentrumors.seenVersion', ${JSON.stringify(curVer)}), localStorage.setItem('rentrumors.save.v2', ${JSON.stringify(JSON.stringify(s))}), 1)`);
     await go();
     await ev('document.querySelector("[data-act=cont]").click()');
     await sleep(400);
