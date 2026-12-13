@@ -92,7 +92,7 @@ const shopBtn = () => { const dot = !shopLocked() && canBuy(); return `<button t
 // ใต้ยอดเงิน: ค่าเช่าที่จะเข้าคืนนี้ กับค่าน้ำค่าไฟรอบถัดไป (หรือยอดค้างถ้าโดนตัดอยู่)
 const CUTN = { power: 'โดนตัดไฟ', water: 'โดนตัดน้ำ' };
 const dueTxt = () => { const d = 6 - (s.day - 1) % 7; return d === 0 ? 'คืนนี้' : d === 1 ? 'พรุ่งนี้' : 'อีก ' + d + ' วัน'; };
-const moneyNote = () => s.tutorial ? 'ช่วงสอน ไม่มีแพ้' : s.cut ? `${CUTN[s.cut.kind]} ค้าง ฿${fmt(s.cut.owed)}` : `ค่าเช่าคืนนี้ +฿${fmt(E.rentToday(s))} · น้ำไฟ${dueTxt()} ฿${fmt(E.utilCost(s))}`;
+const moneyNote = () => s.tutorial ? 'ช่วงสอน ไม่มีแพ้' : s.cut ? `${CUTN[s.cut.kind]} ค้าง ฿${fmt(s.cut.owed)}` : `ค่าเช่าคืนนี้ +฿${fmt(E.rentToday(s))} · น้ำไฟ${dueTxt()} ฿${fmt(E.utilDue(s))}${E.utilCut(s) ? ` <i class="nw">(ลด ฿${fmt(E.utilCut(s))})</i>` : ''}`;
 function hud() {
   const g = (n, v, c) => `<div class="g"><span>${n} <b>${v}</b></span><i><u class="${c}" style="width:${v}%"></u></i></div>`;
   return `<header class="paper"><div class="top"><b>${esc(s.dormName)}</b><span>${s.tutorial ? 'วันสอน ' + s.day + '/' + E.TUT_DAYS : 'วันที่ ' + s.day + (s.endless ? '' : '/' + E.B.days)} ${s.phase === 'morning' ? 'เช้า' : s.phase === 'tutdone' ? '' : 'ค่ำ'}</span>${shopBtn()}${GEAR}</div><div class="gs"><div class="g money"><b>฿${fmt(s.cash)}</b><span>${moneyNote()}</span></div>${g('สงบ', s.peace, 'pe')}${g('เพ่งเล็ง', s.heat, 'he')}</div></header>`;
@@ -129,8 +129,8 @@ function billCard() {
 const uf = (t, v) => Object.entries(v).reduce((a, [k, x]) => a.replaceAll('{' + k + '}', typeof x === 'number' ? fmt(x) : x), String(t));
 function utilNote() {
   if (s.tutorial || s.day % 7 || s.cut || s.phase === 'over') return '';
-  const W = E.UL?.weekly, wk = s.day / 7, n = (!s.endless && W?.notice?.[wk]) || W?.notice?.endless || {}, v = { cost: E.utilCost(s), week: String(wk) };
-  return `<p class="news board"><b>${esc(uf(n.name || 'ใบแจ้งค่าน้ำค่าไฟ', v))}</b>${esc(uf(n.desc || 'ยอดรวม ฿{cost}', v))}<br>หักเองตอนนอน หลังเก็บค่าเช่าคืนนี้ เงินไม่พอจะโดนตัด</p>`;
+  const W = E.UL?.weekly, wk = s.day / 7, n = (!s.endless && W?.notice?.[wk]) || W?.notice?.endless || {}, v = { cost: E.utilDue(s), week: String(wk) }, cut = E.utilCut(s);
+  return `<p class="news board"><b>${esc(uf(n.name || 'ใบแจ้งค่าน้ำค่าไฟ', v))}</b>${esc(uf(n.desc || 'ยอดรวม ฿{cost}', v))}${cut ? `<br>หักส่วนลดเฮียชัยแล้ว ฿${fmt(cut)} (เต็ม ฿${fmt(E.utilCost(s))})` : ''}<br>หักเองตอนนอน หลังเก็บค่าเช่าคืนนี้ เงินไม่พอจะโดนตัด</p>`;
 }
 function cutCard() {
   if (!s.cut || s.phase === 'over') return '';
@@ -139,7 +139,7 @@ function cutCard() {
 }
 function visitorCard() {
   const v = E.V[s.visitor];
-  return `<article class="case paper visit"><span class="vf">${visitorFace('visitor_' + s.visitor)}</span><h3>แขกไม่ได้รับเชิญ: ${esc(v.name.th)}</h3>${s.visitorNote ? `<p class="news">${esc(s.visitorNote)}</p>` : ''}<p class="say">“${esc(E.visitorLine(s))}”</p><div class="acts">${v.choices.map((c, i) => { const d = E.visitorEffects(s, i), mood = [d.moodAll && `อารมณ์ทุกคน ${sg(d.moodAll)}`, ...Object.entries(d.moodTargets || {}).map(([id, n]) => `${E.T[id]?.name || id} ${sg(n)}`)].filter(Boolean); return btn('visit:' + i, `${esc(c.label.th)}<small>${[d.cash && '฿' + sg(d.cash), d.peace && 'สงบ ' + sg(d.peace), d.heat && 'เพ่งเล็ง ' + sg(d.heat), ...mood, d.billCut && 'ค่าน้ำค่าไฟรอบหน้า -฿' + d.billCut.toLocaleString()].filter(Boolean).join(' · ')}</small>`, i ? 'stir' : 'mediate', !E.visitorAvailable(s, i)); }).join('')}</div></article>`;
+  return `<article class="case paper visit"><span class="vf">${visitorFace('visitor_' + s.visitor)}</span><h3>แขกไม่ได้รับเชิญ: <span class="nw">${esc(v.name.th)}</span></h3>${s.visitorNote ? `<p class="news">${esc(s.visitorNote)}</p>` : ''}<p class="say">“${esc(E.visitorLine(s))}”</p><div class="acts">${v.choices.map((c, i) => { const d = E.visitorEffects(s, i), mood = [d.moodAll && `อารมณ์ทุกคน ${sg(d.moodAll)}`, ...Object.entries(d.moodTargets || {}).map(([id, n]) => `${E.T[id]?.name || id} ${sg(n)}`)].filter(Boolean); return btn('visit:' + i, `${esc(c.label.th)}<small>${[d.cash && '฿' + sg(d.cash), d.peace && 'สงบ ' + sg(d.peace), d.heat && 'เพ่งเล็ง ' + sg(d.heat), ...mood, d.billCut && 'ค่าน้ำค่าไฟรอบหน้า -฿' + d.billCut.toLocaleString()].filter(Boolean).join(' · ')}</small>`, i ? 'stir' : 'mediate', !E.visitorAvailable(s, i)); }).join('')}</div></article>`;
 }
 // แชตคืนนี้ปล่อยทีละเคส เรียงตามเคส คำตอบเจ้าของหอของเคสก่อนจึงอยู่ก่อนแชตเคสถัดไป
 const caseKey = c => c.day === s.day && c.k != null ? c.k : -1;
@@ -165,7 +165,7 @@ const gone = () => { const g = s.rooms.filter(r => !r.tenantId && r.left && E.T[
 function over() {
   const en = E.arc.endings, k = { win: 'victory_28', debt: 'gameover_bank', police: 'gameover_police' }[s.result];
   const h = en[k].title.th, p = en[k].subtitle.th;
-  return `<div class="end paper"><h2>${h}</h2><p>${p}</p><p>อยู่รอด ${Math.min(s.day, s.endless ? s.day : E.B.days)} วัน<br>จ่ายค่าน้ำค่าไฟ ฿${fmt(s.stats.util || 0)}${s.stats.cuts ? ` (โดนตัด ${s.stats.cuts} ครั้ง)` : ''} · บิลซ่อม ฿${fmt(s.stats.bills || 0)}<br>เงินเหลือ <b>฿${fmt(s.cash)}</b><br>เก็บค่าเช่าได้ ฿${fmt(s.stats.rent)}<br>ปรับเงิน ${s.stats.fines} ครั้ง ปั่น ${s.stats.stirs} ครั้ง<br>คอมโบที่เจอ ${s.stats.combos.length}/6${s.endless ? '<br>อยู่รอดถึงวันที่ ' + s.day : ''}</p>${gone()}${s.result === 'win' ? `<p class="news">${esc(E.arc.endlessMode.unlockTitle.th)}<br>${esc(E.arc.endlessMode.desc.th)}</p>` + postcard() + btn('endless', 'เล่นต่อไม่รู้จบ', 'go') : ''}${btn('report', 'แชร์ใบสรุปเจ้าของหอ', 'go')}${btn('alm', 'ทำเนียบลูกบ้าน')}${btn('title', 'เปิดหอใหม่')}</div>`;
+  return `<div class="end paper"><h2>${h}</h2><p>${p}</p><p>อยู่รอด ${Math.min(s.day, s.endless ? s.day : E.B.days)} วัน<br>จ่ายค่าน้ำค่าไฟ ฿${fmt(s.stats.util || 0)}${s.stats.cuts ? ` (โดนตัด ${s.stats.cuts} ครั้ง)` : ''} · บิลซ่อม ฿${fmt(s.stats.bills || 0)}<br>เงินเหลือ <b>฿${fmt(s.cash)}</b><br>เก็บค่าเช่าได้ ฿${fmt(s.stats.rent)}<br>ปรับเงิน ${s.stats.fines} ครั้ง ปั่น ${s.stats.stirs} ครั้ง<br>คอมโบที่เจอ ${s.stats.combos.length}/${E.combos.length}${s.endless ? '<br>อยู่รอดถึงวันที่ ' + s.day : ''}</p>${gone()}${s.result === 'win' ? `<p class="news">${esc(E.arc.endlessMode.unlockTitle.th)}<br>${esc(E.arc.endlessMode.desc.th)}</p>` + postcard() + btn('endless', 'เล่นต่อไม่รู้จบ', 'go') : ''}${btn('report', 'แชร์ใบสรุปเจ้าของหอ', 'go')}${btn('alm', 'ทำเนียบลูกบ้าน')}${btn('title', 'เปิดหอใหม่')}</div>`;
 }
 // ตอนค่ำ: ตึกเต็มจอ แชตเป็นป๊อปอัป
 function night() {
@@ -378,7 +378,7 @@ window.rrCards = { report: () => reportCard(), png: sharePng };
 function confirmDlg(kind, name, price, ok, back) {
   const C = E.UL?.confirm || {}, K = C.kinds?.[kind] || {}, after = s.cash - price, short = price - s.cash;
   const body = uf(C.body || '{name} ราคา ฿{price}\nเงินตอนนี้ ฿{before} → เหลือ ฿{after}', { name, price, before: s.cash, after: Math.max(0, after) });
-  const warn = short > 0 ? uf(C.noMoney || 'เงินไม่พอ ขาดอีก ฿{short}', { short }) : !s.tutorial && after < E.utilCost(s) ? uf(C.lowAfter || 'ซื้อแล้วเหลือ ฿{after} อาจไม่พอค่าน้ำค่าไฟ', { after }) : '';
+  const warn = short > 0 ? uf(C.noMoney || 'เงินไม่พอ ขาดอีก ฿{short}', { short }) : !s.tutorial && after < E.utilDue(s) ? uf(C.lowAfter || 'ซื้อแล้วเหลือ ฿{after} อาจไม่พอค่าน้ำค่าไฟ', { after }) : '';
   open(`<h2>${esc(K.title || C.title || 'ยืนยันการซื้อ')}</h2><p>${esc(body).replace(/\n/g, '<br>')}</p>${K.hint ? `<p class="hint">${esc(K.hint)}</p>` : ''}${warn ? `<p class="warn">${esc(warn)}</p>` : ''}${btn(ok, esc(C.ok || 'ซื้อเลย'), 'go', short > 0)}${btn(back, esc(C.back || 'ขอคิดก่อน'))}`, 'ปิด');
 }
 const bad = r => { if (!r.ok) { toast(r.error); return true; } };

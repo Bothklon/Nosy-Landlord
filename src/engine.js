@@ -84,6 +84,9 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
   // ค่าน้ำค่าไฟรายสัปดาห์ (บทจาก data/utilityLines.json ถ้าไม่มีไฟล์ใช้ข้อความสำรอง)
   const UT = { base: 1000, perTenant: 400, grow: .15, fee: 500, cutPeace: -6, cutMood: -3, ...B.utility };
   const utilCost = s => Math.round((UT.base + UT.perTenant * active(s).length) * (1 + UT.grow * Math.max(0, Math.ceil(s.day / 7) - 1)) / 50) * 50;
+  // ส่วนลดเฮียชัยที่จะหักรอบถัดไป กับยอดสุทธิที่ต้องจ่ายจริง (ใช้โชว์ให้ตรงกับที่หักตอนนอน)
+  const utilCut = s => Math.min(utilCost(s), s.billCut || 0);
+  const utilDue = s => utilCost(s) - utilCut(s);
   const restoreCost = s => s.cut ? s.cut.owed + UT.fee : 0;
   const uFill = (t, v) => Object.entries(v).reduce((a, [k, x]) => a.replaceAll('{' + k + '}', typeof x === 'number' ? x.toLocaleString('en-US') : x), t);
   const uPick = (s, a, salt) => Array.isArray(a) && a.length ? a[Math.floor(hr(s, salt) * a.length)] : null;
@@ -307,7 +310,7 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
   // ค่าน้ำค่าไฟรายสัปดาห์: หักเองตอนนอนหลังเก็บค่าเช่า เงินไม่พอ = โดนตัด (ไม่แพ้เกม) ยังโดนตัดอยู่ = บวกเข้ายอดค้าง
   function utilBill(s) {
     // ส่วนลดจากเฮียชัย หักจากค่าน้ำค่าไฟรอบถัดไปรอบเดียว
-    const full = utilCost(s), cut = Math.min(full, s.billCut || 0), cost = full - cut, W = UL?.weekly; s.billCut = 0;
+    const cut = utilCut(s), cost = utilDue(s), W = UL?.weekly; s.billCut = 0;
     if (cut) s.news.push('เคล็ดลับเฮียชัยช่วยลดค่าน้ำค่าไฟรอบนี้ ฿' + cut.toLocaleString());
     if (s.cut) { s.cut.owed += cost; s.news.push(uFill('ค่าน้ำค่าไฟสัปดาห์นี้ ฿{cost} บวกเข้ายอดค้าง รวม ฿{owed}', { cost, owed: s.cut.owed })); return; }
     if (s.cash >= cost) { s.cash -= cost; s.stats.util = (s.stats.util || 0) + cost; s.news.push(uFill(uPick(s, W?.paid, 37) || 'จ่ายค่าน้ำค่าไฟ ฿{cost} แล้ว', { cost })); return; }
@@ -614,7 +617,7 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
       const ppl = active(s), id = ppl.length ? ppl[Math.floor(hr(s, 59) * ppl.length)].tenantId : null, l = id && fuLine(s, UL?.cut?.[s.cut.kind]?.chat, id); if (l) say(s, id, l);
     }
     if (!s.tutorial && s.day % 7 === 0) utilBill(s);
-    else if (!s.tutorial && s.day % 7 === 5 && !s.cut) s.news.push(uFill(uPick(s, UL?.weekly?.warnDay, 61) || 'พรุ่งนี้ครบกำหนดค่าน้ำค่าไฟ ฿{cost}', { cost: utilCost(s) }));
+    else if (!s.tutorial && s.day % 7 === 5 && !s.cut) s.news.push(uFill(uPick(s, UL?.weekly?.warnDay, 61) || 'พรุ่งนี้ครบกำหนดค่าน้ำค่าไฟ ฿{cost}', { cost: utilDue(s) }));
     // ส่วนกลางทำงานทุกวัน
     if (has(s, 'coin_washer')) s.cash += 400;
     if (has(s, 'oracle_stall_upgrade')) s.cash += 300;
@@ -720,5 +723,5 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
       return valid ? s : null;
     } catch { return null; }
   }
-  return { T, U, B, V, S, arc, LEFT, money, FU, FR, traitOf, canFine, fineOut, respondFollow, followFx, FU_ACTS, THREAT, threatFx, SOC, socOn, socialOut, socialSummary, pickReply, asksFor, combos: adjacency.combos, neighbors, layout, newGame, newTutorial, TUT_DAYS, waves, received, comboPairs, ask, accept, buy, buyB, oraclePeek, oracleCharm, oracleOpen, isOpen, has, peep, blame, toEvening, effects, respond, visitorEffects, visitorAvailable, visitorLine, answerVisitor, endDay, goEndless, reportTitle, titleStats, TITLE_RULES, rentOf, dayRent, rentToday, BILL, billOf, billFx, payBill, UT, UL, utilCost, restoreCost, restoreUtil, load, roomOf, room, active, info };
+  return { T, U, B, V, S, arc, LEFT, money, FU, FR, traitOf, canFine, fineOut, respondFollow, followFx, FU_ACTS, THREAT, threatFx, SOC, socOn, socialOut, socialSummary, pickReply, asksFor, combos: adjacency.combos, neighbors, layout, newGame, newTutorial, TUT_DAYS, waves, received, comboPairs, ask, accept, buy, buyB, oraclePeek, oracleCharm, oracleOpen, isOpen, has, peep, blame, toEvening, effects, respond, visitorEffects, visitorAvailable, visitorLine, answerVisitor, endDay, goEndless, reportTitle, titleStats, TITLE_RULES, rentOf, dayRent, rentToday, BILL, billOf, billFx, payBill, UT, UL, utilCost, utilCut, utilDue, restoreCost, restoreUtil, load, roomOf, room, active, info };
 }

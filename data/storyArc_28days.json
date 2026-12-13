@@ -72,8 +72,8 @@
   "endlessMode": {
     "unlockTitle": { "th": "ปลดล็อกโหมด Endless: เจ้าพ่อหอพักอมตะ", "en": "Endless Mode Unlocked: Eternal Landlord" },
     "desc": {
-      "th": "ตึกเป็นของเราเต็มตัวแล้ว! ล่าคอมโบผังห้องลับให้ครบ 6 แบบ และสะสมสมุดทำเนียบลูกบ้านครบ 16 คน",
-      "en": "The deed is yours at last! Hunt all 6 secret room combos and complete all 16 Tenant Almanac profiles."
+      "th": "ตึกเป็นของเราเต็มตัวแล้ว! ล่าคอมโบผังห้องลับให้ครบทุกแบบ และสะสมสมุดทำเนียบลูกบ้านให้ครบทุกคน",
+      "en": "The deed is yours at last! Hunt every secret room combo and complete every Tenant Almanac profile."
     }
   },
   "endings": {
