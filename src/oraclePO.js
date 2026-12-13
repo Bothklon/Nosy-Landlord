@@ -10,17 +10,9 @@
     const ns = standalone ? ' xmlns="http://www.w3.org/2000/svg" width="200" height="240"' : '';
     const vb = viewBox || '0 0 200 240';
 
-    const bgLayer = '<g class="po-layer-bg">' +
-      '<path d="M12 232 L12 68 Q12 12 100 12 Q188 12 188 68 L188 232 Z" fill="#C99A3B"/>' +
-      '<path d="M100 12 Q188 12 188 68 L188 232 L100 232 Z" fill="#B0832F" opacity="0.45"/>' +
-      '<path d="M22 224 L22 72 Q22 22 100 22 Q178 22 178 72 L178 224 Z" fill="#F4ECD8"/>' +
-      '<path d="M36 168 L126 30 L146 36 L52 182 Z" fill="#FFFDF6" opacity="0.55"/>' +
-      '<path d="M64 186 L154 48 L162 54 L72 192 Z" fill="#FFFDF6" opacity="0.35"/>' +
-      '<path d="M22 72 Q22 24 72 22 L46 66 Q30 78 22 96 Z" fill="#8B2626"/>' +
-      '<path d="M178 72 Q178 24 128 22 L154 66 Q170 78 178 96 Z" fill="#6E1D1D"/>' +
-      '<path d="M100 4 L106 16 L100 24 L94 16 Z" fill="#E0BE6A"/>' +
-      '<path d="M100 22 L88 14 L86 22 L96 25 Z M100 22 L112 14 L114 22 L104 25 Z" fill="#C99A3B"/>' +
-      '</g>';
+    // The game supplies the paper-theater setting. Keep this puppet transparent so
+    // the oracle is only the character and desk, rather than a second oversized booth.
+    const bgLayer = '';
 
     const OUTFITS = {
       outfit_classic: '<path d="M44 198 L54 146 Q68 134 100 134 Q132 134 146 146 L156 198 Z" fill="#8B2626"/>' +

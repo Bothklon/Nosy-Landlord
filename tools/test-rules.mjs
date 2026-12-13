@@ -4,6 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { E, data } from './load.mjs';
 import { run } from './sim.mjs';
 const set = m => { const s = E.newGame('ทดสอบ', 1); for (const [r, t] of Object.entries(m)) { E.room(s, r).tenantId = t; E.info(s, t).joined = 1; } s.applicants = []; return s; };
+const close = s => { s.incidents.forEach((_, i) => E.respond(s, i, 'ignore')); while (s.visitor) E.answerVisitor(s, 0); };
 test('เพื่อนบ้าน 4 ทิศครบและสมมาตร', () => {
   assert.deepEqual(E.neighbors['202'], { left: '201', right: '203', down: '102', up: '302' });
   assert.deepEqual(E.neighbors['101'], { up: '201', right: '102' });
@@ -25,7 +26,7 @@ test('คอมโบ: สงครามต้องบน-ล่าง / ป�
   s = set({ 102: 'beam', 202: 'dr_ton' }); assert.equal(E.comboPairs(s).length, 0);
   s = set({ 101: 'pa_toi', 102: 'noey' }); E.toEvening(s); assert.equal(s.incidents[0].combo, 'fish_case');
   s = set({ 101: 'ja_khem', 102: 'boss_k' }); E.toEvening(s); s.incidents.forEach((_, i) => E.respond(s, i, 'ignore')); E.endDay(s); assert.ok(E.roomOf(s, 'boss_k'));
-  E.toEvening(s); s.incidents.forEach((_, i) => E.respond(s, i, 'ignore')); const c = s.cash; E.endDay(s); assert.ok(!E.roomOf(s, 'boss_k')); assert.equal(s.cash, c + 4000); assert.equal(E.room(s, '102').broken, 2);
+  E.toEvening(s); s.incidents.forEach((_, i) => E.respond(s, i, 'ignore')); const c = s.cash, r0 = s.stats.rent; E.endDay(s); assert.ok(!E.roomOf(s, 'boss_k')); assert.equal(s.cash, c + 4000 + s.stats.rent - r0); assert.equal(E.room(s, '102').broken, 2);
 });
 test('พี่เอกติดสายเทา Heat +6', () => {
   const s = set({ 101: 'ek', 102: 'boss_k' }); E.toEvening(s); s.incidents.forEach((_, i) => E.respond(s, i, 'ignore')); const h = s.heat; E.endDay(s); assert.equal(s.heat, h + 14 - E.B.dailyCool);
@@ -38,8 +39,44 @@ test('หมอดูวันละครั้งและเงินไม�
   const s = E.newGame('x', 5); assert.ok(E.oraclePeek(s, s.applicants[0]).ok); assert.equal(E.oracleCharm(s, 'toy').ok, false);
   const b = E.newGame('x', 5); b.cash = 10; assert.equal(E.oracleCharm(b, 'toy').ok, false); assert.equal(b.cash, 10);
 });
-test('จ่ายหนี้: พอดี=รอด ขาดบาทเดียว=ยึด', () => {
-  for (const [cash, r] of [[E.B.debt[3], 'win'], [E.B.debt[3] - 1, 'debt']]) { const s = E.newGame('x', 1); s.day = 28; s.cash = cash; E.toEvening(s); E.endDay(s); assert.equal(s.result, r); }
+test('ไม่มีหนี้แล้ว: วันที่ 28 เงิน 0 ก็ชนะ / ค่าเช่าเก็บทุกคืน', () => {
+  const s = E.newGame('x', 1); s.day = 28; s.cash = 0; E.toEvening(s); s.bill = null; E.endDay(s); assert.equal(s.result, 'win');
+  const t = set({ 101: 'dr_ton', 102: 'pa_toi' }), want = E.rentToday(t); assert.ok(want > 0); assert.equal(want, E.rentOf(t, 'dr_ton') + E.rentOf(t, 'pa_toi'));
+  assert.equal(E.dayRent('dr_ton'), Math.round(E.T.dr_ton.rent / 70) * 10);
+  E.toEvening(t); close(t); t.bill = null; const c = t.cash; E.endDay(t); assert.equal(t.cash, c + want); assert.ok(t.news.some(n => n.includes('เก็บค่าเช่า')));
+});
+test('บิลจ่ายแทน: จ่าย=เสียเงิน / ผัด=โดนผล / ไม่ตอบ=ผัดอัตโนมัติ / เงินไม่พอจ่ายไม่ได้', () => {
+  const b = E.BILL.list[0], mk = () => { const s = E.newGame('x', 1); s.tutorial = false; s.day = 5; E.toEvening(s); close(s); s.bill = { id: b.id, cost: 800 }; return s; };
+  let s = mk(); s.cash = 1000; assert.ok(E.payBill(s, true).ok); assert.equal(s.cash, 200); assert.equal(s.bill, null); assert.equal(E.payBill(s, true).ok, false);
+  s = mk(); s.cash = 799; assert.equal(E.payBill(s, true).ok, false); assert.ok(s.bill);
+  const p = s.peace, h = s.heat; assert.ok(E.payBill(s, false).ok); assert.equal(s.cash, 799); assert.equal(s.peace, Math.max(0, Math.min(100, p + (b.skipFx.peace || 0)))); assert.equal(s.heat, Math.max(0, Math.min(100, h + (b.skipFx.heat || 0))));
+  s = mk(); s.cash = 5000; E.endDay(s); assert.equal(s.bill, null); assert.equal(s.stats.billsSkipped, 1);
+  s = mk(); assert.deepEqual(E.load(JSON.stringify(s)), s); assert.equal(E.load(JSON.stringify({ ...s, bill: { id: 'zz', cost: 1 } })), null);
+});
+test('ค่าน้ำค่าไฟรายสัปดาห์: เงินพอหักเอง / ไม่พอโดนตัดไฟไม่แพ้ / ค้างสะสม / จ่ายต่อกลับ', () => {
+  const mk = (cash, day = 7) => { const s = set({ 101: 'dr_ton', 102: 'pa_toi' }); s.day = day; s.cash = cash; E.toEvening(s); close(s); s.bill = null; return s; };
+  let s = mk(50000); const cost = E.utilCost(s), c = s.cash, rent = E.rentToday(s); assert.equal(cost, E.UT.base + E.UT.perTenant * 2);
+  E.endDay(s); assert.equal(s.cut, null); assert.equal(s.cash, c + rent - cost); assert.equal(s.stats.util, cost);
+  s = mk(0); E.endDay(s); assert.equal(s.phase, 'morning'); assert.equal(s.cut.kind, 'power'); assert.equal(s.cut.owed, cost); assert.ok(s.news.some(n => n.includes(cost.toLocaleString('en-US'))));
+  assert.ok(s.news.some(n => n.includes('ยังไม่มีไฟ') || n.includes('ยังโดนตัด'))); assert.deepEqual(E.load(JSON.stringify(s)), s); assert.equal(E.load(JSON.stringify({ ...s, cut: { kind: 'gas', owed: 1 } })), null);
+  const p = s.peace; E.toEvening(s); close(s); s.bill = null; E.endDay(s); assert.ok(s.peace <= p + 3 + E.UT.cutPeace + 5);
+  s.cash = 0; assert.equal(E.restoreUtil(s).ok, false); s.cash = E.restoreCost(s); const r = E.restoreUtil(s); assert.ok(r.ok && r.line); assert.equal(s.cash, 0); assert.equal(s.cut, null); assert.equal(E.restoreUtil(s).ok, false);
+  s = mk(0, 14); s.cut = { kind: 'power', owed: 900 }; const w2 = E.utilCost(s); E.endDay(s); assert.equal(s.cut.owed, 900 + w2); assert.ok(w2 > E.UT.base + E.UT.perTenant * 2 - 1);
+  s = mk(0, 14); E.endDay(s); assert.equal(s.cut.kind, 'water');
+  s = E.newGame('x', 1, true); s.day = 3; s.cash = 0; E.toEvening(s); close(s); E.endDay(s); assert.equal(s.cut, null);
+});
+test('ลูกบ้านชายไม่พูด คะ/ค่ะ และลูกบ้านหญิงไม่พูด ครับ ในแชตจริง', () => {
+  const male = ['dr_ton', 'ek', 'beam', 'dj_kong', 'boss_k', 'ja_khem', 'oat', 'aj_kong', 'lung_somchai'], female = ['pa_toi', 'mind', 'pam', 'noey', 'nuch', 'ghost_404', 'prae'];
+  const bad = [];
+  for (const k of ['random', 'stir', 'smart', 'fine']) for (let i = 0; i < 40; i++) { const s = run(k, i * 31 + 5); for (const c of s.chat) { const t = c.text.replace(/'[^']*'|"[^"]*"|“[^”]*”/g, ''); if (male.includes(c.from) && /ค่ะ|คะ(?!แนน)|ดิฉัน/.test(t) || female.includes(c.from) && /ครับ/.test(t)) bad.push(c.from + ': ' + c.text); } }
+  assert.deepEqual([...new Set(bad)].slice(0, 5), []);
+});
+test('บิล: ไม่มีตอนสอนเล่น / เกมจริงมีมาบ้าง / ไม่มาติดกันทุกวัน', () => {
+  let n = 0;
+  for (let i = 1; i <= 60; i++) { const t = E.newGame('x', i, true); E.toEvening(t); assert.equal(t.bill, null); const s = E.newGame('x', i); E.toEvening(s); if (s.bill) n++; }
+  assert.ok(n > 5, 'บิลมาบ้าง ' + n);
+  const s = E.newGame('x', 7); let last = -9;
+  for (let d = 0; d < 27 && s.phase !== 'over'; d++) { E.toEvening(s); if (s.bill) { assert.ok(s.day - last >= E.BILL.gap); last = s.day; } close(s); E.endDay(s); }
 });
 test('เซฟ: โหลดกลับเท่าเดิม เซฟเสียไม่พัง', () => {
   const s = E.newGame('x', 3); E.accept(s, s.applicants[0], '101'); assert.deepEqual(E.load(JSON.stringify(s)), s);
@@ -57,12 +94,19 @@ test('กฎเหล็ก: ไม่มีคำต้องห้ามใน
   for (const t of data.story.templates) assert.ok(E.S[t.id]); assert.equal(Object.keys(E.S).length, 28);
 });
 
-test('payday every 7 days pays one debt, cools heat, and the game goes on', () => {
-  const s = E.newGame('x', 1); s.day = 7; s.cash = E.B.debt[0] + 500; s.heat = 50; E.toEvening(s); E.endDay(s);
-  assert.equal(s.phase, 'morning'); assert.equal(s.day, 8); assert.equal(s.stats.paid, 1); assert.ok(s.heat <= 50 - E.B.weeklyCool + 5); assert.ok(s.news.some(n => n.includes('งวด 1')));
+test('ไม่มีระบบหนี้แล้ว: ข้อความที่ผู้เล่นเห็นไม่พูดถึงหนี้ธนาคาร/ปลดหนี้/งวดหนี้ (แก๊งทวงหนี้ของโอ๊ตยังมีได้)', () => {
+  const old = /ปลดหนี้|หนี้ธนาคาร|งวดหนี้|หนี้ 4 งวด|จ่ายหนี้|debt[- ]free|bank[- ]debt/i, bad = [];
+  const walk = (v, at) => { if (typeof v === 'string') { if (old.test(v)) bad.push(at + ': ' + v.slice(0, 60)); } else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (k !== 'id' && !k.startsWith('_')) walk(x, at + '.' + k); };
+  for (const f of readdirSync(new URL('../data/', import.meta.url))) if (f.endsWith('.json')) walk(JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url), 'utf8')), f);
+  for (const f of ['ui.js', 'art_m3_cards.js']) for (const m of readFileSync(new URL('../src/' + f, import.meta.url), 'utf8').matchAll(/(['"`])((?:(?!\1).)*)\1/g)) if (old.test(m[2]) && !/s\.result === 'debt'/.test(m[0])) bad.push(f + ': ' + m[2].slice(0, 60));
+  assert.deepEqual(bad, []);
+});
+test('ครบ 7 วัน: ไม่มีหนี้ เพ่งเล็งเย็นลง เกมเดินต่อแม้เงิน 0', () => {
+  const s = E.newGame('x', 1); s.day = 7; s.cash = 0; s.heat = 50; E.toEvening(s); s.bill = null; E.endDay(s);
+  assert.equal(s.phase, 'morning'); assert.equal(s.day, 8); assert.equal(s.stats.paid, 1); assert.ok(s.heat <= 50 - E.B.weeklyCool + 5); assert.ok(s.news.some(n => n.includes('สัปดาห์ที่ 1')));
+  assert.equal(E.B.debt, undefined);
 });
 
-const close = s => { s.incidents.forEach((_, i) => E.respond(s, i, 'ignore')); while (s.visitor) E.answerVisitor(s, 0); };
 test('M2: ลูกบ้านครบ 16 คน มีข้อมูลพอเล่น', () => {
   assert.equal(Object.keys(E.T).length, 16);
   for (const t of Object.values(E.T)) assert.ok(t.name && t.qa.length >= 2 && t.traits.length && t.secret && Number.isFinite(t.rent), t.id);
@@ -85,8 +129,8 @@ test('M2: ปรับเงินถี่ๆ ได้เงินลดลง
   const s = E.newGame('x', 1), x = { source: 'beam', victim: 'dr_ton', severity: 2, tpl: null };
   const a = E.effects(s, x, 'fine'); s.weekFines = 4; const b = E.effects(s, x, 'fine'); assert.ok(b.cash < a.cash && b.heat >= 2);
 });
-test('M2: ปลดหนี้แล้วเล่นต่อแบบไม่จบได้ ไม่มีหนี้อีก', () => {
-  const s = E.newGame('x', 1); s.day = 28; s.cash = E.B.debt[3]; E.toEvening(s); close(s); E.endDay(s); assert.equal(s.result, 'win');
+test('M2: รอดครบ 28 วันแล้วเล่นต่อแบบไม่จบได้', () => {
+  const s = E.newGame('x', 1); s.day = 28; s.cash = 0; E.toEvening(s); close(s); E.endDay(s); assert.equal(s.result, 'win');
   assert.ok(E.goEndless(s).ok); assert.equal(s.day, 29); assert.equal(s.endless, true); assert.deepEqual(E.load(JSON.stringify(s)), s);
   s.day = 35; s.cash = 0; E.toEvening(s); close(s); E.endDay(s); assert.equal(s.phase, 'morning'); assert.equal(s.day, 36);
 });
@@ -106,7 +150,7 @@ test('M2: อัปเกรดครบ 3 หมวด (ห้อง / ส่�
   assert.ok(cats.has('room') && cats.has('building') && cats.has('perk'));
   // ห้อง: luxury_room คูณค่าเช่าแพร 2 เท่า + 1500, ghost_ward กัน weird
   const s = set({ 201: 'prae', 202: 'aj_kong' }); s.cash = 99999;
-  const basePrae = E.rentOf(s, 'prae'); E.buy(s, '201', 'luxury_room'); assert.equal(E.rentOf(s, 'prae'), basePrae * 2 + 1500);
+  const basePrae = E.rentOf(s, 'prae'); E.buy(s, '201', 'luxury_room'); assert.equal(basePrae, E.dayRent('prae')); assert.equal(E.rentOf(s, 'prae'), Math.round((E.T.prae.rent * 2 + 1500) / 70) * 10);
   E.buy(s, '201', 'ghost_ward'); assert.equal(E.received(s, '201').weird, 0);
   // ส่วนกลาง: coin_washer (+400/วัน), parcel_booth (+5 peace), cctv_hallway (-2 heat)
   E.buyB(s, 'coin_washer'); E.buyB(s, 'parcel_booth'); E.buyB(s, 'cctv_hallway');
