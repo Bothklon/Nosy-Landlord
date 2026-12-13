@@ -70,6 +70,9 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
   // M5 รอบ 2: ไกล่เกลี่ย/ยุ/เมิน มีตอนต่อ ทอยตามนิสัยของลูกบ้านที่ data ระบุ (who) เปิดเมื่อมี odds ในไฟล์
   const SOC = ['mediate', 'stir', 'ignore'], socOn = a => SOC.includes(a) && !!FU?.[a]?.outcomes && Object.keys(FU[a].odds || {}).length > 0;
   const whoOf = (a, x) => FU[a].who === 'source' ? x.source : x.victim;
+  // M5 รอบ 3: ปรับแล้วลูกบ้านขู่แจ้งเพจแฉ ตัดบทได้สองทาง เปิดเมื่อไฟล์มีบท threat
+  const THREAT = ['talk', 'dare'], thOn = () => !!FU?.threat?.fx && !!FU.fine?.outcomes?.threat?.lines;
+  const PAGE = { decay: .3, ...FU?.page };
   const found = (s, id) => { if (s.stats.combos.includes(id)) return false; s.stats.combos.push(id); return true; };
 
   function newGame(dormName = 'หอสุขใจ', seed = Date.now(), tut = false) {
@@ -265,7 +268,16 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
   }
   // แขกไม่ได้รับเชิญ: คืนละไม่เกินหนึ่งราย แต่ละรายพักอย่างน้อย 4 วัน
   const COND = { police: s => s.heat >= 65, loan_shark: s => { const r = roomOf(s, 'oat'); return r && !r.upgrades.includes('steel_lock'); }, exorcist: s => !!roomOf(s, 'ghost_404'), exposer_page: s => s.peace <= 35 || has(s, 'overcharge_utilities') };
+  // เพจแฉจากคำขู่: ทอยก่อนแขกปกติ ไม่ติดเงื่อนไขสงบ ทอยไม่ออกความเสี่ยงลดลง decay ต่อวัน
   function visit(s) {
+    if (s.pageRisk > 0 && V.exposer_page) {
+      if ((s.vcool.exposer_page || 0) <= s.day && rand(s) < s.pageRisk) {
+        s.visitor = 'exposer_page'; s.vcool.exposer_page = s.day + 4; s.stats.visitors++; s.pageRisk = 0; s.heat = clamp(s.heat + (PAGE.heat || 0));
+        const cap = PAGE.caption?.length ? PAGE.caption[(s.seed >>> 0) % PAGE.caption.length] : null; if (cap) s.visitorNote = cap;
+        return;
+      }
+      s.pageRisk = clamp01(s.pageRisk - PAGE.decay);
+    }
     for (const id of Object.keys(COND)) if (V[id] && COND[id](s) && (s.vcool[id] || 0) <= s.day && (id === 'police' || rand(s) < .35)) { s.visitor = id; s.vcool[id] = s.day + 4; s.stats.visitors++; return; }
   }
   function visitorEffects(s, i) {
@@ -277,7 +289,7 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
   function answerVisitor(s, i) {
     if (s.phase !== 'evening' || !s.visitor || !V[s.visitor].choices[i]) return no('ไม่มีแขกรออยู่');
     const d = visitorEffects(s, i); if (s.cash + d.cash < 0) return no('เงินไม่พอ');
-    s.cash += d.cash; s.peace = clamp(s.peace + d.peace); s.heat = clamp(s.heat + d.heat); s.visitor = null;
+    s.cash += d.cash; s.peace = clamp(s.peace + d.peace); s.heat = clamp(s.heat + d.heat); s.visitor = null; delete s.visitorNote;
     safe(s); if (s.heat >= 100) finish(s, 'police'); return ok({ delta: d });
   }
   // ผลที่จะเกิดจริง ใช้ทั้งคิดเงินและโชว์บนปุ่ม
@@ -306,8 +318,9 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
     const d = effects(s, x, action); if (s.cash + d.cash < 0) return no('เงินไม่พอ');
     // ผลหลังปรับทอยตามนิสัยคนต้นเรื่อง: จ่ายเลย หรือค้าง (ค้างแล้วเงินยังไม่เข้า รอทวงค่ำถัดไป)
     const out = action === 'fine' && d.cash > 0 && FU?.fine && !s.tutorial ? fineOut(s, x.source) : null, amt = d.cash;
-    if (action === 'fine') { s.stats.fines++; if (d.big) s.weekFines++; if (out !== 'owed') s.stats.fineCash = (s.stats.fineCash || 0) + Math.max(0, amt); }
+    if (action === 'fine') { s.stats.fines++; if (d.big) s.weekFines++; if (out === 'paid') s.stats.fineCash = (s.stats.fineCash || 0) + Math.max(0, amt); }
     if (out === 'owed') { d.cash = 0; d.owed = amt; }
+    if (out === 'threat') { d.cash = 0; d.threat = amt; }
     if (action === 'ignore') s.freeIgnore = false;
     tagK = i;
     if (action === 'stir') { info(s, x.source).known = true; s.stats.stirs++; say(s, x.victim === x.source ? 'oracle' : x.victim, T[x.source].name + 'น่ะเหรอ... ' + T[x.source].secret + '!'); }
@@ -317,7 +330,7 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
     let line = x.tpl ? S[x.tpl].responses[action === 'ignore' ? 'ghost' : action].reply.th : pickReply(s, action);
     if (action === 'fine' && amt > 0 && x.tpl) line = money(line, S[x.tpl].responses.fine.effects.cash, amt);
     delete d.big; x.done = action; say(s, 'me', line);
-    if (out && FU) { const l = fuLine(s, FU.fine.outcomes[out].lines, x.source, amt); if (l) say(s, x.source, l); if (out === 'owed') owe(s, x.source, amt); }
+    if (out && FU) { const l = fuLine(s, FU.fine.outcomes[out].lines, x.source, amt); if (l) say(s, x.source, l); if (out === 'owed') owe(s, x.source, amt); if (out === 'threat') threaten(s, x.source, amt); }
     if (socOn(action) && !s.tutorial && x.source !== x.victim) {
       const so = socialOut(s, action, x);
       s.followUps.push({ id: ++s.fuSeq, kind: 'social', act: action, out: so, tenant: whoOf(action, x), src: x.source, vic: x.victim, due: s.day + 1, late: 0, sum: !FU[action].outcomes[so].case });
@@ -325,12 +338,14 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
     tagK = null; safe(s); if (s.heat >= 100) finish(s, 'police'); return ok({ delta: d });
   }
   // ทอยผลหลังปรับ: ช่วงสอน ไม่มีไฟล์ผลตามหลัง หรือค้างครบเพดานแล้ว = จ่ายทันทีเสมอ
-  // รอบ 1 ยังไม่มีเพจแฉ: ผล threat ใช้กติกาของ owed ไปก่อน
+  // ไฟล์ยังไม่มีบท threat: ผล threat ใช้กติกาของ owed แทน
   function fineOut(s, id) {
     if (s.owed.length >= FR.maxOwed) return 'paid';
-    const o = FU.fine.odds[traitOf(id)] || { paid: 1 }, sum = Object.values(o).reduce((a, b) => a + b, 0);
+    const o = { ...(FU.fine.odds[traitOf(id)] || { paid: 1 }) };
+    if (thOn() && o.threat !== undefined && s.owed.some(v => v.tenant === id)) o.threat += FR.reFineThreat || 0;
+    const sum = Object.values(o).reduce((a, b) => a + b, 0);
     let r = rand(s) * sum; const k = Object.keys(o).find(k => (r -= o[k]) < 0) || 'paid';
-    return k === 'threat' ? 'owed' : k;
+    return k === 'threat' && !thOn() ? 'owed' : k;
   }
   // ทอยผลตอนต่อของไกล่เกลี่ย/ยุ/เมิน ตามนิสัยของ who
   function socialOut(s, act, x) {
@@ -353,6 +368,26 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
     }
     s.followUps = s.followUps.filter(f => !(f.kind === 'social' && f.sum));
     if (parts.length) s.news.push('สรุปเมื่อวาน: ' + parts.join(' / '));
+  }
+  // ขู่เพจแฉ: ขึ้นเคสต่อท้ายคืนนี้ ต้องเลือกตัดบทก่อนนอน
+  const clamp01 = v => Math.min(1, Math.max(0, Math.round(v * 100) / 100));
+  function threaten(s, tenant, amount) {
+    s.incidents.push({ kind: 'fu', sub: 'threat', fu: ++s.fuSeq, source: tenant, victim: tenant, channel: 'fu', severity: 0, combo: null, tpl: null, done: null, amount });
+  }
+  // talk ขอคุยกันก่อน: ยกค่าปรับ เพจเสี่ยงนิดหน่อย / dare เชิญตามสบาย: ค่าปรับกลายเป็นค้าง เพจเสี่ยงตามนิสัย
+  function threatFx(s, id, choice) {
+    const c = FU?.threat?.fx?.[choice] || {}, risk = choice === 'dare' ? FU?.threat?.post?.[traitOf(id)] ?? .3 : c.risk || 0;
+    return { peace: c.peace || 0, mood: c.mood || 0, risk };
+  }
+  function threatFollow(s, i, x, choice) {
+    const c = threatFx(s, x.source, choice), d = { cash: 0, peace: c.peace, heat: 0 };
+    tagK = i; say(s, 'me', fuLine(s, FU.threat.owner, choice, x.amount) || 'เรื่องนี้ขอคุยกันก่อน');
+    const l = fuLine(s, FU.threat.answer[choice], x.source, x.amount); if (l) say(s, x.source, l);
+    if (choice === 'dare') owe(s, x.source, x.amount);
+    s.pageRisk = clamp01(s.pageRisk + c.risk);
+    if (roomOf(s, x.source)) info(s, x.source).mood = clamp(info(s, x.source).mood + c.mood);
+    s.peace = clamp(s.peace + d.peace); x.done = choice; tagK = null; safe(s);
+    return ok({ delta: d, risk: c.risk });
   }
   function owe(s, tenant, amount) {
     const id = ++s.fuSeq;
@@ -381,11 +416,12 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
   }
   // ปุ่มทวง: soft ทวงดีๆ (ลุ้นจ่าย) / hard ทวงแรง (จ่ายแน่ เสียสงบ อารมณ์) / drop ช่างมัน (ตัดหนี้ ได้สงบ)
   const FU_ACTS = ['soft', 'hard', 'drop'];
-  function followFx(choice) { const c = FU?.collect?.[choice] || {}; return { peace: c.peace || 0, mood: c.mood || 0, chance: c.chance ?? 1 }; }
+  function followFx(choice) { const c = FU?.collect?.[choice] || {}; return { peace: c.peace || 0, mood: c.mood || 0, chance: c.chance ?? 1, risk: thOn() && c.risk || 0 }; }
   function respondFollow(s, i, choice) {
     const x = s.incidents[i];
-    if (s.phase !== 'evening' || !x || x.done || x.kind !== 'fu' || !(x.sub === 'social' ? SOC : FU_ACTS).includes(choice)) return no('ตอบเรื่องนี้ไม่ได้');
+    if (s.phase !== 'evening' || !x || x.done || x.kind !== 'fu' || !(x.sub === 'social' ? SOC : x.sub === 'threat' ? THREAT : FU_ACTS).includes(choice)) return no('ตอบเรื่องนี้ไม่ได้');
     if (x.sub === 'social') return socialFollow(s, i, x, choice);
+    if (x.sub === 'threat') return threatFollow(s, i, x, choice);
     const o = s.owed.find(o => o.id === x.fu), c = followFx(choice), d = { cash: 0, peace: c.peace, heat: 0 };
     tagK = i; say(s, 'me', fuLine(s, FU.owner, choice, 0) || 'เรื่องค่าปรับนะ');
     let paid = false;
@@ -396,6 +432,7 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
       const l = fuLine(s, FU.answer?.[choice === 'drop' ? 'drop' : paid ? choice + 'Paid' : 'softStall'], x.source, o.amount); if (l) say(s, x.source, l);
       if (roomOf(s, x.source)) info(s, x.source).mood = clamp(info(s, x.source).mood + c.mood);
     }
+    if (c.risk && o) s.pageRisk = clamp01(s.pageRisk + c.risk);
     s.cash += d.cash; s.peace = clamp(s.peace + d.peace); x.done = choice; tagK = null; safe(s);
     return ok({ delta: d, paid });
   }
@@ -574,9 +611,9 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
         && Array.isArray(s.owed) && s.owed.every(o => o && Number.isInteger(o.id) && id(o.tenant) && n(o.amount) && o.amount > 0 && n(o.since) && Number.isInteger(o.nag))
         && Array.isArray(s.followUps) && s.followUps.every(f => f && Number.isInteger(f.id) && id(f.tenant) && ['owed', 'selfPay', 'social'].includes(f.kind) && n(f.due) && Number.isInteger(f.late) && (f.kind !== 'selfPay' || n(f.amount))
           && (f.kind !== 'social' || SOC.includes(f.act) && !!FU?.[f.act]?.outcomes?.[f.out] && id(f.src) && id(f.vic) && typeof f.sum === 'boolean'))
-        && s.incidents.every(x => !x.kind || x.kind === 'fu' && Number.isInteger(x.fu) && (x.sub === 'social' ? SOC.includes(x.act) && !!FU?.[x.act]?.outcomes?.[x.out] : n(x.amount)));
+        && s.incidents.every(x => !x.kind || x.kind === 'fu' && Number.isInteger(x.fu) && (x.sub === 'social' ? SOC.includes(x.act) && !!FU?.[x.act]?.outcomes?.[x.out] : n(x.amount) && (x.sub === undefined || x.sub === 'threat')));
       return valid ? s : null;
     } catch { return null; }
   }
-  return { T, U, B, V, S, arc, LEFT, money, FU, FR, traitOf, canFine, fineOut, respondFollow, followFx, FU_ACTS, SOC, socOn, socialOut, socialSummary, pickReply, asksFor, combos: adjacency.combos, neighbors, layout, newGame, newTutorial, TUT_DAYS, waves, received, comboPairs, ask, accept, buy, buyB, oraclePeek, oracleCharm, oracleOpen, isOpen, has, peep, blame, toEvening, effects, respond, visitorEffects, answerVisitor, endDay, goEndless, reportTitle, titleStats, TITLE_RULES, rentOf, load, roomOf, room, active, info };
+  return { T, U, B, V, S, arc, LEFT, money, FU, FR, traitOf, canFine, fineOut, respondFollow, followFx, FU_ACTS, THREAT, threatFx, SOC, socOn, socialOut, socialSummary, pickReply, asksFor, combos: adjacency.combos, neighbors, layout, newGame, newTutorial, TUT_DAYS, waves, received, comboPairs, ask, accept, buy, buyB, oraclePeek, oracleCharm, oracleOpen, isOpen, has, peep, blame, toEvening, effects, respond, visitorEffects, answerVisitor, endDay, goEndless, reportTitle, titleStats, TITLE_RULES, rentOf, load, roomOf, room, active, info };
 }

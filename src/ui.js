@@ -47,8 +47,11 @@ const ACT = { mediate: 'ไกล่เกลี่ย', stir: 'ปั่นต�
 const FUA = { soft: 'ทวงดีๆ', hard: 'ทวงแรง', drop: 'ช่างมัน' }, FUC = { soft: 'mediate', hard: 'fine', drop: 'ignore' };
 // ตอนต่อไกล่เกลี่ย/ยุ/เมิน: ผลสุ่มตามนิสัย ไม่บอกเปอร์เซ็นต์ ไม่บอกนิสัย
 const SOCA = { mediate: 'ไกล่เกลี่ย', stir: 'ยุ', ignore: 'เมิน' }, SOCH = { mediate: 'คุยให้จบ', stir: 'เสี่ยงโดนจับได้', ignore: 'ปล่อยเงียบ' };
+// ขู่เพจแฉ: ปุ่มตัดบทสองทาง บอกผลที่แน่นอน ไม่บอกโอกาสเพจโผล่
+const THA = { talk: 'ขอคุยกันก่อน', dare: 'เชิญตามสบาย' }, THC = { talk: 'mediate', dare: 'stir' };
+const thHint = (c, x) => { const d = E.threatFx(s, x.source, c); return [c === 'talk' ? 'ยกค่าปรับ' : 'ค้าง ฿' + fmt(x.amount), d.peace && 'สงบ ' + sg(d.peace), d.risk > 0 ? 'เสี่ยงเพจแฉ' : d.risk < 0 && 'เพจเงียบลง'].filter(Boolean).join(' '); };
 const SOCT = { bias: 'หาว่าหอลำเอียง', blowup: 'ทะเลาะบานปลาย', worse: 'เรื่องกลับมาหนักกว่าเดิม' };
-const fuHint = (c, x) => { const d = E.followFx(c); return [c === 'soft' ? 'ลุ้นได้ ฿' + fmt(x.amount) : c === 'hard' ? 'ได้ ฿' + fmt(x.amount) : '', d.peace && 'สงบ ' + sg(d.peace), d.mood < 0 && 'คนค้างไม่ปลื้ม'].filter(Boolean).join(' '); };
+const fuHint = (c, x) => { const d = E.followFx(c); return [c === 'soft' ? 'ลุ้นได้ ฿' + fmt(x.amount) : c === 'hard' ? 'ได้ ฿' + fmt(x.amount) : '', d.peace && 'สงบ ' + sg(d.peace), d.mood < 0 && 'คนค้างไม่ปลื้ม', d.risk > 0 && 'เสี่ยงเพจแฉ'].filter(Boolean).join(' '); };
 
 // หน้าปก: ภาพหอกระดาษตัดทับหัวแผ่นชื่อ ตราสะสมนับจากทำเนียบลูกบ้านที่มีอยู่ (ไม่เพิ่มเซฟใหม่)
 const CV = 'src/assets/cover/', deco = f => `<img src="${CV}${f}.svg" alt="" aria-hidden="true"`;
@@ -113,7 +116,7 @@ const hint = (a, x) => { if (a === 'fine' && !E.canFine(x)) return 'ไม่ม
 const endLabel = () => s.day % 7 === 0 ? (s.endless ? 'เก็บค่าเช่า' : 'เก็บค่าเช่า จ่ายหนี้') : 'นอน จบวัน';
 function visitorCard() {
   const v = E.V[s.visitor];
-  return `<article class="case paper visit"><span class="vf">${visitorFace('visitor_' + s.visitor)}</span><h3>แขกไม่ได้รับเชิญ: ${esc(v.name.th)}</h3><p class="say">“${esc(v.entryLine.th)}”</p><div class="acts">${v.choices.map((c, i) => { const d = E.visitorEffects(s, i); return btn('visit:' + i, `${esc(c.label.th)}<small>${[d.cash && '฿' + sg(d.cash), d.peace && 'สงบ ' + sg(d.peace), d.heat && 'เพ่งเล็ง ' + sg(d.heat)].filter(Boolean).join(' ')}</small>`, i ? 'stir' : 'mediate', s.cash + d.cash < 0); }).join('')}</div></article>`;
+  return `<article class="case paper visit"><span class="vf">${visitorFace('visitor_' + s.visitor)}</span><h3>แขกไม่ได้รับเชิญ: ${esc(v.name.th)}</h3>${s.visitorNote ? `<p class="news">${esc(s.visitorNote)}</p>` : ''}<p class="say">“${esc(v.entryLine.th)}”</p><div class="acts">${v.choices.map((c, i) => { const d = E.visitorEffects(s, i); return btn('visit:' + i, `${esc(c.label.th)}<small>${[d.cash && '฿' + sg(d.cash), d.peace && 'สงบ ' + sg(d.peace), d.heat && 'เพ่งเล็ง ' + sg(d.heat)].filter(Boolean).join(' ')}</small>`, i ? 'stir' : 'mediate', s.cash + d.cash < 0); }).join('')}</div></article>`;
 }
 // แชตคืนนี้ปล่อยทีละเคส เรียงตามเคส คำตอบเจ้าของหอของเคสก่อนจึงอยู่ก่อนแชตเคสถัดไป
 const caseKey = c => c.day === s.day && c.k != null ? c.k : -1;
@@ -122,6 +125,7 @@ function evening() {
   const i = s.incidents.findIndex(x => !x.done), x = s.incidents[i], n = s.incidents.length, cur = i < 0 ? Infinity : i;
   return `<div class="sh"><h2>กลุ่มลูกบ้าน ${esc(s.dormName)}${x && n > 1 ? ` <small class="casen">เคส ${i + 1}/${n}</small>` : ''}</h2>${btn('hide', 'ดูตึก', 'mini')}</div><div class="chat" id="chat">${caseChat(cur).map(c => `<div class="m ${c.from === 'me' ? 'me' : ''}">${c.from === 'me' ? '' : `<span class="av">${av(c.from)}</span>`}<div><small>${who(c.from)}</small><p>${esc(c.text)}</p></div></div>`).join('')}</div>
   ${x && x.sub === 'social' ? `<article class="case paper"><h3>${SOCT[x.out] || 'ตอนต่อ'}: ${E.T[x.source].name} กับ ${E.T[x.victim].name}</h3><div class="acts">${E.SOC.map(c => btn(`fu:${i}:${c}`, `${SOCA[c]}<small>${SOCH[c]}</small>`, c)).join('')}</div></article>`
+  : x && x.sub === 'threat' ? `<article class="case paper"><h3>ขู่แจ้งเพจแฉ: ${E.T[x.source].name} ฿${fmt(x.amount)}</h3><div class="acts">${E.THREAT.map(c => btn(`fu:${i}:${c}`, `${THA[c]}<small>${thHint(c, x)}</small>`, THC[c])).join('')}</div></article>`
   : x && x.kind === 'fu' ? `<article class="case paper"><h3>ค้างปรับ: ${E.T[x.source].name} ฿${fmt(x.amount)}</h3><div class="acts">${E.FU_ACTS.map(c => btn(`fu:${i}:${c}`, `${FUA[c]}<small>${fuHint(c, x)}</small>`, FUC[c])).join('')}</div></article>`
   : x ? `<article class="case paper"><h3>${caseTitle(x)}: ${E.T[x.source].name}${x.victim === x.source ? '' : ' กับ ' + E.T[x.victim].name}</h3><div class="acts">${Object.keys(ACT).map(a => btn(`act:${i}:${a}`, `${ACT[a]}<small>${hint(a, x)}</small>`, a, s.cash + E.effects(s, x, a).cash < 0 || a === 'fine' && !E.canFine(x))).join('')}</div></article>` : s.visitor ? visitorCard() : btn('end', endLabel(), 'next')}`;
 }
@@ -373,8 +377,8 @@ const H = {
   peek(id) { const r = E.oraclePeek(s, id); if (!bad(r)) { open(`<h2>หมอดูเพ่งหน้า${nm(id)}</h2><p>“คนนี้น่ะ... ${r.text}” (แม่นประมาณ 85%)</p>`); sfx('oracle'); } },
   charm(id) { if (!bad(E.oracleCharm(s, id))) { dlg.close(); toast('ได้' + E.B.charms[id].name); sfx('oracle'); } },
   eve() { placing = null; if (!bad(E.toEvening(s))) { chatOpen = popped = true; aim = dramaRoom() || (s.visitor ? 'guest' : null); } sfx('chat'); },
-  act(i, a) { const r = E.respond(s, +i, a); if (bad(r)) return; const d = r.delta; toast([d.owed && `ค้างปรับ ฿${fmt(d.owed)}`, d.cash && `เงิน ${sg(d.cash)}`, d.peace && `สงบ ${sg(d.peace)}`, d.heat && `เพ่งเล็ง ${sg(d.heat)}`].filter(Boolean).join('  ') || 'รอดตัวไปหนึ่งเรื่อง'); sfx(a === 'fine' ? 'cash' : a === 'mediate' ? 'chat' : a); },
-  fu(i, c) { const r = E.respondFollow(s, +i, c); if (bad(r)) return; const d = r.delta; if (r.out) { toast([d.peace && `สงบ ${sg(d.peace)}`, d.heat && `เพ่งเล็ง ${sg(d.heat)}`].filter(Boolean).join('  ') || 'เรื่องนี้จบแล้ว'); sfx(c === 'stir' ? 'stir' : 'chat'); return; } toast([r.paid ? `ได้ค่าปรับ ${sg(d.cash)}` : c === 'drop' ? 'ปล่อยค่าปรับไปแล้ว' : 'ยังไม่ยอมจ่าย', d.peace && `สงบ ${sg(d.peace)}`].filter(Boolean).join('  ')); sfx(r.paid ? 'cash' : 'chat'); },
+  act(i, a) { const r = E.respond(s, +i, a); if (bad(r)) return; const d = r.delta; toast([d.owed && `ค้างปรับ ฿${fmt(d.owed)}`, d.threat && `โดนขู่แจ้งเพจ ฿${fmt(d.threat)}`, d.cash && `เงิน ${sg(d.cash)}`, d.peace && `สงบ ${sg(d.peace)}`, d.heat && `เพ่งเล็ง ${sg(d.heat)}`].filter(Boolean).join('  ') || 'รอดตัวไปหนึ่งเรื่อง'); sfx(a === 'fine' ? 'cash' : a === 'mediate' ? 'chat' : a); },
+  fu(i, c) { const r = E.respondFollow(s, +i, c); if (bad(r)) return; const d = r.delta; if (r.risk !== undefined) { toast([c === 'talk' ? 'ยกค่าปรับแล้ว' : 'ค่าปรับยังค้างอยู่', d.peace && `สงบ ${sg(d.peace)}`].filter(Boolean).join('  ')); sfx(c === 'dare' ? 'stir' : 'chat'); return; } if (r.out) { toast([d.peace && `สงบ ${sg(d.peace)}`, d.heat && `เพ่งเล็ง ${sg(d.heat)}`].filter(Boolean).join('  ') || 'เรื่องนี้จบแล้ว'); sfx(c === 'stir' ? 'stir' : 'chat'); return; } toast([r.paid ? `ได้ค่าปรับ ${sg(d.cash)}` : c === 'drop' ? 'ปล่อยค่าปรับไปแล้ว' : 'ยังไม่ยอมจ่าย', d.peace && `สงบ ${sg(d.peace)}`].filter(Boolean).join('  ')); sfx(r.paid ? 'cash' : 'chat'); },
   chat() { chatOpen = popped = true; sfx('chat'); }, hide() { chatOpen = false; aim = dramaRoom(); },
   pan(d) { const v = $('.view'); v.scrollBy({ left: d * v.clientWidth * .8, behavior: glide() }); return 1; },
   end() { bad(E.endDay(s)); sfx(s.result || 'morning'); },
