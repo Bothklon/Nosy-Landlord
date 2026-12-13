@@ -1,5 +1,5 @@
 // การ์ดแชร์สไตล์ Paper Oracle (แนวตั้ง 540x960)
-// 2. reportCard28SVG   — ใบสรุปปลดหนี้ 28 วัน (Landlord Report Card: ผังตึก 10 ห้อง + ฉายา + สถิติคดี)
+// 2. reportCard28SVG   — ใบสรุปเจ้าของหอ 28 วัน (Landlord Report Card: ผังตึก 10 ห้อง + ฉายา + สถิติคดี)
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
 
@@ -59,7 +59,7 @@ export function wrapLines(text, maxW, fs, maxLines) {
 }
 
 /**
- * 2. ใบสรุปปลดหนี้ 28 วัน (Landlord Report Card — แนวตั้ง 540x960)
+ * 2. ใบสรุปเจ้าของหอ 28 วัน (Landlord Report Card — แนวตั้ง 540x960)
  * @param {object} opts { dormName, titleBadge, endingLabel, rooms: [{ code, name, occupied, built? }], unbuiltRooms?: ['301','404',...], cash, peace, heat, combosCount, fineCount, days }
  * สถานะห้อง: มีคนอยู่ / ว่าง (สร้างแล้วแต่ไม่มีคน) / ยังไม่สร้าง (กรอบเทาจางลายขีด)
  * ฟิลด์ใหม่ (ไม่บังคับ): opts.unbuiltRooms = รหัสห้องที่ยังไม่ปลดล็อก  หรือ rooms[i].built === false  (ถ้าไม่ส่ง = ทุกห้องถือว่าสร้างแล้ว เหมือนเดิม)
@@ -67,7 +67,7 @@ export function wrapLines(text, maxW, fs, maxLines) {
 export function reportCard28SVG(opts = {}) {
   const dormName = opts.dormName || 'หอพักสายเสือก';
   const titleBadge = opts.titleBadge || 'เจ้าพ่อหอพักสายเสือก';
-  const endingLabel = opts.endingLabel || 'ปลดหนี้ครบ 4 งวดสำเร็จ!';
+  const endingLabel = opts.endingLabel || 'อยู่รอดครบ 28 วัน!';
   const days = opts.days ?? 28;
   const lost = !!opts.lost;
   const cash = opts.cash ?? 0;
@@ -116,10 +116,10 @@ export function reportCard28SVG(opts = {}) {
     <text x="${x + 103}" y="${y + 60}" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="800" fill="${color}">${esc(val)}</text>
   </g>`;
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 960" role="img" aria-label="ใบสรุปปลดหนี้ 28 วัน">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 960" role="img" aria-label="ใบสรุปเจ้าของหอ 28 วัน">
   ${PAPER_DEFS}
   ${FRAME_BG(`Report Card ${days} วัน`)}
-  <!-- หัวใบประกาศปลดหนี้ -->
+  <!-- หัวใบประกาศผลงานเจ้าของหอ -->
   <rect x="44" y="48" width="452" height="96" rx="10" fill="#8b2626"/>
   <rect x="44" y="136" width="452" height="8" fill="#c99a3b"/>
   <text x="270" y="84" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="800" fill="#f4ecd8">ใบสรุปผลงานเจ้าของหอ</text>

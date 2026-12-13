@@ -87,8 +87,8 @@
       "day": 3,
       "topic": "line_chat_4buttons",
       "line": {
-        "th": "กลุ่มไลน์ลูกบ้านเด้งรัวเลยสิคุณลูกดวง! กด 'ไกล่เกลี่ย' ได้ความสงบ กด 'ปรับเงิน' ได้ตังค์ปลดหนี้ แต่ถ้าอยากเสือกแบบสะใจลอง 'ปั่นให้ตีกัน' ดูสิ ระวังตำรวจลงก็พอ!",
-        "en": "Group chat blowing up, darling? 'Mediate' buys peace, 'Fine' pays the bank, and 'Stir Drama' is pure chaos—just watch that Police Heat meter!"
+        "th": "กลุ่มไลน์ลูกบ้านเด้งรัวเลยสิคุณลูกดวง! กด 'ไกล่เกลี่ย' ได้ความสงบ กด 'ปรับเงิน' ได้ตังค์เข้ากระเป๋า แต่ถ้าอยากเสือกแบบสะใจลอง 'ปั่นให้ตีกัน' ดูสิ ระวังตำรวจลงก็พอ!",
+        "en": "Group chat blowing up, darling? 'Mediate' buys peace, 'Fine' fills your wallet, and 'Stir Drama' is pure chaos—just watch that Police Heat meter!"
       }
     },
     {
@@ -111,8 +111,8 @@
       "day": 6,
       "topic": "bank_debt_warning",
       "line": {
-        "th": "พรุ่งนี้สิ้นสัปดาห์แล้วนะคุณน้อง! อย่าลืมเก็บเงินสดให้พอจ่ายงวดหนี้ธนาคารล่ะ ไม่งั้นโดนยึดตึก อดเป็นเศรษฐีหอพักนะจ๊ะ",
-        "en": "Tomorrow's payday and bank-debt day, honey! Keep enough cash on hand or the bank takes the whole building!"
+        "th": "พรุ่งนี้สิ้นสัปดาห์แล้วนะคุณน้อง! อย่าลืมเก็บเงินสดให้พอจ่ายค่าน้ำค่าไฟล่ะ ไม่งั้นโดนตัดไฟ ทั้งหอมืดกันหมดนะจ๊ะ",
+        "en": "Tomorrow's utility day, honey! Keep enough cash on hand or the whole building loses its lights!"
       }
     },
     {

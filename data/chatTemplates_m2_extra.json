@@ -257,8 +257,8 @@
       "messages": [
         {
           "sender": "pa_toi",
-          "th": "ได้ข่าวว่าวันนี้จ่ายงวดธนาคารงวดสุดท้ายแล้วเหรอลูก?! ป้าเตรียมส้มตำไก่ย่างเลี้ยงทั้งหอเลย!",
-          "en": "Heard today's your final bank payment, dear?! Auntie's making som tum and grilled chicken for the whole dorm!"
+          "th": "ได้ข่าวว่าวันนี้ครบ 28 วัน ได้โฉนดหอแล้วเหรอลูก?! ป้าเตรียมส้มตำไก่ย่างเลี้ยงทั้งหอเลย!",
+          "en": "Heard it's Day 28 and the deed is yours, dear?! Auntie's making som tum and grilled chicken for the whole dorm!"
         },
         {
           "sender": "paper_oracle_master",
@@ -272,11 +272,11 @@
           "effects": { "cash": 0, "peace": 20, "heat": -10 }
         },
         "stir": {
-          "reply": { "th": "คืนนี้เปิดตี้ปลดหนี้ถึงตีสามได้ 1 คืน! ใครจะตำครกหรือทุบโต๊ะจัดเต็มเลย!", "en": "Debt-free party until 3 AM tonight! Pound mortars and slam desks all you want!" },
+          "reply": { "th": "คืนนี้เปิดตี้ฉลองโฉนดถึงตีสามได้ 1 คืน! ใครจะตำครกหรือทุบโต๊ะจัดเต็มเลย!", "en": "Deed party until 3 AM tonight! Pound mortars and slam desks all you want!" },
           "effects": { "cash": 0, "peace": 15, "heat": 5 }
         },
         "fine": {
-          "reply": { "th": "ฉลองปลดหนี้... แต่ค่าห้องงวดหน้ายังเก็บตรงเวลาเหมือนเดิมนะทุกคน ฮ่าๆ!", "en": "Debt-free celebration... and next week's rent is still due on time, folks! Haha!" },
+          "reply": { "th": "ฉลองโฉนด... แต่ค่าห้องกับค่าน้ำค่าไฟพรุ่งนี้ยังเก็บตรงเวลาเหมือนเดิมนะทุกคน ฮ่าๆ!", "en": "Deed celebration... and tomorrow's rent and utilities are still due on time, folks! Haha!" },
           "effects": { "cash": 1000, "peace": 5, "heat": 0 }
         },
         "ghost": {

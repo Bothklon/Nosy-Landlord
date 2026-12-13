@@ -171,7 +171,7 @@
       "id": "title_shady_kingpin",
       "condition": "shadyTenantsHoused >= 3",
       "title": { "th": "นายทุนหอสีเทา", "en": "Underworld Dorm Kingpin" },
-      "tagline": { "th": "ปลดหนี้ธนาคารไวสุดในซอย แต่ตำรวจจำหน้าได้ทั้งโรงพัก", "en": "Paid off the bank in record time; every precinct knows your face." }
+      "tagline": { "th": "รวยไวสุดในซอย แต่ตำรวจจำหน้าได้ทั้งโรงพัก", "en": "Richest in the soi in record time; every precinct knows your face." }
     },
     {
       "id": "title_ghost_whisperer",
@@ -182,8 +182,8 @@
     {
       "id": "title_survivor",
       "condition": "default",
-      "title": { "th": "ผู้รอดชีวิตจากงวดธนาคาร", "en": "28-Day Debt Survivor" },
-      "tagline": { "th": "ผ่านดราม่ามา 28 วัน ตึกยังไม่พังและยังไม่โดนยึด ถือว่าชนะ!", "en": "28 days of chaos, building still standing—that's a win!" }
+      "title": { "th": "ผู้รอดชีวิต 28 วัน", "en": "28-Day Survivor" },
+      "tagline": { "th": "ผ่านดราม่ามา 28 วัน ตึกยังไม่พังและเฮียชัยยังไม่ต้องมาเก็บคืน ถือว่าชนะ!", "en": "28 days of chaos, building still standing—that's a win!" }
     }
   ]
 }

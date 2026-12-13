@@ -15,12 +15,12 @@
       "suggestedDebt": 22000,
       "title": { "th": "สัปดาห์ที่ 1: หอใหม่กับโต๊ะหมอดูข้างตึก", "en": "Week 1: New Dorm & Sidewalk Oracle" },
       "introBanner": {
-        "th": "เพิ่งเซ้งหอเก่า 2 ชั้นพร้อมหนี้ธนาคาร 4 งวด! โชคดีมีอาจารย์หมอดูจาก 'ตำหนักแก้กรรม' มาขอตั้งโต๊ะผ้าแดงข้างหอช่วยส่องโหงวเฮ้งผู้เช่า",
-        "en": "Freshly mortgaged a 2-floor dorm with 4 bank payments due! Good thing a layperson Oracle from Karma Clinic set up a red sidewalk table to read applicants."
+        "th": "เพิ่งรับช่วงหอเก่า 2 ชั้นต่อจากเฮียชัย! เฮียให้ลองบริหาร 28 วัน ถ้ารอดจะยกโฉนดให้ โชคดีมีอาจารย์หมอดูจาก 'ตำหนักแก้กรรม' มาขอตั้งโต๊ะผ้าแดงข้างหอช่วยส่องโหงวเฮ้งผู้เช่า",
+        "en": "Just took over a 2-floor dorm from Hia Chai, who says survive 28 days and the deed is yours! Good thing a layperson Oracle from Karma Clinic set up a red sidewalk table to read applicants."
       },
       "weekEndCleared": {
-        "th": "จ่ายงวดแรกผ่านฉลุย! อาจารย์หมอดูเก็บเงินครบไปเซ้งตึกเปิดตำหนักใหญ่แล้ว แต่ถ้าต่อเติม 'ซุ้มเช่าหน้าตึก' เมื่อไหร่ เชิญอาจารย์กลับมาได้เสมอนะ!",
-        "en": "First bank payment cleared! Master Oracle saved enough to open the Grand Karma Clinic—upgrade the Front Stall anytime to invite them back!"
+        "th": "ผ่านสัปดาห์แรกมาได้แล้ว! บิลน้ำไฟรอบแรกผ่านไป อาจารย์หมอดูเก็บเงินครบไปเซ้งตึกเปิดตำหนักใหญ่แล้ว แต่ถ้าต่อเติม 'ซุ้มเช่าหน้าตึก' เมื่อไหร่ เชิญอาจารย์กลับมาได้เสมอนะ!",
+        "en": "Week one survived, first utility bill done! Master Oracle saved enough to open the Grand Karma Clinic—upgrade the Front Stall anytime to invite them back!"
       }
     },
     {
@@ -49,8 +49,8 @@
         "en": "Attic Room 404 and Luxury Upgrades are live! A chilly ghost, a 3 AM medium, and a runaway heiress are knocking."
       },
       "weekEndCleared": {
-        "th": "เหลืออีกแค่สัปดาห์เดียวจะปลดหนี้ธนาคารทั้งหมด! กลุ่มไลน์ลูกบ้านตอนนี้เดือดยิ่งกว่าละครหลังข่าว",
-        "en": "One last week until debt freedom! The tenant group chat is hotter than primetime soap operas."
+        "th": "เหลืออีกแค่สัปดาห์เดียวจะครบ 28 วันแล้ว! กลุ่มไลน์ลูกบ้านตอนนี้เดือดยิ่งกว่าละครหลังข่าว",
+        "en": "One last week until Day 28! The tenant group chat is hotter than primetime soap operas."
       }
     },
     {
@@ -58,32 +58,32 @@
       "days": [22, 28],
       "milestone": "M3",
       "suggestedDebt": 58000,
-      "title": { "th": "สัปดาห์ที่ 4: โค้งสุดท้ายปลดหนี้ธนาคาร", "en": "Week 4: Final Bank Showdown" },
+      "title": { "th": "สัปดาห์ที่ 4: โค้งสุดท้ายก่อนรับโฉนด", "en": "Week 4: The Final Stretch to the Deed" },
       "introBanner": {
-        "th": "งวดสุดท้าย 7 วันชี้ชะตา! คุมทั้งเงินสด ความสงบ และเกจตำรวจให้รอดจนครบวันที่ 28 เพื่อคว้าโฉนดหอพักเป็นของตัวเองเต็มตัว!",
+        "th": "7 วันสุดท้ายชี้ชะตา! คุมทั้งเงินสด ความสงบ และเกจตำรวจให้รอดจนครบวันที่ 28 เพื่อคว้าโฉนดหอพักเป็นของตัวเองเต็มตัว!",
         "en": "Final 7 days! Balance cash, peace, and Police Heat through Day 28 to claim full ownership of your dorm!"
       },
       "weekEndCleared": {
-        "th": "ปลดหนี้ธนาคารครบ 4 งวดแล้ว!! ตึกนี้เป็นของคุณ 100% — พร้อมเปิดโหมด Endless เสือกดราม่าต่อแบบไร้ขีดจำกัด!",
-        "en": "All 4 bank payments CLEARED!! The building is 100% yours—Endless Drama Mode is now unlocked!"
+        "th": "ครบ 28 วันแล้ว!! เฮียชัยโอนโฉนดให้ ตึกนี้เป็นของคุณ 100% — พร้อมเปิดโหมด Endless เสือกดราม่าต่อแบบไร้ขีดจำกัด!",
+        "en": "28 DAYS DONE!! Hia Chai signs over the deed—the building is 100% yours—Endless Drama Mode is now unlocked!"
       }
     }
   ],
   "endlessMode": {
     "unlockTitle": { "th": "ปลดล็อกโหมด Endless: เจ้าพ่อหอพักอมตะ", "en": "Endless Mode Unlocked: Eternal Landlord" },
     "desc": {
-      "th": "ไม่มีหนี้ธนาคารอีกต่อไป! ล่าคอมโบผังห้องลับให้ครบ 6 แบบ และสะสมสมุดทำเนียบลูกบ้านครบ 16 คน",
-      "en": "Debt-free at last! Hunt all 6 secret room combos and complete all 16 Tenant Almanac profiles."
+      "th": "ตึกเป็นของเราเต็มตัวแล้ว! ล่าคอมโบผังห้องลับให้ครบ 6 แบบ และสะสมสมุดทำเนียบลูกบ้านครบ 16 คน",
+      "en": "The deed is yours at last! Hunt all 6 secret room combos and complete all 16 Tenant Almanac profiles."
     }
   },
   "endings": {
     "victory_28": {
-      "title": { "th": "ไทแล้วโว้ย! ปลดหนี้ 28 วันสำเร็จ", "en": "DEBT FREE! 28-Day Victory" },
+      "title": { "th": "ไทแล้วโว้ย! รอด 28 วัน ได้โฉนดหอ", "en": "28 DAYS DONE! The Deed Is Yours" },
       "subtitle": { "th": "ค่าห้องไม่แพง แต่เจ้าของหอรวยเพราะดราม่าห้องข้างๆ", "en": "Cheap rent, priceless neighbor drama—you own the block now!" }
     },
     "gameover_bank": {
-      "title": { "th": "ธนาคารยึดตึก!", "en": "Foreclosed by the Bank!" },
-      "subtitle": { "th": "เงินสดไม่พอจ่ายค่างวด ลูกบ้านขนของย้ายหนี ส่วนอาจารย์หมอดูฝากบอกว่า 'ไว้เริ่มดวงใหม่รอบหน้านะคุณน้อง!'", "en": "Short on the bank payment! Tenants packed up, and Master Oracle says 'Better luck next timeline, darling!'" }
+      "title": { "th": "เฮียชัยขอหอคืน!", "en": "Hia Chai Wants the Dorm Back!" },
+      "subtitle": { "th": "บริหารไม่ไหว ลูกบ้านขนของย้ายหนี เฮียชัยเลยขอรับหอกลับไปก่อน ส่วนอาจารย์หมอดูฝากบอกว่า 'ไว้เริ่มดวงใหม่รอบหน้านะคุณน้อง!'", "en": "Too much chaos! Tenants packed up, Hia Chai takes the dorm back, and Master Oracle says 'Better luck next timeline, darling!'" }
     },
     "gameover_police": {
       "title": { "th": "ตำรวจลงปิดหอถาวร!", "en": "Shut Down by Police Raid!" },
@@ -97,7 +97,7 @@
       "cta": { "th": "แคปแชตลงสตอรี่", "en": "Share Chat to Story" }
     },
     "reportCard": {
-      "headerBadge": { "th": "ใบสรุปปลดหนี้ 28 วัน", "en": "28-Day Landlord Report Card" },
+      "headerBadge": { "th": "ใบสรุปเจ้าของหอ 28 วัน", "en": "28-Day Landlord Report Card" },
       "watermark": { "th": "ค่าห้องไม่แพง แต่ดราม่าห้องข้างๆ ฟรี 24 ชม.", "en": "Cheap rent, free 24/7 neighbor drama." },
       "cta": { "th": "แชร์ใบสรุปเจ้าของหอ", "en": "Share Report Card" }
     }
