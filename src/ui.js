@@ -258,7 +258,7 @@ function setDlg() {
   const m = audioState().muted;
   open(`<h2>ตั้งค่า</h2>${btn('mute', m ? 'เสียง: ปิดอยู่ แตะเพื่อเปิด' : 'เสียง: เปิดอยู่ แตะเพื่อปิด', 'q')}${btn('help', 'วิธีเล่น', 'q')}${s && s.phase !== 'over' ? btn('sure:tut', 'เล่นบทสอนอีกครั้ง') + btn('sure:new', 'เริ่มเกมใหม่') : ''}${hasQR ? '<p class="tip"><button type="button" data-act="coffee" class="link">เลี้ยงกาแฟผู้พัฒนา</button></p>' : ''}`);
 }
-function open(html) { dlg.innerHTML = `<div class="paper dl">${html}${btn('close', 'ปิด')}</div>`; if (!dlg.open) { dlg.tabIndex = -1; dlg.showModal(); } dlg.focus(); }
+function open(html, closeLabel = 'ปิด', cls = '') { dlg.innerHTML = `<div class="paper dl ${cls}">${html}${btn('close', closeLabel, cls ? 'next' : '')}</div>`; if (!dlg.open) { dlg.tabIndex = -1; dlg.showModal(); } dlg.focus(); }
 function roomDlg(r) {
   const t = E.T[r.tenantId], p = t && E.info(s, t.id);
   open(`<h2>ห้อง ${r.id}${t ? ' : ' + t.name : ''}</h2>${t ? `<p>${t.traits.join(', ')}<br>นิสัยลับ: ${p.known ? t.secret : '???'}<br>อารมณ์ ${p.mood}/100</p>` : r.left ? '<p>ห้องว่าง: ' + esc(leftTxt(r)) + '</p>' : '<p>ห้องว่าง ยังไม่มีคนเช่า</p>'}${t && E.has(s, 'peephole_glass') && !p.known ? btn('peep:' + t.id, 'ส่องกระจก เฉลยนิสัยลับ<small>เพ่งเล็ง +4 วันละครั้ง</small>', '', s.peeped) : ''}<h3>อัปเกรดห้อง</h3>${Object.values(E.U).filter(u => u.cat === 'room').map(u => upg(`buy:${r.id}:${u.id}`, u, r.upgrades.includes(u.id), u.requires && !r.upgrades.includes(u.requires) ? u.requires : null, s.phase === 'over' || s.cash < u.cost, ba(r, u.id))).join('')}`);
@@ -366,7 +366,7 @@ const H = {
   title() { s = held = null; try { localStorage.removeItem(KEY); } catch {} },
   help() { open('<h2>วิธีเล่น</h2><p>เช้า: คัดคน จัดลงห้อง<br>ค่ำ: ตัดสินเรื่องในกลุ่ม และรับมือแขกไม่ได้รับเชิญ<br>ทุก 7 วันเก็บค่าเช่าและจ่ายหนี้ ครบ 4 งวดในวันที่ 28 ชนะ<br>เพ่งเล็งเต็ม 100 หอโดนปิด<br>สงบเหลือ 0 ลูกบ้านที่อารมณ์แย่สุดย้ายออกทุกคืน<br>ปรับเงินแล้วบางคนขอค้างไว้ก่อน ค่ำถัดไปเลือกทวงหรือปล่อยได้ ค้างนานเกิน 3 วันได้คืนแค่บางส่วน<br>ไกล่เกลี่ย ยุ หรือแกล้งตายแล้ว บางเรื่องมีตอนต่อ เรื่องเล็กสรุปให้ตอนเช้า เรื่องใหญ่กลับมาให้ตัดสินอีกรอบ<br>ปุ่มต่อเติม: สร้างชั้น 3 ห้อง 404 โต๊ะหมอดูประจำ และสกิลเจ้าของหอ</p><p>แถบเล็กใต้ลูกบ้านคืออารมณ์ หมดเมื่อไรย้ายออก</p>'); return 1; },
   alm() { almanacDlg(); return 1; }, report() { sharePng(reportCard(), 'rent-rumors-report.png'); return 1; },
-  close() { dlg.close(); return 1; }, place(id) { placing = placing === id ? null : id; if (placing) aim = freeRooms()[0]; }, ask(id, q) { bad(E.ask(s, id, +q)); },
+  close() { dlg.close(); return 1; }, reload() { if (s) store.set(); location.reload(); return 1; }, place(id) { placing = placing === id ? null : id; if (placing) aim = freeRooms()[0]; }, ask(id, q) { bad(E.ask(s, id, +q)); },
   room(id) { if (placing) { if (!bad(E.accept(s, placing, id))) { placing = null; aim = id; sfx('door'); } } else { if (s.rooms.find(r => r.id === id)?.tenantId) amb('listen', panOf(id)); roomDlg(E.room(s, id)); return 1; } },
   buy(r, u) { const x = E.buy(s, r, u); if (!bad(x)) { sfx('cash'); roomDlg(E.room(s, r)); toast((x.quip ? x.quip + ' · ' : '') + (FXT[u] || '')); } },
   shop() { if (s.tutorial && !s.tutorial.shop) { s.tutorial.shop = 1; store.set(); } shopTab = ['building', 'perk'].find(k => Object.values(E.U).some(u => u.cat === k && !E.has(s, u.id) && !(u.requires && !E.has(s, u.requires)) && s.cash >= u.cost)) || 'building'; shopDlg(); return 1; }, tab(k) { shopTab = k; shopDlg(); return 1; }, buyb(u) { const x = E.buyB(s, u); if (!bad(x)) { sfx('cash'); dlg.close(); fresh = u; toast((x.quip ? x.quip + ' · ' : '') + (FXT[u] || 'สร้างเสร็จแล้ว')); if (u === 'floor_3') aim = '302'; if (u === 'attic_404') aim = '404'; } },
@@ -392,6 +392,24 @@ document.addEventListener('click', e => {
 });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !dlg.open && s?.phase === 'evening' && chatOpen) { chatOpen = false; render(); $('[data-act=chat]').focus(); } });
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+// แจ้งเตือนแบบ Paper Oracle: (1) มีอะไรใหม่ โชว์ครั้งเดียวต่อเวอร์ชันกับผู้เล่นเก่า (ผู้เล่นใหม่เริ่มที่เวอร์ชันนี้เงียบๆ)
+// (2) แถบล่าง มีเวอร์ชันใหม่ ถาม version.json ทุก 10 นาทีและตอนกลับมาที่แท็บ แตะแล้วเซฟก่อนโหลดใหม่
+const VKEY = 'rentrumors.seenVersion', updateEl = $('#update');
+function notices(w, raw) {
+  const V = w?.version; if (!V) return;
+  let seen = null, veteran = !!raw; try { seen = localStorage.getItem(VKEY); veteran ||= !!localStorage.getItem(AKEY) || !!localStorage.getItem(PKEY); } catch {}
+  const mark = () => { try { localStorage.setItem(VKEY, V); } catch {} };
+  if (!seen && !veteran) mark();
+  else if (seen !== V && w.items?.length && !s?.tutorial) { mark(); open(`<h2>มีอะไรใหม่ · v${esc(V)}</h2><ol class="wn">${w.items.map(t => `<li>${esc(t)}</li>`).join('')}</ol>`, 'รับทราบ เปิดหอ!', 'whatsnew'); }
+  let shown = false;
+  const check = async () => {
+    if (shown || location.protocol === 'file:') return;
+    try { const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const v = (await r.json()).version; if (v && v !== V) { shown = true; showUpdate(); } } catch {}
+  };
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+  setInterval(check, 10 * 60 * 1000); setTimeout(check, 3000);
+}
+function showUpdate() { if (!updateEl) return; updateEl.innerHTML = btn('reload', 'มีเวอร์ชันใหม่! แตะเพื่อโหลด (เซฟให้ก่อน)', 'next update-btn'); updateEl.hidden = false; document.body.classList.add('upd'); }
 // ช่วงสอน: ปิดหน้าต่างแล้ววาดใหม่ ให้บทสอนเดินไปขั้นถัดไป
 dlg.addEventListener('close', () => { if (s?.tutorial && app.classList.contains('tutlock')) render(); });
 // รีโหลดแท็บกลางทางทำให้ fetch ถูกยกเลิก ("Failed to fetch") ไม่ใช่ข้อมูลเสีย: ไม่ต้องรายงาน และโหลดซ้ำหนึ่งรอบถ้าเน็ตสะดุด
@@ -399,9 +417,9 @@ let leaving = false; addEventListener('pagehide', () => { leaving = true; });
 try {
   const get = async f => { const r = await fetch('data/' + f + '.json'); if (!r.ok) throw Error('โหลด data/' + f + '.json ไม่ได้ (' + r.status + ')'); return r.json(); };
   const j = f => get(f).catch(e => { if (leaving) throw e; return new Promise(ok => setTimeout(ok, 400)).then(() => get(f)); });
-  const [tenants, adjacency, upgrades, chat, story, extra, master, balance, events, arc, followUps, tutorialLines] = await Promise.all(['tenants', 'adjacencyRules', 'upgrades_catalog_v1', 'runtimeChat', 'chatTemplates', 'chatTemplates_m2_extra', 'tenants_master_16', 'balance', 'combosAndEvents', 'storyArc_28days', 'followUps', 'tutorialLines'].map(j));
+  const [tenants, adjacency, upgrades, chat, story, extra, master, balance, events, arc, followUps, tutorialLines, whatsNew] = await Promise.all(['tenants', 'adjacencyRules', 'upgrades_catalog_v1', 'runtimeChat', 'chatTemplates', 'chatTemplates_m2_extra', 'tenants_master_16', 'balance', 'combosAndEvents', 'storyArc_28days', 'followUps', 'tutorialLines'].map(j).concat(get('whatsNew').catch(() => null)));
   E = createEngine({ tenants, adjacency, upgrades, chat, story: { templates: [...story.templates, ...extra.templates] }, master, balance, events, arc, followUps, tutorialLines }); const raw = store.get(); held = E.load(raw);
   if (raw && !held) { try { localStorage.setItem(KEY + '.bad', raw); } catch {} toast('เซฟเก่าเปิดไม่ได้ เริ่มใหม่ได้เลย'); }
   if (held?.phase === 'over') s = held;
-  render();
+  render(); notices(whatsNew, raw);
 } catch (e) { if (!leaving) { console.error(e); app.innerHTML = '<section class="title"><div class="paper sign"><h2>เปิดหอไม่ได้</h2><p>โหลดข้อมูลไม่ครบ ลองรีเฟรชอีกครั้ง</p></div></section>'; } }
