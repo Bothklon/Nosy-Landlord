@@ -14,7 +14,7 @@ const fmt = n => Math.round(n).toLocaleString('th-TH');
 const known = id => { const p = s?.people?.[id]; return !!(p && (p.joined || p.known)); };
 const nm = id => E.T[id].name;
 // เหตุที่ห้องว่าง: จดไว้ที่ห้องตอนลูกบ้านออก
-const WHY = { sting: 'โดนรวบ', mad: 'อารมณ์หมด', calm: 'หอวุ่นเกิน', zero: 'สงบเหลือ 0' };
+const WHY = { sting: 'โดนรวบ', mad: 'อารมณ์หมด', calm: 'หอวุ่นเกิน', zero: 'สงบเหลือ 0', evict: 'ถูกเชิญออก' };
 const leftTxt = r => r.left && E.T[r.left.id] ? E.T[r.left.id].name + ' ' + (E.LEFT[r.left.why] || 'ย้ายออก') + ' (วันที่ ' + r.left.day + ')' : '';
 let E, s = null, placing = null, held = null, chatOpen = true, popped = true;
 const store = { get() { try { return localStorage.getItem(KEY); } catch { return null; } }, set() { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { toast('เครื่องนี้บันทึกเกมไม่ได้'); } } };
@@ -66,7 +66,7 @@ function title() {
   <p class="cv-stamp">${deco('stamp_seal')} width="30" height="30"><span>${stamp}</span></p>
   <form id="start"><label for="nm">ตั้งชื่อหอของเรา</label><input id="nm" maxlength="24" value="${esc(held?.dormName || 'หอสุขใจ')}"><label class="tick"><input type="checkbox" id="tut" checked> ให้เฮียชัยเจ้าของเก่าพาทำ 3 วันแรก</label>
   ${held ? btn('cont', 'กลับเข้า' + esc(held.dormName) + ' · ' + dayTxt(held, 'วัน '), 'cv-main') + fresh : fresh}<div class="cv-row">${btn('alm', 'สมุดลูกบ้าน', 'cv-pap')}${btn('set', 'ตั้งค่า', 'cv-pap')}</div></form>
-  <a class="cv-po" href="${PO_URL}" target="_blank" rel="noopener">✦ ตึกเดียวกับตำหนักแก้กรรม ✦</a></div></section>`;
+  ${coffeeBtn()}<a class="cv-po" href="${PO_URL}" target="_blank" rel="noopener">✦ ตึกเดียวกับตำหนักแก้กรรม ✦</a></div></section>`;
   $('#start').onsubmit = e => { e.preventDefault(); $(held ? '[data-act=cont]' : '[data-act=new]').click(); };
 }
 // กิจกรรมเล็กๆ ในห้อง: โน้ตเพลง หลับ แฟลชกล้อง (ภาพตัดกระดาษ ไม่ใช้อีโมจิ)
@@ -181,7 +181,7 @@ const gone = () => { const g = s.rooms.filter(r => !r.tenantId && r.left && E.T[
 function over() {
   const en = E.arc.endings, k = { win: 'victory_28', debt: 'gameover_bank', police: 'gameover_police' }[s.result];
   const h = en[k].title.th, p = en[k].subtitle.th;
-  return `<div class="end paper"><h2>${h}</h2><p>${p}</p><p>อยู่รอด ${Math.min(s.day, s.endless ? s.day : E.B.days)} วัน<br>จ่ายค่าน้ำค่าไฟ ฿${fmt(s.stats.util || 0)}${s.stats.cuts ? ` (โดนตัด ${s.stats.cuts} ครั้ง)` : ''} · บิลซ่อม ฿${fmt(s.stats.bills || 0)}<br>เงินเหลือ <b>฿${fmt(s.cash)}</b><br>เก็บค่าเช่าได้ ฿${fmt(s.stats.rent)}<br>ปรับเงิน ${s.stats.fines} ครั้ง ปั่น ${s.stats.stirs} ครั้ง<br>คอมโบที่เจอ ${s.stats.combos.length}/${E.combos.length}${s.endless ? '<br>อยู่รอดถึงวันที่ ' + s.day : ''}</p>${gone()}${s.result === 'win' ? `<p class="news">${esc(E.arc.endlessMode.unlockTitle.th)}<br>${esc(E.arc.endlessMode.desc.th)}</p>` + postcard() + btn('endless', 'เล่นต่อไม่รู้จบ', 'go') : ''}${btn('report', 'แชร์ใบสรุปเจ้าของหอ', 'go')}${btn('alm', 'ทำเนียบลูกบ้าน')}${btn('title', 'เปิดหอใหม่')}</div>`;
+  return `<div class="end paper"><h2>${h}</h2><p>${p}</p><p>อยู่รอด ${Math.min(s.day, s.endless ? s.day : E.B.days)} วัน<br>จ่ายค่าน้ำค่าไฟ ฿${fmt(s.stats.util || 0)}${s.stats.cuts ? ` (โดนตัด ${s.stats.cuts} ครั้ง)` : ''} · บิลซ่อม ฿${fmt(s.stats.bills || 0)}<br>เงินเหลือ <b>฿${fmt(s.cash)}</b><br>เก็บค่าเช่าได้ ฿${fmt(s.stats.rent)}<br>ปรับเงิน ${s.stats.fines} ครั้ง ปั่น ${s.stats.stirs} ครั้ง<br>คอมโบที่เจอ ${s.stats.combos.length}/${E.combos.length}${s.endless ? '<br>อยู่รอดถึงวันที่ ' + s.day : ''}</p>${gone()}${s.result === 'win' ? `<p class="news">${esc(E.arc.endlessMode.unlockTitle.th)}<br>${esc(E.arc.endlessMode.desc.th)}</p>` + postcard() + btn('endless', 'เล่นต่อไม่รู้จบ', 'go') : ''}${btn('report', 'แชร์ใบสรุปเจ้าของหอ', 'go')}${btn('alm', 'ทำเนียบลูกบ้าน')}${btn('title', 'เปิดหอใหม่')}${coffeeBtn()}</div>`;
 }
 // ตอนค่ำ: ตึกเต็มจอ แชตเป็นป๊อปอัป
 function night() {
@@ -194,17 +194,22 @@ let cam = null, aim = null, dragged = false;
 const glide = () => matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth';
 const freeRooms = () => s.rooms.filter(r => !r.tenantId && !r.broken && E.isOpen(s, r.id) && (placing === 'ghost_404') === (r.id === '404')).map(r => r.id).sort();
 const dramaRoom = () => { const x = s.incidents.find(i => !i.done); return x && E.roomOf(s, x.source)?.id; };
+let lastScrollX = -1;
 function parallax() {
   const v = $('.view'); if (!v || !s) return;
   const x = v.scrollLeft, w = v.clientWidth, max = v.scrollWidth - w; cam = max > 0 ? x / max : 0;
-  $('.sky .far').style.transform = 'translateX(' + -x * .08 + 'px)'; $('.sky .near').style.transform = 'translateX(' + -x * .22 + 'px)';
+  if (Math.abs(x - lastScrollX) < 1 && lastScrollX >= 0) return;
+  lastScrollX = x;
+  $('.sky .far').style.transform = 'translateX(' + (-x * .08).toFixed(1) + 'px)'; $('.sky .near').style.transform = 'translateX(' + (-x * .22).toFixed(1) + 'px)';
   const left = v.getBoundingClientRect().left, hot = s.phase === 'evening' ? s.incidents.filter(i => !i.done).flatMap(i => [E.roomOf(s, i.source)?.id, E.roomOf(s, i.victim)?.id]) : placing ? freeRooms() : [];
+  // อ่านตำแหน่งทุกห้องให้ครบก่อนค่อยเขียน --d เพื่อไม่ให้เบราว์เซอร์คำนวณเลย์เอาต์ซ้ำในลูป (ลดกินแบตตอนปัดตึก 3 ชั้น)
+  const rooms = [...v.querySelectorAll('.room')], mids = rooms.map(el => { const b = el.getBoundingClientRect(); return b.left + b.width / 2 - left; });
   let lo = 0, hi = 0;
-  for (const el of v.querySelectorAll('.room')) {
-    const b = el.getBoundingClientRect(), mid = b.left + b.width / 2 - left;
-    el.style.setProperty('--d', Math.max(-1, Math.min(1, (mid - w / 2) / w)).toFixed(3));
+  rooms.forEach((el, idx) => {
+    const mid = mids[idx], d = Math.max(-1, Math.min(1, (mid - w / 2) / w)).toFixed(2);
+    if (el.dataset.d !== d) { el.dataset.d = d; el.style.setProperty('--d', d); }
     if (hot.includes(el.dataset.act.slice(5))) { if (mid < 0) lo++; if (mid > w) hi++; }
-  }
+  });
   const set = (q, gone, n) => { const e = $(q); e.style.visibility = gone ? 'hidden' : ''; e.querySelector('.off').textContent = n ? (placing ? 'ว่าง ' : 'มีเรื่อง ') + n : ''; };
   set('.pl', x < 4, lo); set('.pr', x > max - 4, hi);
 }
@@ -215,6 +220,7 @@ function look(id, how) {
 }
 function mountView() {
   const v = $('.view'); if (!v) return;
+  lastScrollX = -1;
   if (cam !== null) v.scrollLeft = cam * (v.scrollWidth - v.clientWidth); else look('201', 'auto');
   let raf; v.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(parallax); }, { passive: true });
   v.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { v.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
@@ -291,25 +297,32 @@ function render() {
   popped = false; mountView(); tutMount(); lifeSfx(); fresh = null;
   const c = $('#chat'); if (c) c.scrollTop = c.scrollHeight;
 }
-// ค่ากาแฟผู้พัฒนา: ลิงก์ตัวเล็กท้ายหน้าตั้งค่า โผล่เฉพาะเมื่อมีไฟล์ QR จริง ไม่เด้ง ไม่มีในหน้าเกม
-const QR = 'src/assets/support/qr.png'; let hasQR = false; fetch(QR, { method: 'HEAD' }).then(r => { hasQR = r.ok; }).catch(() => {});
+// ค่ากาแฟผู้พัฒนา: ปุ่มเล็กสุภาพบนหน้าปก หน้าจบเกม และหน้าตั้งค่า (เปิด QR เฉพาะตอนกด)
+const QR = 'src/assets/support/qr.png';
+const coffeeBtn = () => '<p class="tip"><button type="button" data-act="coffee" class="coffee-btn">☕ เลี้ยงกาแฟผู้พัฒนา</button></p>';
 function setDlg() {
   const m = audioState().muted;
-  open(`<h2>ตั้งค่า</h2>${btn('mute', m ? 'เสียง: ปิดอยู่ แตะเพื่อเปิด' : 'เสียง: เปิดอยู่ แตะเพื่อปิด', 'q')}${btn('help', 'วิธีเล่น', 'q')}${s && s.phase !== 'over' ? btn('sure:tut', 'เล่นบทสอนอีกครั้ง') + btn('sure:new', 'เริ่มเกมใหม่') : ''}${hasQR ? '<p class="tip"><button type="button" data-act="coffee" class="link">เลี้ยงกาแฟผู้พัฒนา</button></p>' : ''}`);
+  open(`<h2>ตั้งค่า</h2>${btn('mute', m ? 'เสียง: ปิดอยู่ แตะเพื่อเปิด' : 'เสียง: เปิดอยู่ แตะเพื่อปิด', 'q')}${btn('help', 'วิธีเล่น', 'q')}${s && s.phase !== 'over' ? btn('sure:tut', 'เล่นบทสอนอีกครั้ง') + btn('sure:new', 'เริ่มเกมใหม่') : ''}${coffeeBtn()}`);
 }
-function open(html, closeLabel = 'ปิด', cls = '') { dlg.innerHTML = `<div class="paper dl ${cls}">${html}${btn('close', closeLabel, cls ? 'next' : '')}</div>`; if (!dlg.open) { dlg.tabIndex = -1; dlg.showModal(); } dlg.focus(); }
+function open(html, closeLabel = 'ปิด', cls = '') { dlg.innerHTML = `<div class="paper dl ${cls}">${html}${btn('close', closeLabel, cls ? 'next' : '')}</div>`; if (!dlg.open) { dlg.tabIndex = -1; dlg.showModal(); } document.body.classList.add('dlg-open'); dlg.focus(); }
+function evictBtn(r, t) {
+  if (!t || s.tutorial) return '';
+  const cost = E.evictCost(s, t.id);
+  const why = s.phase !== 'morning' ? 'เชิญออกได้เฉพาะตอนเช้า'
+    : s.evicted ? 'วันนี้เชิญออกไปแล้ว (วันละ 1 คน)'
+    : s.cash < cost ? `เงินไม่พอคืนมัดจำ (ต้องใช้ ฿${fmt(cost)})`
+    : '';
+  return btn('evict:' + r.id, `เชิญออก<small>${why || `คืนมัดจำ -฿${fmt(cost)} · เพ่งเล็ง +5`}</small>`, 'evict-btn', !!why);
+}
 function roomDlg(r) {
   const t = E.T[r.tenantId], p = t && E.info(s, t.id);
-  open(`<h2>ห้อง ${r.id}${t ? ' : ' + t.name : ''}</h2>${t ? `<p>${t.traits.join(', ')}<br>นิสัยลับ: ${p.known ? t.secret : '???'}<br>อารมณ์ ${p.mood}/100</p>${taleInfo(t.id)}` : r.left ? '<p>ห้องว่าง: ' + esc(leftTxt(r)) + '</p>' : '<p>ห้องว่าง ยังไม่มีคนเช่า</p>'}${t && E.has(s, 'peephole_glass') && !p.known ? btn('peep:' + t.id, 'ส่องกระจก เฉลยนิสัยลับ<small>เพ่งเล็ง +4 วันละครั้ง</small>', '', s.peeped) : ''}<h3>อัปเกรดห้อง</h3>${Object.values(E.U).filter(u => u.cat === 'room').map(u => upg(`buy:${r.id}:${u.id}`, u, r.upgrades.includes(u.id), u.requires && !r.upgrades.includes(u.requires) ? u.requires : null, s.phase === 'over' || s.cash < u.cost, ba(r, u.id))).join('')}`);
+  open(`<h2>ห้อง ${r.id}${t ? ' : ' + t.name : ''}</h2>${t ? `<p>${t.traits.join(', ')}<br>นิสัยลับ: ${p.known ? t.secret : '???'}<br>อารมณ์ ${p.mood}/100</p>${taleInfo(t.id)}` : r.left ? '<p>ห้องว่าง: ' + esc(leftTxt(r)) + '</p>' : '<p>ห้องว่าง ยังไม่มีคนเช่า</p>'}${t && E.has(s, 'peephole_glass') && !p.known ? btn('peep:' + t.id, 'ส่องกระจก เฉลยนิสัยลับ<small>เพ่งเล็ง +4 วันละครั้ง</small>', '', s.peeped) : ''}${evictBtn(r, t)}<h3>อัปเกรดห้อง</h3>${Object.values(E.U).filter(u => u.cat === 'room').map(u => upg(`buy:${r.id}:${u.id}`, u, r.upgrades.includes(u.id), u.requires && !r.upgrades.includes(u.requires) ? u.requires : null, s.phase === 'over' || s.cash < u.cost, ba(r, u.id))).join('')}`);
 }
 // ผลจริงในกติกา (ตรงกับ engine.js) แสดงใต้คำโปรยของแต่ละชิ้น
 const FXT = { sound1: 'เสียงเข้าห้องนี้ลดครึ่ง', sound2: 'เสียงเข้าห้องนี้เป็นศูนย์', secondhand_ac: 'ค่าเช่า +ราว 70/วัน · ไฟตก 25% ทุกวัน อารมณ์ -6', luxury_room: 'ค่าเช่า +ราว 210/วัน · อารมณ์ +3 ทุกวัน', vent: 'กลิ่นเข้าห้องนี้เป็นศูนย์', steel_lock: 'เพ่งเล็งจากห้องนี้ลดครึ่ง · กันเจ้าหนี้มาเคาะ', ghost_ward: 'เรื่องลี้ลับเข้าห้องนี้เป็นศูนย์',
   floor_3: 'ได้ห้องเพิ่ม 3 ห้อง (301-303)', attic_404: 'ได้ห้อง 404 และมีแขกพิเศษมาเคาะ', cctv_hallway: 'เพ่งเล็ง -2 ทุกวัน', coin_washer: 'เงิน +400 ทุกวัน', parcel_booth: 'สงบ +5 ทุกวัน · ไม่มีเรื่องพัสดุหาย', oracle_stall_upgrade: 'หมอดูอยู่ถาวร · เงิน +300 ทุกวัน',
   peephole_glass: 'ถามคนมาขอเช่าได้ +1 ข้อ · ส่องเฉลยลูกบ้านวันละห้อง (เพ่งเล็ง +4)', burner_account: 'ปั่นแล้วไม่เสียความสงบ · เพ่งเล็งจากการปั่นครึ่งเดียว', free_ghost_mode: 'แกล้งตายครั้งที่ 2 ของวันเป็นต้นไปไม่เสียความสงบ', overcharge_utilities: 'ค่าเช่าทั้งตึก +25% · เพ่งเล็ง +3 ทุกวัน', blame_shift_skill: 'ตอนค่ำ เพ่งเล็ง -10 วันละครั้ง · ลูกบ้านที่โดนโยนอารมณ์ -10' };
-const g = (b) => `<svg viewBox="-3 -3 38 38" aria-hidden="true"><g filter="url(#pcut)">${b}</g></svg>`, P = '#f4ecd8', K = '#6b4426';
-// ฟิลเตอร์กระดาษตัด: ขอบครีมหนาแบบตัดกรรไกร + เงาหล่น + เกรนกระดาษ ใส่ครั้งเดียวทั้งหน้า
-const PCUT = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pcut" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="d"/><feFlood flood-color="#fbf4e2"/><feComposite in2="d" operator="in" result="edge"/><feOffset in="d" dx="1.2" dy="1.8" result="o"/><feFlood flood-color="#3b2a1c" flood-opacity=".35"/><feComposite in2="o" operator="in" result="sh"/><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .1  0 0 0 .18 0" result="gr"/><feComposite in="gr" in2="SourceGraphic" operator="in" result="g2"/><feMerge><feMergeNode in="sh"/><feMergeNode in="edge"/><feMergeNode in="SourceGraphic"/><feMergeNode in="g2"/></feMerge></filter></svg>';
-document.body.insertAdjacentHTML('beforeend', PCUT);
+const g = (b) => `<svg viewBox="-3 -3 38 38" aria-hidden="true">${b}</svg>`, P = '#f4ecd8', K = '#6b4426';
 const ICO = {
   sound1: g(`<rect x="5" y="4" width="22" height="24" rx="2" fill="#c9a86a"/><path d="M9 9h14M9 14h14M9 19h14M9 24h14" stroke="#8a6a3e" stroke-width="2"/>`),
   sound2: g(`<rect x="5" y="4" width="22" height="24" rx="2" fill="#7a5a3a"/><path d="M9 9h14M9 14h14M9 19h14M9 24h14" stroke="#c9a86a" stroke-width="2.5"/><path d="M4 4l24 24" stroke="#b33" stroke-width="3"/>`),
@@ -404,13 +417,13 @@ const H = {
     cam = null; placing = null; lastTut = ''; s = $('#tut').checked ? E.newTutorial($('#nm').value) : E.newGame($('#nm').value); if (!s.tutorial) toast('กด "ให้เช่า" แล้วเลือกห้องว่าง'); },
   skiptut() { fresh = placing = null; cam = null; lastTut = ''; s = E.newGame(s.dormName); amb('tutSkip'); toast('เฮียชัยกลับบ้านแล้ว หอนี้ให้คุณลองดูแล 28 วัน เริ่มวันที่ 1'); },
   real() { placing = null; cam = null; lastTut = ''; s = E.newGame(s.dormName); amb('tutDone'); toast('วันที่ 1 ของจริง รอดครบ 28 วัน เฮียชัยโอนโฉนดให้'); },
-  set() { setDlg(); return 1; }, coffee() { open('<h2>ค่ากาแฟผู้พัฒนา</h2><p>เล่นฟรีทั้งเกม ถ้าชอบอยากเลี้ยงกาแฟสักแก้วก็สแกนได้ ไม่เลี้ยงก็เล่นต่อได้เหมือนเดิม</p><img class="qr" src="' + QR + '" alt="QR พร้อมเพย์ ค่ากาแฟผู้พัฒนา" width="180" height="180">' + btn('set', 'กลับไปตั้งค่า')); return 1; }, mute() { toggleMute(); setDlg(); return 1; },
+  set() { setDlg(); return 1; }, coffee() { open('<h2>ค่ากาแฟผู้พัฒนา</h2><img class="qr" src="' + QR + '" alt="QR พร้อมเพย์ ค่ากาแฟผู้พัฒนา" width="220" height="220"><p>สแกนจ่ายด้วยแอปธนาคารไหนก็ได้ ใส่เท่าไหร่ก็ได้ เล่นฟรีทั้งเกม ไม่เลี้ยงก็เล่นต่อได้เหมือนเดิม</p>'); return 1; }, mute() { toggleMute(); setDlg(); return 1; },
   wipe(k) { if (k === 'cover') { dlg.close(); held = null; try { localStorage.removeItem(KEY); } catch {} return H.new(); }
     if (k !== 'ask') { dlg.close(); held = null; cam = placing = null; lastTut = ''; s = k === 'tut' ? E.newTutorial(s.dormName) : E.newGame(s.dormName); try { localStorage.removeItem(KEY); } catch {} return; } return 1; },
   // หน้ายืนยันลบเซฟ ใช้ร่วมกันทั้งเมนูตั้งค่าและปุ่มลงหลักปักหอบนหน้าปก
   sure(k) { const g = s || held; open(`<h2>${k === 'tut' ? 'เล่นบทสอนอีกครั้ง' : 'เริ่มเกมใหม่'}</h2><p>เซฟหอ ${esc(g.dormName)} ${dayTxt(g, 'วันที่ ')} จะถูกลบ เล่นต่อจากเดิมไม่ได้อีก</p>${btn('wipe:' + k, 'ยืนยัน ลบเซฟแล้วเริ่ม', 'stir')}${k === 'cover' ? btn('shut', 'ไม่ลบ กลับ') : btn('set', 'ไม่ลบ กลับไปตั้งค่า')}`); return 1; }, shut() { dlg.close(); return 1; }, cont() { s = held; },
   title() { s = held = null; try { localStorage.removeItem(KEY); } catch {} },
-  help() { open('<h2>วิธีเล่น</h2><p>เช้า: คัดคน จัดลงห้อง<br>ค่ำ: ตัดสินเรื่องในกลุ่ม และรับมือแขกไม่ได้รับเชิญ<br>ลูกบ้านจ่ายค่าเช่าทุกคืนตอนนอน<br>ทุก 7 วันหักค่าน้ำค่าไฟเอง เงินไม่พอโดนตัดไฟหรือตัดน้ำ ลูกบ้านหงุดหงิดทุกคืนจนกว่าจะจ่ายค้างกับค่าต่อ<br>บางค่ำมีบิลซ่อมโผล่มา จ่ายเลยหรือผัดไว้ก่อน ผัดแล้วมีผลเสีย<br>อยู่รอดครบ 28 วันชนะ<br>เพ่งเล็งเต็ม 100 หอโดนปิด<br>สงบเหลือ 0 ลูกบ้านที่อารมณ์แย่สุดย้ายออกทุกคืน<br>ปรับเงินแล้วบางคนขอค้างไว้ก่อน ค่ำถัดไปเลือกทวงหรือปล่อยได้ ค้างนานเกิน 3 วันได้คืนแค่บางส่วน<br>ไกล่เกลี่ย ยุ หรือแกล้งตายแล้ว บางเรื่องมีตอนต่อ เรื่องเล็กสรุปให้ตอนเช้า เรื่องใหญ่กลับมาให้ตัดสินอีกรอบ<br>ปุ่มต่อเติม: สร้างชั้น 3 ห้อง 404 โต๊ะหมอดูประจำ และสกิลเจ้าของหอ</p><p>แถบเล็กใต้ลูกบ้านคืออารมณ์ หมดเมื่อไรย้ายออก</p>'); return 1; },
+  help() { open('<h2>วิธีเล่น</h2><p>เช้า: คัดคน จัดลงห้อง<br>แตะห้องตอนเช้าเพื่ออัปเกรด หรือเชิญลูกบ้านออกได้วันละ 1 คน (คืนมัดจำ 2 วัน เพ่งเล็ง +5)<br>ค่ำ: ตัดสินเรื่องในกลุ่ม และรับมือแขกไม่ได้รับเชิญ<br>ลูกบ้านจ่ายค่าเช่าทุกคืนตอนนอน<br>ทุก 7 วันหักค่าน้ำค่าไฟเอง เงินไม่พอโดนตัดไฟหรือตัดน้ำ ลูกบ้านหงุดหงิดทุกคืนจนกว่าจะจ่ายค้างกับค่าต่อ<br>บางค่ำมีบิลซ่อมโผล่มา จ่ายเลยหรือผัดไว้ก่อน ผัดแล้วมีผลเสีย<br>อยู่รอดครบ 28 วันชนะ<br>เพ่งเล็งเต็ม 100 หอโดนปิด<br>สงบเหลือ 0 ลูกบ้านที่อารมณ์แย่สุดย้ายออกทุกคืน<br>ปรับเงินแล้วบางคนขอค้างไว้ก่อน ค่ำถัดไปเลือกทวงหรือปล่อยได้ ค้างนานเกิน 3 วันได้คืนแค่บางส่วน<br>ไกล่เกลี่ย ยุ หรือแกล้งตายแล้ว บางเรื่องมีตอนต่อ เรื่องเล็กสรุปให้ตอนเช้า เรื่องใหญ่กลับมาให้ตัดสินอีกรอบ<br>ปุ่มต่อเติม: สร้างชั้น 3 ห้อง 404 โต๊ะหมอดูประจำ และสกิลเจ้าของหอ</p><p>แถบเล็กใต้ลูกบ้านคืออารมณ์ หมดเมื่อไรย้ายออก</p>'); return 1; },
   alm() { almanacDlg(); return 1; }, report() { sharePng(reportCard(), 'rent-rumors-report.png'); return 1; },
   close() { dlg.close(); return 1; }, reload() { if (s) store.set(); location.reload(); return 1; }, place(id) { placing = placing === id ? null : id; if (placing) aim = freeRooms()[0]; }, ask(id, q) { bad(E.ask(s, id, +q)); },
   room(id) { if (placing) { if (!bad(E.accept(s, placing, id))) { placing = null; aim = id; sfx('door'); } } else { if (s.rooms.find(r => r.id === id)?.tenantId) amb('listen', panOf(id)); roomDlg(E.room(s, id)); return 1; } },
@@ -419,6 +432,21 @@ const H = {
   shop() { if (s.tutorial && !s.tutorial.shop) { s.tutorial.shop = 1; store.set(); } shopTab = ['building', 'perk'].find(k => Object.values(E.U).some(u => u.cat === k && !E.has(s, u.id) && !(u.requires && !E.has(s, u.requires)) && s.cash >= u.cost)) || 'building'; shopDlg(); return 1; }, tab(k) { shopTab = k; shopDlg(); return 1; },
   buyb(u) { confirmDlg(E.U[u].cat === 'perk' ? 'skill' : 'building', E.U[u].name, E.U[u].cost, 'okbuyb:' + u, 'tab:' + shopTab); return 1; }, okbuyb(u) { const x = E.buyB(s, u); if (!bad(x)) { sfx('cash'); dlg.close(); fresh = u; toast((x.quip ? x.quip + ' · ' : '') + (FXT[u] || 'สร้างเสร็จแล้ว')); if (u === 'floor_3') aim = '302'; if (u === 'attic_404') aim = '404'; } },
   peep(id) { const x = E.peep(s, id); if (!bad(x)) { roomDlg(E.roomOf(s, id)); toast(E.T[id].name + ': ' + x.text); } },
+  evict(r) {
+    const rm = E.room(s, r), t = rm && E.T[rm.tenantId]; if (!t) return 1;
+    const cost = E.evictCost(s, t.id), after = s.cash - cost;
+    const rels = E.relsOf(s, t.id).filter(R => E.roomOf(s, R.a === t.id ? R.b : R.a));
+    const relNote = rels.length ? '<p class="hint">คนสนิทหรือคู่กัดในหอจะมีปฏิกิริยาตอนเชิญออก</p>' : '';
+    const warn = !s.tutorial && after < E.utilDue(s) ? `<p class="warn">คืนมัดจำแล้วเหลือ ฿${fmt(Math.max(0, after))} อาจไม่พอค่าน้ำค่าไฟรอบหน้า</p>` : '';
+    open(`<h2>เชิญ ${esc(t.name)} ออกจากห้อง ${esc(r)}?</h2><p>คืนค่ามัดจำ 2 วัน <b>-฿${fmt(cost)}</b> (เงินตอนนี้ ฿${fmt(s.cash)} → เหลือ ฿${fmt(Math.max(0, after))})<br>ความเพ่งเล็ง <b>+5</b> · ห้องจะว่างทันที<br>เชิญออกได้วันละ 1 คน และพัก 3 วันก่อนกลับมาสมัครใหม่</p>${relNote}${warn}${btn('okevict:' + r, 'ยืนยัน เชิญออก', 'evict-go')}${btn('rdlg:' + r, 'ยกเลิก')}`);
+    return 1;
+  },
+  okevict(r) {
+    const rm = E.room(s, r), who = rm?.tenantId && nm(rm.tenantId);
+    const x = E.evict(s, r); if (bad(x)) return 1;
+    dlg.close(); sfx(s.result === 'police' ? 'police' : 'door');
+    toast(`เชิญ ${who} ออกแล้ว  คืนมัดจำ -฿${fmt(x.cost)}  เพ่งเล็ง +5`);
+  },
   blame() { if (!bad(E.blame(s))) { toast('โยนความผิดสำเร็จ เพ่งเล็ง -10'); sfx('stir'); } },
   bill(v) { const r = E.payBill(s, v === '1'); if (!bad(r)) { toast(r.line || (v === '1' ? 'จ่ายแล้ว' : 'ผัดไว้ก่อน')); sfx(v === '1' ? 'cash' : 'stir'); } },
   restore() { const r = E.restoreUtil(s); if (!bad(r)) { toast(r.line || 'ต่อกลับแล้ว'); sfx('cash'); } },
@@ -466,7 +494,7 @@ function notices(w, raw) {
 }
 function showUpdate() { if (!updateEl) return; updateEl.innerHTML = btn('reload', 'มีเวอร์ชันใหม่! แตะเพื่อโหลด (เซฟให้ก่อน)', 'next update-btn'); updateEl.hidden = false; document.body.classList.add('upd'); }
 // ช่วงสอน: ปิดหน้าต่างแล้ววาดใหม่ ให้บทสอนเดินไปขั้นถัดไป
-dlg.addEventListener('close', () => { if (s?.tutorial && app.classList.contains('tutlock')) render(); });
+dlg.addEventListener('close', () => { document.body.classList.remove('dlg-open'); if (s?.tutorial && app.classList.contains('tutlock')) render(); });
 // รีโหลดแท็บกลางทางทำให้ fetch ถูกยกเลิก ("Failed to fetch") ไม่ใช่ข้อมูลเสีย: ไม่ต้องรายงาน และโหลดซ้ำหนึ่งรอบถ้าเน็ตสะดุด
 let leaving = false; addEventListener('pagehide', () => { leaving = true; });
 try {

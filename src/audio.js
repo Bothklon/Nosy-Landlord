@@ -485,9 +485,13 @@ function updateBtn() {
 export function toggleMute() {
   state.muted = !state.muted;
   savePref();
-  if (!state.muted) ensureCtx();
+  if (!state.muted) {
+    ensureCtx();
+    if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+  }
   if (masterGain && ctx) {
     masterGain.gain.setTargetAtTime(state.muted ? 0 : 1, ctx.currentTime, 0.04);
+    if (state.muted) setTimeout(() => { if (state.muted && ctx && ctx.state === 'running') ctx.suspend().catch(() => {}); }, 160);
   }
   restartBgmLoop();
   updateBtn();
@@ -545,13 +549,22 @@ document.addEventListener('click', e => {
 }, { passive: true });
 
 document.addEventListener('visibilitychange', () => {
-  if (!ctx || !masterGain || state.muted) return;
-  masterGain.gain.setTargetAtTime(document.hidden ? 0 : 1, ctx.currentTime, 0.08);
+  if (document.hidden) {
+    if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+    if (ctx && ctx.state === 'running') ctx.suspend().catch(() => {});
+    return;
+  }
+  if (!state.muted) {
+    if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+    if (masterGain && ctx) masterGain.gain.setTargetAtTime(1, ctx.currentTime, 0.08);
+    restartBgmLoop();
+  }
 });
 
 const appEl = document.getElementById('app');
 if (appEl) {
-  new MutationObserver(syncBgmFromDom).observe(appEl, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
+  // เฝ้าเฉพาะ childList ระดับบนสุด (ui.js วาดใหม่ผ่าน app.innerHTML) ไม่จับการเปลี่ยน style ตอนปัดตึก
+  new MutationObserver(syncBgmFromDom).observe(appEl, { childList: true });
 }
 
 if (document.readyState === 'loading') {
