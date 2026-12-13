@@ -4,7 +4,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { E, data } from './load.mjs';
 import { run } from './sim.mjs';
 const set = m => { const s = E.newGame('ทดสอบ', 1); for (const [r, t] of Object.entries(m)) { E.room(s, r).tenantId = t; E.info(s, t).joined = 1; } s.applicants = []; return s; };
-const close = s => { s.incidents.forEach((_, i) => E.respond(s, i, 'ignore')); while (s.visitor) E.answerVisitor(s, 0); };
+// ปิดเคสและแขกของคืนนี้: แขกบางรายล็อกตัวเลือกตามเงื่อนไข จึงเลือกตัวแรกที่กดได้
+const close = s => { s.incidents.forEach((_, i) => E.respond(s, i, 'ignore')); while (s.visitor) { const i = E.V[s.visitor].choices.findIndex((_, i) => E.visitorAvailable(s, i)); if (i < 0 || !E.answerVisitor(s, i).ok) s.visitor = null; } };
 test('เพื่อนบ้าน 4 ทิศครบและสมมาตร', () => {
   assert.deepEqual(E.neighbors['202'], { left: '201', right: '203', down: '102', up: '302' });
   assert.deepEqual(E.neighbors['101'], { up: '201', right: '102' });
@@ -107,8 +108,8 @@ test('ครบ 7 วัน: ไม่มีหนี้ เพ่งเล็�
   assert.equal(E.B.debt, undefined);
 });
 
-test('M2: ลูกบ้านครบ 16 คน มีข้อมูลพอเล่น', () => {
-  assert.equal(Object.keys(E.T).length, 16);
+test('M5: ลูกบ้านครบ 22 คน มีข้อมูลพอเล่น', () => {
+  assert.equal(Object.keys(E.T).length, 22);
   for (const t of Object.values(E.T)) assert.ok(t.name && t.qa.length >= 2 && t.traits.length && t.secret && Number.isFinite(t.rent), t.id);
 });
 test('M2: ชั้น 3 และห้อง 404 ต้องสร้างก่อนถึงเข้าได้', () => {
@@ -134,8 +135,8 @@ test('M2: รอดครบ 28 วันแล้วเล่นต่อแบ
   assert.ok(E.goEndless(s).ok); assert.equal(s.day, 29); assert.equal(s.endless, true); assert.deepEqual(E.load(JSON.stringify(s)), s);
   s.day = 35; s.cash = 0; E.toEvening(s); close(s); E.endDay(s); assert.equal(s.phase, 'morning'); assert.equal(s.day, 36);
 });
-test('M2: คอมโบผีแอร์ฟรี + ลุงสมชายส่อง + ล่าท้าผี', () => {
-  assert.equal(data.adjacency.combos.length, 6);
+test('M5: คอมโบผีแอร์ฟรี + ลุงสมชายส่อง + คอมโบตัวละครใหม่', () => {
+  assert.equal(data.adjacency.combos.length, 14);
   const s = set({ 302: 'pam', 301: 'lung_somchai' }); s.building.push('floor_3', 'attic_404'); E.room(s, '404').tenantId = 'ghost_404'; E.info(s, 'ghost_404').joined = 1;
   E.room(s, '302').upgrades.push('secondhand_ac'); E.room(s, '303').tenantId = 'oat'; E.room(s, '201').tenantId = 'boss_k';
   const ids = E.comboPairs(s).map(k => k.id); for (const k of ['free_ghost_ac', 'ghost_hunt', 'peephole_spy']) assert.ok(ids.includes(k), k);

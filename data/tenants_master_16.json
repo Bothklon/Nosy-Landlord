@@ -15,6 +15,13 @@
         "th": "ตัวละครขยาย 8 คน (ปลดล็อกคู่กับชั้น 3, ห้อง 404 และห้องหรู)",
         "en": "8 expansion tenants (unlocked with Floor 3, Room 404, and luxury upgrades)"
       }
+    },
+    "3": {
+      "milestone": "M5",
+      "description": {
+        "th": "ลูกบ้านออริจินัลชุดใหม่ 6 คน ทยอยเปิดให้สมัครตามวัน ตั้งแต่วันที่ 1 ถึง 12",
+        "en": "Six original tenants become available on scheduled days 1 through 12"
+      }
     }
   },
   "groups": {
@@ -997,6 +1004,627 @@
         "bluff": {
           "th": "ลุงแกสายตาสั้นมาก มองอะไรไม่ค่อยเห็นหรอก อย่าไปหวังพึ่งเลย!",
           "en": "Blind as a bat! Won't notice a thing!"
+        }
+      }
+    },
+    {
+      "id": "chef_toon",
+      "trait": "polite",
+      "batch": 3,
+      "minDay": 1,
+      "group": "A_normal",
+      "name": {
+        "th": "เชฟตูน",
+        "en": "Chef Toon"
+      },
+      "role": {
+        "th": "พ่อครัวข้าวกล่องรอบดึก",
+        "en": "Late-night meal-box cook"
+      },
+      "rentWeekly": 3800,
+      "deposit": 3800,
+      "visibleTraits": [
+        {
+          "id": "late_cook",
+          "th": "ทำข้าวกล่องรอบดึก",
+          "en": "Late-night cook"
+        }
+      ],
+      "secretTrait": {
+        "id": "comfort_food",
+        "name": {
+          "th": "ข้าวกล่องปลอบใจ",
+          "en": "Comfort food"
+        },
+        "desc": {
+          "th": "แบ่งข้าวช่วยให้อารมณ์ดี",
+          "en": "Shares meals to cheer neighbors."
+        }
+      },
+      "adjacency": {
+        "emits": {
+          "noise": 0,
+          "smell": 1,
+          "weird": 0,
+          "safety": 1
+        },
+        "emitDirections": [
+          "left",
+          "right"
+        ],
+        "sensitivities": {
+          "noise": 0.6,
+          "smell": 1,
+          "weird": 1
+        },
+        "specialRule": "Late-night meals comfort the adjacent doctor."
+      },
+      "interview": {
+        "intro": {
+          "th": "ผมทำข้าวกล่องขายรอบดึกครับ กลิ่นกะเพราอาจลอยหน่อยครับ",
+          "en": "I cook meal boxes late at night; the basil aroma may drift."
+        },
+        "baitQuestions": [
+          {
+            "question": {
+              "th": "ทำอาหารเสียงดังไหม?",
+              "en": "Is cooking noisy?"
+            },
+            "reply": {
+              "th": "เตรียมของเงียบๆ ครับ แต่กลิ่นห้ามไม่ได้ครับ",
+              "en": "I prep quietly, though I can't contain the smell."
+            },
+            "clueLevel": "low"
+          },
+          {
+            "question": {
+              "th": "แบ่งข้าวให้เพื่อนบ้านไหม?",
+              "en": "Do you share meals?"
+            },
+            "reply": {
+              "th": "ใครหิวมาเคาะห้องได้เลยครับ",
+              "en": "Hungry neighbors can knock."
+            },
+            "clueLevel": "medium"
+          }
+        ]
+      },
+      "chatVoice": {
+        "nickname": {
+          "th": "เชฟตูน",
+          "en": "Chef Toon"
+        },
+        "style": {
+          "th": "สุภาพและชอบแบ่งอาหาร",
+          "en": "Polite and likes sharing food"
+        }
+      },
+      "oracleHint": {
+        "accurate": {
+          "th": "พ่อครัวใจดี กลิ่นกะเพราลอยถึงห้องข้างๆ",
+          "en": "A kind cook with a drifting basil aroma."
+        },
+        "bluff": {
+          "th": "เขาเปิดเพลงทำครัวดังทั้งคืน",
+          "en": "He blasts music all night."
+        }
+      }
+    },
+    {
+      "id": "pang",
+      "trait": "polite",
+      "batch": 3,
+      "minDay": 5,
+      "group": "A_normal",
+      "name": {
+        "th": "พี่แป้ง",
+        "en": "Pang"
+      },
+      "role": {
+        "th": "ครูสอนโยคะออนไลน์",
+        "en": "Online yoga teacher"
+      },
+      "rentWeekly": 4000,
+      "deposit": 4000,
+      "visibleTraits": [
+        {
+          "id": "yoga",
+          "th": "สอนโยคะออนไลน์",
+          "en": "Online yoga teacher"
+        }
+      ],
+      "secretTrait": {
+        "id": "tibetan_bowl",
+        "name": {
+          "th": "ชามทิเบตสู้เบส",
+          "en": "Bass-fighting singing bowl"
+        },
+        "desc": {
+          "th": "ตีชามสู้เสียงดังหลังทนสองคืน",
+          "en": "Strikes a singing bowl after two nights of bass."
+        }
+      },
+      "adjacency": {
+        "emits": {
+          "noise": 0,
+          "smell": 0,
+          "weird": 0,
+          "safety": 1
+        },
+        "emitDirections": [
+          "left",
+          "right",
+          "up",
+          "down"
+        ],
+        "sensitivities": {
+          "noise": 1,
+          "smell": 1,
+          "weird": 0.5
+        },
+        "specialRule": "Calms neighbors and dislikes loud bass."
+      },
+      "interview": {
+        "intro": {
+          "th": "แป้งสอนโยคะอยู่ที่ห้องค่ะ เงียบเรียบร้อยค่ะ",
+          "en": "I teach yoga from home and keep things quiet."
+        },
+        "baitQuestions": [
+          {
+            "question": {
+              "th": "ถ้าข้างห้องเปิดเพลงดัง?",
+              "en": "What if the neighbor plays loud music?"
+            },
+            "reply": {
+              "th": "หายใจลึกๆ ก่อนค่ะ ถ้าสองคืนคงตีชามค่ะ",
+              "en": "I breathe first. After two nights, the bowl comes out."
+            },
+            "clueLevel": "high"
+          },
+          {
+            "question": {
+              "th": "สอนคลาสกี่โมง?",
+              "en": "When are your classes?"
+            },
+            "reply": {
+              "th": "ช่วงเช้าค่ะ ก่อนทุกคนตื่นนิดหน่อยค่ะ",
+              "en": "In the morning, just before everyone wakes up."
+            },
+            "clueLevel": "low"
+          }
+        ]
+      },
+      "chatVoice": {
+        "nickname": {
+          "th": "พี่แป้ง",
+          "en": "Pang"
+        },
+        "style": {
+          "th": "ใจเย็นแต่มีขีดจำกัด",
+          "en": "Calm until pushed too far"
+        }
+      },
+      "oracleHint": {
+        "accurate": {
+          "th": "ครูโยคะใจเย็นแต่แพ้เสียงเบส",
+          "en": "A calm teacher who dislikes bass."
+        },
+        "bluff": {
+          "th": "สายปาร์ตี้เสียงดัง",
+          "en": "A loud party-goer."
+        }
+      }
+    },
+    {
+      "id": "jon",
+      "trait": "broke",
+      "batch": 3,
+      "minDay": 8,
+      "group": "B_chaos",
+      "name": {
+        "th": "ไอ้จ้อน",
+        "en": "Jon"
+      },
+      "role": {
+        "th": "มือกีตาร์อกหัก",
+        "en": "Heartbroken guitarist"
+      },
+      "rentWeekly": 4600,
+      "deposit": 4600,
+      "visibleTraits": [
+        {
+          "id": "guitar",
+          "th": "ซ้อมกีตาร์ดึก",
+          "en": "Late-night guitar"
+        }
+      ],
+      "secretTrait": {
+        "id": "breakup_song",
+        "name": {
+          "th": "เพลงอกหักวน 20 รอบ",
+          "en": "Twenty-loop breakup song"
+        },
+        "desc": {
+          "th": "ซ้อมเพลงเศร้าจนเพื่อนบ้านจำได้",
+          "en": "Repeats the same sad song until neighbors know it."
+        }
+      },
+      "adjacency": {
+        "emits": {
+          "noise": 2,
+          "smell": 0,
+          "weird": 0,
+          "safety": 0
+        },
+        "emitDirections": [
+          "left",
+          "right",
+          "up"
+        ],
+        "sensitivities": {
+          "noise": 0.4,
+          "smell": 1,
+          "weird": 0.5
+        },
+        "specialRule": "Makes noise but tolerates it; can duet with Room 404."
+      },
+      "interview": {
+        "intro": {
+          "th": "ขอซ้อมกีตาร์หน่อยนะครับ อกหักนิดหน่อย เพลงเลยเศร้าครับ",
+          "en": "Let me practice guitar. Heartbreak makes the songs sad."
+        },
+        "baitQuestions": [
+          {
+            "question": {
+              "th": "ซ้อมกี่โมง?",
+              "en": "When do you practice?"
+            },
+            "reply": {
+              "th": "หลังเที่ยงคืนครับ",
+              "en": "After midnight."
+            },
+            "clueLevel": "high"
+          },
+          {
+            "question": {
+              "th": "เพลงนี้แต่งให้ใคร?",
+              "en": "Who is the song about?"
+            },
+            "reply": {
+              "th": "ให้คนที่ไม่กลับมาฟังแล้วครับ",
+              "en": "Someone who will not come back to listen."
+            },
+            "clueLevel": "medium"
+          }
+        ]
+      },
+      "chatVoice": {
+        "nickname": {
+          "th": "จ้อนมือกีตาร์",
+          "en": "Jon the guitarist"
+        },
+        "style": {
+          "th": "พูดเหมือนเพลงเศร้าและมักค้างค่าปรับ",
+          "en": "Talks like a sad song and often owes fines"
+        }
+      },
+      "oracleHint": {
+        "accurate": {
+          "th": "นักดนตรีซ้อมดึกและอาจค้างค่าปรับ",
+          "en": "A late-night musician who may owe fines."
+        },
+        "bluff": {
+          "th": "นักดนตรีเงียบสนิท",
+          "en": "A perfectly quiet musician."
+        }
+      }
+    },
+    {
+      "id": "tim",
+      "trait": "grumbler",
+      "batch": 3,
+      "minDay": 9,
+      "group": "B_chaos",
+      "name": {
+        "th": "เจ๊ติ๋ม",
+        "en": "Tim"
+      },
+      "role": {
+        "th": "ร้านซักรีดปากตลาด",
+        "en": "Market-lane laundry owner"
+      },
+      "rentWeekly": 4900,
+      "deposit": 4900,
+      "visibleTraits": [
+        {
+          "id": "laundry",
+          "th": "รับซักรีด",
+          "en": "Runs a laundry"
+        }
+      ],
+      "secretTrait": {
+        "id": "market_radar",
+        "name": {
+          "th": "เรดาร์ประจำซอย",
+          "en": "Neighborhood news radar"
+        },
+        "desc": {
+          "th": "รู้ข่าวไว ช่วยเปิดโปงความลับได้",
+          "en": "Knows local news and can uncover secrets."
+        }
+      },
+      "adjacency": {
+        "emits": {
+          "noise": 1,
+          "smell": 1,
+          "weird": 0,
+          "safety": 0
+        },
+        "emitDirections": [
+          "left",
+          "right"
+        ],
+        "sensitivities": {
+          "noise": 0.7,
+          "smell": 0.7,
+          "weird": 1
+        },
+        "specialRule": "Laundry noise and softener scent; good at neighborhood gossip."
+      },
+      "interview": {
+        "intro": {
+          "th": "เจ๊อยู่เงียบๆ ค่ะ แค่เครื่องซักผ้าหมุนนิดหน่อยค่ะ",
+          "en": "I'm quiet, just the washer spinning a little."
+        },
+        "baitQuestions": [
+          {
+            "question": {
+              "th": "เปิดเครื่องซักทั้งคืนไหม?",
+              "en": "Does the washer run all night?"
+            },
+            "reply": {
+              "th": "ไม่ทั้งคืนค่ะ แค่ถึงข่าวหน้าหอจบค่ะ",
+              "en": "Not all night, just until the hallway news is done."
+            },
+            "clueLevel": "medium"
+          },
+          {
+            "question": {
+              "th": "รับซักให้ห้องไหนบ้าง?",
+              "en": "Which rooms do you do laundry for?"
+            },
+            "reply": {
+              "th": "ทุกห้องค่ะ ใครมีข่าวดีๆ มาเล่า เจ๊ลดให้ค่ะ",
+              "en": "Every room. Good gossip gets you a discount."
+            },
+            "clueLevel": "low"
+          }
+        ]
+      },
+      "chatVoice": {
+        "nickname": {
+          "th": "เจ๊ติ๋ม",
+          "en": "Auntie Tim"
+        },
+        "style": {
+          "th": "บ่นเก่งและรู้ข่าวไว",
+          "en": "Complains and hears news early"
+        }
+      },
+      "oracleHint": {
+        "accurate": {
+          "th": "ร้านซักรีดที่เป็นสายข่าว",
+          "en": "A laundry owner who knows the gossip."
+        },
+        "bluff": {
+          "th": "ไม่สนใจเรื่องชาวบ้าน",
+          "en": "Never notices the neighbors."
+        }
+      }
+    },
+    {
+      "id": "moo",
+      "trait": "hush",
+      "batch": 3,
+      "minDay": 10,
+      "group": "C_shady",
+      "name": {
+        "th": "พี่หมู",
+        "en": "Moo"
+      },
+      "role": {
+        "th": "นักสืบเอกชนสายซุ่ม",
+        "en": "Undercover private investigator"
+      },
+      "rentWeekly": 7800,
+      "deposit": 7800,
+      "visibleTraits": [
+        {
+          "id": "private_eye",
+          "th": "นักสืบเอกชน",
+          "en": "Private investigator"
+        }
+      ],
+      "secretTrait": {
+        "id": "zoom_lens",
+        "name": {
+          "th": "เลนส์ซูมส่องห้องตรงข้าม",
+          "en": "Long-lens peeping"
+        },
+        "desc": {
+          "th": "เก็บข้อมูลเพื่อนบ้านเก่งเกินอาชีพ",
+          "en": "Collects too much neighbor intelligence."
+        }
+      },
+      "adjacency": {
+        "emits": {
+          "noise": 0,
+          "smell": 0,
+          "weird": 1,
+          "safety": -1
+        },
+        "emitDirections": [
+          "left",
+          "right"
+        ],
+        "sensitivities": {
+          "noise": 0.8,
+          "smell": 1,
+          "weird": 0.5
+        },
+        "specialRule": "Watches the hallway and makes neighbors uneasy."
+      },
+      "interview": {
+        "intro": {
+          "th": "ผมทำงานอิสระครับ เข้าออกไม่เป็นเวลา ขอห้องวิวดีๆ ก็พอครับ",
+          "en": "Freelance work, odd hours. I just want a room with a view."
+        },
+        "baitQuestions": [
+          {
+            "question": {
+              "th": "เห็นอะไรจากห้องบ้าง?",
+              "en": "What can you see from the room?"
+            },
+            "reply": {
+              "th": "เห็นทางเดินชัดครับ ชัดเกินไปหน่อย",
+              "en": "The hallway, clearly. Perhaps too clearly."
+            },
+            "clueLevel": "high"
+          },
+          {
+            "question": {
+              "th": "ทำงานแถวนี้มานานหรือยัง?",
+              "en": "How long have you worked here?"
+            },
+            "reply": {
+              "th": "นานพอจะรู้ตารางเข้าออกของทุกคนครับ",
+              "en": "Long enough to know everyone's schedule."
+            },
+            "clueLevel": "medium"
+          }
+        ]
+      },
+      "chatVoice": {
+        "nickname": {
+          "th": "พี่หมูนักสืบ",
+          "en": "Moo the detective"
+        },
+        "style": {
+          "th": "พูดสั้นและรู้เรื่องที่ไม่ควรรู้",
+          "en": "Brief, guarded, and oddly well-informed"
+        }
+      },
+      "oracleHint": {
+        "accurate": {
+          "th": "นักสืบค่าเช่าสูงที่ชอบส่องเพื่อนบ้าน",
+          "en": "An expensive investigator who watches neighbors."
+        },
+        "bluff": {
+          "th": "ทำงานกลางวัน กลับตรงเวลา",
+          "en": "Works regular hours and keeps to himself."
+        }
+      }
+    },
+    {
+      "id": "tonkla",
+      "trait": "hush",
+      "batch": 3,
+      "minDay": 12,
+      "group": "D_vip_supernatural",
+      "name": {
+        "th": "พี่ต้นกล้า",
+        "en": "Tonkla"
+      },
+      "role": {
+        "th": "นักเขียนนิยายผีหมดไฟ",
+        "en": "Burned-out ghost-story writer"
+      },
+      "rentWeekly": 6200,
+      "deposit": 6200,
+      "visibleTraits": [
+        {
+          "id": "horror_writer",
+          "th": "เขียนนิยายผี",
+          "en": "Writes horror"
+        }
+      ],
+      "secretTrait": {
+        "id": "plot_at_three",
+        "name": {
+          "th": "จุดธูปหาพล็อตตีสาม",
+          "en": "Three-AM plot ritual"
+        },
+        "desc": {
+          "th": "ไม่กลัวผีและได้แรงบันดาลใจจาก 404",
+          "en": "Unafraid of ghosts and inspired by Room 404."
+        }
+      },
+      "adjacency": {
+        "emits": {
+          "noise": 0,
+          "smell": 0,
+          "weird": 1,
+          "safety": 0
+        },
+        "emitDirections": [
+          "left",
+          "right"
+        ],
+        "sensitivities": {
+          "noise": 1,
+          "smell": 1,
+          "weird": 0
+        },
+        "specialRule": "Unafraid of paranormal activity; Room 404 inspires his bestseller."
+      },
+      "interview": {
+        "intro": {
+          "th": "ผมกำลังปิดต้นฉบับนิยายผีครับ มีเรื่องเล่าแปลกๆ แถวชั้นบนไหมครับ",
+          "en": "I'm finishing a ghost novel. Any strange stories upstairs?"
+        },
+        "baitQuestions": [
+          {
+            "question": {
+              "th": "กลัวผีไหม?",
+              "en": "Are you afraid of ghosts?"
+            },
+            "reply": {
+              "th": "ไม่ครับ ถ้าเจอจริงคงขอสัมภาษณ์ก่อนครับ",
+              "en": "No. If I meet one, I'll ask for an interview."
+            },
+            "clueLevel": "high"
+          },
+          {
+            "question": {
+              "th": "เขียนนิยายแนวไหน?",
+              "en": "What do you write?"
+            },
+            "reply": {
+              "th": "แนวสยองขวัญครับ แต่ตอนจบยังตันอยู่ครับ",
+              "en": "Horror, though I am stuck on the ending."
+            },
+            "clueLevel": "low"
+          }
+        ]
+      },
+      "chatVoice": {
+        "nickname": {
+          "th": "ต้นกล้านักเขียน",
+          "en": "Tonkla the writer"
+        },
+        "style": {
+          "th": "ชอบถามหาเรื่องผีเพื่อเป็นพล็อต",
+          "en": "Always asks about ghosts for plot ideas"
+        }
+      },
+      "oracleHint": {
+        "accurate": {
+          "th": "นักเขียนที่ไม่กลัวผี อยู่ติดห้อง 404 จะได้พล็อต",
+          "en": "A writer unafraid of ghosts, inspired by Room 404."
+        },
+        "bluff": {
+          "th": "กลัวความมืดและเรื่องเหนือธรรมชาติ",
+          "en": "Afraid of darkness and the supernatural."
         }
       }
     }

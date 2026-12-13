@@ -139,7 +139,7 @@ function cutCard() {
 }
 function visitorCard() {
   const v = E.V[s.visitor];
-  return `<article class="case paper visit"><span class="vf">${visitorFace('visitor_' + s.visitor)}</span><h3>แขกไม่ได้รับเชิญ: ${esc(v.name.th)}</h3>${s.visitorNote ? `<p class="news">${esc(s.visitorNote)}</p>` : ''}<p class="say">“${esc(v.entryLine.th)}”</p><div class="acts">${v.choices.map((c, i) => { const d = E.visitorEffects(s, i); return btn('visit:' + i, `${esc(c.label.th)}<small>${[d.cash && '฿' + sg(d.cash), d.peace && 'สงบ ' + sg(d.peace), d.heat && 'เพ่งเล็ง ' + sg(d.heat)].filter(Boolean).join(' ')}</small>`, i ? 'stir' : 'mediate', s.cash + d.cash < 0); }).join('')}</div></article>`;
+  return `<article class="case paper visit"><span class="vf">${visitorFace('visitor_' + s.visitor)}</span><h3>แขกไม่ได้รับเชิญ: ${esc(v.name.th)}</h3>${s.visitorNote ? `<p class="news">${esc(s.visitorNote)}</p>` : ''}<p class="say">“${esc(E.visitorLine(s))}”</p><div class="acts">${v.choices.map((c, i) => { const d = E.visitorEffects(s, i), mood = [d.moodAll && `อารมณ์ทุกคน ${sg(d.moodAll)}`, ...Object.entries(d.moodTargets || {}).map(([id, n]) => `${E.T[id]?.name || id} ${sg(n)}`)].filter(Boolean); return btn('visit:' + i, `${esc(c.label.th)}<small>${[d.cash && '฿' + sg(d.cash), d.peace && 'สงบ ' + sg(d.peace), d.heat && 'เพ่งเล็ง ' + sg(d.heat), ...mood, d.billCut && 'ค่าน้ำค่าไฟรอบหน้า -฿' + d.billCut.toLocaleString()].filter(Boolean).join(' · ')}</small>`, i ? 'stir' : 'mediate', !E.visitorAvailable(s, i)); }).join('')}</div></article>`;
 }
 // แชตคืนนี้ปล่อยทีละเคส เรียงตามเคส คำตอบเจ้าของหอของเคสก่อนจึงอยู่ก่อนแชตเคสถัดไป
 const caseKey = c => c.day === s.day && c.k != null ? c.k : -1;
