@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { E, data } from './load.mjs';
 import { run } from './sim.mjs';
-const set = m => { const s = E.newGame('ทดสอบ', 1); for (const [r, t] of Object.entries(m)) { E.room(s, r).tenantId = t; E.info(s, t).joined = 1; } s.applicants = []; return s; };
+const set = m => { const s = E.newGame('ทดสอบ', 1); for (const [r, t] of Object.entries(m)) { E.room(s, r).tenantId = t; E.info(s, t).joined = 1; } s.applicants = []; s.taleDay = 1e9; return s; }; // ปิดเรื่องต่อเนื่อง ให้เทสกติกาเดิมวัดเฉพาะระบบของมัน (เทสเรื่องต่อเนื่องอยู่ใน tests/stories.test.mjs)
 // ปิดเคสและแขกของคืนนี้: แขกบางรายล็อกตัวเลือกตามเงื่อนไข จึงเลือกตัวแรกที่กดได้
 const close = s => { s.incidents.forEach((_, i) => E.respond(s, i, 'ignore')); while (s.visitor) { const i = E.V[s.visitor].choices.findIndex((_, i) => E.visitorAvailable(s, i)); if (i < 0 || !E.answerVisitor(s, i).ok) s.visitor = null; } };
 test('เพื่อนบ้าน 4 ทิศครบและสมมาตร', () => {

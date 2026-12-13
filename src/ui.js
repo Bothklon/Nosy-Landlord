@@ -141,6 +141,21 @@ function visitorCard() {
   const v = E.V[s.visitor];
   return `<article class="case paper visit"><span class="vf">${visitorFace('visitor_' + s.visitor)}</span><h3>แขกไม่ได้รับเชิญ: <span class="nw">${esc(v.name.th)}</span></h3>${s.visitorNote ? `<p class="news">${esc(s.visitorNote)}</p>` : ''}<p class="say">“${esc(E.visitorLine(s))}”</p><div class="acts">${v.choices.map((c, i) => { const d = E.visitorEffects(s, i), mood = [d.moodAll && `อารมณ์ทุกคน ${sg(d.moodAll)}`, ...Object.entries(d.moodTargets || {}).map(([id, n]) => `${E.T[id]?.name || id} ${sg(n)}`)].filter(Boolean); return btn('visit:' + i, `${esc(c.label.th)}<small>${[d.cash && '฿' + sg(d.cash), d.peace && 'สงบ ' + sg(d.peace), d.heat && 'เพ่งเล็ง ' + sg(d.heat), ...mood, d.billCut && 'ค่าน้ำค่าไฟรอบหน้า -฿' + d.billCut.toLocaleString()].filter(Boolean).join(' · ')}</small>`, i ? 'stir' : 'mediate', !E.visitorAvailable(s, i)); }).join('')}</div></article>`;
 }
+// เรื่องต่อเนื่อง: เรื่องส่วนตัวของลูกบ้าน หรือเรื่องของคู่ (เพื่อน คู่กัด แอบชอบ แฟน) ปุ่มบอกผลแน่นอนทุกตัว
+const taleOf = x => { const [k, id] = [x.sid.slice(0, 3), x.sid.slice(4)], R = k === 'rel' ? E.relOf(s, id) : null; return { k, id, R, tot: R ? R.eps.length : E.ARC[id]?.length || 0 }; };
+const taleHint = (d, x, R) => [d.cash && '฿' + sg(d.cash), d.peace && 'สงบ ' + sg(d.peace), d.heat && 'เพ่งเล็ง ' + sg(d.heat), d.mood + d.moodA && 'อารมณ์' + nm(x.source) + ' ' + sg(d.mood + d.moodA), R && d.mood + d.moodB && 'อารมณ์' + nm(x.victim) + ' ' + sg(d.mood + d.moodB), d.reveal && 'ได้ฟังความลับ 1 คน'].filter(Boolean).join(' · ');
+function storyCard(i, x) {
+  const ep = E.storyEp(x), { R, tot } = taleOf(x), head = R ? (E.RT[R.type]?.name || 'ความสัมพันธ์') + ': ' + nm(R.a) + ' กับ ' + nm(R.b) : 'เรื่องของ' + nm(x.source);
+  return `<article class="case paper tale"><h3>${esc(head)} <small class="casen">ตอน ${x.ep + 1}/${tot}</small></h3><p class="hint">${esc(ep.title)}</p><div class="acts">${ep.choices.map((c, j) => { const d = E.storyFx(s, x, j); return btn(`story:${i}:${j}`, `${esc(c.label)}<small>${taleHint(d, x, R) || 'ฟังเฉยๆ'}</small>`, j ? 'ignore' : 'mediate', s.cash + d.cash < 0); }).join('')}</div></article>`;
+}
+// ในหน้าห้อง: เรื่องส่วนตัวถึงตอนไหน และความสัมพันธ์ที่เริ่มแล้ว
+function taleInfo(id) {
+  if (!E.ST) return '';
+  const eps = E.ARC[id], ep = s.arcs?.[id]?.ep || 0, rs = E.relsOf(s, id);
+  const a = eps ? (E.info(s, id).loyal ? 'ลูกบ้านขาประจำ (จบเรื่องแล้ว อารมณ์ +' + E.TR.loyalMood + ' ทุกคืน ไม่ย้ายออกเพราะหอวุ่น)' : 'เรื่องส่วนตัว ตอน ' + ep + '/' + eps.length) : '';
+  const r = rs.map(R => (E.RT[R.type]?.name || '') + ' ' + nm(R.a === id ? R.b : R.a)).join(', ');
+  return a || r ? `<p class="hint">${esc(a)}${a && r ? '<br>' : ''}${r ? 'ความสัมพันธ์: ' + esc(r) : ''}</p>` : '';
+}
 // แชตคืนนี้ปล่อยทีละเคส เรียงตามเคส คำตอบเจ้าของหอของเคสก่อนจึงอยู่ก่อนแชตเคสถัดไป
 const caseKey = c => c.day === s.day && c.k != null ? c.k : -1;
 const caseChat = cur => s.chat.filter(c => c.day >= s.day - 1 && !(caseKey(c) > cur)).map((c, n) => [c, n]).sort((a, b) => caseKey(a[0]) - caseKey(b[0]) || a[1] - b[1]).map(x => x[0]);
@@ -150,6 +165,7 @@ function evening() {
   ${x && x.sub === 'social' ? `<article class="case paper"><h3>${SOCT[x.out] || 'ตอนต่อ'}: ${E.T[x.source].name} กับ ${E.T[x.victim].name}</h3><div class="acts">${E.SOC.map(c => btn(`fu:${i}:${c}`, `${SOCA[c]}<small>${SOCH[c]}</small>`, c)).join('')}</div></article>`
   : x && x.sub === 'threat' ? `<article class="case paper"><h3>ขู่แจ้งเพจแฉ: ${E.T[x.source].name} ฿${fmt(x.amount)}</h3><div class="acts">${E.THREAT.map(c => btn(`fu:${i}:${c}`, `${THA[c]}<small>${thHint(c, x)}</small>`, THC[c])).join('')}</div></article>`
   : x && x.kind === 'fu' ? `<article class="case paper"><h3>ค้างปรับ: ${E.T[x.source].name} ฿${fmt(x.amount)}</h3><div class="acts">${E.FU_ACTS.map(c => btn(`fu:${i}:${c}`, `${FUA[c]}<small>${fuHint(c, x)}</small>`, FUC[c])).join('')}</div></article>`
+  : x && x.kind === 'story' ? storyCard(i, x)
   : x ? `<article class="case paper"><h3>${caseTitle(x)}: ${E.T[x.source].name}${x.victim === x.source ? '' : ' กับ ' + E.T[x.victim].name}</h3><div class="acts">${Object.keys(ACT).map(a => btn(`act:${i}:${a}`, `${ACT[a]}<small>${hint(a, x)}</small>`, a, s.cash + E.effects(s, x, a).cash < 0 || a === 'fine' && !E.canFine(x))).join('')}</div></article>` : s.visitor ? visitorCard() : s.bill ? billCard() : utilNote() + cutCard() + btn('end', endLabel(), 'next')}`;
 }
 // ของฝาก: โปสการ์ดจากเฮียชัยตามฉายา เก็บสะสมข้ามรอบ
@@ -284,7 +300,7 @@ function setDlg() {
 function open(html, closeLabel = 'ปิด', cls = '') { dlg.innerHTML = `<div class="paper dl ${cls}">${html}${btn('close', closeLabel, cls ? 'next' : '')}</div>`; if (!dlg.open) { dlg.tabIndex = -1; dlg.showModal(); } dlg.focus(); }
 function roomDlg(r) {
   const t = E.T[r.tenantId], p = t && E.info(s, t.id);
-  open(`<h2>ห้อง ${r.id}${t ? ' : ' + t.name : ''}</h2>${t ? `<p>${t.traits.join(', ')}<br>นิสัยลับ: ${p.known ? t.secret : '???'}<br>อารมณ์ ${p.mood}/100</p>` : r.left ? '<p>ห้องว่าง: ' + esc(leftTxt(r)) + '</p>' : '<p>ห้องว่าง ยังไม่มีคนเช่า</p>'}${t && E.has(s, 'peephole_glass') && !p.known ? btn('peep:' + t.id, 'ส่องกระจก เฉลยนิสัยลับ<small>เพ่งเล็ง +4 วันละครั้ง</small>', '', s.peeped) : ''}<h3>อัปเกรดห้อง</h3>${Object.values(E.U).filter(u => u.cat === 'room').map(u => upg(`buy:${r.id}:${u.id}`, u, r.upgrades.includes(u.id), u.requires && !r.upgrades.includes(u.requires) ? u.requires : null, s.phase === 'over' || s.cash < u.cost, ba(r, u.id))).join('')}`);
+  open(`<h2>ห้อง ${r.id}${t ? ' : ' + t.name : ''}</h2>${t ? `<p>${t.traits.join(', ')}<br>นิสัยลับ: ${p.known ? t.secret : '???'}<br>อารมณ์ ${p.mood}/100</p>${taleInfo(t.id)}` : r.left ? '<p>ห้องว่าง: ' + esc(leftTxt(r)) + '</p>' : '<p>ห้องว่าง ยังไม่มีคนเช่า</p>'}${t && E.has(s, 'peephole_glass') && !p.known ? btn('peep:' + t.id, 'ส่องกระจก เฉลยนิสัยลับ<small>เพ่งเล็ง +4 วันละครั้ง</small>', '', s.peeped) : ''}<h3>อัปเกรดห้อง</h3>${Object.values(E.U).filter(u => u.cat === 'room').map(u => upg(`buy:${r.id}:${u.id}`, u, r.upgrades.includes(u.id), u.requires && !r.upgrades.includes(u.requires) ? u.requires : null, s.phase === 'over' || s.cash < u.cost, ba(r, u.id))).join('')}`);
 }
 // ผลจริงในกติกา (ตรงกับ engine.js) แสดงใต้คำโปรยของแต่ละชิ้น
 const FXT = { sound1: 'เสียงเข้าห้องนี้ลดครึ่ง', sound2: 'เสียงเข้าห้องนี้เป็นศูนย์', secondhand_ac: 'ค่าเช่า +ราว 70/วัน · ไฟตก 25% ทุกวัน อารมณ์ -6', luxury_room: 'ค่าเช่า +ราว 210/วัน · อารมณ์ +3 ทุกวัน', vent: 'กลิ่นเข้าห้องนี้เป็นศูนย์', steel_lock: 'เพ่งเล็งจากห้องนี้ลดครึ่ง · กันเจ้าหนี้มาเคาะ', ghost_ward: 'เรื่องลี้ลับเข้าห้องนี้เป็นศูนย์',
@@ -415,6 +431,9 @@ const H = {
   eve() { placing = null; if (!bad(E.toEvening(s))) { chatOpen = popped = true; aim = dramaRoom() || (s.visitor ? 'guest' : null); } sfx('chat'); },
   act(i, a) { const r = E.respond(s, +i, a); if (bad(r)) return; const d = r.delta; toast([d.owed && `ค้างปรับ ฿${fmt(d.owed)}`, d.threat && `โดนขู่แจ้งเพจ ฿${fmt(d.threat)}`, d.cash && `เงิน ${sg(d.cash)}`, d.peace && `สงบ ${sg(d.peace)}`, d.heat && `เพ่งเล็ง ${sg(d.heat)}`].filter(Boolean).join('  ') || 'รอดตัวไปหนึ่งเรื่อง'); sfx(a === 'fine' ? 'cash' : a === 'mediate' ? 'chat' : a); },
   fu(i, c) { const r = E.respondFollow(s, +i, c); if (bad(r)) return; const d = r.delta; if (r.risk !== undefined) { toast([c === 'talk' ? 'ยกค่าปรับแล้ว' : 'ค่าปรับยังค้างอยู่', d.peace && `สงบ ${sg(d.peace)}`].filter(Boolean).join('  ')); sfx(c === 'dare' ? 'stir' : 'chat'); return; } if (r.out) { toast([d.peace && `สงบ ${sg(d.peace)}`, d.heat && `เพ่งเล็ง ${sg(d.heat)}`].filter(Boolean).join('  ') || 'เรื่องนี้จบแล้ว'); sfx(c === 'stir' ? 'stir' : 'chat'); return; } toast([r.paid ? `ได้ค่าปรับ ${sg(d.cash)}` : c === 'drop' ? 'ปล่อยค่าปรับไปแล้ว' : 'ยังไม่ยอมจ่าย', d.peace && `สงบ ${sg(d.peace)}`].filter(Boolean).join('  ')); sfx(r.paid ? 'cash' : 'chat'); },
+  story(i, c) { const r = E.respondStory(s, +i, +c); if (bad(r)) return; const d = r.delta, who = nm(s.incidents[+i].source);
+    toast(r.loyal ? 'จบเรื่องของ' + who + 'แล้ว  เป็นลูกบ้านขาประจำ  อารมณ์ +' + E.TR.loyalMood + ' ทุกคืน' : r.last && r.type ? 'จบเรื่องของคู่นี้แล้ว  ตอนนี้เป็น' + (E.RT[r.type]?.name || '') : [d.cash && `เงิน ${sg(d.cash)}`, d.peace && `สงบ ${sg(d.peace)}`, d.heat && `เพ่งเล็ง ${sg(d.heat)}`, r.revealed && 'รู้ความลับของ' + nm(r.revealed)].filter(Boolean).join('  ') || 'เรื่องนี้ยังมีต่อ');
+    sfx(d.cash > 0 ? 'cash' : 'chat'); },
   chat() { chatOpen = popped = true; sfx('chat'); }, hide() { chatOpen = false; aim = dramaRoom(); },
   pan(d) { const v = $('.view'); v.scrollBy({ left: d * v.clientWidth * .8, behavior: glide() }); return 1; },
   end() { bad(E.endDay(s)); sfx(s.result || 'morning'); },
@@ -453,8 +472,8 @@ let leaving = false; addEventListener('pagehide', () => { leaving = true; });
 try {
   const get = async f => { const r = await fetch('data/' + f + '.json'); if (!r.ok) throw Error('โหลด data/' + f + '.json ไม่ได้ (' + r.status + ')'); return r.json(); };
   const j = f => get(f).catch(e => { if (leaving) throw e; return new Promise(ok => setTimeout(ok, 400)).then(() => get(f)); });
-  const [tenants, adjacency, upgrades, chat, story, extra, master, balance, events, arc, followUps, tutorialLines, whatsNew, utility] = await Promise.all(['tenants', 'adjacencyRules', 'upgrades_catalog_v1', 'runtimeChat', 'chatTemplates', 'chatTemplates_m2_extra', 'tenants_master_16', 'balance', 'combosAndEvents', 'storyArc_28days', 'followUps', 'tutorialLines'].map(j).concat(get('whatsNew').catch(() => null), get('utilityLines').catch(() => null)));
-  E = createEngine({ tenants, adjacency, upgrades, chat, story: { templates: [...story.templates, ...extra.templates] }, master, balance, events, arc, followUps, tutorialLines, utility }); const raw = store.get(); held = E.load(raw);
+  const [tenants, adjacency, upgrades, chat, story, extra, master, balance, events, arc, followUps, tutorialLines, whatsNew, utility, stories] = await Promise.all(['tenants', 'adjacencyRules', 'upgrades_catalog_v1', 'runtimeChat', 'chatTemplates', 'chatTemplates_m2_extra', 'tenants_master_16', 'balance', 'combosAndEvents', 'storyArc_28days', 'followUps', 'tutorialLines'].map(j).concat(get('whatsNew').catch(() => null), get('utilityLines').catch(() => null), get('tenantStories').catch(() => null)));
+  E = createEngine({ tenants, adjacency, upgrades, chat, story: { templates: [...story.templates, ...extra.templates] }, master, balance, events, arc, followUps, tutorialLines, utility, stories }); const raw = store.get(); held = E.load(raw);
   if (raw && !held) { try { localStorage.setItem(KEY + '.bad', raw); } catch {} toast('เซฟเก่าเปิดไม่ได้ เริ่มใหม่ได้เลย'); }
   if (held?.phase === 'over') s = held;
   render(); notices(whatsNew, raw);
