@@ -1,4 +1,5 @@
 import { createEngine } from './engine.js';
+import { packLocalSave, unpackLocalSave, exportSaveCode, importSaveCode, TAMPER_BADGE } from './save.js';
 import { toggleMute, getState as audioState } from './audio.js';
 import { portrait, oracleArt } from './art.js';
 import { roomArt, sky, street } from './scene.js';
@@ -16,8 +17,8 @@ const nm = id => E.T[id].name;
 // เหตุที่ห้องว่าง: จดไว้ที่ห้องตอนลูกบ้านออก
 const WHY = { sting: 'โดนรวบ', mad: 'อารมณ์หมด', calm: 'หอวุ่นเกิน', zero: 'สงบเหลือ 0', evict: 'ถูกเชิญออก' };
 const leftTxt = r => r.left && E.T[r.left.id] ? E.T[r.left.id].name + ' ' + (E.LEFT[r.left.why] || 'ย้ายออก') + ' (วันที่ ' + r.left.day + ')' : '';
-let E, s = null, placing = null, held = null, chatOpen = true, popped = true;
-const store = { get() { try { return localStorage.getItem(KEY); } catch { return null; } }, set() { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { toast('เครื่องนี้บันทึกเกมไม่ได้'); } } };
+let E, s = null, placing = null, held = null, chatOpen = true, popped = true, tampered = false, pendingImport = null;
+const store = { get() { try { return localStorage.getItem(KEY); } catch { return null; } }, set(g = s, t = tampered) { try { localStorage.setItem(KEY, packLocalSave(g, t)); } catch { toast('เครื่องนี้บันทึกเกมไม่ได้'); } } };
 function toast(t) { const e = $('#toast'), h = $('header'); e.style.top = (h ? Math.max(12, h.getBoundingClientRect().bottom + 6) : 12) + 'px'; // วางใต้แถบสถานะ ไม่บังหลอด และไม่ลงไปบังปุ่มตัดสินด้านล่าง
   e.replaceChildren(...String(t).split(/ {2,}/).map(p => { if (p.length > 18) return document.createTextNode(p + ' '); const w = document.createElement('span'); w.className = 'w'; w.textContent = p; return w; })); e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2600); }
 // จุดเสียบของทีมเสียง: ฟัง event 'rr:sfx' บน window
@@ -65,7 +66,7 @@ function title() {
   <div class="cv-sheet paper"><h1>หอนี้มีเรื่อง</h1><p class="en">Rent &amp; Rumors</p><p class="slogan">ค่าห้องไม่แพง แต่ดราม่าแถมฟรีทุกห้อง</p>
   <p class="cv-stamp">${deco('stamp_seal')} width="30" height="30"><span>${stamp}</span></p>
   <form id="start"><label for="nm">ตั้งชื่อหอของเรา</label><input id="nm" maxlength="24" value="${esc(held?.dormName || 'หอสุขใจ')}"><label class="tick"><input type="checkbox" id="tut" checked> ให้เฮียชัยเจ้าของเก่าพาทำ 3 วันแรก</label>
-  ${held ? btn('cont', 'กลับเข้า' + esc(held.dormName) + ' · ' + dayTxt(held, 'วัน '), 'cv-main') + fresh : fresh}<div class="cv-row">${btn('alm', 'สมุดลูกบ้าน', 'cv-pap')}${btn('set', 'ตั้งค่า', 'cv-pap')}</div></form>
+  ${held ? btn('cont', 'กลับเข้า' + esc(held.dormName) + ' · ' + dayTxt(held, 'วัน '), 'cv-main') + fresh : fresh}<div class="cv-row">${btn('alm', 'สมุดลูกบ้าน', 'cv-pap')}${btn('set', 'ตั้งค่า', 'cv-pap')}</div>${btn('import', 'นำเข้ารหัสเซฟ', 'cv-pap cv-imp')}</form>
   ${coffeeBtn()}<a class="cv-po" href="${PO_URL}" target="_blank" rel="noopener">✦ ตึกเดียวกับตำหนักแก้กรรม ✦</a></div></section>`;
   $('#start').onsubmit = e => { e.preventDefault(); $(held ? '[data-act=cont]' : '[data-act=new]').click(); };
 }
@@ -181,7 +182,7 @@ const gone = () => { const g = s.rooms.filter(r => !r.tenantId && r.left && E.T[
 function over() {
   const en = E.arc.endings, k = { win: 'victory_28', debt: 'gameover_bank', police: 'gameover_police' }[s.result];
   const h = en[k].title.th, p = en[k].subtitle.th;
-  return `<div class="end paper"><h2>${h}</h2><p>${p}</p><p>อยู่รอด ${Math.min(s.day, s.endless ? s.day : E.B.days)} วัน<br>จ่ายค่าน้ำค่าไฟ ฿${fmt(s.stats.util || 0)}${s.stats.cuts ? ` (โดนตัด ${s.stats.cuts} ครั้ง)` : ''} · บิลซ่อม ฿${fmt(s.stats.bills || 0)}<br>เงินเหลือ <b>฿${fmt(s.cash)}</b><br>เก็บค่าเช่าได้ ฿${fmt(s.stats.rent)}<br>ปรับเงิน ${s.stats.fines} ครั้ง ปั่น ${s.stats.stirs} ครั้ง<br>คอมโบที่เจอ ${s.stats.combos.length}/${E.combos.length}${s.endless ? '<br>อยู่รอดถึงวันที่ ' + s.day : ''}</p>${gone()}${s.result === 'win' ? `<p class="news">${esc(E.arc.endlessMode.unlockTitle.th)}<br>${esc(E.arc.endlessMode.desc.th)}</p>` + postcard() + btn('endless', 'เล่นต่อไม่รู้จบ', 'go') : ''}${btn('report', 'แชร์ใบสรุปเจ้าของหอ', 'go')}${btn('alm', 'ทำเนียบลูกบ้าน')}${btn('title', 'เปิดหอใหม่')}${coffeeBtn()}</div>`;
+  return `<div class="end paper"><h2>${h}</h2><p>${p}</p>${tampered ? `<p class="tamper-tag" role="note">${TAMPER_BADGE}</p>` : ''}<p>อยู่รอด ${Math.min(s.day, s.endless ? s.day : E.B.days)} วัน<br>จ่ายค่าน้ำค่าไฟ ฿${fmt(s.stats.util || 0)}${s.stats.cuts ? ` (โดนตัด ${s.stats.cuts} ครั้ง)` : ''} · บิลซ่อม ฿${fmt(s.stats.bills || 0)}<br>เงินเหลือ <b>฿${fmt(s.cash)}</b><br>เก็บค่าเช่าได้ ฿${fmt(s.stats.rent)}<br>ปรับเงิน ${s.stats.fines} ครั้ง ปั่น ${s.stats.stirs} ครั้ง<br>คอมโบที่เจอ ${s.stats.combos.length}/${E.combos.length}${s.endless ? '<br>อยู่รอดถึงวันที่ ' + s.day : ''}</p>${gone()}${s.result === 'win' ? `<p class="news">${esc(E.arc.endlessMode.unlockTitle.th)}<br>${esc(E.arc.endlessMode.desc.th)}</p>` + postcard() + btn('endless', 'เล่นต่อไม่รู้จบ', 'go') : ''}${btn('report', 'แชร์ใบสรุปเจ้าของหอ', 'go')}${btn('alm', 'ทำเนียบลูกบ้าน')}${btn('title', 'เปิดหอใหม่')}${coffeeBtn()}</div>`;
 }
 // ตอนค่ำ: ตึกเต็มจอ แชตเป็นป๊อปอัป
 function night() {
@@ -301,8 +302,23 @@ function render() {
 const QR = 'src/assets/support/qr.png';
 const coffeeBtn = () => '<p class="tip"><button type="button" data-act="coffee" class="coffee-btn">☕ เลี้ยงกาแฟผู้พัฒนา</button></p>';
 function setDlg() {
-  const m = audioState().muted;
-  open(`<h2>ตั้งค่า</h2>${btn('mute', m ? 'เสียง: ปิดอยู่ แตะเพื่อเปิด' : 'เสียง: เปิดอยู่ แตะเพื่อปิด', 'q')}${btn('help', 'วิธีเล่น', 'q')}${s && s.phase !== 'over' ? btn('sure:tut', 'เล่นบทสอนอีกครั้ง') + btn('sure:new', 'เริ่มเกมใหม่') : ''}${coffeeBtn()}`);
+  const m = audioState().muted, hasSave = !!(s || held);
+  open(`<h2>ตั้งค่า</h2>${btn('mute', m ? 'เสียง: ปิดอยู่ แตะเพื่อเปิด' : 'เสียง: เปิดอยู่ แตะเพื่อปิด', 'q')}${btn('help', 'วิธีเล่น', 'q')}<h3>ย้ายเซฟข้ามเครื่อง</h3>${btn('export', hasSave ? 'คัดลอกรหัสเซฟ<small>นำไปวางบนเครื่องใหม่เพื่อเล่นต่อ</small>' : 'คัดลอกรหัสเซฟ<small>ยังไม่มีเซฟในเครื่องนี้</small>', 'q', !hasSave)}${btn('import', 'นำเข้ารหัสเซฟ<small>วางรหัสจากเครื่องเดิมเพื่อเล่นต่อ</small>', 'q')}${s && s.phase !== 'over' ? btn('sure:tut', 'เล่นบทสอนอีกครั้ง') + btn('sure:new', 'เริ่มเกมใหม่') : ''}${coffeeBtn()}`);
+}
+function copySaveBox(code) {
+  const box = $('#savecode');
+  const fallback = () => {
+    if (!box) return false;
+    box.focus(); box.select();
+    try { box.setSelectionRange(0, box.value.length); return document.execCommand('copy'); } catch { return false; }
+  };
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(code).then(() => toast('คัดลอกรหัสเซฟแล้ว นำไปวางบนเครื่องใหม่ได้เลย')).catch(() => {
+      toast(fallback() ? 'คัดลอกรหัสเซฟแล้ว นำไปวางบนเครื่องใหม่ได้เลย' : 'เลือกข้อความไว้ให้แล้ว กดคัดลอกได้เลย');
+    });
+  } else {
+    toast(fallback() ? 'คัดลอกรหัสเซฟแล้ว นำไปวางบนเครื่องใหม่ได้เลย' : 'เลือกข้อความไว้ให้แล้ว กดคัดลอกได้เลย');
+  }
 }
 function open(html, closeLabel = 'ปิด', cls = '') { dlg.innerHTML = `<div class="paper dl ${cls}">${html}${btn('close', closeLabel, cls ? 'next' : '')}</div>`; if (!dlg.open) { dlg.tabIndex = -1; dlg.showModal(); } document.body.classList.add('dlg-open'); dlg.focus(); }
 function evictBtn(r, t) {
@@ -400,7 +416,7 @@ async function sharePng(svg, name) {
 }
 function reportCard() {
   const k = { win: 'victory_28', debt: 'gameover_bank', police: 'gameover_police' }[s.result];
-  return reportCard28SVG({ dormName: s.dormName, titleBadge: s.result === 'win' ? reportTitle() : 'เจ้าของหอที่ไปไม่รอด', lost: s.result !== 'win', endingLabel: E.arc.endings[k].title.th, rooms: s.rooms.map(r => ({ code: r.id, name: r.tenantId ? E.T[r.tenantId].name : '', occupied: !!r.tenantId, built: E.isOpen(s, r.id) })), unbuiltRooms: s.rooms.filter(r => !E.isOpen(s, r.id)).map(r => r.id), cash: s.cash, peace: s.peace, heat: s.heat, combosCount: s.stats.combos.length, fineCount: s.stats.fines, days: s.day });
+  return reportCard28SVG({ dormName: s.dormName, titleBadge: s.result === 'win' ? reportTitle() : 'เจ้าของหอที่ไปไม่รอด', lost: s.result !== 'win', endingLabel: E.arc.endings[k].title.th, rooms: s.rooms.map(r => ({ code: r.id, name: r.tenantId ? E.T[r.tenantId].name : '', occupied: !!r.tenantId, built: E.isOpen(s, r.id) })), unbuiltRooms: s.rooms.filter(r => !E.isOpen(s, r.id)).map(r => r.id), cash: s.cash, peace: s.peace, heat: s.heat, combosCount: s.stats.combos.length, fineCount: s.stats.fines, days: s.day, tampered });
 }
 window.rrCards = { report: () => reportCard(), png: sharePng };
 // ยืนยันก่อนจ่ายเงินซื้อทุกอย่าง: บอกราคา เงินก่อน/หลัง เตือนถ้าเหลือไม่พอค่าน้ำไฟรอบหน้า
@@ -414,15 +430,48 @@ const bad = r => { if (!r.ok) { toast(r.error); return true; } };
 // คืน 1 = ไม่ต้องวาดจอใหม่
 const H = {
   new() { if (held && !s) return H.sure('cover');
-    cam = null; placing = null; lastTut = ''; s = $('#tut').checked ? E.newTutorial($('#nm').value) : E.newGame($('#nm').value); if (!s.tutorial) toast('กด "ให้เช่า" แล้วเลือกห้องว่าง'); },
-  skiptut() { fresh = placing = null; cam = null; lastTut = ''; s = E.newGame(s.dormName); amb('tutSkip'); toast('เฮียชัยกลับบ้านแล้ว หอนี้ให้คุณลองดูแล 28 วัน เริ่มวันที่ 1'); },
-  real() { placing = null; cam = null; lastTut = ''; s = E.newGame(s.dormName); amb('tutDone'); toast('วันที่ 1 ของจริง รอดครบ 28 วัน เฮียชัยโอนโฉนดให้'); },
+    tampered = false; cam = null; placing = null; lastTut = ''; s = $('#tut').checked ? E.newTutorial($('#nm').value) : E.newGame($('#nm').value); if (!s.tutorial) toast('กด "ให้เช่า" แล้วเลือกห้องว่าง'); },
+  skiptut() { tampered = false; fresh = placing = null; cam = null; lastTut = ''; s = E.newGame(s.dormName); amb('tutSkip'); toast('เฮียชัยกลับบ้านแล้ว หอนี้ให้คุณลองดูแล 28 วัน เริ่มวันที่ 1'); },
+  real() { tampered = false; placing = null; cam = null; lastTut = ''; s = E.newGame(s.dormName); amb('tutDone'); toast('วันที่ 1 ของจริง รอดครบ 28 วัน เฮียชัยโอนโฉนดให้'); },
   set() { setDlg(); return 1; }, coffee() { open('<h2>ค่ากาแฟผู้พัฒนา</h2><img class="qr" src="' + QR + '" alt="QR พร้อมเพย์ ค่ากาแฟผู้พัฒนา" width="220" height="220"><p>สแกนจ่ายด้วยแอปธนาคารไหนก็ได้ ใส่เท่าไหร่ก็ได้ เล่นฟรีทั้งเกม ไม่เลี้ยงก็เล่นต่อได้เหมือนเดิม</p>'); return 1; }, mute() { toggleMute(); setDlg(); return 1; },
-  wipe(k) { if (k === 'cover') { dlg.close(); held = null; try { localStorage.removeItem(KEY); } catch {} return H.new(); }
-    if (k !== 'ask') { dlg.close(); held = null; cam = placing = null; lastTut = ''; s = k === 'tut' ? E.newTutorial(s.dormName) : E.newGame(s.dormName); try { localStorage.removeItem(KEY); } catch {} return; } return 1; },
+  export() {
+    const g = s || held; if (!g) { toast('ยังไม่มีเซฟให้คัดลอก'); return 1; }
+    const code = exportSaveCode(g, { almanac: [...seen()], postcards: cards(), tampered });
+    open(`<h2>คัดลอกรหัสเซฟ</h2><p>นำรหัสนี้ไปวางที่ปุ่ม "นำเข้ารหัสเซฟ" บนเครื่องใหม่ (รวมเซฟเกม สมุดลูกบ้าน และโปสการ์ด)</p><textarea id="savecode" class="save-box" readonly rows="4" aria-label="รหัสเซฟสำหรับคัดลอก">${esc(code)}</textarea>${btn('copycode', 'คัดลอกรหัสเซฟ', 'go')}`);
+    copySaveBox(code);
+    return 1;
+  },
+  copycode() { const box = $('#savecode'); if (box) copySaveBox(box.value); return 1; },
+  import() {
+    pendingImport = null;
+    open(`<h2>นำเข้ารหัสเซฟ</h2><p>วางรหัสเซฟที่คัดลอกมาจากเครื่องเดิม (ขึ้นต้นด้วย RR1.)</p><textarea id="impcode" class="save-box" rows="4" placeholder="วางรหัสเซฟ RR1.... ที่นี่" aria-label="ช่องวางรหัสเซฟ" spellcheck="false" autocomplete="off"></textarea><p id="imperr" class="warn" hidden></p>${btn('tryimport', 'ตรวจสอบและนำเข้า', 'go')}`);
+    return 1;
+  },
+  tryimport() {
+    const res = importSaveCode($('#impcode')?.value || '', E);
+    if (!res.ok) { const err = $('#imperr'); if (err) { err.textContent = res.error; err.hidden = false; } toast(res.error); return 1; }
+    pendingImport = res;
+    const cur = s || held;
+    open(`<h2>ยืนยันนำเข้าเซฟ?</h2><p>หอ <b>${esc(res.state.dormName)}</b> · ${dayTxt(res.state, 'วันที่ ')} · เงิน ฿${fmt(res.state.cash)}</p>${cur ? `<p class="warn">เซฟเดิมในเครื่องนี้ (${esc(cur.dormName)} · ${dayTxt(cur, 'วันที่ ')}) จะถูกทับทันที</p>` : ''}${res.tampered ? `<p class="hint">หมายเหตุ: เซฟนี้มีสถานะ "${TAMPER_BADGE}"</p>` : ''}${btn('okimport', 'ยืนยัน นำเข้าและเปิดเล่น', 'go')}${btn('import', 'ย้อนกลับ')}`);
+    return 1;
+  },
+  okimport() {
+    if (!pendingImport) return 1;
+    const res = pendingImport; pendingImport = null;
+    s = held = res.state; tampered = !!res.tampered;
+    cam = null; placing = null; lastTut = ''; chatOpen = s.phase === 'evening';
+    try {
+      if (res.almanac.length) localStorage.setItem(AKEY, JSON.stringify([...new Set([...seen(), ...res.almanac])]));
+      if (res.postcards.length) localStorage.setItem(PKEY, JSON.stringify([...new Set([...cards(), ...res.postcards])]));
+    } catch {}
+    dlg.close();
+    toast('นำเข้าเซฟหอ ' + s.dormName + ' เรียบร้อย');
+  },
+  wipe(k) { if (k === 'cover') { dlg.close(); held = null; tampered = false; try { localStorage.removeItem(KEY); } catch {} return H.new(); }
+    if (k !== 'ask') { dlg.close(); held = null; tampered = false; cam = placing = null; lastTut = ''; s = k === 'tut' ? E.newTutorial(s.dormName) : E.newGame(s.dormName); try { localStorage.removeItem(KEY); } catch {} return; } return 1; },
   // หน้ายืนยันลบเซฟ ใช้ร่วมกันทั้งเมนูตั้งค่าและปุ่มลงหลักปักหอบนหน้าปก
   sure(k) { const g = s || held; open(`<h2>${k === 'tut' ? 'เล่นบทสอนอีกครั้ง' : 'เริ่มเกมใหม่'}</h2><p>เซฟหอ ${esc(g.dormName)} ${dayTxt(g, 'วันที่ ')} จะถูกลบ เล่นต่อจากเดิมไม่ได้อีก</p>${btn('wipe:' + k, 'ยืนยัน ลบเซฟแล้วเริ่ม', 'stir')}${k === 'cover' ? btn('shut', 'ไม่ลบ กลับ') : btn('set', 'ไม่ลบ กลับไปตั้งค่า')}`); return 1; }, shut() { dlg.close(); return 1; }, cont() { s = held; },
-  title() { s = held = null; try { localStorage.removeItem(KEY); } catch {} },
+  title() { s = held = null; tampered = false; try { localStorage.removeItem(KEY); } catch {} },
   help() { open('<h2>วิธีเล่น</h2><p>เช้า: คัดคน จัดลงห้อง<br>แตะห้องตอนเช้าเพื่ออัปเกรด หรือเชิญลูกบ้านออกได้วันละ 1 คน (คืนมัดจำ 2 วัน เพ่งเล็ง +5)<br>ค่ำ: ตัดสินเรื่องในกลุ่ม และรับมือแขกไม่ได้รับเชิญ<br>ลูกบ้านจ่ายค่าเช่าทุกคืนตอนนอน<br>ทุก 7 วันหักค่าน้ำค่าไฟเอง เงินไม่พอโดนตัดไฟหรือตัดน้ำ ลูกบ้านหงุดหงิดทุกคืนจนกว่าจะจ่ายค้างกับค่าต่อ<br>บางค่ำมีบิลซ่อมโผล่มา จ่ายเลยหรือผัดไว้ก่อน ผัดแล้วมีผลเสีย<br>อยู่รอดครบ 28 วันชนะ<br>เพ่งเล็งเต็ม 100 หอโดนปิด<br>สงบเหลือ 0 ลูกบ้านที่อารมณ์แย่สุดย้ายออกทุกคืน<br>ปรับเงินแล้วบางคนขอค้างไว้ก่อน ค่ำถัดไปเลือกทวงหรือปล่อยได้ ค้างนานเกิน 3 วันได้คืนแค่บางส่วน<br>ไกล่เกลี่ย ยุ หรือแกล้งตายแล้ว บางเรื่องมีตอนต่อ เรื่องเล็กสรุปให้ตอนเช้า เรื่องใหญ่กลับมาให้ตัดสินอีกรอบ<br>ปุ่มต่อเติม: สร้างชั้น 3 ห้อง 404 โต๊ะหมอดูประจำ และสกิลเจ้าของหอ</p><p>แถบเล็กใต้ลูกบ้านคืออารมณ์ หมดเมื่อไรย้ายออก</p>'); return 1; },
   alm() { almanacDlg(); return 1; }, report() { sharePng(reportCard(), 'rent-rumors-report.png'); return 1; },
   close() { dlg.close(); return 1; }, reload() { if (s) store.set(); location.reload(); return 1; }, place(id) { placing = placing === id ? null : id; if (placing) aim = freeRooms()[0]; }, ask(id, q) { bad(E.ask(s, id, +q)); },
@@ -501,8 +550,10 @@ try {
   const get = async f => { const r = await fetch('data/' + f + '.json'); if (!r.ok) throw Error('โหลด data/' + f + '.json ไม่ได้ (' + r.status + ')'); return r.json(); };
   const j = f => get(f).catch(e => { if (leaving) throw e; return new Promise(ok => setTimeout(ok, 400)).then(() => get(f)); });
   const [tenants, adjacency, upgrades, chat, story, extra, master, balance, events, arc, followUps, tutorialLines, whatsNew, utility, stories] = await Promise.all(['tenants', 'adjacencyRules', 'upgrades_catalog_v1', 'runtimeChat', 'chatTemplates', 'chatTemplates_m2_extra', 'tenants_master_16', 'balance', 'combosAndEvents', 'storyArc_28days', 'followUps', 'tutorialLines'].map(j).concat(get('whatsNew').catch(() => null), get('utilityLines').catch(() => null), get('tenantStories').catch(() => null)));
-  E = createEngine({ tenants, adjacency, upgrades, chat, story: { templates: [...story.templates, ...extra.templates] }, master, balance, events, arc, followUps, tutorialLines, utility, stories }); const raw = store.get(); held = E.load(raw);
-  if (raw && !held) { try { localStorage.setItem(KEY + '.bad', raw); } catch {} toast('เซฟเก่าเปิดไม่ได้ เริ่มใหม่ได้เลย'); }
+  E = createEngine({ tenants, adjacency, upgrades, chat, story: { templates: [...story.templates, ...extra.templates] }, master, balance, events, arc, followUps, tutorialLines, utility, stories }); const raw = store.get(), loaded = unpackLocalSave(raw, E);
+  if (loaded.ok) { held = loaded.state; tampered = loaded.tampered; if (loaded.justDetected) store.set(held, true); }
+  else if (raw) { try { localStorage.setItem(KEY + '.bad', raw); } catch {} toast('เซฟเก่าเปิดไม่ได้ เริ่มใหม่ได้เลย'); }
   if (held?.phase === 'over') s = held;
   render(); notices(whatsNew, raw);
+  if (loaded.ok && loaded.justDetected) toast('พบการปรับแต่งเซฟในเครื่อง ยังเล่นต่อได้ตามปกติ');
 } catch (e) { if (!leaving) { console.error(e); app.innerHTML = '<section class="title"><div class="paper sign"><h2>เปิดหอไม่ได้</h2><p>โหลดข้อมูลไม่ครบ ลองรีเฟรชอีกครั้ง</p></div></section>'; } }

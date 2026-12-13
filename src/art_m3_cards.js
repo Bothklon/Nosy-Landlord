@@ -70,6 +70,7 @@ export function reportCard28SVG(opts = {}) {
   const endingLabel = opts.endingLabel || 'อยู่รอดครบ 28 วัน!';
   const days = opts.days ?? 28;
   const lost = !!opts.lost;
+  const tampered = !!opts.tampered;
   const cash = opts.cash ?? 0;
   const peace = opts.peace ?? 0;
   const heat = opts.heat ?? 0;
@@ -148,5 +149,6 @@ export function reportCard28SVG(opts = {}) {
     <rect x="148" y="786" width="244" height="58" rx="8" fill="none" stroke="#8b2626" stroke-width="3.5"/>
     <text x="270" y="822" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="800" fill="#8b2626">${lost ? 'จบที่วันที่ ' + esc(days) : 'ผ่านครบ ' + esc(days) + ' วัน · V1'}</text>
   </g>
+  ${tampered ? `<g class="tamper-badge"><rect x="384" y="840" width="108" height="24" rx="5" fill="#efe2bf" stroke="#8b5a2b" stroke-width="1.5" stroke-dasharray="4 3"/><text x="438" y="856" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#7a431d">ปรับแต่งเซฟ</text></g>` : ''}
 </svg>`;
 }

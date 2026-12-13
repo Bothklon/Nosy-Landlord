@@ -134,9 +134,10 @@ test('เซฟเก่า v0.7.0 / v0.7.1 ที่ไม่มีช่อง
   assert.equal(E.load(JSON.stringify({ ...saved, evicted: 'yes' })), null, 'ค่า evicted ผิดชนิดต้องไม่ผ่าน');
 });
 
-test('whatsNew.json ของ v0.7.2 ครบทั้ง 3 เรื่อง (เครื่องร้อน + กาแฟ + เชิญออก) และไม่มีคำต้องห้าม', () => {
+test('whatsNew.json ตรงกับ version.json มีครบเรื่องเด่น v0.7.2 (เครื่องร้อน + กาแฟ + เชิญออก) และไม่มีคำต้องห้าม', () => {
+  const ver = JSON.parse(fs.readFileSync(new URL('../version.json', import.meta.url), 'utf8')).version;
   const wn = JSON.parse(fs.readFileSync(new URL('../data/whatsNew.json', import.meta.url), 'utf8'));
-  assert.equal(wn.version, '0.7.2');
+  assert.equal(wn.version, ver);
   const txt = wn.items.join('\n');
   assert.ok(txt.includes('กินแบต') && txt.includes('เครื่องร้อน'), 'ต้องมีเรื่องแก้เครื่องร้อน/กินแบต');
   assert.ok(txt.includes('เลี้ยงกาแฟผู้พัฒนา'), 'ต้องมีเรื่องปุ่มเลี้ยงกาแฟผู้พัฒนา');
@@ -172,8 +173,9 @@ test('เบราว์เซอร์จริง: ปุ่มเชิญอ
     const send = (method, params = {}) => new Promise(r => { const i = ++id; pend.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
     const ev = async expr => { const m = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }); if (m.result?.exceptionDetails) throw new Error(m.result.exceptionDetails.exception?.description || 'eval'); return m.result?.result?.value; };
     const go = async () => { await send('Page.navigate', { url: base }); for (let i = 0; i < 40; i++) { await sleep(150); if (await ev('document.readyState === "complete" && !!document.querySelector("#app button")').catch(() => false)) break; } await ev('document.fonts.ready.then(() => 1)'); await sleep(180); };
+    const curVer = JSON.parse(fs.readFileSync(new URL('../version.json', import.meta.url), 'utf8')).version;
     const loadSave = async s => {
-      await ev(`(localStorage.setItem('rentrumors.seenVersion','0.7.2'), localStorage.setItem('rentrumors.save.v2', ${JSON.stringify(JSON.stringify(s))}), 1)`);
+      await ev(`(localStorage.setItem('rentrumors.seenVersion', ${JSON.stringify(curVer)}), localStorage.setItem('rentrumors.save.v2', ${JSON.stringify(JSON.stringify(s))}), 1)`);
       await go();
       await ev('document.querySelector("[data-act=cont]").click()');
       await sleep(300);
