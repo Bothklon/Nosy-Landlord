@@ -126,3 +126,8 @@ a.po{min-height:44px;display:inline-flex;align-items:center;justify-content:cent
 @media (max-height:700px){.cv-hero{width:min(220px,62vw);margin-bottom:-20px}.cv-sheet{padding-top:26px}.cv-sheet h1{font-size:32px}.cv-sheet .slogan{margin:2px 0 4px}}
 .news.askout{background:#fff3cf;border:2px solid var(--gold);color:var(--ink)}
 .casen{display:inline-block;margin-left:6px;padding:0 7px;background:var(--gold);color:var(--ink);font-size:12px;font-weight:700;vertical-align:middle;transform:rotate(-2deg)}
+/* แจ้งเตือน: แถบเวอร์ชันใหม่ล่างจอ และรายการมีอะไรใหม่ */
+#update{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;justify-content:center;padding:0 12px max(10px,env(safe-area-inset-bottom));pointer-events:none}#update[hidden]{display:none}
+#update .update-btn{pointer-events:auto;width:100%;max-width:440px;margin:0;transform:rotate(-.6deg)}
+.whatsnew .wn{margin:0;padding-left:22px;display:grid;gap:8px;line-height:1.45}.whatsnew .wn li::marker{font-weight:700;color:var(--teal)}
+body.upd #app{height:calc(100dvh - 66px - env(safe-area-inset-bottom))}
