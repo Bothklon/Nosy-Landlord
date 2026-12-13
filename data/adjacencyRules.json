@@ -6,5 +6,13 @@
 {"id":"fish_case","name":"คดีปลาร้าหาย","a":"pa_toi","b":"noey","relation":"adjacent","effect":{"channel":"fish","severity":2,"bonus":{"peace":10}}},
 {"id":"ghost_hunt","name":"ล่าท้าผีไวรัล","a":"ghost_404","b":"pam","relation":"adjacent","effect":{"channel":"weird","severity":2,"bonus":{"cash":3000,"heat":8}}},
 {"id":"free_ghost_ac","name":"แอร์ผีฟรี","a":"ghost_404","b":"secondhand_ac","relation":"upgrade","effect":{"story":"chat_16_free_ghost_ac"}},
-{"id":"peephole_spy","name":"ลุงสมชายส่องรูแมว","a":"lung_somchai","b":"C","relation":"group","effect":{"story":"chat_19_somchai_peephole"}}
+{"id":"peephole_spy","name":"ลุงสมชายส่องรูแมว","a":"lung_somchai","b":"C","relation":"group","effect":{"story":"chat_19_somchai_peephole"}},
+{"id":"toon_ton_meal","name":"ข้าวกล่องเวรดึก","a":"chef_toon","b":"dr_ton","relation":"adjacent","effect":{"daily":{"peace":4,"mood":{"dr_ton":4}}}},
+{"id":"pang_kong_meditation","name":"สมาธิสู้เสียงสวด","a":"pang","b":"aj_kong","relation":"adjacent","effect":{"daily":{"heat":-1,"mood":{"pang":3,"aj_kong":3}}}},
+{"id":"jon_lada_duet","name":"ดูเอ็ตข้ามภพ","a":"jon","b":"ghost_404","relation":"adjacent","effect":{"daily":{"peace":6,"mood":{"jon":4,"ghost_404":4}},"once":{"cash":600}}},
+{"id":"tim_somchai_radar","name":"เรดาร์ข่าวหน้าหอ","a":"tim","b":"lung_somchai","relation":"adjacent","effect":{"once":{"revealOne":true}}},
+{"id":"tonkla_lada_novel","name":"นิยายดังจากห้อง 404","a":"tonkla","b":"ghost_404","relation":"adjacent","effect":{"daily":{"mood":{"tonkla":5}},"once":{"cash":1200}}},
+{"id":"tonkla_kong_story","name":"สภาเล่าเรื่องผี","a":"tonkla","b":"aj_kong","relation":"adjacent","effect":{"once":{"cash":800,"peace":4}}},
+{"id":"moo_prae_tail","name":"นักสืบตามตัวคุณหนู","a":"moo","b":"prae","relation":"adjacent","effect":{"once":{"cash":1500,"heat":4,"mood":{"prae":-5}}}},
+{"id":"moo_khem_standoff","name":"สายสืบชนสายตรวจ","a":"moo","b":"ja_khem","relation":"adjacent","effect":{"daily":{"mood":{"moo":-2,"ja_khem":-2}},"once":{"heat":-5}}}
 ]}

@@ -166,6 +166,12 @@
     "lung_somchai": {
       "th": "ช่างไฟเกษียณสายส่องตาแมว ซ่อมแอร์ฟรีและรู้ความลับทุกห้องไวกว่ากล้องวงจรปิด",
       "en": "Retired electrician and peephole spy who fixes AC free and knows every secret."
-    }
+    },
+    "chef_toon": { "th": "พ่อครัวรอบดึกที่กลิ่นกะเพราลอยไปปลอบใจห้องข้างๆ", "en": "A late-night cook whose basil aroma cheers the next room." },
+    "pang": { "th": "ครูโยคะผู้ใจเย็นที่เก็บชามทิเบตไว้รับมือเสียงเบส", "en": "A calm yoga teacher with a singing bowl for loud bass." },
+    "jon": { "th": "มือกีตาร์อกหักที่ซ้อมเพลงเดิมจนทั้งชั้นร้องตามได้", "en": "A heartbroken guitarist who repeats one song until the floor knows it." },
+    "tim": { "th": "เจ๊ร้านซักรีดผู้บ่นเก่งและรู้ข่าวก่อนใคร", "en": "A laundry owner who complains and hears every bit of news." },
+    "moo": { "th": "นักสืบค่าเช่าสูงที่มองทางเดินชัดเกินความจำเป็น", "en": "An expensive private eye with an overly clear view of the hallway." },
+    "tonkla": { "th": "นักเขียนนิยายผีที่อยากสัมภาษณ์คนห้อง 404", "en": "A ghost-story writer hoping to interview Room 404." }
   }
 }

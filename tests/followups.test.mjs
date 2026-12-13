@@ -11,9 +11,9 @@ const owe = (s, tenant, amount, since = s.day, due = s.day) => { const id = ++s.
 // แชตที่ผู้เล่นเห็นตอนนี้ (ตรรกะเดียวกับ caseChat ใน ui.js)
 const shown = s => { const cur = s.incidents.findIndex(x => !x.done), c = cur < 0 ? Infinity : cur; return s.chat.filter(m => !(m.day === s.day && m.k != null && m.k > c)); };
 
-test('trait ครบ 16 คน ตรงตารางที่ผู้ใช้ตัดสิน และทุก trait มีสัดส่วน', () => {
-  const want = { dr_ton: 'polite', pa_toi: 'grumbler', mind: 'broke', ek: 'proud', beam: 'hothead', dj_kong: 'polite', pam: 'hothead', noey: 'polite', boss_k: 'hush', ja_khem: 'proud', oat: 'broke', nuch: 'grumbler', ghost_404: 'polite', aj_kong: 'hothead', prae: 'proud', lung_somchai: 'grumbler' };
-  assert.equal(data.master.tenants.length, 16);
+test('trait ของลูกบ้าน 22 คนตรงตาราง และทุก trait มีสัดส่วน', () => {
+  const want = { dr_ton: 'polite', pa_toi: 'grumbler', mind: 'broke', ek: 'proud', beam: 'hothead', dj_kong: 'polite', pam: 'hothead', noey: 'polite', boss_k: 'hush', ja_khem: 'proud', oat: 'broke', nuch: 'grumbler', ghost_404: 'polite', aj_kong: 'hothead', prae: 'proud', lung_somchai: 'grumbler', chef_toon: 'polite', pang: 'polite', jon: 'broke', tim: 'grumbler', moo: 'hush', tonkla: 'hush' };
+  assert.equal(data.master.tenants.length, 22);
   for (const t of data.master.tenants) { assert.equal(t.trait, want[t.id], t.id); assert.equal(E.traitOf(t.id), want[t.id]); }
   for (const k of new Set(Object.values(want))) { const o = data.followUps.fine.odds[k]; assert.ok(o && o.paid + o.owed + o.threat === 100, k); }
   assert.deepEqual(data.followUps.fine.odds.polite, { paid: 85, owed: 13, threat: 2 });

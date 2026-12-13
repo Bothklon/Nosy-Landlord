@@ -152,6 +152,194 @@
           "effects": { "cash": 0, "peace": -15, "heat": 18 }
         }
       ]
+    },
+    {
+      "id": "visitor_mookata",
+      "name": {
+        "th": "หมูกระทะหน้าหอกู้ใจ",
+        "en": "Dorm BBQ Mood-Booster"
+      },
+      "trigger": "Day 8+, at least 4 tenants, and low morale/peace; 7-day cooldown",
+      "entryLine": {
+        "th": "เจ๊ติ๋ม: ช่วงนี้ตึกตึงเครียดจังค่ะเจ้าของหอ ตั้งเตาหมูกระทะหน้าป้อมสักมื้อไหมคะ เด็กๆ จะได้ยิ้มออก",
+        "en": "Tim: The building feels tense. Shall we set up a little BBQ outside and cheer everyone up?"
+      },
+      "entrySpeaker": "tim",
+      "entryLineFallback": {
+        "th": "เสียงในกลุ่มไลน์: ช่วงนี้ตึกตึงเครียดจัง ตั้งเตาหมูกระทะหน้าหอสักมื้อไหม ทุกคนจะได้ยิ้มออก",
+        "en": "Group chat: The building feels tense. How about a little BBQ out front to cheer everyone up?"
+      },
+      "choices": [
+        {
+          "id": "host_bbq",
+          "label": {
+            "th": "เจ้าภาพออกค่าหมู+เตา",
+            "en": "Landlord pays for food and grill"
+          },
+          "effects": {
+            "cash": -800,
+            "moodAll": 12,
+            "peace": 10
+          }
+        },
+        {
+          "id": "split_bbq",
+          "label": {
+            "th": "ตั้งวงหารคนละครึ่ง",
+            "en": "Split the cost"
+          },
+          "effects": {
+            "cash": -300,
+            "moodAll": 6,
+            "peace": 5
+          }
+        },
+        {
+          "id": "skip_bbq",
+          "label": {
+            "th": "งดจัด กลัวควันคลุ้ง",
+            "en": "Skip it to avoid smoke"
+          },
+          "effects": {
+            "cash": 0,
+            "moodAll": -2,
+            "peace": -3,
+            "heat": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "visitor_hia_chai_check",
+      "name": {
+        "th": "เฮียชัยแวะตรวจหอ",
+        "en": "Hia Chai Checks the Dorm"
+      },
+      "trigger": "Guaranteed on Day 22",
+      "entryLine": {
+        "th": "เฮียชัย: อีกไม่กี่วันครบ 28 วันแล้วนะ เฮียแวะมาดูหอหน่อยว่าคนยังอยู่แน่นตึกหรือเปล่า!",
+        "en": "Hia Chai: Only a few days until Day 28. I came to see how the dorm is doing!"
+      },
+      "choices": [
+        {
+          "id": "tour",
+          "label": {
+            "th": "พาเฮียทัวร์ตึก (ต้องมี 5 คนและสงบ 55)",
+            "en": "Proud tour (needs 5 tenants and peace 55)"
+          },
+          "effects": {
+            "cash": 1500,
+            "peace": 8,
+            "heat": -8
+          },
+          "requires": {
+            "active": 5,
+            "peace": 55
+          }
+        },
+        {
+          "id": "advice",
+          "label": {
+            "th": "นั่งจิบกาแฟขอคำแนะนำ",
+            "en": "Ask for advice over coffee"
+          },
+          "effects": {
+            "heat": -10,
+            "moodAll": 4
+          }
+        },
+        {
+          "id": "costs",
+          "label": {
+            "th": "ขอเคล็ดลับลดรายจ่ายสัปดาห์ท้าย",
+            "en": "Ask for a tip to cut late-week costs"
+          },
+          "effects": {
+            "peace": 6,
+            "billCut": 1000
+          }
+        }
+      ]
+    },
+    {
+      "id": "visitor_prae_bodyguard",
+      "name": {
+        "th": "บอดี้การ์ดบ้านคุณหนูแพร",
+        "en": "Prae Family Bodyguard"
+      },
+      "trigger": "Prae lives in the dorm, Day 12+; 10-day cooldown",
+      "entryLine": {
+        "th": "บอดี้การ์ด: ขออภัยครับ ทางบ้านตามหาคุณหนูแพรอยู่ ทราบมาว่ามาเช่าหอแถวนี้ใช่ไหมครับ?",
+        "en": "Bodyguard: Excuse me. Prae's family is looking for her. We heard she rents a room nearby."
+      },
+      "choices": [
+        {
+          "id": "cover_prae",
+          "label": {
+            "th": "กลบเกลื่อนช่วยแพร",
+            "en": "Cover for Prae"
+          },
+          "effects": {
+            "peace": 4,
+            "heat": 5,
+            "moodTargets": {
+              "prae": 12
+            }
+          }
+        },
+        {
+          "id": "take_hush",
+          "label": {
+            "th": "รับเงินปิดปากคอยจับตา",
+            "en": "Take hush money and keep watch"
+          },
+          "effects": {
+            "cash": 1200,
+            "heat": -4,
+            "moodTargets": {
+              "prae": -10
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "visitor_aj_kong_fans",
+      "name": {
+        "th": "คาราวานสายมูหาอาจารย์คง",
+        "en": "Fortune-Seeking Fans"
+      },
+      "trigger": "Aj Kong lives in the dorm, Day 10+; 10-day cooldown",
+      "entryLine": {
+        "th": "สายมู: ได้ข่าวอาจารย์คงเปิดตำหนักในหอนี้ ขอเข้าไปกราบขอเลขเด็ดหน่อยค่ะ!",
+        "en": "Fans: We heard Aj Kong has opened a shrine here. Can we come in for lucky numbers?"
+      },
+      "choices": [
+        {
+          "id": "sell_queue",
+          "label": {
+            "th": "จัดคิวเก็บค่าพื้นที่",
+            "en": "Charge for a place in line"
+          },
+          "effects": {
+            "cash": 900,
+            "peace": -5,
+            "heat": 4
+          }
+        },
+        {
+          "id": "limit_queue",
+          "label": {
+            "th": "จำกัดคิวรักษาความสงบ",
+            "en": "Limit the queue to keep things calm"
+          },
+          "effects": {
+            "cash": 300,
+            "peace": 6,
+            "heat": -3
+          }
+        }
+      ]
     }
   ],
   "reportCardTitles": [
