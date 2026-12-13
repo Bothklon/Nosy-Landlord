@@ -11,7 +11,8 @@ function twoCases() {
     const s = E.newGame('ทดสอบ', seed); fill(s); E.toEvening(s);
     for (let k = 0; k < 9 && s.phase === 'evening'; k++) { const i = s.incidents.findIndex(x => !x.done); if (i >= 0) E.respond(s, i, 'mediate'); else if (s.visitor) E.answerVisitor(s, 0); else break; }
     E.endDay(s); if (s.phase !== 'morning') continue; fill(s); E.toEvening(s);
-    if (s.incidents.length === 2) return s;
+    // เคสปกติสองเคส (ไม่นับเคสตอนต่อของ M5)
+    if (s.incidents.length === 2 && s.incidents.every(x => x.kind !== 'fu')) return s;
   }
 }
 test('บทสอนค่ำวัน 1: เคสบังคับมีแชตของตัวเองและเห็นทันที', () => {
@@ -25,11 +26,11 @@ test('บทสอนค่ำวัน 1: เคสบังคับมีแ�
 });
 test('ค่ำวัน 2 สองเคส: แชตเคสสองรอจนตัดสินเคสแรก แล้วคำตอบเจ้าของหออยู่ก่อนแชตเคสสอง', () => {
   const s = twoCases(); assert.ok(s, 'มีเซฟที่ได้ 2 เคส');
-  const second = s.chat.filter(c => c.k === 1);
+  const second = s.chat.filter(c => c.day === s.day && c.k === 1);
   assert.ok(second.length > 0, 'เคสสองมีแชต');
   for (const c of second) assert.ok(!shown(s).includes(c), 'ยังไม่ถึงคิว ต้องซ่อน');
   assert.ok(E.respond(s, 0, 'fine').ok);
-  const view = shown(s), reply = view.findIndex(c => c.from === 'me' && c.day === s.day && c.k === 0), first2 = view.findIndex(c => c.k === 1);
+  const view = shown(s), reply = view.findIndex(c => c.from === 'me' && c.day === s.day && c.k === 0), first2 = view.findIndex(c => c.day === s.day && c.k === 1);
   assert.ok(reply >= 0 && first2 >= 0, 'ตัดสินแล้วเห็นแชตเคสสอง');
   assert.ok(reply < first2, 'คำตอบเคสแรกอยู่ก่อนแชตเคสสอง');
   assert.ok(E.respond(s, 1, 'ignore').ok);

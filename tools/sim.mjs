@@ -5,7 +5,7 @@ const M = Object.fromEntries(data.master.tenants.map(t => [t.id, t]));
 // สาย smart+oracle+booth: เหมือนกัน และสร้างซุ้มประจำเมื่อมีเงินเหลือหลังสำรองหนี้งวดหน้า
 export const stats = { peek: 0, booth: 0 };
 export const engineWith = oracleDays => oracleDays ? createEngine({ ...data, balance: { ...data.balance, oracleDays } }) : E0;
-const FUP = process.argv.find(a => a.startsWith('--fu='))?.slice(5) || null, N = +process.argv[2] || 500, acts = Object.keys(E0.B.actions), any = a => a[Math.floor(Math.random() * a.length)];
+const SOCP = process.argv.find(a => a.startsWith('--soc='))?.slice(6) || null, FUP = process.argv.find(a => a.startsWith('--fu='))?.slice(5) || null, N = +process.argv[2] || 500, acts = Object.keys(E0.B.actions), any = a => a[Math.floor(Math.random() * a.length)];
 export function run(kind, seed, E = E0) {
   const ora = kind.startsWith('smart+oracle'), booth = kind === 'smart+oracle+booth', base = ora ? 'smart' : kind;
   const s = E.newGame('ทดสอบ', seed);
@@ -23,8 +23,9 @@ export function run(kind, seed, E = E0) {
       E.accept(s, id, best.id);
     }
     E.toEvening(s);
+    // ตอนต่อไกล่เกลี่ย/ยุ/เมิน: smart/picky ไกล่เกลี่ย สาย stir ยุ สาย idle/fine เมิน random สุ่ม (เลือกเองได้ด้วย --soc=mediate|stir|ignore)
     // ตอนต่อค้างปรับ: บอตทวงดีๆ เป็นค่าเริ่ม สาย fine ทวงแรง สาย stir/idle ช่างมัน random สุ่ม (เลือกเองได้ด้วย --fu=soft|hard|drop)
-    s.incidents.forEach((x, i) => { if (x.kind === 'fu') { const c = FUP || (base === 'random' || base === 'greedy' ? any(E.FU_ACTS) : base === 'fine' ? 'hard' : base === 'stir' || base === 'idle' ? 'drop' : 'soft'); if (s.phase !== 'over' && !E.respondFollow(s, i, c).ok) throw Error('fu'); return; } const a = base === 'random' || base === 'greedy' ? any(acts) : base === 'stir' ? 'stir' : base === 'fine' ? 'fine' : s.peace < 50 ? 'mediate' : 'fine'; if (!E.respond(s, i, a).ok && s.phase !== 'over') E.respond(s, i, 'ignore'); });
+    s.incidents.forEach((x, i) => { if (x.sub === 'social') { const c = SOCP || (base === 'random' || base === 'greedy' ? any(E.SOC) : base === 'stir' ? 'stir' : base === 'idle' || base === 'fine' ? 'ignore' : 'mediate'); if (s.phase !== 'over' && !E.respondFollow(s, i, c).ok) throw Error('soc'); return; } if (x.kind === 'fu') { const c = FUP || (base === 'random' || base === 'greedy' ? any(E.FU_ACTS) : base === 'fine' ? 'hard' : base === 'stir' || base === 'idle' ? 'drop' : 'soft'); if (s.phase !== 'over' && !E.respondFollow(s, i, c).ok) throw Error('fu'); return; } const a = base === 'random' || base === 'greedy' ? any(acts) : base === 'stir' ? 'stir' : base === 'fine' ? 'fine' : s.peace < 50 ? 'mediate' : 'fine'; if (!E.respond(s, i, a).ok && s.phase !== 'over') E.respond(s, i, 'ignore'); });
     if (s.visitor && s.phase !== 'over') { const p = base === 'smart' || base === 'picky' ? 0 : Math.random() < .5 ? 0 : 1; if (!E.answerVisitor(s, p).ok) E.answerVisitor(s, 1); }
     if (s.phase !== 'over') { const r = E.endDay(s); if (!r.ok) throw Error(r.error); }
   }
