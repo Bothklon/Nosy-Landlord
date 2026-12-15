@@ -156,7 +156,7 @@ function renderModularRoom(id, upgrades = [], broken = false, opts = {}) {
   const midSvg = defSvg + acSvg + bedSvg + deskSvg + pp[1] + (broken ? BROKEN : '');
   const fgSvg = pp[2];
 
-  return lay('bk0', wallSvg) + lay('mid', midSvg) + (id ? `<span class="who">${doll(id)}</span>` : '') + lay('fr', fgSvg);
+  return lay('bk0', wallSvg) + lay('mid', midSvg) + whoOf(id, opts?.partner) + lay('fr', fgSvg);
 }
 
 /**
@@ -164,6 +164,7 @@ function renderModularRoom(id, upgrades = [], broken = false, opts = {}) {
  * - เรียกแบบเดิม roomArt(tenantId, upgrades, broken) ใช้งานได้ 100%
  * - เรียกแบบ V.1 roomArt(tenantId, upgrades, broken, { furn, roomId, sealed404 }) เพื่อแยกชั้นเฟอร์นิเจอร์ถาวร 4 ช่องออกจากพร็อพส่วนตัวลูกบ้าน
  */
+const whoOf = (id, mate) => !id ? '' : mate ? `<span class="who duo1">${doll(id)}</span><span class="who duo2">${doll(mate)}</span>` : `<span class="who">${doll(id)}</span>`; // คู่แฟนกันอยู่ห้องเดียว: หุ่น 2 ตัวยืนแยกซ้าย-ขวา
 export function roomArt(id, upgrades = [], broken = false, opts = null) {
   if (opts?.sealed404) return sealed404Art();
   if (opts && (opts.furn || opts.useModular || String(opts.roomId || '') === '404')) {
@@ -172,7 +173,7 @@ export function roomArt(id, upgrades = [], broken = false, opts = null) {
   const [a, b, f] = cache[id] ??= (ROOM[id] || EMPTY)();
   return lay('bk0', a)
     + lay('mid', upgrades.filter(u => !(u === 'sound1' && upgrades.includes('sound2'))).map(u => FIT[u] || '').join('') + b + (broken ? BROKEN : ''))
-    + (id ? `<span class="who">${doll(id)}</span>` : '')
+    + whoOf(id, opts?.partner)
     + lay('fr', f);
 }
 

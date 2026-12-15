@@ -64,7 +64,7 @@ button{border-radius:3px;background:var(--pap);box-shadow:0 4px 0 #c9b88f,0 6px 
 a.po{display:inline-block;margin:10px auto 0;padding:8px 14px;background:#6e4a30;color:#f4ecd8;border-radius:6px;font-weight:700;text-decoration:none;box-shadow:0 3px 0 #3d2818}a.po:active{transform:translateY(2px);box-shadow:0 1px 0 #3d2818}.title a.po{display:block;text-align:center;width:fit-content}
 @media (prefers-reduced-motion:reduce){.lot .guest{animation:none}}
 /* ลูกบ้านเดินไปมาในห้อง + ไอคอนกิจกรรม */
-.scene .room.lit .who{animation:stroll 16s ease-in-out infinite}.scene .room.lit.gB .who{animation-duration:9s}.scene .room.lit.gD .who{animation-duration:24s}
+.scene .room.duo .who{animation:none;height:60%;transform:translateX(-50%)}.scene .room.duo .duo1{left:33%}.scene .room.duo .duo2{left:69%}.scene .room.duo .nm{font-size:10px;letter-spacing:0;max-width:calc(100% - 12px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-sizing:border-box}.cohab{margin:8px 0;padding:8px 10px;border:2px solid var(--red,#b33);background:var(--pap,#f4ecd8)}.cohab h3{margin:0 0 4px}.cohab small{display:block;margin:2px 0}.scene .room.lit .who{animation:stroll 16s ease-in-out infinite}.scene .room.lit.gB .who{animation-duration:9s}.scene .room.lit.gD .who{animation-duration:24s}
 .scene .room.lit:nth-child(2n) .who{animation-delay:-5s}.scene .room.lit:nth-child(3n) .who{animation-delay:-11s}
 /* เดินเบาๆ ด้วย transform ล้วน ไม่ใช้ cqw หรือ drop-shadow ทับ เพื่อให้ iOS Safari รันบน GPU compositor ได้ลื่นและไม่ร้อน */
 @keyframes stroll{0%,22%{transform:translateX(-50%)}42%,56%{transform:translateX(-92%)}76%,90%{transform:translateX(-20%)}100%{transform:translateX(-50%)}}

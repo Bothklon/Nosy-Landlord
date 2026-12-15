@@ -17,7 +17,7 @@ const fmt = n => Math.round(n).toLocaleString('th-TH');
 const known = id => { const p = s?.people?.[id]; return !!(p && (p.joined || p.known)); };
 const nm = id => E.T[id].name;
 // เหตุที่ห้องว่าง: จดไว้ที่ห้องตอนลูกบ้านออก
-const WHY = { sting: 'โดนรวบ', mad: 'อารมณ์หมด', calm: 'หอวุ่นเกิน', zero: 'สงบเหลือ 0', evict: 'ถูกเชิญออก' };
+const WHY = { sting: 'โดนรวบ', mad: 'อารมณ์หมด', calm: 'หอวุ่นเกิน', zero: 'สงบเหลือ 0', evict: 'ถูกเชิญออก', cohab: 'ย้ายไปอยู่ห้องแฟน' };
 const leftTxt = r => r.left && E.T[r.left.id] ? E.T[r.left.id].name + ' ' + (E.LEFT[r.left.why] || 'ย้ายออก') + ' (วันที่ ' + r.left.day + ')' : '';
 let E, s = null, placing = null, held = null, chatOpen = true, popped = true, tampered = false, pendingImport = null;
 let zoomOverview = false, shown404Day = -1, lastCaseKey = '', appVersion = '1.0.0', spotSkipOracle = false;
@@ -133,12 +133,12 @@ const visibleRooms = () => s.rooms.filter(r => E.isOpen(s, r.id) || (r.id === '4
 function roomHtml(r) {
   const lay = E.layoutOf(s), L = lay[r.id], vis = visibleRooms(), top = Math.max(...vis.map(x => lay[x.id].floor));
   const sealed404 = r.id === '404' && !E.isOpen(s, '404');
-  const t = sealed404 ? null : E.T[r.tenantId], p = t && E.info(s, t.id), w = sealed404 ? [] : E.waves(s).filter(x => x.from === r.id);
+  const t = sealed404 ? null : E.T[r.tenantId], t2 = sealed404 ? null : E.T[r.partnerId], p = t && E.info(s, t.id), w = sealed404 ? [] : E.waves(s).filter(x => x.from === r.id);
   const got = t ? E.received(s, r.id) : {}, can = !sealed404 && placing && !t && !r.broken && (placing === 'ghost_404') === (r.id === '404');
   const gr = sealed404 ? 0 : E.roomGrade(r);
   const tagIco = k => k === 'safety' ? icon('peace', 13) : icon(k, 13);
-  return `<button class="room ${sealed404 ? 'sealed' : ''} ${t ? 'lit g' + t.group : ''} ${can ? 'can' : ''}" style="grid-area:${top - L.floor + 1}/${L.col}" data-act="room:${r.id}" aria-label="ห้อง ${r.id} ${sealed404 ? 'ปิดตาย ยังไม่ปลด' : t ? t.name : r.broken ? 'ซ่อมอยู่' : 'ว่าง' + (r.left ? ' ' + leftTxt(r) : '')}">${t && ACTV[t.id] ? `<i class="actv ${ACTV[t.id]}" aria-hidden="true">${actArt(ACTV[t.id])}</i>` : ''}${roomArt(t ? t.id : '', E.has(s, 'cctv_hallway') ? [...r.upgrades, 'cctv_hallway'] : r.upgrades, r.broken, { furn: r.furn, roomId: r.id, sealed404 })}<b class="no">${r.id}${sealed404 ? icon('locked_404', 13) : icon('grade_' + gr, 13)}</b>
-  ${sealed404 ? '<span class="empty">ปิดตาย · รอคืนอาถรรพ์</span>' : t ? `<span class="nm">${t.name}</span><i class="mood"><u style="width:${p.mood}%"></u></i>` : `<span class="empty">${r.broken ? 'ซ่อม ' + r.broken + ' วัน' : can ? 'แตะจัดลง' : r.left && E.T[r.left.id] ? 'ว่าง: ' + E.T[r.left.id].name + ' ' + (WHY[r.left.why] || 'ย้ายออก') : 'ห้องว่าง'}</span>`}
+  return `<button class="room ${sealed404 ? 'sealed' : ''} ${t2 ? 'duo' : ''} ${t ? 'lit g' + t.group : ''} ${can ? 'can' : ''}" style="grid-area:${top - L.floor + 1}/${L.col}" data-act="room:${r.id}" aria-label="ห้อง ${r.id} ${sealed404 ? 'ปิดตาย ยังไม่ปลด' : t ? t.name + (t2 ? ' กับ ' + t2.name + ' อยู่ด้วยกัน' : '') : r.broken ? 'ซ่อมอยู่' : 'ว่าง' + (r.left ? ' ' + leftTxt(r) : '')}">${t && ACTV[t.id] ? `<i class="actv ${ACTV[t.id]}" aria-hidden="true">${actArt(ACTV[t.id])}</i>` : ''}${roomArt(t ? t.id : '', E.has(s, 'cctv_hallway') ? [...r.upgrades, 'cctv_hallway'] : r.upgrades, r.broken, { furn: r.furn, roomId: r.id, sealed404, partner: t2 ? t2.id : null })}<b class="no">${r.id}${sealed404 ? icon('locked_404', 13) : icon('grade_' + gr, 13)}</b>
+  ${sealed404 ? '<span class="empty">ปิดตาย · รอคืนอาถรรพ์</span>' : t ? `<span class="nm">${t.name}${t2 ? ' + ' + t2.name : ''}</span><i class="mood"><u style="width:${t2 ? Math.min(p.mood, E.info(s, t2.id).mood) : p.mood}%"></u></i>` : `<span class="empty">${r.broken ? 'ซ่อม ' + r.broken + ' วัน' : can ? 'แตะจัดลง' : r.left && E.T[r.left.id] ? 'ว่าง: ' + E.T[r.left.id].name + ' ' + (WHY[r.left.why] || 'ย้ายออก') : 'ห้องว่าง'}</span>`}
   <span class="tags">${Object.keys(CH).filter(k => got[k] > 0).map(k => `<em class="${k}" title="${CH[k]} ${+got[k].toFixed(1)}">${tagIco(k)}<span>${+got[k].toFixed(1)}</span></em>`).join('')}</span>
   ${w.map(x => `<i class="wave ${x.type} ${x.dir}"></i>`).join('')}</button>`;
 }
@@ -165,10 +165,12 @@ function askBar() {
     : `<b>ถามได้วันละ ${all} ข้อ ใช้ร่วมกันทุกคน เหลือ ${n} ข้อ</b> แตะคำถาม 1 ครั้ง = ใช้ 1 ข้อ`;
   return `<p class="news askout" role="status">${msg}</p>`;
 }
+// V.1.1 แฟนกันย้ายมาอยู่ห้องเดียวกัน: การ์ดข้อเสนอตอนเช้า (ต้องกดดูผลเงินก่อนยืนยัน ไม่กดก็เล่นต่อได้)
+const cohabCards = () => s.tutorial ? '' : E.cohabOffers(s).map(o => `<article class="cohab paper"><h3>${esc(E.T[o.host].name)} กับ ${esc(E.T[o.mover].name)} ขอย้ายมาอยู่ด้วยกัน</h3><small>ห้อง ${o.moverRoom} จะว่าง 1 ห้อง · ค่าเช่าหาย ฿${fmt(o.moverRent)}/วัน จนกว่าจะมีคนใหม่</small>${btn('cohab:' + o.rid, 'ดูผลก่อนให้แฟนย้ายมาอยู่ด้วยกัน', 'go')}</article>`).join('');
 function morning() {
   const zHint = canZoom() ? jitTip('zoom5Floors', E.TL?.systemHints?.zoom5Floors?.hint || 'กดปุ่มมุมขวาบนสลับดูตึก 5 ชั้นในทีเดียว') : '';
   return `<h2>คนมาขอเช่า</h2>${zHint}${s.applicants.length ? askBar() : ''}${s.news.map(n => n.startsWith('ประกาศหอ: ') ? `<p class="news board"><b>ประกาศหอ</b>${esc(n.slice(10))}</p>` : n.startsWith('สรุปเมื่อวาน: ') ? `<p class="news board"><b>สรุปเมื่อวาน</b>${esc(n.slice(14))}</p>` : `<p class="news">${esc(n)}</p>`).join('')}
-  ${utilNote()}${cutCard()}
+  ${utilNote()}${cutCard()}${cohabCards()}
   ${s.applicants.map(id => { const t = E.T[id], p = E.info(s, id), cross = t.origin === 'cross_paper_oracle', needG = t.roomPrefs?.minRoomGrade || 0; return `<article class="card paper ${placing === id ? 'sel' : ''}"><div class="face">${portrait(id, !known(id))}</div><div class="cb"><h3>${nm(id)}${cross ? `<span class="cross-tag" title="แขกจากตำหนักใหญ่">${icon('cross_badge', 14)}ตำหนักใหญ่</span>` : ''} <small>฿${fmt(E.dayRent(id))}/วัน</small></h3><p>${t.traits.join(', ')}${needG >= 2 ? ` · <span class="grade-pill g2">${icon('grade_2', 13)}สายหรู</span>` : ''}</p>
    ${p.asked.map(q => `<p class="say">“${t.qa[q][1]}”</p>`).join('')}${p.reading ? `<p class="say">หมอดูว่า: ${p.reading}</p>` : ''}
    <div class="row">${E.asksFor(s, id) ? t.qa.map((q, i) => p.asked.includes(i) ? '' : btn(`ask:${id}:${i}`, q[0], 'q')).join('') : '<small class="done">วันนี้ถามครบแล้ว</small>'}</div>${btn('place:' + id, placing === id ? 'ยกเลิก' : 'ให้เช่า', 'go')}</div></article>`; }).join('') || '<p class="news">วันนี้ไม่มีคนมาขอเช่า</p>'}
@@ -486,7 +488,7 @@ function moveDlg(r) {
   open(`<h2>${esc(mh.buttonLabel || 'ย้าย / สลับห้อง')} · ห้อง ${r.id} (${esc(t.name)})</h2>${jitTip('moveSwapRoom', [mh.emptyMoveHint, mh.swapMoveHint, mh.refuseHint].filter(Boolean).join(' · ') || 'ย้ายห้องว่าง ฿400 / สลับสองห้อง ฿900 (โดนบ่น)')}<p class="hint">ของส่วนตัวลูกบ้านย้ายตามตัว · เฟอร์นิเจอร์ติดห้องเดิม</p>${rows || '<p class="hint">ยังไม่มีห้องปลายทางที่ย้ายได้</p>'}${btn('rdlg:' + r.id, 'กลับไปหน้าห้อง')}`);
 }
 function roomDlg(r) {
-  const t = E.T[r.tenantId], p = t && E.info(s, t.id), g = E.roomGrade(r);
+  const t = E.T[r.tenantId], t2 = E.T[r.partnerId], p = t && E.info(s, t.id), g = E.roomGrade(r);
   const rt = E.TL?.systemHints?.roomTabs || {}, pw = E.TL?.systemHints?.poorRoomWarning || {};
   const tabs = [['defense', 'defense', rt.defenseTab || 'กันป่วน'], ['comfort', 'furn', rt.comfortTab || 'แต่งห้อง']];
   const defList = Object.values(E.U).filter(u => u.cat === 'room' && u.subcat === 'defense').map(u => upg(`buy:${r.id}:${u.id}`, u, r.upgrades.includes(u.id), u.requires && !r.upgrades.includes(u.requires) ? u.requires : null, s.phase === 'over' || s.cash < u.cost, ba(r, u.id))).join('');
@@ -510,7 +512,7 @@ function roomDlg(r) {
     : `<p class="hint">${esc(rt.defenseHint || 'กันเสียง กลิ่น ความแปลก และเจ้าหนี้ข้ามห้อง')}</p>` + defList;
   const mv = moveBtn(r, t), ev = evictBtn(r, t);
   const actRow = (mv || ev) ? `<div class="room-actions ${mv && ev ? '' : 'one'}">${mv}${ev}</div>` : '';
-  open(`<h2>ห้อง ${r.id}${t ? ' : ' + esc(t.name) : ''} ${gradeBadge(g)}</h2>${jitTip('roomTabs', `${rt.defenseHint || 'กันป่วน'} / ${rt.comfortHint || 'แต่งห้องเพิ่มค่าเช่า'}`)}${poorBox}${t ? `<p>${t.traits.join(', ')}<br>นิสัยลับ: ${p.known ? t.secret : '???'}<br>อารมณ์ ${p.mood}/100</p>${taleInfo(t.id)}` : r.left ? '<p>ห้องว่าง: ' + esc(leftTxt(r)) + '</p>' : '<p>ห้องว่าง ยังไม่มีคนเช่า</p>'}${t && E.has(s, 'peephole_glass') && !p.known ? btn('peep:' + t.id, 'ส่องกระจก เฉลยนิสัยลับ<small>เพ่งเล็ง +4 วันละครั้ง</small>', '', s.peeped) : ''}${actRow}<div class="tabs">${tabs.map(([k, ic, h]) => `<button class="tab ${k === roomTab ? 'on' : ''}" data-act="rtab:${r.id}:${k}"><span class="tab-ico">${icon(ic, 16)}${esc(h)}</span></button>`).join('')}</div>${body}`);
+  open(`<h2>ห้อง ${r.id}${t ? ' : ' + esc(t.name) + (t2 ? ' + ' + esc(t2.name) : '') : ''} ${gradeBadge(g)}</h2>${jitTip('roomTabs', `${rt.defenseHint || 'กันป่วน'} / ${rt.comfortHint || 'แต่งห้องเพิ่มค่าเช่า'}`)}${poorBox}${t ? `<p>${t.traits.join(', ')}<br>นิสัยลับ: ${p.known ? t.secret : '???'}<br>อารมณ์ ${p.mood}/100</p>${taleInfo(t.id)}${t2 ? (E.poorRoomWarning(s, t2.id, r) ? `<p class="warn">${esc(E.poorRoomWarning(s, t2.id, r).text)}</p>` : '') + `<p>${esc(t2.name)} (ย้ายมาอยู่ด้วย ค่าเช่า ฿0)<br>${t2.traits.join(', ')}<br>นิสัยลับ: ${E.info(s, t2.id).known ? t2.secret : '???'}<br>อารมณ์ ${E.info(s, t2.id).mood}/100</p>${taleInfo(t2.id)}` : ''}` : r.left ? '<p>ห้องว่าง: ' + esc(leftTxt(r)) + '</p>' : '<p>ห้องว่าง ยังไม่มีคนเช่า</p>'}${t && E.has(s, 'peephole_glass') && !p.known ? btn('peep:' + t.id, 'ส่องกระจก เฉลยนิสัยลับ<small>เพ่งเล็ง +4 วันละครั้ง</small>', '', s.peeped) : ''}${actRow}<div class="tabs">${tabs.map(([k, ic, h]) => `<button class="tab ${k === roomTab ? 'on' : ''}" data-act="rtab:${r.id}:${k}"><span class="tab-ico">${icon(ic, 16)}${esc(h)}</span></button>`).join('')}</div>${body}`);
 }
 // ผลจริงในกติกา (ตรงกับ engine.js) แสดงใต้คำโปรยของแต่ละชิ้น
 const FXT = { sound1: 'เสียงเข้าห้องนี้ลดครึ่ง', sound2: 'เสียงเข้าห้องนี้เป็นศูนย์', secondhand_ac: 'ค่าเช่า +ราว 70/วัน · ไฟตก 25% ทุกวัน อารมณ์ -6', luxury_room: 'ค่าเช่า +ราว 210/วัน · อารมณ์ +3 ทุกวัน', vent: 'กลิ่นเข้าห้องนี้เป็นศูนย์', steel_lock: 'เพ่งเล็งจากห้องนี้ลดครึ่ง · กันเจ้าหนี้มาเคาะ', ghost_ward: 'เรื่องลี้ลับเข้าห้องนี้เป็นศูนย์',
@@ -738,6 +740,13 @@ const H = {
     if (!bad(x)) { placing = null; aim = id; sfx('door'); if (x.warning) { setTimeout(() => sfx('bad'), 140); toast(x.warning.text); } }
   },
   move(r) { moveDlg(E.room(s, r)); return 1; },
+  cohab(rid) {
+    const o = E.cohabOffers(s).find(x => x.rid === rid); if (!o) { toast('คู่นี้ยังย้ายมาอยู่ด้วยกันไม่ได้'); return 1; }
+    const h = E.T[o.host], m = E.T[o.mover];
+    open(`<h2>ให้ ${esc(m.name)} ย้ายไปห้อง ${o.hostRoom}?</h2><p>ห้อง ${o.hostRoom} (${esc(h.name)}) จ่ายปกติ <b>฿${fmt(o.hostRent)}/วัน</b><br>${esc(m.name)} ย้ายมาอยู่ด้วย จ่าย <b>฿0</b> (เสียค่าเช่า <b>-฿${fmt(o.moverRent)}/วัน</b>)<br>ห้อง ${o.moverRoom} ว่าง <b>1 ห้อง</b> ให้คนใหม่มาเช่าได้<br>ค่าย้าย <b>฿0</b> เงินตอนนี้ ฿${fmt(s.cash)} ไม่เปลี่ยน</p><p class="hint">เสียง กลิ่น ความแปลก และเพ่งเล็งของสองคนรวมอยู่ห้องเดียว · ถ้าคนหนึ่งออก อีกคนออกตาม ย้ายแล้วแยกกันอยู่ไม่ได้</p>${o.warning ? `<p class="warn">${esc(o.warning.text)}</p>` : ''}${btn('okcohab:' + rid, 'ยืนยัน ย้ายมาอยู่ด้วยกัน', 'go')}${btn('close', 'ยังไม่ย้าย', 'mini')}`);
+    return 1;
+  },
+  okcohab(rid) { const x = E.cohabMove(s, rid); if (bad(x)) return 1; dlg.close(); sfx('move'); toast(`${E.T[x.mover].name} ย้ายมาอยู่ห้อง ${x.hostRoom}  ห้อง ${x.freed} ว่างแล้ว`); },
   okmove(fromId, toId) {
     const x = E.moveTenant(s, fromId, toId);
     if (bad(x)) return 1;
@@ -759,7 +768,8 @@ const H = {
     const rels = E.relsOf(s, t.id).filter(R => E.roomOf(s, R.a === t.id ? R.b : R.a));
     const relNote = rels.length ? '<p class="hint">คนสนิทหรือคู่กัดในหอจะมีปฏิกิริยาตอนเชิญออก</p>' : '';
     const warn = !s.tutorial && after < E.utilDue(s) ? `<p class="warn">คืนมัดจำแล้วเหลือ ฿${fmt(Math.max(0, after))} อาจไม่พอค่าน้ำค่าไฟรอบหน้า</p>` : '';
-    open(`<h2>เชิญ ${esc(t.name)} ออกจากห้อง ${esc(r)}?</h2><p>คืนค่ามัดจำ 2 วัน <b>-฿${fmt(cost)}</b> (เงินตอนนี้ ฿${fmt(s.cash)} → เหลือ ฿${fmt(Math.max(0, after))})<br>ความเพ่งเล็ง <b>+5</b> · ห้องจะว่างทันที<br>เชิญออกได้วันละ 1 คน และพัก 3 วันก่อนกลับมาสมัครใหม่</p>${relNote}${warn}${btn('okevict:' + r, 'ยืนยัน เชิญออก', 'evict-go')}${btn('rdlg:' + r, 'ยกเลิก')}`);
+    const mate = E.T[rm.partnerId], who2 = mate ? esc(t.name) + ' และ ' + esc(mate.name) : esc(t.name);
+    open(`<h2>เชิญ ${who2} ออกจากห้อง ${esc(r)}?</h2>${mate ? '<p class="hint">อยู่ห้องเดียวกัน ต้องออกไปด้วยกันทั้งคู่</p>' : ''}<p>คืนค่ามัดจำ 2 วัน <b>-฿${fmt(cost)}</b> (เงินตอนนี้ ฿${fmt(s.cash)} → เหลือ ฿${fmt(Math.max(0, after))})<br>ความเพ่งเล็ง <b>+5</b> · ห้องจะว่างทันที<br>เชิญออกได้วันละ 1 คน และพัก 3 วันก่อนกลับมาสมัครใหม่</p>${relNote}${warn}${btn('okevict:' + r, 'ยืนยัน เชิญออก', 'evict-go')}${btn('rdlg:' + r, 'ยกเลิก')}`);
     return 1;
   },
   okevict(r) {

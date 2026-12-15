@@ -4,7 +4,7 @@ const M = Object.fromEntries(data.master.tenants.map(t => [t.id, t]));
 // สาย smart+oracle: ส่องหมอดูเมื่อเปิดและเงินพอ ถ้าคำทำนายตรง (85%) และเป็นกลุ่ม B จะไม่รับคนนั้น
 // สาย smart+oracle+booth: เหมือนกัน และสร้างซุ้มประจำเมื่อมีเงินเหลือหลังสำรองหนี้/ค่าน้ำไฟรอบหน้า
 // สาย V.1 (v1_decor / v1_move / v1_full): ขยายตึก 5 ชั้น 15 ห้อง + ป้อมยาม + แต่งเฟอร์นิเจอร์ 11 ชิ้น + ย้ายห้องแก้ห้องดูจน/หนีดราม่า
-export const stats = { peek: 0, booth: 0, threat: 0, page: 0, bill: 0, billPaid: 0, restore: 0, tale: 0, furn: 0, moves: 0, guard: 0, f4: 0, f5: 0, w5Cut: 0, w6Cut: 0, w5Util: 0, w6Util: 0, w5Cash: [], w6Cash: [] };
+export const stats = { peek: 0, booth: 0, threat: 0, page: 0, bill: 0, billPaid: 0, restore: 0, tale: 0, furn: 0, moves: 0, cohab: 0, guard: 0, f4: 0, f5: 0, w5Cut: 0, w6Cut: 0, w5Util: 0, w6Util: 0, w5Cash: [], w6Cash: [] };
 export const engineWith = oracleDays => oracleDays ? createEngine({ ...data, balance: { ...data.balance, oracleDays } }) : E0;
 const SOCP = process.argv.find(a => a.startsWith('--soc='))?.slice(6) || null, FUP = process.argv.find(a => a.startsWith('--fu='))?.slice(5) || null, THP = process.argv.find(a => a.startsWith('--th='))?.slice(5) || null, N = +(process.argv.find(a => /^\d+$/.test(a)) || 500), acts = Object.keys(E0.B.actions), any = a => a[Math.floor(Math.random() * a.length)];
 
@@ -12,15 +12,18 @@ const SOCP = process.argv.find(a => a.startsWith('--soc='))?.slice(6) || null, F
 const FURN_TIER1 = ['ac_standard', 'bed_wood', 'wall_cozy', 'desk_wood'];
 const FURN_TIER2 = ['ac_inverter_ch', 'bed_luxury', 'wall_luxury', 'desk_luxury'];
 
-function stepDay(s, kind, E) {
-  const ora = kind.startsWith('smart+oracle') || kind === 'v1_full';
-  const booth = kind === 'smart+oracle+booth' || kind === 'v1_full';
-  const useDecor = kind === 'v1_decor' || kind === 'v1_full';
-  const useMove = kind === 'v1_move' || kind === 'v1_full';
+export function stepDay(s, kind, E) {
+  const full = kind === 'v1_full' || kind === 'v1_couples' || kind === 'v1_couples_smart'; // v1_couples = v1_full + แฟนกันย้ายมาอยู่ห้องเดียวกัน (V.1.1)
+  const ora = kind.startsWith('smart+oracle') || full;
+  const booth = kind === 'smart+oracle+booth' || full;
+  const useDecor = kind === 'v1_decor' || full;
+  const useMove = kind === 'v1_move' || full;
   const useExpand5 = kind.startsWith('v1_');
   const base = ora || useExpand5 ? 'smart' : kind;
 
   const utilReserve = E.utilDue(s) + 1200;
+  // แฟนกัน: บอตกดแบบไม่คิด (v1_couples) หรือกดเฉพาะตอนมีผู้สมัครมาเติมห้องว่างและความร้อนต่ำ (v1_couples_smart)
+  if (kind === 'v1_couples' || (kind === 'v1_couples_smart' && s.applicants.length >= 1 && s.heat < 40 && s.peace >= 40)) for (const o of E.cohabOffers(s)) if (E.cohabMove(s, o.rid).ok) stats.cohab++;
   // โดนตัดไฟ/น้ำ: บอตที่ไม่ใช่ idle/stir จ่ายต่อกลับเมื่อเหลือเงินสำรอง 1,000
   if (s.cut && base !== 'idle' && base !== 'stir' && s.cash >= E.restoreCost(s) + 1000 && E.restoreUtil(s).ok) stats.restore++;
 
@@ -132,7 +135,9 @@ function stepDay(s, kind, E) {
         const ch = E.storyEp(x).choices.map((_, k) => [k, E.storyFx(s, x, k)]).filter(([, d]) => s.cash + d.cash >= 0);
         const val = d => d.peace + (d.mood + d.moodA + d.moodB) / 2 + d.cash / 200 - d.heat * 1.5;
         const c = base === 'smart' || base === 'picky' ? ch.sort((a, b) => val(b[1]) - val(a[1]))[0][0] : base === 'greedy' ? ch.sort((a, b) => b[1].cash - a[1].cash)[0][0] : base === 'random' ? any(ch)[0] : ch.find(([, d]) => d.cash >= 0)[0];
-        if (!E.respondStory(s, idx, c).ok) throw Error('story');
+        // บอตแฟนกัน: ถ้ามีตัวเลือกให้ได้เป็นแฟนกัน (then: couple) เลือกเลย
+        const cp = kind.startsWith('v1_couples') ? ch.find(([k]) => E.storyEp(x).choices[k].then === 'couple') : null;
+        if (!E.respondStory(s, idx, cp ? cp[0] : c).ok) throw Error('story');
         return;
       }
       if (x.sub === 'threat') {
@@ -186,13 +191,26 @@ export function run(kind, seed, E = E0, opts = {}) {
     s.pos404 = opts.pos404;
     s.rooms = E.roomsForPos(opts.pos404).map(r => ({ id: r.id, tenantId: null, upgrades: [], furn: { bed: null, ac: null, desk: null, decor: null }, broken: 0 }));
   }
+  if (opts.couples) seedCouples(s, E, opts.couples);
   while (s.phase !== 'over') stepDay(s, kind, E);
   return s;
 }
 
+// ซิมกดดัน V.1.1: วางคู่แฟนกันทั้ง 3 คู่ลงห้องตั้งแต่วันแรก (ในเกมจริงต้องผ่านเนื้อเรื่อง 3 ตอนก่อน จึงโผล่ได้ยากกว่านี้มาก)
+export function seedCouples(s, E = E0, pairs = 3) {
+  const free = () => s.rooms.filter(r => !r.tenantId && r.id !== '404' && E.isOpen(s, r.id));
+  for (const [rid, a, b] of [['kong_prae', 'dj_kong', 'prae'], ['ton_pang', 'dr_ton', 'pang'], ['oat_nuch', 'oat', 'nuch']].slice(0, +pairs || 3)) {
+    const f = free(); if (f.length < 2) break;
+    // วางห้องไม่ติดกัน (ถ้าไม่ได้ก็วางห้องแรกที่ว่าง)
+    const ra = f[0], rb = f.find(r => r !== ra && !Object.values(E.neighborsOf(s)[ra.id] || {}).includes(r.id)) || f[1];
+    for (const [r, id] of [[ra, a], [rb, b]]) { r.tenantId = id; E.info(s, id).joined = 1; E.info(s, id).mood = 60; }
+    s.rel[rid] = { type: 'couple', ep: 3, at: 0 };
+  }
+}
+
 // จำลองโหมดเล่นต่อ Endless ยาว 90-150 วัน
-export function runEndless(kind, seed, targetDays = 120, E = E0) {
-  const s = run(kind, seed, E);
+export function runEndless(kind, seed, targetDays = 120, E = E0, opts = {}) {
+  const s = run(kind, seed, E, opts);
   if (s.result !== 'win') return s;
   const go = E.goEndless(s);
   if (!go.ok) throw Error('goEndless failed: ' + go.error);
@@ -234,7 +252,7 @@ export function analyzeFurnitureEconomy(E = E0) {
 
 function resetStats() {
   stats.peek = stats.booth = stats.threat = stats.page = stats.bill = stats.billPaid = stats.restore = stats.tale = 0;
-  stats.furn = stats.moves = stats.guard = stats.f4 = stats.f5 = stats.w5Cut = stats.w6Cut = stats.w5Util = stats.w6Util = 0;
+  stats.furn = stats.moves = stats.cohab = stats.guard = stats.f4 = stats.f5 = stats.w5Cut = stats.w6Cut = stats.w5Util = stats.w6Util = 0;
   stats.w5Cash = []; stats.w6Cash = [];
 }
 
@@ -248,7 +266,7 @@ if (OD) console.log('oracleDays =', OD);
 if (process.argv[1]?.endsWith('sim.mjs')) {
   const kinds = ONLY
     ? ['smart', 'smart+oracle', 'smart+oracle+booth']
-    : ['idle', 'random', 'picky', 'greedy', 'fine', 'stir', 'smart', 'smart+oracle', 'smart+oracle+booth', 'v1_decor', 'v1_move', 'v1_full'];
+    : ['idle', 'random', 'picky', 'greedy', 'fine', 'stir', 'smart', 'smart+oracle', 'smart+oracle+booth', 'v1_decor', 'v1_move', 'v1_full', 'v1_couples'];
   console.log(`=== 42-Day 15-Room Balance Simulation (N=${N}) ===`);
   for (const k of kinds) {
     resetStats();
@@ -267,8 +285,26 @@ if (process.argv[1]?.endsWith('sim.mjs')) {
       'w5/w6 util', `${w5u}/${w6u}`.padEnd(10),
       'w5/w6 cash50', `${w5p50}/${w6p50}`.padEnd(13),
       'cut', (all.reduce((n, s) => n + (s.stats.cuts || 0), 0) / N).toFixed(2),
-      ...(k.startsWith('v1_') ? ['furn', (stats.furn / N).toFixed(1), 'mv', (stats.moves / N).toFixed(1), 'f4/f5%', `${(stats.f4 / N * 100).toFixed(0)}/${(stats.f5 / N * 100).toFixed(0)}`] : [])
+      ...(k.startsWith('v1_') ? ['furn', (stats.furn / N).toFixed(1), 'mv', (stats.moves / N).toFixed(1), 'cohab', (stats.cohab / N).toFixed(2), 'f4/f5%', `${(stats.f4 / N * 100).toFixed(0)}/${(stats.f5 / N * 100).toFixed(0)}`] : [])
     );
+  }
+
+  for (const P of process.argv.includes('--couples') ? [1, 3] : []) {
+    console.log(`\n=== V.1.1 Couples Stress (${P} คู่วางตั้งแต่วันแรก, N=${N}) ===`);
+    for (const k of ['v1_full', 'v1_couples']) {
+      resetStats();
+      const all = Array.from({ length: N }, (_, i) => run(k, i * 7919 + 1, EE, { couples: P }));
+      const total = all.map(s => s.cash).sort((a, b) => a - b), nan = all.filter(s => !Number.isFinite(s.cash) || !Number.isFinite(s.peace) || !Number.isFinite(s.heat)).length;
+      const ghost = all.filter(s => s.rooms.some(r => r.partnerId && !r.tenantId)).length;
+      console.log(k.padEnd(12), 'win', (all.filter(s => s.result === 'win').length / N * 100).toFixed(0) + '%', 'pol', (all.filter(s => s.result === 'police').length / N * 100).toFixed(0) + '%', 'cash p10/50/90', `${total[N * .1 | 0]}/${total[N >> 1]}/${total[N * .9 | 0]}`, 'cohab/game', (stats.cohab / N).toFixed(2), 'NaN', nan, 'ghostRooms', ghost);
+    }
+    const enN2 = Math.min(N, 150), d = ENDLESS_DAYS || 90;
+    for (const k of ['v1_full', 'v1_couples']) {
+      resetStats();
+      const all = Array.from({ length: enN2 }, (_, i) => runEndless(k, i * 6151 + 3, d, EE, { couples: P }));
+      const reached = all.filter(s => s.phase !== 'over' && s.day >= d).length, nan = all.filter(s => !Number.isFinite(s.cash)).length;
+      console.log(`endless ${k.padEnd(11)} target=${d}d survived=${(reached / enN2 * 100).toFixed(0)}% cash50=฿${pct(all.map(s => s.cash), 0.5)} cohab/game=${(stats.cohab / enN2).toFixed(2)} NaN=${nan}`);
+    }
   }
 
   if (V1_REPORT || ENDLESS_DAYS) {
@@ -298,7 +334,7 @@ if (process.argv[1]?.endsWith('sim.mjs')) {
     const enN = Math.min(N, 150);
     console.log(`\n=== Endless Soak Test (v1_full & smart, N=${enN}) ===`);
     for (const d of daysList) {
-      for (const k of ['smart', 'v1_full']) {
+      for (const k of ['smart', 'v1_full', 'v1_couples']) {
         resetStats();
         const all = Array.from({ length: enN }, (_, i) => runEndless(k, i * 6151 + 3, d, EE));
         const reached = all.filter(s => s.phase !== 'over' && s.day >= d).length;
