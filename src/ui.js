@@ -125,7 +125,7 @@ function title() {
   syncAudio();
 }
 // กิจกรรมเล็กๆ ในห้อง: โน้ตเพลง หลับ แฟลชกล้อง (ภาพตัดกระดาษ ไม่ใช้อีโมจิ)
-const ACTV = { dj_kong: 'notes', beam: 'notes', dr_ton: 'zzz', ek: 'zzz', ghost_404: 'zzz', pam: 'flash', prae: 'flash', oat: 'flash', noo_na: 'flash', madam_chaba: 'flash', pa_somsri: 'notes', chang_tum: 'notes' };
+const ACTV = { dj_kong: 'notes', beam: 'notes', dr_ton: 'zzz', ek: 'zzz', ghost_404: 'zzz', pam: 'flash', prae: 'flash', oat: 'flash', noo_na: 'flash', nong_cha: 'flash', madam_chaba: 'flash', pa_somsri: 'notes', chang_tum: 'notes' };
 const actArt = k => k === 'notes' ? '<svg viewBox="0 0 40 40"><path d="M10 30V10l16-4v20" fill="none" stroke="#3d2818" stroke-width="3"/><circle cx="7" cy="30" r="4" fill="#3d2818"/><circle cx="23" cy="26" r="4" fill="#3d2818"/></svg>'
   : k === 'zzz' ? '<svg viewBox="0 0 40 40"><path d="M6 10h10L6 22h10M22 4h12L22 18h12" fill="none" stroke="#f4ecd8" stroke-width="3" paint-order="stroke"/><path d="M6 10h10L6 22h10M22 4h12L22 18h12" fill="none" stroke="#3d2818" stroke-width="2"/></svg>'
   : '<svg viewBox="0 0 40 40"><path d="M20 2l4 13 14 5-14 5-4 13-4-13-14-5 14-5z" fill="#f2cf6b" stroke="#3d2818" stroke-width="1.5"/></svg>';

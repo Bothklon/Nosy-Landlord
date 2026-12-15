@@ -108,8 +108,8 @@ test('ครบ 7 วัน: ไม่มีหนี้ เพ่งเล็�
   assert.equal(E.B.debt, undefined);
 });
 
-test('V1: ลูกบ้านครบ 28 คน มีข้อมูลพอเล่น', () => {
-  assert.equal(Object.keys(E.T).length, 28);
+test('V1: ลูกบ้านครบ 29 คน มีข้อมูลพอเล่น', () => {
+  assert.equal(Object.keys(E.T).length, 29);
   for (const t of Object.values(E.T)) assert.ok(t.name && t.qa.length >= 2 && t.traits.length && t.secret && Number.isFinite(t.rent), t.id);
 });
 test('M2: ชั้น 3 และห้อง 404 ต้องสร้างก่อนถึงเข้าได้', () => {

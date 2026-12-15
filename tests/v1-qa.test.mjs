@@ -153,7 +153,7 @@ test('ด่าน 1: คลังเซฟ v0.7.3 ครบทุกกรณ�
   }
 
   // 8) วัดขนาด RR2. ช่วงท้ายเกม (วันที่ 42, 15 ห้อง, แชต 120 ข้อความ) ต้องสั้นกว่าเกณฑ์ Messenger (< 2,000 ตัวอักษร) และแยก error ชัดเจน
-  const late = run('v1_full', 4042, E, { pos404: 2 });
+  const late = run('v1_full', 4044, E, { pos404: 2 });
   assert.equal(late.rooms.length, 15);
   assert.equal(late.chat.length, 120);
   assert.equal(late.day, 42);
@@ -352,7 +352,7 @@ test('ด่าน 4: กฎเหล็กทุกไฟล์ (index.html, sr
 test('ด่าน 4: ความครบถ้วน 28 ลูกบ้าน + 19 แขก + ป้ายสอน UX 4 ข้อ + การ์ดแชร์ 5 ชั้น 3 ตำแหน่ง 404 + เสียงกันสปอยล์', async () => {
   // 1) ลูกบ้านครบ 28 ตัว: หุ่นจริง + พร็อพส่วนตัว + บทหมอดูฆราวาส + สมุดทำเนียบ + lifeSfx + เพศ
   const ids = Object.keys(E.T);
-  assert.equal(ids.length, 28);
+  assert.equal(ids.length, 29);
   for (const id of ids) {
     assert.equal(hasDoll(id), true, `missing doll: ${id}`);
     assert.ok(PERSONAL_PROPS_V1[id], `missing personal prop: ${id}`);

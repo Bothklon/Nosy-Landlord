@@ -242,6 +242,16 @@
         "en": "Quiet desk jockey! Never touched a screwdriver in his life!"
       }
     },
+    "nong_cha": {
+      "accurate": {
+        "th": "สาวกลางคืนคนนี้ไม่ได้มองใครเลย แต่ถูกมองจนเหนื่อย ระวังคำพูดของคนรอบข้างให้ดี ดวงเธอพลาดเพราะความบังเอิญ ไม่ใช่เพราะความผิด",
+        "en": "This night owl isn't prying at all, but she's being watched too hard. Her bad luck is coincidence, not guilt."
+      },
+      "bluff": {
+        "th": "คนนี้เป็นสายสืบตัวจริง ส่งข่าวเพื่อนบ้านทุกคืนตีสอง!",
+        "en": "She's a real spy, feeding gossip to the neighbors every 2 AM!"
+      }
+    },
     "noo_na": {
       "accurate": {
         "th": "อุ๊ย แม่ค้าคนนี้ปากไวเสียงดังตีหนึ่งนะคุณลูกดวง! กองกล่องพัสดุท่วมทางเดินแน่ แต่ค่าเช่าจ่ายหนักใช่เล่น เตรียมผนังกันเสียงกับตู้พัสดุรอไว้เลยจ้า!",
