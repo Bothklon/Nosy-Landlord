@@ -588,6 +588,9 @@ function shouldBlockSpoiler(name, opts) {
   return false;
 }
 
+// ชื่อเสียงที่มีจริงในชุดเสียงสังเคราะห์ (ข้อมูลเรื่องเล่าอ้างเสียงที่ยังไม่มีได้ จะข้ามไปจนกว่าทีมเสียงเพิ่ม)
+export const hasSfx = name => typeof name === 'string' && Object.prototype.hasOwnProperty.call(SFX, name);
+
 export function playSfx(name, pan = 0) {
   if (!name || state.sfxMuted) return false;
   if (doc?.hidden) return false;

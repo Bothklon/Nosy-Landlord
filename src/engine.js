@@ -558,6 +558,19 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
   }
   // เรื่องต่อเนื่องคืนละไม่เกินหนึ่งตอน: เลือกตอนที่ค้างนานที่สุด (เสมอกันทอยแฮช) นับวันจากวันเข้าพักหรือวันจบตอนก่อน
   function taleSince(s, ids, st) { return Math.max(st?.at ?? 0, ...ids.map(id => info(s, id).joined || 0)); }
+  // V.1.1 เรื่องทะเลาะของคู่: when = { rel: เรื่องต้นทาง, type?, ep?: ต้องจบกี่ตอนแล้ว, cohab?: ต้องอยู่ห้องเดียวกัน } เริ่มนับวันตั้งแต่จบตอนล่าสุดของเรื่องต้นทาง
+  function relGate(s, R) {
+    const w = R.when; if (!w) return { ok: true, since: 0 };
+    const g = relOf(s, w.rel); if (!g || g.ep < (w.ep ?? 1) || (w.type && g.type !== w.type)) return { ok: false };
+    if (w.cohab) { const r = roomOf(s, R.a); if (!r || !r.partnerId || !r.tenantId || !occ(r).includes(R.a) || !occ(r).includes(R.b)) return { ok: false }; }
+    return { ok: true, since: s.rel?.[w.rel]?.at ?? 0 };
+  }
+  // ห้องข้างที่ได้ยินเสียงคู่นี้: เลือกห้องที่มีลูกบ้านอยู่ (ไม่ใช่สองคนนี้) ทอยแฮชให้ผลเท่าเดิมทุกครั้ง
+  function hearerOf(s, a, b) {
+    const r = roomOf(s, a); if (!r) return null;
+    const c = near(s, r).map(n => ({ n, id: occ(n).find(x => x !== a && x !== b) })).filter(x => x.id);
+    return c.length ? c[Math.floor(hr(s, 97) * c.length)].id : null;
+  }
   function storyDue(s) {
     const c = [];
     for (const id of resIds(s)) {
@@ -569,7 +582,9 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
     for (const R of Object.values(REL)) {
       if (!roomOf(s, R.a) || !roomOf(s, R.b)) continue;
       const st = s.rel?.[R.id], ep = st?.ep || 0; if (ep >= R.eps.length) continue;
-      const late = s.day - taleSince(s, [R.a, R.b], st) - (R.eps[ep].after ?? 2);
+      const gate = relGate(s, R); if (!gate.ok) continue;
+      if (R.eps[ep].need === 'near' && !hearerOf(s, R.a, R.b)) continue;
+      const late = s.day - Math.max(taleSince(s, [R.a, R.b], st), gate.since) - (R.eps[ep].after ?? 2);
       if (late >= 0) c.push({ sid: 'rel:' + R.id, ep, a: R.a, b: R.b, late });
     }
     return c;
@@ -581,7 +596,15 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
     tagK = s.incidents.length;
     const x = { kind: 'story', sid: k.sid, ep: k.ep, source: k.a, victim: k.b, channel: 'story', severity: 0, combo: null, tpl: null, done: null };
     s.incidents.push(x);
-    for (const [who, text] of storyEp(x).lines || []) if (roomOf(s, who)) say(s, who, taleFill(s, text, x.source, x.victim));
+    const ep = storyEp(x);
+    for (const [who, text] of ep.lines || []) if (roomOf(s, who)) say(s, who, taleFill(s, text, x.source, x.victim));
+    if (ep.hear || ep.need === 'near') {
+      const h = hearerOf(s, x.source, x.victim), hr_ = h && roomOf(s, h);
+      if (h && hr_) {
+        x.hear = h; if (ep.hear) say(s, h, ep.hear);
+        if (ep.noise) { const d = -Math.round(ep.noise * block(hr_, 'noise')); if (d) info(s, h).mood = clamp(info(s, h).mood + d); }
+      }
+    }
     tagK = null; s.taleDay = s.day; return true;
   }
   // คืนที่ไม่มีตอนใหม่: คู่ที่รู้จักกันแล้วคุยกันในกลุ่มบ้าง (ไม่มีปุ่ม ไม่มีผล)
@@ -597,13 +620,23 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
     const ch = storyEp(x)?.choices?.[c]; if (!ch) return null;
     const f = ch.fx || {}, d = { cash: f.cash || 0, peace: f.peace || 0, heat: f.heat || 0, mood: f.mood || 0, moodA: f.moodA || 0, moodB: f.moodB || 0, reveal: f.reveal || 0 };
     if (d.heat > 0 && s.charm === 'talisman') d.heat = Math.ceil(d.heat / 2);
+    if (f.wall) { d.wall = 1; d.cash -= U.sound1?.cost || 2500; }
     return d;
+  }
+  // ตัวเลือกซื้อผนังกันเสียงโผล่เมื่อมีห้องข้างที่ได้ยินและยังไม่มีผนังกันเสียงเท่านั้น
+  function storyAvail(s, x, c) {
+    const ch = storyEp(x)?.choices?.[c]; if (!ch) return false;
+    if (!ch.fx?.wall) return true;
+    const r = x.hear && roomOf(s, x.hear);
+    return !!r && !r.upgrades.includes('sound1') && !r.upgrades.includes('sound2');
   }
   function respondStory(s, i, c) {
     const x = s.incidents[i], ch = storyEp(x)?.choices?.[c];
     if (s.phase !== 'evening' || !x || x.done || x.kind !== 'story' || !ch) return no('ตอบเรื่องนี้ไม่ได้');
+    if (!storyAvail(s, x, c)) return no('ตัวเลือกนี้ใช้ไม่ได้แล้ว');
     const d = storyFx(s, x, c); if (s.cash + d.cash < 0) return no('เงินไม่พอ');
     const [k, id] = taleKey(x.sid), rel = k === 'rel';
+    if (d.wall) { roomOf(s, x.hear).upgrades.push('sound1'); s.stats.walls = (s.stats.walls || 0) + 1; }
     s.cash += d.cash; s.peace = clamp(s.peace + d.peace); s.heat = clamp(s.heat + d.heat);
     const bump = (who, v) => { if (v && roomOf(s, who)) info(s, who).mood = clamp(info(s, who).mood + v); };
     bump(x.source, d.mood + d.moodA); if (rel) bump(x.victim, d.mood + d.moodB);
@@ -1229,5 +1262,5 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
       return valid ? s : null;
     } catch { return null; }
   }
-  return { T, U, F, FURN_META, FURN_SLOTS, CHAR, B, V, S, arc: effArc, LEFT, ST, TR, ARC, REL, RT, storyEp, storyFx, respondStory, storyCase, storyDue, relOf, relsOf, money, FU, FR, traitOf, canFine, fineOut, respondFollow, followFx, FU_ACTS, THREAT, threatFx, SOC, socOn, socialOut, socialSummary, pickReply, asksFor, combos: adjacency.combos, neighbors, layout, layoutOf, neighborsOf, roomsForPos, newGame, newTutorial, TUT_DAYS, waves, received, comboPairs, ask, accept, evictCost, evict, buy, buyFurn, buyB, roomGradeScore, roomGrade, poorRoomWarning, moveCost, moveTenant, cohabOffers, cohabMove, occ, resIds, utilHint, oraclePeek, oracleCharm, oracleOpen, isOpen, has, peep, blame, toEvening, effects, respond, visitorEffects, visitorAvailable, visitorLine, answerVisitor, endDay, goEndless, reportTitle, titleStats, TITLE_RULES, rentOf, dayRent, rentToday, BILL, billOf, billFx, payBill, UT, UL, TL: tutorialLines, utilCost, utilCut, utilDue, restoreCost, restoreUtil, load, roomOf, room, active, info };
+  return { T, U, F, FURN_META, FURN_SLOTS, CHAR, B, V, S, arc: effArc, LEFT, ST, TR, ARC, REL, RT, storyEp, storyFx, storyAvail, respondStory, storyCase, storyDue, relOf, relsOf, money, FU, FR, traitOf, canFine, fineOut, respondFollow, followFx, FU_ACTS, THREAT, threatFx, SOC, socOn, socialOut, socialSummary, pickReply, asksFor, combos: adjacency.combos, neighbors, layout, layoutOf, neighborsOf, roomsForPos, newGame, newTutorial, TUT_DAYS, waves, received, comboPairs, ask, accept, evictCost, evict, buy, buyFurn, buyB, roomGradeScore, roomGrade, poorRoomWarning, moveCost, moveTenant, cohabOffers, cohabMove, occ, resIds, utilHint, oraclePeek, oracleCharm, oracleOpen, isOpen, has, peep, blame, toEvening, effects, respond, visitorEffects, visitorAvailable, visitorLine, answerVisitor, endDay, goEndless, reportTitle, titleStats, TITLE_RULES, rentOf, dayRent, rentToday, BILL, billOf, billFx, payBill, UT, UL, TL: tutorialLines, utilCost, utilCut, utilDue, restoreCost, restoreUtil, load, roomOf, room, active, info };
 }
