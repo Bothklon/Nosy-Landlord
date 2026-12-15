@@ -1,7 +1,7 @@
 import { createEngine } from './engine.js';
 import { loadCharacterEnvelopes } from './characters.js';
 import { packLocalSave, unpackLocalSave, exportSaveCode, importSaveCode, TAMPER_BADGE, IMPORT_ERROR } from './save.js';
-import { syncScene, cycleAudioMode, playSfx, playLifeSfx, playCaseSfx, getState as audioState } from './audio.js';
+import { syncScene, cycleAudioMode, playSfx, playLifeSfx, playCaseSfx, hasSfx, getState as audioState } from './audio.js';
 import { portrait, oracleArt, furnPreview, lobbyArt, eventScene, eventStamp, icon } from './art.js';
 import { roomArt, sky, street } from './scene.js';
 import { oraclePO } from './oraclePO.js';
@@ -52,6 +52,8 @@ function caseSfxTrigger() {
     if (k === lastCaseKey) return; lastCaseKey = k;
     if (x.tpl === 'chat_28_debt_free_party') { sfx('eventScene'); return; }
     if (x.combo) { sfx('combo'); return; }
+    const fight = x.kind === 'story' ? E.storyEp(x)?.sfx?.filter(hasSfx) : null;
+    if (fight?.length) { const col0 = E.layoutOf(s)[E.roomOf(s, x.source)?.id]?.col || 2; fight.forEach((n, j) => setTimeout(() => { if (s && s.phase === 'evening') playCaseSfx(n, { col: col0, joined: true, known: true }); }, j * 260)); return; }
     const cs = E.CHAR?.[x.source]?.audio?.caseSfx || 'drama';
     const col = E.layoutOf(s)[E.roomOf(s, x.source)?.id]?.col || 2;
     playCaseSfx(cs, { col, joined: true, known: !!E.info(s, x.source)?.known });
@@ -207,10 +209,10 @@ function visitorCard() {
 }
 // เรื่องต่อเนื่อง: เรื่องส่วนตัวของลูกบ้าน หรือเรื่องของคู่ (เพื่อน คู่กัด แอบชอบ แฟน) ปุ่มบอกผลแน่นอนทุกตัว
 const taleOf = x => { const [k, id] = [x.sid.slice(0, 3), x.sid.slice(4)], R = k === 'rel' ? E.relOf(s, id) : null; return { k, id, R, tot: R ? R.eps.length : E.ARC[id]?.length || 0 }; };
-const taleHint = (d, x, R) => [d.cash && '฿' + sg(d.cash), d.peace && 'สงบ ' + sg(d.peace), d.heat && 'เพ่งเล็ง ' + sg(d.heat), d.mood + d.moodA && 'อารมณ์' + nm(x.source) + ' ' + sg(d.mood + d.moodA), R && d.mood + d.moodB && 'อารมณ์' + nm(x.victim) + ' ' + sg(d.mood + d.moodB), d.reveal && 'ได้ฟังความลับ 1 คน'].filter(Boolean).join(' · ');
+const taleHint = (d, x, R) => [d.cash && '฿' + sg(d.cash), d.peace && 'สงบ ' + sg(d.peace), d.heat && 'เพ่งเล็ง ' + sg(d.heat), d.mood + d.moodA && 'อารมณ์' + nm(x.source) + ' ' + sg(d.mood + d.moodA), R && d.mood + d.moodB && 'อารมณ์' + nm(x.victim) + ' ' + sg(d.mood + d.moodB), d.reveal && 'ได้ฟังความลับ 1 คน', d.wall && 'ห้องข้างกันเสียง 50% ถาวร'].filter(Boolean).join(' · ');
 function storyCard(i, x) {
   const ep = E.storyEp(x), { R, tot } = taleOf(x), head = R ? (E.RT[R.type]?.name || 'ความสัมพันธ์') + ': ' + nm(R.a) + ' กับ ' + nm(R.b) : 'เรื่องของ' + nm(x.source);
-  return `<article class="case paper tale"><h3>${esc(head)} <small class="casen">ตอน ${x.ep + 1}/${tot}</small></h3><p class="hint">${esc(ep.title)}</p><div class="acts">${ep.choices.map((c, j) => { const d = E.storyFx(s, x, j); return btn(`story:${i}:${j}`, `${esc(c.label)}<small>${taleHint(d, x, R) || 'ฟังเฉยๆ'}</small>`, j ? 'ignore' : 'mediate', s.cash + d.cash < 0); }).join('')}</div></article>`;
+  return `<article class="case paper tale"><h3>${esc(head)} <small class="casen">ตอน ${x.ep + 1}/${tot}</small></h3><p class="hint">${esc(ep.title)}</p>${x.hear && !x.done ? `<p class="news">ห้อง ${esc(E.roomOf(s, x.hear)?.id || '')} (${esc(nm(x.hear))}) ได้ยินเสียงด้วย</p>` : ''}<div class="acts">${ep.choices.map((c, j) => { if (!E.storyAvail(s, x, j)) return ''; const d = E.storyFx(s, x, j); return btn(`story:${i}:${j}`, `${esc(c.label)}<small>${taleHint(d, x, R) || 'ฟังเฉยๆ'}</small>`, j ? 'ignore' : 'mediate', s.cash + d.cash < 0); }).join('')}</div></article>`;
 }
 // ในหน้าห้อง: เรื่องส่วนตัวถึงตอนไหน และความสัมพันธ์ที่เริ่มแล้ว
 function taleInfo(id) {

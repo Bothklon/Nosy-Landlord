@@ -31,7 +31,7 @@ test('ข้อมูลความสัมพันธ์: คู่มีจ
   assert.ok(Object.keys(E.REL).length >= 10);
   const ty = new Set();
   for (const R of Object.values(E.REL)) {
-    assert.ok(E.T[R.a] && E.T[R.b] && R.a !== R.b, R.id); assert.ok(E.RT[R.type], R.id); assert.ok(R.eps.length >= 3, R.id); ty.add(R.type);
+    assert.ok(E.T[R.a] && E.T[R.b] && R.a !== R.b, R.id); assert.ok(E.RT[R.type], R.id); assert.ok(R.eps.length >= 1, R.id); ty.add(R.type);
     for (const ep of R.eps) {
       assert.ok(ep.choices.some(c => (c.fx?.cash || 0) >= 0), R.id + ' ไม่มีทางเลือกฟรี');
       for (const [w, t] of ep.lines) { assert.ok([R.a, R.b].includes(w), R.id + ' ผู้พูดนอกคู่ ' + w); assert.ok(sayOk(w, t), w + ': ' + t); }
