@@ -47,6 +47,7 @@ const STATIC_DICT = [
   'title_ghost_whisperer', 'title_five_star_dorm', 'title_room_shuffler',
   'me', 'oracle', 'morning', 'evening', 'over', 'tutdone', 'win', 'debt',
   'friend', 'rival', 'crush', 'couple', 'mad', 'calm', 'zero', 'evict',
+  'nong_cha', 'somsri_cha', 'doubt',
 ];
 const STATIC_MAP = new Map(STATIC_DICT.map((s, i) => [s, i]));
 const STAT_BASE_KEYS = ['fines', 'stirs', 'rent', 'paid', 'visitors', 'moves'];

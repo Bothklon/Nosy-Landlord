@@ -10,9 +10,9 @@ import { exportSaveCode, exportSaveCodeV1, importSaveCode, packLocalSave, unpack
 const readText = rel => fs.readFileSync(new URL('../' + rel, import.meta.url), 'utf8');
 const readJson = rel => JSON.parse(readText(rel));
 
-test('ซองตัวละคร V.1: 28 ตัวเข้าห้อง active + 7 แขก active + 2 เทมเพลต ครบทุกช่องและผ่าน validateEnvelope', async () => {
+test('ซองตัวละคร V.1: 29 ตัวเข้าห้อง active + 7 แขก active + 2 เทมเพลต ครบทุกช่องและผ่าน validateEnvelope', async () => {
   const res = await loadCharacterEnvelopes(f => readJson('data/characters/' + f), { includePlanned: true });
-  assert.equal(res.list.length, 28);
+  assert.equal(res.list.length, 29);
   assert.equal(res.visitors.length, 7);
   assert.equal(res.planned.length, 0);
   for (const c of [...res.list, ...res.visitors]) {
@@ -21,7 +21,7 @@ test('ซองตัวละคร V.1: 28 ตัวเข้าห้อง a
   }
   // ตรวจชื่อ 13 ตัวใหม่ V.1 ที่เลื่อนขึ้น active ครบ (6 เข้าห้อง + 7 แขก)
   const roomIds = new Set(res.list.map(c => c.id));
-  for (const id of ['pa_somsri', 'chang_tum', 'noo_na', 'sia_peng', 'lung_sak', 'madam_chaba']) {
+  for (const id of ['pa_somsri', 'chang_tum', 'noo_na', 'sia_peng', 'lung_sak', 'madam_chaba', 'nong_cha']) {
     assert.ok(roomIds.has(id) && E.T[id], 'missing active room tenant ' + id);
   }
   const visIds = new Set(res.visitors.map(c => c.id));
