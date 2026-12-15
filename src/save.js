@@ -388,9 +388,10 @@ function compactPackageV2(s, { almanac = [], postcards = [], tampered = false, t
     const f = fArr && fArr.some(x => x >= 0) ? fArr : 0;
     const b = r.broken || 0;
     const l = r.left ? [encId(r.left.id), encId(r.left.why), r.left.day] : 0;
-    if (t !== null || u || f || b || l) {
+    const pt = r.partnerId ? encId(r.partnerId) : 0; // V.1.1 คู่แฟนกัน: คนย้ายเข้าห้องนี้ (ช่องที่ 7 ของแถว ไม่มี = ห้องเดี่ยว)
+    if (t !== null || u || f || b || l || pt) {
       const idVal = /^\d+$/.test(String(r.id)) ? Number(r.id) : r.id;
-      const row = [idVal, t, u, f, b, l];
+      const row = [idVal, t, u, f, b, l, pt];
       while (row.length > 2 && !row[row.length - 1]) row.pop();
       rm.push(row);
     }
@@ -575,6 +576,7 @@ function expandPackageV2(raw) {
             broken: row[4] || 0,
           };
           if (Array.isArray(row[5])) rm.left = { id: decId(row[5][0]), why: decId(row[5][1]), day: row[5][2] };
+          if (row[6] != null && row[6] !== 0 && row[6] !== '') rm.partnerId = decId(row[6]);
           return rm;
         });
         break;
