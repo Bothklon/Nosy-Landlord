@@ -144,8 +144,8 @@ function roomHtml(r) {
 }
 // ปุ่มต่อเติมหลัก: ค้อนกับบ้านตัดกระดาษ มีตราจุดเมื่อมีของที่ซื้อได้ตอนนี้
 const canBuy = () => s.phase !== 'over' && Object.values(E.U).some(u => !u.legacy && (u.cat === 'building' || u.cat === 'perk') && !E.has(s, u.id) && !(u.requires && !E.has(s, u.requires)) && s.cash >= u.cost);
-const HAMMER = '<svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M3 16L16 5l13 11v12H3z" fill="#f4ecd8" stroke="#3a1f10" stroke-width="2"/><path d="M12 13l7-4 3 4-7 4z" fill="#c99a3b" stroke="#3a1f10" stroke-width="1.6"/><path d="M15 15l4 11" stroke="#3a1f10" stroke-width="3"/></svg>';
-const GEAR = '<button type="button" data-act="set" class="gear" aria-label="ตั้งค่า เสียง และวิธีเล่น"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 2l2 3 3.5-1 .5 3.5 3.5.5-1 3.5 3 2-3 2 1 3.5-3.5.5-.5 3.5-3.5-1-2 3-2-3-3.5 1-.5-3.5L2.5 17.5l1-3.5-3-2 3-2-1-3.5L6 6l.5-3.5L10 4z" fill="#e6dcbc" stroke="#231a14" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.6" fill="#8b2626" stroke="#231a14" stroke-width="1.4"/></svg></button>';
+const HAMMER = '<svg viewBox="0 0 32 32" width="19" height="19" aria-hidden="true"><path d="M3 16L16 5l13 11v12H3z" fill="#f4ecd8" stroke="#3a1f10" stroke-width="2"/><path d="M12 13l7-4 3 4-7 4z" fill="#c99a3b" stroke="#3a1f10" stroke-width="1.6"/><path d="M15 15l4 11" stroke="#3a1f10" stroke-width="3"/></svg>';
+const GEAR = '<button type="button" data-act="set" class="gear" aria-label="ตั้งค่า เสียง และวิธีเล่น"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2l2 3 3.5-1 .5 3.5 3.5.5-1 3.5 3 2-3 2 1 3.5-3.5.5-.5 3.5-3.5-1-2 3-2-3-3.5 1-.5-3.5L2.5 17.5l1-3.5-3-2 3-2-1-3.5L6 6l.5-3.5L10 4z" fill="#e6dcbc" stroke="#231a14" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.6" fill="#8b2626" stroke="#231a14" stroke-width="1.4"/></svg></button>';
 const shopLocked = () => !!s.tutorial && !(s.day === E.TUT_DAYS && s.phase === 'morning');
 const shopBtn = () => { const dot = !shopLocked() && canBuy(); return `<button type="button" data-act="shop" class="shop-main" aria-label="ต่อเติม${dot ? ' มีของที่ซื้อได้' : ''}">${HAMMER}<span>ต่อเติม</span>${dot ? '<i class="dot" aria-hidden="true"></i>' : ''}</button>`; };
 // ใต้ยอดเงิน: ค่าเช่าที่จะเข้าคืนนี้ กับค่าน้ำค่าไฟรอบถัดไป (หรือยอดค้างถ้าโดนตัดอยู่)
@@ -153,8 +153,9 @@ const CUTN = { power: 'โดนตัดไฟ', water: 'โดนตัดน�
 const dueTxt = () => { const d = 6 - (s.day - 1) % 7; return d === 0 ? 'คืนนี้' : d === 1 ? 'พรุ่งนี้' : 'อีก ' + d + ' วัน'; };
 const moneyNote = () => s.tutorial ? 'ช่วงสอน ไม่มีแพ้' : s.cut ? `${CUTN[s.cut.kind]} ค้าง ฿${fmt(s.cut.owed)}` : `ค่าเช่าคืนนี้ +฿${fmt(E.rentToday(s))} · น้ำไฟ${dueTxt()} ฿${fmt(E.utilDue(s))}${E.utilCut(s) ? ` <i class="nw">(ลด ฿${fmt(E.utilCut(s))})</i>` : ''}`;
 function hud() {
-  const g = (n, v, c, ic) => `<div class="g"><span class="hud-ico">${icon(ic, 14)}${n} <b>${v}</b></span><i><u class="${c}" style="width:${v}%"></u></i></div>`;
-  return `<header class="paper"><div class="top"><b>${esc(s.dormName)}</b><span>${s.tutorial ? 'วันสอน ' + s.day + '/' + E.TUT_DAYS : 'วันที่ ' + s.day + (s.endless ? '' : '/' + E.B.days)} ${s.phase === 'morning' ? 'เช้า' : s.phase === 'tutdone' ? '' : 'ค่ำ'}</span>${shopBtn()}${GEAR}</div><div class="gs"><div class="g money"><b class="hud-ico">${icon('cash', 16)}฿${fmt(s.cash)}</b><span>${moneyNote()}</span></div>${g('สงบ', s.peace, 'pe', 'peace')}${g('เพ่งเล็ง', s.heat, 'he', 'heat')}</div></header>`;
+  const g = (n, v, c, ic) => `<div class="g"><span class="hud-ico">${icon(ic, 13)}${n} <b>${v}</b></span><i><u class="${c}" style="width:${v}%"></u></i></div>`;
+  const day = `${s.tutorial ? 'วันสอน ' + s.day + '/' + E.TUT_DAYS : 'วันที่ ' + s.day + (s.endless ? '' : '/' + E.B.days)} ${s.phase === 'morning' ? 'เช้า' : s.phase === 'tutdone' ? '' : 'ค่ำ'}`.trim();
+  return `<header class="paper"><div class="top"><div class="hud-id"><b>${esc(s.dormName)}</b><span>${day}</span></div>${shopBtn()}${GEAR}</div><div class="gs"><div class="g money"><b class="hud-ico">${icon('cash', 15)}฿${fmt(s.cash)}</b></div>${g('สงบ', s.peace, 'pe', 'peace')}${g('เพ่งเล็ง', s.heat, 'he', 'heat')}</div><div class="hud-sub${s.cut ? ' warn' : ''}">${moneyNote()}</div></header>`;
 }
 // แถบโควตาถาม: บอกกติกาตั้งแต่ก่อนถาม เหลือ 1 เตือน ครบแล้วบอกว่าทำอะไรต่อได้
 function askBar() {

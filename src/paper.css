@@ -2,9 +2,9 @@
 :root{--ink:#231a14;--pap:#f4ecd8;--red:#8b2626;--teal:#4a6b5d;--gold:#c99a3b;--wood:#2a1d15;--wood2:#3a2a1f;--torn:polygon(0% 3%,4% 0%,9% 2.5%,15% .5%,22% 3%,28% .8%,35% 2.6%,42% 0%,49% 2.4%,56% .5%,63% 3%,70% .8%,77% 2.5%,84% 0%,91% 2.6%,96% .5%,100% 3%,99.2% 20%,100% 40%,99.3% 60%,100% 80%,100% 97%,95% 100%,89% 97.5%,82% 99.6%,75% 97.2%,68% 99.5%,61% 97.4%,54% 100%,47% 97.6%,40% 99.6%,33% 97.2%,26% 99.4%,19% 97.6%,12% 100%,6% 97.6%,0% 99.4%,.7% 80%,0% 60%,.8% 40%,0% 20%)}
 body{background:var(--wood);font-family:"Mitr","Leelawadee UI","Sukhumvit Set","Noto Sans Thai",Tahoma,sans-serif}#app{background:var(--wood2)}@media(min-width:600px){#app{box-shadow:0 0 0 10px var(--wood2),0 0 0 14px #1e140e}}
 /* หัวจอ: ป้ายกระดาษปักหมุด + หลอดค่าแบบน้ำไหล */
-header.paper{margin:8px 8px 7px;padding:9px 14px 12px;clip-path:var(--torn);box-shadow:none;border-radius:0}header.paper:after{content:"";position:absolute;left:8px;top:17px;width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:inset -1px -1px #0005}.top>b{padding-left:12px}
+header.paper{margin:4px 6px 4px;padding:6px 10px 7px;clip-path:var(--torn);box-shadow:none;border-radius:0}header.paper:after{content:"";position:absolute;left:7px;top:12px;width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:inset -1px -1px #0005}.hud-id{flex:1;min-width:0;padding-left:11px;display:flex;flex-direction:column;gap:1px}.hud-id>b{font-size:14.5px;line-height:1.15;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.hud-id>span{font-size:12px;line-height:1.15;color:#5a4630;white-space:nowrap}
 .mini{background:#e6dcbc!important;border:0!important;border-radius:2px!important;box-shadow:0 3px 0 #c9b88f!important;color:var(--ink)!important}
-.gs{margin-top:4px}.g>i{height:13px;background:#cbbb96;border:2px solid #5a4632;border-radius:3px 5px 4px 3px;margin-top:2px}.g u:after{content:"";display:block;height:100%;background:repeating-linear-gradient(115deg,#fff0 0 8px,#fff4 8px 12px) 0 0/26.5px 100%}.pe{background:var(--teal)}
+.gs{margin-top:4px;gap:8px;align-items:center}.g{font-size:12px;line-height:1.15}.g.money{flex:0 0 auto;min-width:0}.g.money b{font-size:16px;line-height:1.1;white-space:nowrap}.g>i{height:9px;background:#cbbb96;border:1.5px solid #5a4632;border-radius:3px 4px 3px 3px;margin-top:2px}.g u:after{content:"";display:block;height:100%;background:repeating-linear-gradient(115deg,#fff0 0 8px,#fff4 8px 12px) 0 0/26.5px 100%}.pe{background:var(--teal)}.hud-sub{margin-top:3px;font-size:11.5px;line-height:1.2;color:#5a4630}.hud-sub.warn{color:var(--red);font-weight:700}.hud-sub .nw{white-space:nowrap;font-style:normal}
 button{border-radius:3px;background:var(--pap);box-shadow:0 4px 0 #c9b88f,0 6px 5px #0003}button:active{box-shadow:0 1px 0 #c9b88f}.q{background:#e6dcbc}.go{background:var(--teal);box-shadow:0 4px 0 #2d463b}.next{background:var(--gold);color:var(--ink);box-shadow:0 4px 0 #8a6424}.card,.case,.dl,.end{border-radius:2px}
 .stage>.panel{background:var(--red);padding:16px 10px 12px;box-shadow:inset 0 8px 0 #6e1d1d}.panel>h2{color:#f0d48a}.card.sel{outline-color:var(--gold)}.say{background:#e6dcbc}.dock{background:var(--red);border-top:8px solid #6e1d1d}
 .sheet.paper{border-radius:2px;border-top:8px solid var(--red)}.chat{background:#c5cfb6;border-radius:2px}.m.me p{background:#f2dfa4}.sheet .acts button{background:#e6dcbc}
@@ -28,7 +28,7 @@ button{border-radius:3px;background:var(--pap);box-shadow:0 4px 0 #c9b88f,0 6px 
 .face,.face svg{width:66px;flex-basis:66px}.av svg{width:38px}
 /* ตัดแผ่นเกรน mix-blend-mode เต็มฉากออก เพราะทับฉากที่มีแอนิเมชันทำให้ Safari iOS ประมวลผลซ้ำทุกเฟรม */
 @media(prefers-reduced-motion:reduce){.bk0,.fr,.sky svg{transform:none!important}}
-.scene{flex-basis:48%}
+.scene{flex-basis:55%}
 .lot.l{width:calc(var(--fh)*1.05 + 70px)}.lot .oracle{width:calc(var(--fh)*1.05);right:4px}.lot .oracle>svg{width:100%}.lot .oracle b{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);white-space:nowrap;padding:0 8px}
 /* หยุดแอนิเมชันในฉากทั้งหมดเมื่อมีแชตหรือหน้าต่างทับอยู่ ลดภาระ GPU และแบตทันที */
 .scene[inert],.scene[inert] *,body.dlg-open .scene,body.dlg-open .scene *,body:has(dialog[open]) .scene,body:has(dialog[open]) .scene *{animation-play-state:paused!important}
@@ -105,7 +105,6 @@ a.po{display:inline-block;margin:10px auto 0;padding:8px 14px;background:#6e4a30
 /* M4b มือถือ: ชื่อหอไม่ถูกตัด, ปุ่มตำหนักใหญ่ 44px, เว้นที่ให้ลูกศรซ้าย */
 a.po{min-height:44px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}.title a.po{display:flex}
 .lot.l{width:calc(var(--fh)*1.05 + 126px)}
-@media (max-width:420px){.top{flex-wrap:wrap;row-gap:4px}.top>b{flex:1 0 100%;white-space:normal;overflow:visible;line-height:1.25}}
 
 /* M4b ลาน: บอร์ดไม้อุปกรณ์สายเสือก + ของส่วนกลาง (ไม่รับแตะ) */
 .lot .yard{flex-direction:column;align-items:flex-end;gap:4px;max-width:46%}
@@ -117,13 +116,13 @@ a.po{min-height:44px;display:inline-flex;align-items:center;justify-content:cent
 @media (prefers-reduced-motion:reduce){.yard .prop.new{animation:none}}
 .lot.r:has(.yard){width:calc(var(--fh)*.98 + 90px)}.lot .yard{width:100px;max-width:none}.yard .props .prop{width:30px;height:30px}.yard .props{gap:3px}
 .yard .board{display:grid;grid-template-columns:repeat(3,24px);gap:2px}.yard .board .prop{width:24px;height:24px}.yard .board .prop b{font-size:9px;top:-8px}
-/* แถบบน: ต่อเติม (ปุ่มหลัก) + เฟืองตั้งค่า เสียงย้ายเข้าตั้งค่าแล้ว */
-.top{padding-right:0!important;gap:8px}.top>span{white-space:nowrap;font-size:14px}
-.shop-main{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:4px 14px 4px 10px;background:var(--red)!important;color:#fbf1dc;font-weight:700;font-size:16px;border:2px solid var(--gold);border-radius:3px;box-shadow:0 4px 0 #5a1616,0 6px 6px #0004!important;white-space:nowrap}.shop-main:active{transform:translateY(2px);box-shadow:0 1px 0 #5a1616!important}
-.shop-main .dot{position:absolute;top:-6px;right:-6px;width:16px;height:16px;border-radius:50%;background:var(--gold);border:2px solid #fbf1dc;box-shadow:0 1px 0 #0005;animation:none}
-.gear{flex:none;width:46px;height:46px;min-width:44px;padding:0;display:grid;place-items:center;background:#e6dcbc!important}.gear:active{transform:translateY(2px)}
+/* แถบบนกระชับ: ชื่อหอ+วันซ้อนซ้าย + ปุ่มต่อเติม + เฟืองตั้งค่า 44px */
+.top{padding-right:0!important;gap:6px;align-items:center}
+.shop-main{position:relative;display:inline-flex;align-items:center;gap:5px;min-height:44px;height:44px;padding:2px 10px 2px 8px;background:var(--red)!important;color:#fbf1dc;font-weight:700;font-size:14px;border:2px solid var(--gold);border-radius:3px;box-shadow:0 3px 0 #5a1616,0 4px 5px #0004!important;white-space:nowrap}.shop-main:active{transform:translateY(2px);box-shadow:0 1px 0 #5a1616!important}
+.shop-main .dot{position:absolute;top:-4px;right:-4px;width:13px;height:13px;border-radius:50%;background:var(--gold);border:2px solid #fbf1dc;box-shadow:0 1px 0 #0005;animation:none}
+.gear{flex:none;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center;background:#e6dcbc!important;box-shadow:0 3px 0 #c9b88f,0 4px 4px #0003}.gear:active{transform:translateY(2px);box-shadow:0 1px 0 #c9b88f}
 .tutlock [data-act].tut-off{opacity:.38;filter:saturate(.4);pointer-events:none}.tutlock .tut-hi{position:relative;z-index:2}
-@media (max-width:420px){.top>b{flex:1 0 100%}.top>span{flex:1}}
+@media (max-width:350px){.hud-sub{font-size:10.5px}.g.money b{font-size:14.5px}}
 @media (prefers-reduced-motion:reduce){.shop-main .dot{animation:none!important}}
 .tip{text-align:center;margin:10px 0 0}.coffee-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 14px;background:transparent!important;color:#6b4426;font-size:14px;font-weight:600;border:1.5px dashed #b99f77;border-radius:4px;box-shadow:none!important}.coffee-btn:active{transform:translateY(1px);background:#e6dcbc!important}.dl .coffee-btn,.end .coffee-btn{width:100%;margin-top:8px}.dl .qr{display:block;margin:8px auto;width:min(220px,68vw);height:auto;aspect-ratio:1;background:#fff;padding:8px;image-rendering:pixelated;border-radius:4px}
 /* หน้าปกใหม่: ภาพหอเอียงทับหัวแผ่นชื่อ ปุ่มหลักทอง ปุ่มรองกระดาษ */
