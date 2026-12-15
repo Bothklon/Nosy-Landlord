@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "id": "sia_peng",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 4,
+  "group": "D_vip_supernatural",
+  "gender": "m",
+  "trait": "proud",
+  "minDay": 27,
+  "debutGuaranteed": true,
+  "name": {
+    "th": "เสี่ยเป้ง",
+    "en": "Sia Peng"
+  },
+  "role": {
+    "th": "นักธุรกิจอสังหาฯ มาดูทำเลซอยนี้",
+    "en": "Real Estate Tycoon"
+  },
+  "rentWeekly": 8500,
+  "deposit": 8500,
+  "heatDaily": 0,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "vip_wallet",
+      "th": "สายเปย์ค่าเช่าหนัก",
+      "en": "Heavy VIP Rent"
+    },
+    {
+      "id": "picky_tycoon",
+      "th": "หวงห้อง & เอาแต่ใจ",
+      "en": "Territorial VIP"
+    }
+  ],
+  "secretTrait": {
+    "id": "refuses_room_swap",
+    "name": {
+      "th": "ขาใหญ่หวงทำเลไม่ยอมย้าย",
+      "en": "Territorial Tycoon"
+    },
+    "desc": {
+      "th": "จ่ายหนักระดับ VIP เมื่อห้องหรูระดับ 2 แต่ถ้าห้องดูจนจะบ่นยับ และไม่ยอมให้สั่งย้ายหรือสลับห้องเด็ดขาด",
+      "en": "Pays VIP double rent in Luxury Grade 2 rooms, rants in bare rooms, and flat-out refuses any room move or swap."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 0,
+      "smell": 0,
+      "weird": 0,
+      "safety": 1
+    },
+    "emitDirections": [
+      "left",
+      "right"
+    ],
+    "sensitivities": {
+      "noise": 1.8,
+      "smell": 1.8,
+      "weird": 1.5
+    },
+    "specialRule": "Requires Grade 2 Luxury room for 2x rent; refuses move/swap; despises noisy, smelly, or weird neighbors."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 2,
+    "luxuryBonus": true,
+    "favFurnTags": [
+      "luxury"
+    ],
+    "moveStubborn": "refuse",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "สวัสดีเจ้าของหอ ผมมาดูทำเลอสังหาฯ แถวนี้สักพัก ขอห้องเกรดดีที่สุดในตึก เรื่องเงินไม่ใช่ปัญหา",
+      "en": "Evening, landlord. Surveying real estate in this soi—give me your finest room; budget is irrelevant."
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "เสี่ยซีเรียสเรื่องการแต่งห้องมากไหม?",
+          "en": "How strict are you about room furnishings?"
+        },
+        "reply": {
+          "th": "มากครับ! ถ้าห้องดูจนฟูกปูพื้นผมบ่นยับแน่ แต่ถ้าหรูสมฐานะ ผมเบิ้ลค่าเช่าให้สองเท่าเลย!",
+          "en": "Extremely! Put me in a bare room and I'll tear you apart—make it luxury and I double the rent!"
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "ถ้าหอขอสลับห้องวันหลัง เสี่ยโอเคไหม?",
+          "en": "Would you ever agree to swap rooms later?"
+        },
+        "reply": {
+          "th": "ไม่มีทาง! ผมเลือกฮวงจุ้ยทำเลห้องนี้แล้ว ไม่มีย้าย ไม่มีการสลับทั้งนั้น!",
+          "en": "Never! Once I pick my corner unit, nobody moves Sia Peng—period!"
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "ข้างห้องมีเสียงดังหรือกลิ่นอาหารพอทนได้ไหม?",
+          "en": "Can you tolerate a little noise or smell?"
+        },
+        "reply": {
+          "th": "ถ้ากวนตอนผมคุยดีลที่ดิน โดนปรับหรือโดนผมโวยแน่นอนครับ",
+          "en": "Interrupt my land deals and you'll hear all about it."
+        },
+        "clueLevel": "medium"
+      }
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "ว้าว เศรษฐีกระเป๋าหนักมาเหยียบหอแล้วคุณน้อง! แต่ดวงเสี่ยคนนี้ปักหลักแน่น ไม่ยอมให้ใครสั่งย้ายห้องเด็ดขาด แถมถ้าห้องดูจนแกวีนตึกแตก แต่งห้องหรูรอรับทรัพย์ได้เลย!",
+      "en": "Whoa, serious tycoon energy, honey! He refuses all room swaps and explodes in bare rooms—prep a Grade 2 Luxury suite and watch cash rain!"
+    },
+    "bluff": {
+      "th": "คนนี้แค่ใส่สูทดูดีเฉยๆ ไม่เรื่องมาก นอนห้องเปล่าฟูกบางก็ยิ้มได้ แถมย้ายห้องง่ายสุดๆ จ้า!",
+      "en": "Just dresses fancy—totally low-maintenance, loves bare floors and easy room swaps!"
+    }
+  },
+  "almanac": {
+    "th": "นักลงทุนอสังหาฯ ผู้ถือโมเดลตึกและโฉนดแดง ยอมเปย์ค่าเช่าหรูระดับ VIP แต่สั่งย้ายห้องเมื่อไหร่มีเคือง",
+    "en": "Real estate mogul with a miniature tower model—pays royal rent in luxury suites, refuses every move order."
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "เสี่ยเป้ง_อสังหา",
+      "en": "SiaPeng_VIP"
+    },
+    "style": {
+      "th": "พูดจาภูมิฐานติดสำนวนนักลงทุน ชอบติสภาพห้องแต่โอนไวถ้าสมฐานะ",
+      "en": "Commanding tycoon tone, critiques bare rooms yet pays instantly for luxury"
+    }
+  },
+  "storyHooks": {
+    "templateId": null,
+    "channels": []
+  },
+  "utilityHint": {
+    "th": "ห้อง {room} ({name}) เปิดแอร์เย็นเจี๊ยบ 24 ชั่วโมงเหมือนห้องประชุมผู้บริหาร ค่าไฟพุ่งนำทั้งตึก!",
+    "en": "Room {room} ({name}) keeps AC cranked 24/7 like a boardroom!"
+  },
+  "art": {
+    "dollId": "sia_peng",
+    "activity": null,
+    "personalProps": [
+      "building_model",
+      "deed_folder"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "tv",
+    "caseSfx": "cash",
+    "entrySfx": "door"
+  }
+}

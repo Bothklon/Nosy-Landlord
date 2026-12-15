@@ -1,5 +1,6 @@
-// หุ่นกระดาษ Paper-Cut สำหรับแขกไม่ได้รับเชิญ 8 แบบ (M2 + อีเวนต์ใหม่ v0.6)
+// หุ่นกระดาษ Paper-Cut สำหรับแขกไม่ได้รับเชิญ & คู่แข่ง (8 แบบเดิม + 7 แบบใหม่ V.1 = 15 แบบ, 0 อนิเมชันวน)
 // โครงสร้างตรงกับ D ใน src/dolls.js และ src/art_m2.js เพื่อเสียบเข้าฉากได้ทันที
+import { DOLLS_VISITORS_V1 } from './art_v1.js';
 
 const INK = '#231a14', CR = '#f4ecd8', GO = '#c99a3b';
 const r = (x, y, w, h, f, o = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
@@ -73,13 +74,17 @@ export const DOLLS_VISITORS = {
     hand: l('M80 126l6-30', GO, 3) + r(72, 76, 28, 22, '#7a1a1a', 'rx="3"') + r(74, 78, 24, 18, 'none').replace('fill="none"', 'fill="none" stroke="#e2b04a" stroke-width="1.6"') + p('M86 81l2.4 5 5.3.5-4 3.6 1.2 5.2-4.9-2.8-4.9 2.8 1.2-5.2-4-3.6 5.3-.5z', '#ffd45a') + c(76, 80, 1.3, '#ffd45a') + c(96, 80, 1.3, '#ffd45a') + c(76, 94, 1.3, '#ffd45a') + c(96, 94, 1.3, '#ffd45a'),
   },
 };
+Object.assign(DOLLS_VISITORS, DOLLS_VISITORS_V1);
+
+const resolveVisitor = id => DOLLS_VISITORS[id] || DOLLS_VISITORS['visitor_' + id] || DOLLS_VISITORS.visitor_police;
+export const hasVisitorDoll = id => Boolean(DOLLS_VISITORS[id] || DOLLS_VISITORS['visitor_' + id]);
 
 function parts(id) {
-  const d = DOLLS_VISITORS[id] || DOLLS_VISITORS.visitor_police;
+  const d = resolveVisitor(id);
   const arm = (x, k) => p(`M${x} 82q${k * 13} 6 ${k * 14} 32l${-k * 11} 3q${-k * 3}-20 ${-k * 8}-28z`, d.dark) + c(x + k * 9, 119, 7, d.skin);
   return {
     legs: r(36, 126, 12, 38, d.leg) + r(52, 126, 12, 38, d.leg) + p('M31 170q0-9 9-9h9v9zM51 170v-9h9q9 0 9 9z', INK),
-    body: r(43, 66, 14, 18, d.skin) + p('M33 81Q50 74 67 81L71 133H29z', d.top) + p('M60 79l7 2 4 52H60z', d.dark) + (d.body || ''),
+    body: r(43, 66, 14, 18, d.skin) + p(d.skirt ? 'M36 80Q50 74 64 80L76 142H24z' : 'M33 81Q50 74 67 81L71 133H29z', d.top) + p(d.skirt ? 'M58 78l6 2 12 62H62z' : 'M60 79l7 2 4 52H60z', d.dark) + (d.body || ''),
     back: d.back || '',
     armL: arm(34, -1),
     armR: arm(66, 1) + (d.hand || ''),

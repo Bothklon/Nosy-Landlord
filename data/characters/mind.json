@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "id": "mind",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 2,
+  "group": "A_normal",
+  "gender": "f",
+  "trait": "broke",
+  "minDay": 1,
+  "debutGuaranteed": false,
+  "name": {
+    "th": "น้องมายด์",
+    "en": "Mind"
+  },
+  "role": {
+    "th": "นักศึกษามหาลัย",
+    "en": "College Student"
+  },
+  "rentWeekly": 3000,
+  "deposit": 3000,
+  "heatDaily": 0,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "honor_student",
+      "th": "เรียนเก่ง",
+      "en": "Honor Student"
+    },
+    {
+      "id": "frugal",
+      "th": "ประหยัดมาก",
+      "en": "Super Frugal"
+    }
+  ],
+  "secretTrait": {
+    "id": "parcel_thief",
+    "name": {
+      "th": "ขโมยพัสดุ",
+      "en": "Porch Pirate"
+    },
+    "desc": {
+      "th": "แอบหยิบพัสดุหน้าห้องข้างๆ ทุก 2 วัน ทำความสงบลดลงเรื่อยๆ (จับได้ด้วยกล้องวงจรปิด)",
+      "en": "Steals parcels from neighbors every 2 days, draining peace unless caught on CCTV."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 0,
+      "smell": 0,
+      "weird": 1,
+      "safety": -2
+    },
+    "emitDirections": [
+      "left",
+      "right"
+    ],
+    "sensitivities": {
+      "noise": 1.2,
+      "smell": 1.2,
+      "weird": 1.5
+    },
+    "specialRule": "Drains adjacent rooms' peace every 2 days unless CCTV or Parcel Locker is installed."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [],
+    "moveStubborn": "normal",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "หนูอยู่คนเดียวค่ะ เน้นอ่านหนังสือ ประหยัดค่าขนม ไม่สร้างปัญหาแน่นอนค่า",
+      "en": "Just me! I study hard, save every baht, and never cause trouble."
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "สั่งของออนไลน์บ่อยไหม ที่นี่วางพัสดุหน้าห้องนะ",
+          "en": "Order online much? Couriers leave parcels at the doors."
+        },
+        "reply": {
+          "th": "อุ๊ย ชอบเลยค่ะ! เอ๊ย หมายถึงสะดวกดีค่ะ จะได้ช่วยดูๆ พัสดุให้พี่ๆ ข้างห้องด้วย",
+          "en": "Ooh I love that! I mean, so convenient! I'll totally 'watch over' my neighbors' boxes."
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "เรียนคณะอะไรเนี่ย?",
+          "en": "What's your major?"
+        },
+        "reply": {
+          "th": "บัญชีค่ะ หนูถนัดเรื่อง 'จัดการของฟรี' เอ๊ย จัดการงบค่ะ",
+          "en": "Accounting! I'm great at managing... freebies. I mean budgets."
+        },
+        "clueLevel": "medium"
+      }
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "หนูคนนี้มือไวกว่าแสง! ดวงได้ลาภลอยจากกล่องสีน้ำตาลหน้าห้องชาวบ้าน ติดกล้องดักไว้เลยคุณลูกดวง",
+      "en": "Faster hands than lightning! Her chart screams 'mystery cardboard boxes.' Install CCTV, darling."
+    },
+    "bluff": {
+      "th": "คนนี้ซื่อสัตย์ระดับสิบ! ขนาดปากกาหล่นยังไม่กล้าเก็บ!",
+      "en": "10/10 honesty! Wouldn't even pick up a dropped penny!"
+    }
+  },
+  "almanac": {
+    "th": "เกรดเฉลี่ย 3.98 และสถิติ 'เก็บพัสดุผิดกล่อง' 100% ก่อนติดกล้องวงจรปิด",
+    "en": "3.98 GPA and a 100% 'accidentally grabbed your parcel' rate until CCTV arrived."
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "มายด์น้อย",
+      "en": "LittleMind"
+    },
+    "style": {
+      "th": "แอ๊บใส ตีเนียน ส่งอิโมจิร้องไห้เวลาโดนจับได้",
+      "en": "Innocent tone, plays dumb with crying emojis when suspected"
+    }
+  },
+  "storyHooks": {
+    "templateId": "chat_03_parcel_missing",
+    "channels": [
+      "weird"
+    ]
+  },
+  "utilityHint": null,
+  "art": {
+    "dollId": "mind",
+    "activity": null,
+    "personalProps": [
+      "parcel_stack",
+      "textbooks"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "swipe",
+    "caseSfx": null
+  }
+}

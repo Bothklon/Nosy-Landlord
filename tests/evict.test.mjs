@@ -134,15 +134,15 @@ test('เซฟเก่า v0.7.0 / v0.7.1 ที่ไม่มีช่อง
   assert.equal(E.load(JSON.stringify({ ...saved, evicted: 'yes' })), null, 'ค่า evicted ผิดชนิดต้องไม่ผ่าน');
 });
 
-test('whatsNew.json ตรงกับ version.json มีครบเรื่องเด่น v0.7.2 (เครื่องร้อน + กาแฟ + เชิญออก) และไม่มีคำต้องห้าม', () => {
+test('whatsNew.json ตรงกับ version.json มีครบเรื่องเด่น V.1 และไม่มีคำต้องห้าม', () => {
   const ver = JSON.parse(fs.readFileSync(new URL('../version.json', import.meta.url), 'utf8')).version;
   const wn = JSON.parse(fs.readFileSync(new URL('../data/whatsNew.json', import.meta.url), 'utf8'));
   assert.equal(wn.version, ver);
   const txt = wn.items.join('\n');
-  assert.ok(txt.includes('กินแบต') && txt.includes('เครื่องร้อน'), 'ต้องมีเรื่องแก้เครื่องร้อน/กินแบต');
-  assert.ok(txt.includes('เลี้ยงกาแฟผู้พัฒนา'), 'ต้องมีเรื่องปุ่มเลี้ยงกาแฟผู้พัฒนา');
-  assert.ok(txt.includes('เชิญออก'), 'ต้องมีเรื่องปุ่มเชิญออกลูกบ้าน');
-  assert.ok(!/โยม|ครับ|ค่ะ/.test(txt), 'โน้ตต้องเป็นกลางและไม่มีคำต้องห้าม');
+  assert.ok(txt.includes('5 ชั้น') && txt.includes('42 วัน'), 'ต้องมีเรื่องเด่นขยายตึก 5 ชั้นและ 42 วัน');
+  assert.ok(txt.includes('เฟอร์นิเจอร์'), 'ต้องมีเรื่องเฟอร์นิเจอร์แต่งห้อง');
+  assert.ok(txt.includes('RR2.'), 'ต้องมีเรื่องรหัสย้ายเซฟแบบสั้น RR2.');
+  assert.ok(!/โยม|ครับ|ค่ะ|Rent & Rumors/i.test(txt), 'โน้ตต้องเป็นกลางและไม่มีคำต้องห้าม');
 });
 
 const browser = findBrowser();

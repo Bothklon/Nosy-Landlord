@@ -12,9 +12,11 @@ const tale = (sid, ep, a, b = a) => ({ kind: 'story', sid, ep, source: a, victim
 const eve = (s, xs) => { s.phase = 'evening'; s.incidents = xs; s.visitor = null; s.bill = null; return s; };
 const sayOk = (who, text) => !(MALE.includes(who) && /ค่ะ|คะ(?!แนน)|ดิฉัน/.test(text) || FEMALE.includes(who) && /ครับ/.test(text));
 
-test('ข้อมูลเรื่องต่อเนื่อง: ลูกบ้านครบ 22 คน คนละ 3 ตอนขึ้นไป ทุกตอนมีทางเลือกที่ไม่เสียเงิน', () => {
+test('ข้อมูลเรื่องต่อเนื่อง: ลูกบ้านใน tenantStories ครบ 22 คน คนละ 3 ตอนขึ้นไป ทุกตอนมีทางเลือกที่ไม่เสียเงิน', () => {
   assert.equal(MALE.length + FEMALE.length, 22);
-  for (const id of Object.keys(E.T)) {
+  assert.equal(Object.keys(E.ARC).length, 22);
+  for (const id of Object.keys(E.ARC)) {
+    assert.ok(E.T[id], id + ' ไม่อยู่ใน E.T');
     const eps = E.ARC[id]; assert.ok(eps && eps.length >= 3, id + ' มีไม่ถึง 3 ตอน');
     for (const [n, ep] of eps.entries()) {
       assert.ok(ep.title && ep.lines.length && ep.choices.length >= 2, id + ' ตอน ' + n);

@@ -9,6 +9,7 @@
     {
       "id": "sound1",
       "category": "room",
+      "subcat": "defense",
       "milestone": 1,
       "cost": 2500,
       "name": { "th": "ผนังกันเสียง 50%", "en": "Soundproof Foam (50%)" },
@@ -19,6 +20,7 @@
     {
       "id": "sound2",
       "category": "room",
+      "subcat": "defense",
       "milestone": 1,
       "requires": "sound1",
       "cost": 6000,
@@ -30,6 +32,7 @@
     {
       "id": "secondhand_ac",
       "category": "room",
+      "subcat": "comfort",
       "milestone": 2,
       "cost": 1500,
       "name": { "th": "แอร์มือสอง (รุ่นวัดใจ)", "en": "Secondhand AC (Sketchy)" },
@@ -40,6 +43,7 @@
     {
       "id": "luxury_room",
       "category": "room",
+      "subcat": "comfort",
       "milestone": 2,
       "cost": 7000,
       "name": { "th": "แอร์อินเวอร์เตอร์ + เฟอร์หรู", "en": "Inverter AC + Luxury Decor" },
@@ -50,6 +54,7 @@
     {
       "id": "vent",
       "category": "room",
+      "subcat": "defense",
       "milestone": 1,
       "cost": 2000,
       "name": { "th": "เครื่องดูดกลิ่นเทอร์โบ", "en": "Turbo Exhaust Fan" },
@@ -60,6 +65,7 @@
     {
       "id": "steel_lock",
       "category": "room",
+      "subcat": "defense",
       "milestone": 2,
       "cost": 2500,
       "name": { "th": "กลอนเหล็ก 3 ชั้น", "en": "Triple Steel Deadbolt" },
@@ -70,6 +76,7 @@
     {
       "id": "ghost_ward",
       "category": "room",
+      "subcat": "defense",
       "milestone": 2,
       "cost": 1800,
       "name": { "th": "ยันต์กันผีสายมู", "en": "Mystic Anti-Ghost Ward" },
@@ -90,13 +97,36 @@
     {
       "id": "attic_404",
       "category": "building",
+      "legacy": true,
       "milestone": 2,
       "requires": "floor_3",
       "cost": 8000,
       "name": { "th": "เปิดห้องใต้หลังคา 404 (+1 ห้อง)", "en": "Unlock Attic Room 404 (+1 Room)" },
-      "desc": { "th": "ขยายครบ 10 ห้อง และปลดล็อก 'น้องลดา (ผีสาวห้อง 404)'", "en": "Completes 10 rooms and unlocks Lada, the Room 404 Ghost." },
+      "desc": { "th": "ปลดล็อกห้อง 404 และ 'น้องลดา (ผีสาวห้อง 404)'", "en": "Unlocks Room 404 and Lada, the Room 404 Ghost." },
       "installQuip": { "th": "เปิดประตูห้อง 404 ปุ๊บ ลมเย็นวูบออกมาทันที... ประหยัดค่าแอร์แน่!", "en": "Opened Room 404 and an icy breeze rolled out... free AC incoming!" },
       "visualProp": "attic_404_structure"
+    },
+    {
+      "id": "floor_4",
+      "category": "building",
+      "milestone": 3,
+      "requires": "floor_3",
+      "cost": 16000,
+      "name": { "th": "ต่อเติมชั้น 4 (+3 ห้อง รวมห้องปริศนา 404)", "en": "Build Floor 4 (+3 Rooms incl. Room 404)" },
+      "desc": { "th": "เปิด 2 ห้องปกติเข้าอยู่ได้ทันที ส่วนห้อง 404 จะค่อยๆ แง้มเปิดใน 1-2 คืน", "en": "Opens 2 normal rooms immediately; mysterious Room 404 unlocks in 1-2 nights." },
+      "installQuip": { "th": "ชั้น 4 สร้างเสร็จแล้ว! แต่ประตูอีกห้องดูแปลกๆ เหมือนกำลังจะเปิดเองในไม่กี่คืนนี้...", "en": "Floor 4 is built! Two rooms are ready, and the third door feels oddly cold..." },
+      "visualProp": "floor_4_structure"
+    },
+    {
+      "id": "floor_5",
+      "category": "building",
+      "milestone": 3,
+      "requires": "floor_4",
+      "cost": 22000,
+      "name": { "th": "ต่อเติมชั้น 5 (+3 ห้อง · ครบ 15 ห้อง)", "en": "Build Floor 5 (+3 Rooms · Full 15 Rooms)" },
+      "desc": { "th": "ขยายตึกครบ 5 ชั้น 15 ห้อง เปิดรับลูกบ้านเต็มพิกัดทั้งตึก", "en": "Completes the 5-floor, 15-room building for maximum rent and 4-way combos." },
+      "installQuip": { "th": "ต่อเติมชั้น 5 สำเร็จ! ตึก 5 ชั้นสง่าสุดในซอยแล้ว!", "en": "Floor 5 complete! Tallest drama tower in the soi!" },
+      "visualProp": "floor_5_structure"
     },
     {
       "id": "cctv_hallway",
@@ -111,22 +141,35 @@
     {
       "id": "coin_washer",
       "category": "building",
+      "lobbySlot": "laundry",
       "milestone": 2,
       "cost": 4000,
       "name": { "th": "เครื่องซักผ้าหยอดเหรียญ", "en": "Coin Laundry Row" },
-      "desc": { "th": "รับรายได้เสริมวันละ +400 บาท", "en": "+400 THB passive daily income." },
+      "desc": { "th": "รับรายได้เสริมวันละ +400 บาท (ติดตั้งที่ชั้นรับรอง)", "en": "+400 THB passive daily income (Ground Lobby)." },
       "installQuip": { "th": "หยอดเหรียญดังกริ๊งๆ เงินไหลเข้ากระเป๋าทุกวัน!", "en": "Coins clinking all day—passive income unlocked!" },
       "visualProp": "coin_washers"
     },
     {
       "id": "parcel_booth",
       "category": "building",
+      "lobbySlot": "parcel",
       "milestone": 2,
-      "cost": 3500,
-      "name": { "th": "ตู้รับพัสดุ & ป้อมยาม", "en": "Parcel Locker & Guard Desk" },
-      "desc": { "th": "เพิ่มความสงบ +5 ทุกวัน และกันพัสดุหายถาวร", "en": "+5 daily Peace and permanently stops parcel theft." },
+      "cost": 2000,
+      "name": { "th": "ตู้รับพัสดุอัจฉริยะ", "en": "Smart Parcel Locker" },
+      "desc": { "th": "เพิ่มความสงบ +3 ทุกวัน และกันพัสดุหายถาวร (ติดตั้งที่ชั้นรับรอง)", "en": "+3 daily Peace and permanently stops parcel theft (Ground Lobby)." },
       "installQuip": { "th": "วางพัสดุเป็นระเบียบ พี่ไรเดอร์ยิ้ม น้องมายด์อดหยิบ!", "en": "Parcels locked safe—couriers rejoice, porch pirates cry!" },
       "visualProp": "parcel_locker"
+    },
+    {
+      "id": "guard_booth",
+      "category": "building",
+      "lobbySlot": "guard",
+      "milestone": 3,
+      "cost": 2500,
+      "name": { "th": "ป้อมยามรักษาความปลอดภัย", "en": "Security Guard Booth" },
+      "desc": { "th": "เพิ่มความสงบ +2 และลดความเพ่งเล็ง -1 ทุกวัน (ติดตั้งที่ชั้นรับรอง)", "en": "+2 daily Peace and -1 daily Heat (Ground Lobby)." },
+      "installQuip": { "th": "ตั้งป้อมยามหน้าตึกเรียบร้อย มีคนคอยส่องทางเข้าแล้วอุ่นใจขึ้นเยอะ!", "en": "Guard booth open at the lobby—everyone sleeps easier!" },
+      "visualProp": "guard_booth"
     },
     {
       "id": "oracle_stall_upgrade",

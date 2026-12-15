@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "id": "tim",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 3,
+  "group": "B_chaos",
+  "gender": "f",
+  "trait": "grumbler",
+  "minDay": 9,
+  "debutGuaranteed": true,
+  "name": {
+    "th": "เจ๊ติ๋ม",
+    "en": "Tim"
+  },
+  "role": {
+    "th": "ร้านซักรีดปากตลาด",
+    "en": "Market-lane laundry owner"
+  },
+  "rentWeekly": 4900,
+  "deposit": 4900,
+  "heatDaily": 1,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "laundry",
+      "th": "รับซักรีด",
+      "en": "Runs a laundry"
+    }
+  ],
+  "secretTrait": {
+    "id": "market_radar",
+    "name": {
+      "th": "เรดาร์ประจำซอย",
+      "en": "Neighborhood news radar"
+    },
+    "desc": {
+      "th": "รู้ข่าวไว ช่วยเปิดโปงความลับได้",
+      "en": "Knows local news and can uncover secrets."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 1,
+      "smell": 1,
+      "weird": 0,
+      "safety": 0
+    },
+    "emitDirections": [
+      "left",
+      "right"
+    ],
+    "sensitivities": {
+      "noise": 0.7,
+      "smell": 0.7,
+      "weird": 1
+    },
+    "specialRule": "Laundry noise and softener scent; good at neighborhood gossip."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [],
+    "moveStubborn": "grumble",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "เจ๊อยู่เงียบๆ ค่ะ แค่เครื่องซักผ้าหมุนนิดหน่อยค่ะ",
+      "en": "I'm quiet, just the washer spinning a little."
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "เปิดเครื่องซักทั้งคืนไหม?",
+          "en": "Does the washer run all night?"
+        },
+        "reply": {
+          "th": "ไม่ทั้งคืนค่ะ แค่ถึงข่าวหน้าหอจบค่ะ",
+          "en": "Not all night, just until the hallway news is done."
+        },
+        "clueLevel": "medium"
+      },
+      {
+        "question": {
+          "th": "รับซักให้ห้องไหนบ้าง?",
+          "en": "Which rooms do you do laundry for?"
+        },
+        "reply": {
+          "th": "ทุกห้องค่ะ ใครมีข่าวดีๆ มาเล่า เจ๊ลดให้ค่ะ",
+          "en": "Every room. Good gossip gets you a discount."
+        },
+        "clueLevel": "low"
+      }
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "เจ๊คนนี้ปากไวใจดีแต่เสียงเครื่องซักผ้ากึกกักหน่อยนะคุณน้อง! หูไวตาไวเป็นเรดาร์ประจำซอย วางไว้ใกล้คนสายสืบรับรองความลับเพื่อนบ้านหลุดเพียบ!",
+      "en": "Sharp tongue, sharper ears, honey! Her washer hums a bit, and she catches every rumor in the soi before anyone else!"
+    },
+    "bluff": {
+      "th": "เจ๊แกอยู่เงียบกริบไม่คุยกับใคร และไม่เคยสนใจเรื่องชาวบ้านเลยจ้า!",
+      "en": "Keeps total radio silence and never notices a single neighbor!"
+    }
+  },
+  "almanac": {
+    "th": "เจ๊ร้านซักรีดผู้บ่นเก่งและรู้ข่าวก่อนใคร",
+    "en": "A laundry owner who complains and hears every bit of news."
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "เจ๊ติ๋ม",
+      "en": "Auntie Tim"
+    },
+    "style": {
+      "th": "บ่นเก่งและรู้ข่าวไว",
+      "en": "Complains and hears news early"
+    }
+  },
+  "storyHooks": {
+    "templateId": null,
+    "channels": []
+  },
+  "utilityHint": null,
+  "art": {
+    "dollId": "tim",
+    "activity": null,
+    "personalProps": [
+      "laundry_basket",
+      "steam_iron"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "wash",
+    "caseSfx": null
+  }
+}

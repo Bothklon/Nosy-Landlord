@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "id": "dj_kong",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 2,
+  "group": "B_chaos",
+  "gender": "m",
+  "trait": "polite",
+  "minDay": 1,
+  "debutGuaranteed": false,
+  "name": {
+    "th": "ดีเจก้อง",
+    "en": "DJ Kong"
+  },
+  "role": {
+    "th": "ดีเจสายปาร์ตี้",
+    "en": "Party DJ"
+  },
+  "rentWeekly": 6000,
+  "deposit": 6000,
+  "heatDaily": 0,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "friendly",
+      "th": "เฟรนด์ลี่สุดๆ",
+      "en": "Ultra Friendly"
+    },
+    {
+      "id": "flashy_style",
+      "th": "แต่งตัวจัด",
+      "en": "Flashy Drip"
+    }
+  ],
+  "secretTrait": {
+    "id": "friday_house_party",
+    "name": {
+      "th": "ชวนเพื่อน 10 คน",
+      "en": "10-Friend Afterparty"
+    },
+    "desc": {
+      "th": "เปิดตี้เบสแน่นทุกคืนศุกร์ สะเทือน 4 ทิศ แต่ยอมจ่ายค่าปรับไม่อั้น",
+      "en": "Throws 4-way bass-shaking parties every Friday, but gladly pays huge fines."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 3,
+      "smell": 1,
+      "weird": 0,
+      "safety": 0
+    },
+    "emitDirections": [
+      "left",
+      "right",
+      "up",
+      "down"
+    ],
+    "sensitivities": {
+      "noise": 0.2,
+      "smell": 0.8,
+      "weird": 0.8
+    },
+    "specialRule": "Emits bass in all 4 directions on peak nights; fine action yields 2x cash."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [
+      "gamer"
+    ],
+    "moveStubborn": "grumble",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "โย่วพี่ชาย! หอนี้ไวบ์ดีมาก ผมทำงานกลางคืน จ่ายสดไม่งอแงครับ",
+      "en": "Yo boss! Love the vibe here. I work nights, pay cash, zero drama."
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "ลำโพงที่ถือมาด้วยนั่น... ไว้ฟังคนเดียวเหรอ?",
+          "en": "That giant speaker... is that just for personal listening?"
+        },
+        "reply": {
+          "th": "โห ซ้อมมิกซ์เบาๆ ครับพี่! แต่ถ้าวันศุกร์เพื่อนแวะมาสักสิบคน พี่คิดค่าปรับเท่าไหร่บอกเลย ผมโอนไว!",
+          "en": "Just light mixing! Though if 10 friends drop by Friday, name your fine—I transfer fast!"
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "ชอบห้องมุมไหม?",
+          "en": "Prefer a corner room?"
+        },
+        "reply": {
+          "th": "ห้องไหนก็ได้ที่ไฟไม่ตกเวลาเสียบมิกเซอร์ครับ!",
+          "en": "Anywhere the breaker won't trip when I plug in my decks!"
+        },
+        "clueLevel": "medium"
+      }
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "พ่อหนุ่มคนนี้มาพร้อมเสียงเบส 4 ทิศ! แต่ดวงกระเป๋าตุง ปรับเงินได้เรื่อยๆ แค่ติดผนังกันเสียงไว้หน่อยก็รวยเละ",
+      "en": "4-way subwoofer energy! Deep pockets though—soundproof his room and farm those fines, darling."
+    },
+    "bluff": {
+      "th": "คนนี้สายอินโทรเวิร์ต ไม่คบเพื่อน ไม่เปิดเพลง เงียบเหงามาก!",
+      "en": "Total introvert! Zero friends, hates music!"
+    }
+  },
+  "almanac": {
+    "th": "เปิดเบสสะเทือน 4 ทิศทุกคืนศุกร์ แต่โอนค่าปรับไวจนเจ้าของหออยากเปิดตี้ให้เอง",
+    "en": "4-way Friday subwoofer menace who wires fine money faster than PromptPay."
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "DJ_KONG_OFFICIAL",
+      "en": "DJ_KONG_OFFICIAL"
+    },
+    "style": {
+      "th": "ร่าเริง แปะสลิปค่าปรับอย่างไว ชวนทั้งหอมากินหมูกระทะ",
+      "en": "Upbeat, drops fine receipts instantly, invites the whole floor to party"
+    }
+  },
+  "storyHooks": {
+    "templateId": "chat_06_dj_friday_party",
+    "channels": [
+      "noise"
+    ]
+  },
+  "utilityHint": null,
+  "art": {
+    "dollId": "dj_kong",
+    "activity": "notes",
+    "personalProps": [
+      "dj_deck",
+      "subwoofer"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "tv",
+    "caseSfx": "bass"
+  }
+}

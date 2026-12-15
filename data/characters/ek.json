@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "id": "ek",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 1,
+  "group": "A_normal",
+  "gender": "m",
+  "trait": "proud",
+  "minDay": 1,
+  "debutGuaranteed": false,
+  "name": {
+    "th": "พี่เอก",
+    "en": "P'Ek"
+  },
+  "role": {
+    "th": "พนักงานออฟฟิศขี้ระแวง",
+    "en": "Paranoid Office Worker"
+  },
+  "rentWeekly": 4000,
+  "deposit": 4000,
+  "heatDaily": 0,
+  "heatNextToGroup": {
+    "group": "C",
+    "value": 6
+  },
+  "visibleTraits": [
+    {
+      "id": "quiet",
+      "th": "เงียบกริบ",
+      "en": "Whisper Quiet"
+    },
+    {
+      "id": "punctual",
+      "th": "ตรงเวลาเป๊ะ",
+      "en": "Clockwork Routine"
+    }
+  ],
+  "engineTraits": [
+    "เงียบ",
+    "ตรงเวลา"
+  ],
+  "secretTrait": {
+    "id": "speed_dial_191",
+    "name": {
+      "th": "สายแจ้งตำรวจ",
+      "en": "191 Speed-Dialer"
+    },
+    "desc": {
+      "th": "กด 191 ไวกว่ากดไลน์ ถ้าอยู่ติดลูกบ้านสายเทาจะเพิ่มเพ่งเล็งทุกคืน",
+      "en": "Dials police faster than chat. Adjacent to any Shady tenant increases Heat every night."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 0,
+      "smell": 0,
+      "weird": 0,
+      "safety": 2
+    },
+    "emitDirections": [
+      "left",
+      "right",
+      "up",
+      "down"
+    ],
+    "engineEmits": [],
+    "sensitivities": {
+      "weird": 2
+    },
+    "specialRule": "Adds +8 Heat every night for each adjacent Group C (Shady) tenant."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [],
+    "moveStubborn": "grumble",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "ผมอยู่เงียบๆ ครับ แค่ขอให้หอปลอดภัย ไม่มีคนแปลกๆ มาทำเรื่องผิดกฎหมายก็พอ",
+      "en": "I keep to myself. I just expect a lawful, safe building with zero sketchy people."
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "ถ้าได้ยินห้องข้างๆ ทำอะไรแปลกๆ พี่จะทำไง?",
+          "en": "What do you do if a neighbor acts suspicious?"
+        },
+        "reply": {
+          "th": "ไม่คุยให้เสียเวลาครับ กด 191 ก่อนแล้วค่อยแจ้งในกลุ่มไลน์เพื่อความโปร่งใส",
+          "en": "Why talk? I call 191 first, then post a timestamped log in the group chat."
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "กลับห้องกี่โมงปกติ?",
+          "en": "What time do you usually get home?"
+        },
+        "reply": {
+          "th": "18.30 น. ตรงทุกวันครับ ล็อกกลอน 3 ชั้นแล้วเช็กตาแมวทุกชั่วโมง",
+          "en": "6:30 PM sharp. Triple-lock the door and check the peephole hourly."
+        },
+        "clueLevel": "medium"
+      }
+    ],
+    "engineQa": [
+      [
+        "เจอเพื่อนบ้านแปลกๆ ทำไง?",
+        "ผมตั้ง 191 เป็นปุ่มลัดไว้แล้วครับ"
+      ],
+      [
+        "กลับห้องกี่โมง?",
+        "18:07 ทุกวัน ไม่เคย 18:08"
+      ],
+      [
+        "ชอบปาร์ตี้ไหม?",
+        "ไม่ชอบเสียงที่อธิบายไม่ได้ครับ"
+      ]
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "เฮียคนนี้เส้นลายมือเป็นรูปสายด่วน 191! อย่าเอาไปวางใกล้สายเทาเด็ดขาด เดี๋ยวไซเรนมาจอดหน้าหอนะจ๊ะ",
+      "en": "His palm lines literally spell 191! Keep him far from shady tenants or sirens will park outside."
+    },
+    "bluff": {
+      "th": "โอ๊ย คนนี้ชิลมาก อะไรก็ได้ไม่เคยยุ่งเรื่องชาวบ้านเลย!",
+      "en": "Super chill guy! Never notices a thing his neighbors do!"
+    }
+  },
+  "almanac": {
+    "th": "นิ้วโป้งขวาผูกติดกับปุ่มโทรออก 191 ศัตรูธรรมชาติของลูกบ้านสายเทาทุกคน",
+    "en": "Right thumb permanently glued to 191—natural predator of every shady tenant."
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "เอก_ถูกต้องตามกฎ",
+      "en": "Ek_ByTheBook"
+    },
+    "style": {
+      "th": "พิมพ์ยาวเป็นทางการ อ้าง พ.ร.บ. และมาตราตลอด",
+      "en": "Formal walls of text citing municipal bylaws and noise ordinances"
+    }
+  },
+  "storyHooks": {
+    "templateId": "chat_04_ek_calls_191",
+    "channels": []
+  },
+  "utilityHint": null,
+  "art": {
+    "dollId": "ek",
+    "activity": "zzz",
+    "personalProps": [
+      "wall_clock",
+      "phone_dock"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "tv",
+    "caseSfx": "siren"
+  }
+}

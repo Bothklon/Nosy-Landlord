@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "coach_ken",
+  "kind": "visitor",
+  "origin": "cross_paper_oracle",
+  "status": "active",
+  "name": {
+    "th": "โค้ชเคน",
+    "en": "Coach Ken"
+  },
+  "role": {
+    "th": "โค้ชรวยไวแวะมาจาก Paper Oracle",
+    "en": "Hustle Coach from Paper Oracle"
+  },
+  "rule": {
+    "minDay": 29,
+    "maxDay": 42,
+    "exactDay": null,
+    "cooldown": 7,
+    "chance": 0.35,
+    "minActive": 4,
+    "buildingWide": false
+  },
+  "entryLine": {
+    "th": "โค้ชเคน: เยส! สวัสดีครับเจ้าของหอ โค้ชเพิ่งจบไลฟ์ข้างตำหนัก มีคอร์สอัปมูลค่าหอพักร้อยล้านมาเสนอ สนใจไหมครับ!",
+    "en": "Coach Ken: YES! Hey landlord, just wrapped a hustle talk by the clinic—wanna unlock my million-baht dorm mindset course?!"
+  },
+  "choices": [
+    {
+      "id": "join_workshop",
+      "label": {
+        "th": "ลงคอร์สจัดระเบียบหอเอาใจลูกบ้าน",
+        "en": "Book dorm pep-talk workshop"
+      },
+      "effects": {
+        "cash": -800,
+        "moodAll": 8,
+        "peace": 6
+      }
+    },
+    {
+      "id": "free_pep_talk",
+      "label": {
+        "th": "ขอฟังทริกปลุกพลังฟรีหน้าป้อม",
+        "en": "Listen to a free lobby tip"
+      },
+      "effects": {
+        "cash": 0,
+        "moodAll": 3,
+        "peace": 2
+      }
+    },
+    {
+      "id": "polite_decline",
+      "label": {
+        "th": "ขอบคุณครับ โค้ชเคน ขอผ่านก่อน",
+        "en": "Politely pass for now"
+      },
+      "effects": {
+        "cash": 0,
+        "heat": -2
+      }
+    }
+  ],
+  "art": {
+    "visitorId": "visitor_coach_ken",
+    "bannerId": null
+  },
+  "audio": {
+    "entrySfx": "drama",
+    "caseSfx": "stir",
+    "lifeSfx": null
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "id": "noo_na",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 4,
+  "group": "C_shady",
+  "gender": "f",
+  "trait": "hothead",
+  "minDay": 23,
+  "debutGuaranteed": true,
+  "name": {
+    "th": "หนูนา",
+    "en": "Noo Na"
+  },
+  "role": {
+    "th": "แม่ค้าไลฟ์สดขายของมือสองตีหนึ่ง",
+    "en": "1 AM Secondhand Livestream Seller"
+  },
+  "rentWeekly": 5800,
+  "deposit": 5800,
+  "heatDaily": 2,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "night_live",
+      "th": "ไลฟ์สดตีหนึ่ง",
+      "en": "1 AM Livestreamer"
+    },
+    {
+      "id": "parcel_mountain",
+      "th": "กองกล่องหน้าห้อง",
+      "en": "Hallway Box Pile"
+    }
+  ],
+  "secretTrait": {
+    "id": "cf_parcel_flood",
+    "name": {
+      "th": "เอฟรัว & กองกล่องท่วมทางเดิน",
+      "en": "1 AM CF Rush & Parcel Flood"
+    },
+    "desc": {
+      "th": "ตะโกน 'F มาเลยจ้าแม่!' ตอนตีหนึ่งจนเสียงทะลุห้อง และกองกล่องพัสดุล้นทางเดินจนชนเรื่องพัสดุหาย",
+      "en": "Screams 'Type CF now!' at 1 AM and floods the hallway with parcel bags, inviting parcel chaos."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 2,
+      "smell": 0,
+      "weird": 1,
+      "safety": 0
+    },
+    "emitDirections": [
+      "left",
+      "right",
+      "down"
+    ],
+    "sensitivities": {
+      "noise": 0.6,
+      "smell": 1,
+      "weird": 0.8
+    },
+    "specialRule": "Emits 1 AM livestream noise and parcel clutter; triggers Live Parcel Chaos combo with Mind."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 1,
+    "luxuryBonus": false,
+    "favFurnTags": [
+      "cozy"
+    ],
+    "moveStubborn": "grumble",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "หวัดดีค่าเจ้าของหอ! นาขายเสื้อผ้ามือสองออนไลน์ ขอห้องสวยพอถ่ายไลฟ์กับวางสต็อกนิดหน่อยนะคะ",
+      "en": "Hiii landlord! I sell thrift fashion online—just need a decent room for livestreams and a tiny bit of stock!"
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "ไลฟ์สดช่วงกี่โมง เสียงดังไหม?",
+          "en": "When do you livestream, and how loud does it get?"
+        },
+        "reply": {
+          "th": "ช่วงพีคตีหนึ่งค่ะ! ถ้าคนดูทะลุร้อย นาอาจเผลอตะโกน 'CF มาเลยจ้าแม่!' ดังนิดนึงนะคะ",
+          "en": "Prime slot is 1 AM! When viewers spike, I might yell 'CLAIM IT NOW!' just a tiny bit."
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "สต็อกของนี่เยอะแค่ไหน?",
+          "en": "How much stock are we talking about?"
+        },
+        "reply": {
+          "th": "ไม่เยอะค่า แค่ถุงพัสดุชมพูวันละยี่สิบสามสิบกล่องวางเรียงหน้าห้องรอไรเดอร์เอง!",
+          "en": "Hardly any! Just twenty or thirty pink parcel bags stacked outside my door for the courier!"
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "อยู่ห้องโล่งๆ พื้นปูนเปลือยไหวไหม?",
+          "en": "Are you okay in a bare, undecorated room?"
+        },
+        "reply": {
+          "th": "ไม่ได้ค่า กล้องไลฟ์เห็นผนังโทรมๆ เดี๋ยวลูกค้าไม่กล้ากดโอน ขอห้องธรรมดาขึ้นไปนะคะ",
+          "en": "No way! Bare walls ruin my stream aesthetic—at least a cozy room please!"
+        },
+        "clueLevel": "medium"
+      }
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "อุ๊ย แม่ค้าคนนี้ปากไวเสียงดังตีหนึ่งนะคุณลูกดวง! กองกล่องพัสดุท่วมทางเดินแน่ แต่ค่าเช่าจ่ายหนักใช่เล่น เตรียมผนังกันเสียงกับตู้พัสดุรอไว้เลยจ้า!",
+      "en": "Ooh, loud 1 AM seller energy, darling! Expect hallway parcel mountains—prep soundproofing and a parcel locker to cash in safely!"
+    },
+    "bluff": {
+      "th": "น้องคนนี้ขี้อายพูดเบา ไม่ค่อยสั่งของออนไลน์และนอนเร็วตั้งแต่สองทุ่มจ้ะ!",
+      "en": "Super shy, whispers softly, hates online shopping, and sleeps at 8 PM!"
+    }
+  },
+  "almanac": {
+    "th": "แม่ค้าไลฟ์ตีหนึ่งเจ้าของวลี 'F มาเลยจ้าแม่!' ที่ทำให้ทางเดินหน้าห้องกลายเป็นคลังพัสดุย่อมๆ",
+    "en": "1 AM livestream hustler whose hallway parcel mountain tests every neighbor's patience."
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "หนูนา_CFด่วน",
+      "en": "NooNa_Live"
+    },
+    "style": {
+      "th": "พิมพ์เร็วติดสปีดแม่ค้าออนไลน์ เอะอะชวน CF และหวงกล่องพัสดุสุดชีวิต",
+      "en": "Rapid-fire seller slang, guards her parcel bags like treasure"
+    }
+  },
+  "storyHooks": {
+    "templateId": null,
+    "channels": [
+      "noise",
+      "weird"
+    ]
+  },
+  "utilityHint": {
+    "th": "มิเตอร์ไฟห้อง {room} ({name}) พุ่งจี๊ดช่วงตีหนึ่งถึงตีสาม น่าจะเปิดไฟวงแหวนไลฟ์สดสว่างจ้าทั้งคืน!",
+    "en": "Room {room} ({name})'s power spikes from 1–3 AM—ring lights blazing non-stop!"
+  },
+  "art": {
+    "dollId": "noo_na",
+    "activity": "flash",
+    "personalProps": [
+      "clothes_rack",
+      "pink_parcels"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "swipe",
+    "caseSfx": "drama",
+    "entrySfx": "door"
+  }
+}

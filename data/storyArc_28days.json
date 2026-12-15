@@ -15,8 +15,8 @@
       "suggestedDebt": 22000,
       "title": { "th": "สัปดาห์ที่ 1: หอใหม่กับโต๊ะหมอดูข้างตึก", "en": "Week 1: New Dorm & Sidewalk Oracle" },
       "introBanner": {
-        "th": "เพิ่งรับช่วงหอเก่า 2 ชั้นต่อจากเฮียชัย! เฮียให้ลองบริหาร 28 วัน ถ้ารอดจะยกโฉนดให้ โชคดีมีอาจารย์หมอดูจาก 'ตำหนักแก้กรรม' มาขอตั้งโต๊ะผ้าแดงข้างหอช่วยส่องโหงวเฮ้งผู้เช่า",
-        "en": "Just took over a 2-floor dorm from Hia Chai, who says survive 28 days and the deed is yours! Good thing a layperson Oracle from Karma Clinic set up a red sidewalk table to read applicants."
+        "th": "เพิ่งรับช่วงหอเก่า 2 ชั้นต่อจากเฮียชัย! เฮียให้ลองบริหาร 42 วัน ถ้ารอดจะยกโฉนดให้ โชคดีมีอาจารย์หมอดูจาก 'ตำหนักแก้กรรม' มาขอตั้งโต๊ะผ้าแดงข้างหอช่วยส่องโหงวเฮ้งผู้เช่า",
+        "en": "Just took over a 2-floor dorm from Hia Chai, who says survive 42 days and the deed is yours! Good thing a layperson Oracle from Karma Clinic set up a red sidewalk table to read applicants."
       },
       "weekEndCleared": {
         "th": "ผ่านสัปดาห์แรกมาได้แล้ว! บิลน้ำไฟรอบแรกผ่านไป อาจารย์หมอดูเก็บเงินครบไปเซ้งตึกเปิดตำหนักใหญ่แล้ว แต่ถ้าต่อเติม 'ซุ้มเช่าหน้าตึก' เมื่อไหร่ เชิญอาจารย์กลับมาได้เสมอนะ!",
@@ -49,8 +49,8 @@
         "en": "Attic Room 404 and Luxury Upgrades are live! A chilly ghost, a 3 AM medium, and a runaway heiress are knocking."
       },
       "weekEndCleared": {
-        "th": "เหลืออีกแค่สัปดาห์เดียวจะครบ 28 วันแล้ว! กลุ่มไลน์ลูกบ้านตอนนี้เดือดยิ่งกว่าละครหลังข่าว",
-        "en": "One last week until Day 28! The tenant group chat is hotter than primetime soap operas."
+        "th": "ผ่านสัปดาห์ที่ 3 มาได้แล้ว! กลุ่มไลน์ลูกบ้านตอนนี้เดือดยิ่งกว่าละครหลังข่าว และมีข่าวว่าชั้น 4 กำลังจะคึกคักขึ้นอีก!",
+        "en": "Week 3 cleared! The tenant group chat is hotter than primetime soap operas, and Floor 4 is buzzing!"
       }
     },
     {
@@ -58,27 +58,57 @@
       "days": [22, 28],
       "milestone": "M3",
       "suggestedDebt": 58000,
-      "title": { "th": "สัปดาห์ที่ 4: โค้งสุดท้ายก่อนรับโฉนด", "en": "Week 4: The Final Stretch to the Deed" },
+      "title": { "th": "สัปดาห์ที่ 4: เฮียชัยแวะตรวจ & อัปเกรดห้องหรู", "en": "Week 4: Hia Chai Inspection & Luxury Upgrades" },
       "introBanner": {
-        "th": "7 วันสุดท้ายชี้ชะตา! คุมทั้งเงินสด ความสงบ และเกจตำรวจให้รอดจนครบวันที่ 28 เพื่อคว้าโฉนดหอพักเป็นของตัวเองเต็มตัว!",
-        "en": "Final 7 days! Balance cash, peace, and Police Heat through Day 28 to claim full ownership of your dorm!"
+        "th": "เข้าสู่ช่วงกลางเกมเต็มตัว! เฮียชัยจะแวะมาเช็กหอ ส่วนลูกบ้านสายเปย์เริ่มมองหาห้องหรูแล้ว",
+        "en": "Mid-game in full swing! Hia Chai stops by to inspect while VIP tenants eye luxury rooms."
       },
       "weekEndCleared": {
-        "th": "ครบ 28 วันแล้ว!! เฮียชัยโอนโฉนดให้ ตึกนี้เป็นของคุณ 100% — พร้อมเปิดโหมด Endless เสือกดราม่าต่อแบบไร้ขีดจำกัด!",
-        "en": "28 DAYS DONE!! Hia Chai signs over the deed—the building is 100% yours—Endless Drama Mode is now unlocked!"
+        "th": "รอดครบ 4 สัปดาห์แล้ว! เหลืออีก 2 สัปดาห์สุดท้ายก่อนรับโฉนดเต็มตัว เตรียมรับมือศึกรอบซอย!",
+        "en": "Four weeks done! Two more weeks to claim the deed—brace for neighborhood drama!"
+      }
+    },
+    {
+      "week": 5,
+      "days": [29, 35],
+      "milestone": "V1",
+      "suggestedDebt": 68000,
+      "title": { "th": "สัปดาห์ที่ 5: หอใหญ่เต็มสตรีม & ศึกรอบซอย", "en": "Week 5: Full-Scale Dorm & Soi Rivalry" },
+      "introBanner": {
+        "th": "หอเราดังไปทั้งซอยแล้ว! ทั้งคู่แข่งหอตรงข้าม เทศกิจ และดราม่าห้องหรู-ห้องดูจนเริ่มปะทุพร้อมกัน",
+        "en": "Your dorm is famous across the soi! Rival landlords, inspectors, and luxury room drama heat up."
+      },
+      "weekEndCleared": {
+        "th": "เหลืออีกแค่สัปดาห์เดียวจะครบ 42 วันแล้ว! ประคองทั้งเงิน ความสงบ และสายตรวจให้ผ่านโค้งสุดท้าย!",
+        "en": "Just one week left until Day 42! Balance cash, peace, and police heat through the final stretch!"
+      }
+    },
+    {
+      "week": 6,
+      "days": [36, 42],
+      "milestone": "V1",
+      "suggestedDebt": 80000,
+      "title": { "th": "สัปดาห์ที่ 6: โค้งสุดท้าย 42 วันสู่เจ้าของหอตัวจริง", "en": "Week 6: Final Stretch to Day 42" },
+      "introBanner": {
+        "th": "7 วันสุดท้ายชี้ชะตา! คุมทั้งเงินสด ความสงบ และเกจตำรวจให้รอดจนครบวันที่ 42 เพื่อคว้าโฉนดหอพักเป็นของตัวเองเต็มตัว!",
+        "en": "Final 7 days! Balance cash, peace, and Police Heat through Day 42 to claim full ownership of your dorm!"
+      },
+      "weekEndCleared": {
+        "th": "ครบ 42 วันแล้ว!! เฮียชัยโอนโฉนดให้ ตึกนี้เป็นของคุณ 100% — พร้อมเปิดโหมด Endless เสือกดราม่าต่อแบบไร้ขีดจำกัด!",
+        "en": "42 DAYS DONE!! Hia Chai signs over the deed—the building is 100% yours—Endless Drama Mode is now unlocked!"
       }
     }
   ],
   "endlessMode": {
     "unlockTitle": { "th": "ปลดล็อกโหมด Endless: เจ้าพ่อหอพักอมตะ", "en": "Endless Mode Unlocked: Eternal Landlord" },
     "desc": {
-      "th": "ตึกเป็นของเราเต็มตัวแล้ว! ล่าคอมโบผังห้องลับให้ครบทุกแบบ และสะสมสมุดทำเนียบลูกบ้านให้ครบทุกคน",
-      "en": "The deed is yours at last! Hunt every secret room combo and complete every Tenant Almanac profile."
+      "th": "ตึกเป็นของเราเต็มตัวแล้ว! ล่าคอมโบผังห้องลับให้ครบทุกแบบ และสะสมสมุดทำเนียบลูกบ้านให้ครบทั้ง 28 คน",
+      "en": "The deed is yours at last! Hunt every secret room combo and complete all 28 Tenant Almanac profiles."
     }
   },
   "endings": {
     "victory_28": {
-      "title": { "th": "ไทแล้วโว้ย! รอด 28 วัน ได้โฉนดหอ", "en": "28 DAYS DONE! The Deed Is Yours" },
+      "title": { "th": "ไทแล้วโว้ย! รอด 42 วัน ได้โฉนดหอ", "en": "42 DAYS DONE! The Deed Is Yours" },
       "subtitle": { "th": "ค่าห้องไม่แพง แต่เจ้าของหอรวยเพราะดราม่าห้องข้างๆ", "en": "Cheap rent, priceless neighbor drama—you own the block now!" }
     },
     "gameover_bank": {
@@ -93,11 +123,11 @@
   "shareCards": {
     "chatCard": {
       "headerBadge": { "th": "แชตหลุดจากกลุ่มไลน์ลูกบ้าน", "en": "Leaked Dorm Group Chat" },
-      "watermark": { "th": "หอนี้มีเรื่อง · Rent & Rumors", "en": "Rent & Rumors · หอนี้มีเรื่อง" },
+      "watermark": { "th": "หอนี้มีเรื่อง · Nosy Landlord", "en": "Nosy Landlord · หอนี้มีเรื่อง" },
       "cta": { "th": "แคปแชตลงสตอรี่", "en": "Share Chat to Story" }
     },
     "reportCard": {
-      "headerBadge": { "th": "ใบสรุปเจ้าของหอ 28 วัน", "en": "28-Day Landlord Report Card" },
+      "headerBadge": { "th": "ใบสรุปเจ้าของหอ 42 วัน", "en": "42-Day Landlord Report Card" },
       "watermark": { "th": "ค่าห้องไม่แพง แต่ดราม่าห้องข้างๆ ฟรี 24 ชม.", "en": "Cheap rent, free 24/7 neighbor drama." },
       "cta": { "th": "แชร์ใบสรุปเจ้าของหอ", "en": "Share Report Card" }
     }
@@ -172,6 +202,12 @@
     "jon": { "th": "มือกีตาร์อกหักที่ซ้อมเพลงเดิมจนทั้งชั้นร้องตามได้", "en": "A heartbroken guitarist who repeats one song until the floor knows it." },
     "tim": { "th": "เจ๊ร้านซักรีดผู้บ่นเก่งและรู้ข่าวก่อนใคร", "en": "A laundry owner who complains and hears every bit of news." },
     "moo": { "th": "นักสืบค่าเช่าสูงที่มองทางเดินชัดเกินความจำเป็น", "en": "An expensive private eye with an overly clear view of the hallway." },
-    "tonkla": { "th": "นักเขียนนิยายผีที่อยากสัมภาษณ์คนห้อง 404", "en": "A ghost-story writer hoping to interview Room 404." }
+    "tonkla": { "th": "นักเขียนนิยายผีที่อยากสัมภาษณ์คนห้อง 404", "en": "A ghost-story writer hoping to interview Room 404." },
+    "pa_somsri": { "th": "แม่บ้านรีไทร์ผู้ถือไม้กวาดและมือถือถ่ายมิเตอร์ ใครพ่วงไฟหรือทิ้งขยะไม่ลงถังเป็นโดนแฉลงกลุ่มไลน์", "en": "Retired housekeeper armed with a broom and camera—power hogs and litterbugs end up exposed in group chat." },
+    "chang_tum": { "th": "ช่างแอร์อารมณ์ดีที่หอบสว่านมาลองในห้อง จนข้างห้องสะดุ้งแต่แอร์มือสองรอดตายทุกเครื่อง", "en": "Upbeat AC tech whose afternoon drill tests rattle walls while saving every sketchy AC next door." },
+    "noo_na": { "th": "แม่ค้าไลฟ์ตีหนึ่งเจ้าของวลี 'F มาเลยจ้าแม่!' ที่ทำให้ทางเดินหน้าห้องกลายเป็นคลังพัสดุย่อมๆ", "en": "1 AM livestream hustler whose hallway parcel mountain tests every neighbor's patience." },
+    "sia_peng": { "th": "นักลงทุนอสังหาฯ ผู้ถือโมเดลตึกและโฉนดแดง ยอมเปย์ค่าเช่าหรูระดับ VIP แต่สั่งย้ายห้องเมื่อไหร่มีเคือง", "en": "Real estate mogul with a miniature tower model—pays royal rent in luxury suites, refuses every move order." },
+    "lung_sak": { "th": "ลูกดวงขาประจำจากตำหนักแก้กรรมที่ย้ายมาอยู่หอ พกกระติกน้ำร้อนกับกล่องพระเครื่องมาอยู่ด้วยความสงบ", "en": "A serene Paper Oracle regular who moved in with his amulet box and herbal thermos." },
+    "madam_chaba": { "th": "ไฮโซสายมูผู้พกกระเป๋ากำมะหยี่และเบาะแมวคู่ใจ จากลูกค้าตำหนักหมอดูสู่ผู้เช่า VIP สุดเรื่องมากประจำตึก", "en": "Paper Oracle VIP turned picky tenant with velvet luggage, pampered cat, and double rent." }
   }
 }

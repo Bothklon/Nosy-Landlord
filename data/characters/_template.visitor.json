@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "visitor_id_here",
+  "kind": "visitor",
+  "origin": "original",
+  "status": "planned",
+  "name": {
+    "th": "ชื่อแขกหน้าหอ",
+    "en": "Visitor Name"
+  },
+  "role": {
+    "th": "บทบาทแขกหรือคู่แข่ง",
+    "en": "Visitor Role"
+  },
+  "rule": {
+    "minDay": 29,
+    "maxDay": 42,
+    "exactDay": null,
+    "cooldown": 7,
+    "chance": 0.35,
+    "minActive": 4,
+    "buildingWide": false
+  },
+  "entryLine": {
+    "th": "ประโยคเปิดตอนมาหน้าหอ",
+    "en": "Entry line"
+  },
+  "choices": [
+    {
+      "id": "choice_1",
+      "label": {
+        "th": "ทางเลือก 1",
+        "en": "Choice 1"
+      },
+      "effects": {
+        "cash": -500,
+        "peace": 5
+      }
+    },
+    {
+      "id": "choice_2",
+      "label": {
+        "th": "ทางเลือก 2",
+        "en": "Choice 2"
+      },
+      "effects": {
+        "cash": 0,
+        "heat": 5
+      }
+    }
+  ],
+  "art": {
+    "visitorId": "visitor_id_here",
+    "bannerId": null
+  },
+  "audio": {
+    "entrySfx": "door",
+    "caseSfx": null
+  }
+}

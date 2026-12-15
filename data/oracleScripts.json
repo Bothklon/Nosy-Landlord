@@ -160,5 +160,127 @@
       ],
       "reward": { "peace": 5, "cash": 300 }
     }
-  ]
+  ],
+  "characterReadings": {
+    "chef_toon": {
+      "accurate": {
+        "th": "พ่อหนุ่มคนนี้มีดวงกระทะทองคำนะคุณน้อง! ทำกับข้าวดึกกลิ่นกะเพราลอยฟุ้งทั้งชั้น แต่ใจดีแบ่งข้าวปลอบใจเพื่อนบ้านจนอารมณ์ดีขึ้นทันตา!",
+        "en": "Golden wok aura, honey! Cooks late-night basil stir-fry that scents the hall, yet cheers neighbors up with free comfort meals!"
+      },
+      "bluff": {
+        "th": "คนนี้ไม่แตะเตาเลยจ้า กินแต่สลัดเย็นกับเปิดเพลงดังลั่นครัวทั้งคืน!",
+        "en": "Never touches a stove! Only eats cold salads and blasts kitchen rock all night!"
+      }
+    },
+    "pang": {
+      "accurate": {
+        "th": "ออร่านิ่งเหมือนผิวน้ำเลยจ้าคุณลูกดวง! ครูโยคะคนนี้ช่วยดึงพลังสงบให้ตึกได้ แต่ถ้าห้องข้างๆ เปิดเบสหนักเกินสองคืน มีชามทิเบตดังสู้แน่นอน!",
+        "en": "Still-water aura, darling! This yoga teacher calms the building—just keep heavy bass away, or her singing bowl strikes back!"
+      },
+      "bluff": {
+        "th": "สายตี้หนักมากคุณน้อง ชวนเพื่อนมาเต้นแอโรบิกเปิดลำโพงตีสองทุกคืน!",
+        "en": "Total party animal! Hosts 2 AM speaker-blasting aerobics every night!"
+      }
+    },
+    "jon": {
+      "accurate": {
+        "th": "โอ๊ย ดวงช้ำรักลอยมาแต่ไกลเลยน้องเจ้าของหอ! ชอบเกากีตาร์เพลงอกหักวนยี่สิบรอบหลังเที่ยงคืน แถมกระเป๋าแบนอาจค้างค่าปรับ แต่ถ้าอยู่ใกล้ห้อง 404 มีลุ้นดูเอ็ตหวานซึ้งนะจ๊ะ!",
+        "en": "Oof, heartbreak aura from a mile away, landlord! Loops sad guitar riffs past midnight and stalls on fines—yet works magic next to Room 404!"
+      },
+      "bluff": {
+        "th": "หนุ่มเรียบร้อยกระเป๋าหนัก นอนตั้งแต่สองทุ่มไม่เคยหยิบเครื่องดนตรีเลยจ้า!",
+        "en": "Flush, tidy early-sleeper! Hasn't touched an instrument in years!"
+      }
+    },
+    "tim": {
+      "accurate": {
+        "th": "เจ๊คนนี้ปากไวใจดีแต่เสียงเครื่องซักผ้ากึกกักหน่อยนะคุณน้อง! หูไวตาไวเป็นเรดาร์ประจำซอย วางไว้ใกล้คนสายสืบรับรองความลับเพื่อนบ้านหลุดเพียบ!",
+        "en": "Sharp tongue, sharper ears, honey! Her washer hums a bit, and she catches every rumor in the soi before anyone else!"
+      },
+      "bluff": {
+        "th": "เจ๊แกอยู่เงียบกริบไม่คุยกับใคร และไม่เคยสนใจเรื่องชาวบ้านเลยจ้า!",
+        "en": "Keeps total radio silence and never notices a single neighbor!"
+      }
+    },
+    "moo": {
+      "accurate": {
+        "th": "ระวังสายตาพี่คนนี้นะคุณลูกดวง! ออร่าสายลับเลนส์ซูมชัดมาก จ่ายค่าเช่าหนักจริงแต่ทำเพื่อนบ้านอึดอัดและดันเกจเพ่งเล็งพุ่งได้นะจ๊ะ!",
+        "en": "Watch those eagle eyes, darling! Big rent from this long-lens detective, sure, but he creeps neighbors out and bumps Police Heat!"
+      },
+      "bluff": {
+        "th": "พ่อหนุ่มพนักงานบริษัทธรรมดา กลับตรงเวลาและไม่เคยมองทางเดินเลยจ้า!",
+        "en": "Ordinary 9-to-5 office guy who never peeks out into the hallway!"
+      }
+    },
+    "tonkla": {
+      "accurate": {
+        "th": "หนุ่มแว่นคนนี้เส้นประสาทแข็งปั๋งไม่กลัวผีเลยคุณน้อง! แถมชอบจุดธูปหาพล็อตตีสาม เอาไปอยู่ติดห้อง 404 หรืออาจารย์คงสิ ได้เรื่องดังทำเงินแน่!",
+        "en": "Nerves of steel, honey! Burns incense for 3 AM plot ideas and isn't scared of ghosts—put him near Room 404 or Master Kong for bestseller cash!"
+      },
+      "bluff": {
+        "th": "คนนี้ขวัญอ่อนสุดขีด แค่ได้ยินเสียงลมพัดหน้าต่างก็เก็บกระเป๋าหนีแล้วจ้า!",
+        "en": "Super jumpy! One creaky window and he's packing his bags!"
+      }
+    },
+    "pa_somsri": {
+      "accurate": {
+        "th": "คุณน้อง! ป้าคนนี้ตาไวกว่ากล้องวงจรปิดอีกนะ ชอบจดมิเตอร์น้ำไฟจับผิดทั้งชั้น แต่ถ้าใครทำเหม็นหรือสั่งป้าสลับห้อง ป้าบ่นสามวันไม่จบจ้า!",
+        "en": "Honey, her eyes are sharper than CCTV! She tracks every utility meter on the floor, though smells or room swaps will make her nag for days!"
+      },
+      "bluff": {
+        "th": "ป้าแกสายชิล ไม่ค่อยสนใจเรื่องชาวบ้านหรอก นอนดูละครเงียบๆ ทั้งวันจ้า!",
+        "en": "Super chill auntie! Never notices what neighbors do, just watches soaps quietly!"
+      }
+    },
+    "chang_tum": {
+      "accurate": {
+        "th": "หนุ่มช่างคนนี้มือดีมีวิชาติดตัวนะคุณน้อง! เอาไปอยู่ติดห้องแอร์มือสองสิ ช่างช่วยดูไม่ให้ไฟตก แต่ระวังเสียงสว่านตอนบ่ายด้วยล่ะ!",
+        "en": "Handy aura on this guy, honey! Park him beside a sketchy secondhand AC and it won't trip—just watch his afternoon drill tests!"
+      },
+      "bluff": {
+        "th": "พ่อหนุ่มพนักงานออฟฟิศนั่งพิมพ์งานเงียบๆ มือไม่เคยจับไขควงเลยจ้า!",
+        "en": "Quiet desk jockey! Never touched a screwdriver in his life!"
+      }
+    },
+    "noo_na": {
+      "accurate": {
+        "th": "อุ๊ย แม่ค้าคนนี้ปากไวเสียงดังตีหนึ่งนะคุณลูกดวง! กองกล่องพัสดุท่วมทางเดินแน่ แต่ค่าเช่าจ่ายหนักใช่เล่น เตรียมผนังกันเสียงกับตู้พัสดุรอไว้เลยจ้า!",
+        "en": "Ooh, loud 1 AM seller energy, darling! Expect hallway parcel mountains—prep soundproofing and a parcel locker to cash in safely!"
+      },
+      "bluff": {
+        "th": "น้องคนนี้ขี้อายพูดเบา ไม่ค่อยสั่งของออนไลน์และนอนเร็วตั้งแต่สองทุ่มจ้ะ!",
+        "en": "Super shy, whispers softly, hates online shopping, and sleeps at 8 PM!"
+      }
+    },
+    "sia_peng": {
+      "accurate": {
+        "th": "ว้าว เศรษฐีกระเป๋าหนักมาเหยียบหอแล้วคุณน้อง! แต่ดวงเสี่ยคนนี้ปักหลักแน่น ไม่ยอมให้ใครสั่งย้ายห้องเด็ดขาด แถมถ้าห้องดูจนแกวีนตึกแตก แต่งห้องหรูรอรับทรัพย์ได้เลย!",
+        "en": "Whoa, serious tycoon energy, honey! He refuses all room swaps and explodes in bare rooms—prep a Grade 2 Luxury suite and watch cash rain!"
+      },
+      "bluff": {
+        "th": "คนนี้แค่ใส่สูทดูดีเฉยๆ ไม่เรื่องมาก นอนห้องเปล่าฟูกบางก็ยิ้มได้ แถมย้ายห้องง่ายสุดๆ จ้า!",
+        "en": "Just dresses fancy—totally low-maintenance, loves bare floors and easy room swaps!"
+      }
+    },
+    "lung_sak": {
+      "accurate": {
+        "th": "อ้าว ลุงศักดิ์ลูกดวงขาประจำตำหนักใหญ่ของอาจารย์เองคุณน้อง! ลุงแกใจเย็น ชอบมุมหิ้งสายมู ไม่กลัวผี แถมชงชาสมุนไพรเก่ง เอาไปอยู่ใกล้ชั้นบนได้เลยจ้า!",
+        "en": "Hey, that's Uncle Sak, my regular from the Grand Clinic! Calm as tea, loves mystic shelves, zero ghost fear—great near upstairs!"
+      },
+      "bluff": {
+        "th": "ตาลุงคนนี้ขี้ตกใจสุดๆ แค่เห็นเงาแมวยังกรี๊ดลั่นหอเลยนะคุณลูกดวง!",
+        "en": "Total scaredy-cat! Screams at his own shadow!"
+      }
+    },
+    "madam_chaba": {
+      "accurate": {
+        "th": "ว้าย มาดามชบาตัวแม่แห่งตำหนักแก้กรรม! กระเป๋าหนักมากคุณน้อง แต่ถ้าห้องดูจนหรือไม่มีเบาะนุ่มให้ลูกแมว เดี๊ยนเหวี่ยงตึกแตกแน่ แต่งห้องหรูรอรับทรัพย์เลยจ้ะ!",
+        "en": "Ooh, Madam Chaba, VIP icon of the Karma Clinic! Loaded with cash, zero patience for bare rooms—prep Grade 2 Luxury and a cat condo!"
+      },
+      "bluff": {
+        "th": "มาดามแกสมถะจะตาย นอนเสื่อผืนหมอนใบก็ยิ้มได้ แถมไม่เลี้ยงสัตว์สักตัวเลยจ้า!",
+        "en": "Super minimalist! Happy on a reed mat and totally pet-free!"
+      }
+    }
+  }
 }

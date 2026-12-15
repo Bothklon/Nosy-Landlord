@@ -4,74 +4,344 @@
     {
       "id": "combo_ceiling_war",
       "batch": 1,
-      "name": { "th": "สงครามเคาะเพดาน", "en": "Ceiling Broom War" },
-      "condition": { "top": "beam", "bottom": "dr_ton" },
+      "name": {
+        "th": "สงครามเคาะเพดาน",
+        "en": "Ceiling Broom War"
+      },
+      "condition": {
+        "top": "beam",
+        "bottom": "dr_ton"
+      },
       "summary": {
         "th": "บีมเกมเมอร์ (บน) ทุบโต๊ะ + หมอต้น (ล่าง) กระทุ้งเพดานคืน ดราม่าเดือดแต่ปรับเงินได้สองเด้ง",
         "en": "Beam slams desk above + Dr. Ton bangs broom below. High drama, double fine opportunity."
       },
-      "effects": { "peaceDelta": -12, "fineMultiplier": 1.5, "chatTemplateId": "chat_01_ceiling_war" }
+      "effects": {
+        "peaceDelta": -12,
+        "fineMultiplier": 1.5,
+        "chatTemplateId": "chat_01_ceiling_war"
+      }
     },
     {
       "id": "combo_sting_operation",
       "batch": 1,
-      "name": { "th": "ปฏิบัติการรวบตึง", "en": "Sting Operation" },
-      "condition": { "adjacentAny": ["ja_khem", "boss_k"] },
+      "name": {
+        "th": "ปฏิบัติการรวบตึง",
+        "en": "Sting Operation"
+      },
+      "condition": {
+        "adjacentAny": [
+          "ja_khem",
+          "boss_k"
+        ]
+      },
       "summary": {
         "th": "จ่าเข้มซุ่มข้างห้องบอสเค บุกจับแก๊งคอลเซ็นเตอร์ ได้รางวัลนำจับก้อนโต + ลดเพ่งเล็งฮวบ แต่ต้องซ่อมห้อง",
         "en": "Sgt. Khem busts Boss K next door. Huge bounty + massive Heat drop, minor door repair."
       },
-      "effects": { "cashReward": 4000, "heatDelta": -25, "chatTemplateId": "chat_11_sting_operation" }
+      "effects": {
+        "cashReward": 4000,
+        "heatDelta": -25,
+        "chatTemplateId": "chat_11_sting_operation"
+      }
     },
     {
       "id": "combo_ghost_hunt_viral",
       "batch": 2,
-      "name": { "th": "ไลฟ์ล่าท้าผีทะลุแสน", "en": "100K Viral Ghost Hunt" },
-      "condition": { "adjacentAny": ["ghost_404", "pam"] },
+      "name": {
+        "th": "ไลฟ์ล่าท้าผีทะลุแสน",
+        "en": "100K Viral Ghost Hunt"
+      },
+      "condition": {
+        "adjacentAny": [
+          "ghost_404",
+          "pam"
+        ]
+      },
       "summary": {
         "th": "เจ๊แพมไลฟ์ติดผีสาว 404 ยอดวิวพุ่ง คนแห่มาสมัครเช่าหอ แต่หมอผีก็บุกมาด้วย",
         "en": "Pam catches Room 404 ghost on livestream! Rent hype skyrockets, plus exorcist visitors."
       },
-      "effects": { "cashReward": 3000, "heatDelta": 8, "chatTemplateId": "chat_15_ghost_hunt_viral" }
+      "effects": {
+        "cashReward": 3000,
+        "heatDelta": 8,
+        "chatTemplateId": "chat_15_ghost_hunt_viral"
+      }
     },
     {
       "id": "combo_free_ghost_ac",
       "batch": 2,
-      "name": { "th": "แอร์ธรรมชาติ 0 บาท", "en": "Zero-Baht Ghost AC" },
-      "condition": { "adjacentToUpgrade": { "tenant": "ghost_404", "upgrade": "secondhand_ac" } },
+      "name": {
+        "th": "แอร์ธรรมชาติ 0 บาท",
+        "en": "Zero-Baht Ghost AC"
+      },
+      "condition": {
+        "adjacentToUpgrade": {
+          "tenant": "ghost_404",
+          "upgrade": "secondhand_ac"
+        }
+      },
       "summary": {
         "th": "ไอเย็นจากผีสาว 404 ช่วยให้แอร์มือสองห้องข้างๆ ไม่ไฟช็อตและประหยัดค่าไฟ 100%",
         "en": "Room 404's chill prevents secondhand AC breakdowns next door and slashes power bills."
       },
-      "effects": { "acBreakdownChance": 0, "cashBonusWeekly": 1000, "chatTemplateId": "chat_16_free_ghost_ac" }
+      "effects": {
+        "acBreakdownChance": 0,
+        "cashBonusWeekly": 1000,
+        "chatTemplateId": "chat_16_free_ghost_ac"
+      }
     },
     {
       "id": "combo_plara_cat_heist",
       "batch": 1,
-      "name": { "th": "คดีปลาร้าหาย", "en": "The Pla-Ra Cat Heist" },
-      "condition": { "adjacentAny": ["pa_toi", "noey"] },
+      "name": {
+        "th": "คดีปลาร้าหาย",
+        "en": "The Pla-Ra Cat Heist"
+      },
+      "condition": {
+        "adjacentAny": [
+          "pa_toi",
+          "noey"
+        ]
+      },
       "summary": {
         "th": "แมวส้มของน้องเนยมุดช่องลมไปขโมยไก่ย่างป้าต้อย จบลงด้วยความฮาและได้ส้มตำปลอบใจทั้งชั้น",
         "en": "Noey's orange cat raids Auntie Toi's grilled chicken through the vent. Hilarious peace boost."
       },
-      "effects": { "peaceDelta": 10, "chatTemplateId": "chat_09_plara_cat_heist" }
+      "effects": {
+        "peaceDelta": 10,
+        "chatTemplateId": "chat_09_plara_cat_heist"
+      }
     },
     {
       "id": "combo_peephole_spy",
       "batch": 1,
-      "name": { "th": "สายลับตาแมว", "en": "Peephole Informant" },
-      "condition": { "adjacentToGroup": { "tenant": "lung_somchai", "group": "C_shady" } },
+      "name": {
+        "th": "สายลับตาแมว",
+        "en": "Peephole Informant"
+      },
+      "condition": {
+        "adjacentToGroup": {
+          "tenant": "lung_somchai",
+          "group": "C_shady"
+        }
+      },
       "summary": {
         "th": "ลุงสมชายส่องตาแมวเห็นไส้พุงสายเทาข้างห้อง เฉลย [นิสัยลับ] ให้เจ้าของหอฟรีใน 1 คืน",
         "en": "Uncle Somchai spots shady neighbor's secret through his peephole and tips you off for free."
       },
-      "effects": { "revealAdjacentSecret": true, "chatTemplateId": "chat_19_somchai_peephole" }
+      "effects": {
+        "revealAdjacentSecret": true,
+        "chatTemplateId": "chat_19_somchai_peephole"
+      }
+    },
+    {
+      "id": "combo_cat_club",
+      "batch": 4,
+      "status": "active",
+      "name": {
+        "th": "สมาคมทาสแมวร้อยล้าน",
+        "en": "Millionaire Cat Club"
+      },
+      "condition": {
+        "adjacentAny": [
+          "madam_chaba",
+          "noey"
+        ]
+      },
+      "engineCombo": {
+        "id": "cat_club",
+        "name": "สมาคมทาสแมวร้อยล้าน",
+        "a": "madam_chaba",
+        "b": "noey",
+        "relation": "adjacent",
+        "effect": {
+          "daily": {
+            "peace": 4,
+            "mood": {
+              "madam_chaba": 3,
+              "noey": 3
+            }
+          },
+          "once": {
+            "cash": 1000
+          }
+        }
+      },
+      "summary": {
+        "th": "มาดามชบาเจอน้องเนยข้างห้อง ชวนกันเลี้ยงแมวแลกขนมจนความสงบพุ่ง",
+        "en": "Madam Chaba and Noey bond over cats next door, boosting mood and peace."
+      },
+      "effects": {
+        "peaceDelta": 4,
+        "cashReward": 1000,
+        "chatTemplateId": "chat_32_cat_club"
+      }
+    },
+    {
+      "id": "combo_live_parcel_chaos",
+      "batch": 4,
+      "status": "active",
+      "name": {
+        "th": "พัสดุหายกลางไลฟ์",
+        "en": "Live Parcel Mix-Up"
+      },
+      "condition": {
+        "adjacentAny": [
+          "noo_na",
+          "mind"
+        ]
+      },
+      "engineCombo": {
+        "id": "live_parcel_chaos",
+        "name": "พัสดุหายกลางไลฟ์",
+        "a": "noo_na",
+        "b": "mind",
+        "relation": "adjacent",
+        "effect": {
+          "once": {
+            "cash": 1200,
+            "peace": -6
+          }
+        }
+      },
+      "summary": {
+        "th": "ถุงพัสดุหนูนาหายกลางไลฟ์ตอนตีหนึ่ง ชนวนปะทะน้องมายด์หน้าห้อง",
+        "en": "Noo Na's parcel bags vanish mid-livestream right next to Mind's door."
+      },
+      "effects": {
+        "peaceDelta": -6,
+        "cashReward": 1200,
+        "chatTemplateId": "chat_33_live_parcel_chaos"
+      }
+    },
+    {
+      "id": "combo_herbal_shrine",
+      "batch": 4,
+      "status": "active",
+      "name": {
+        "th": "ตำหนักสมุนไพรใจเย็น",
+        "en": "Herbal Shrine Alliance"
+      },
+      "condition": {
+        "adjacentAny": [
+          "lung_sak",
+          "aj_kong"
+        ]
+      },
+      "engineCombo": {
+        "id": "herbal_shrine",
+        "name": "ตำหนักสมุนไพรใจเย็น",
+        "a": "lung_sak",
+        "b": "aj_kong",
+        "relation": "adjacent",
+        "effect": {
+          "daily": {
+            "heat": -1,
+            "mood": {
+              "lung_sak": 2,
+              "aj_kong": 3
+            }
+          },
+          "once": {
+            "peace": 6
+          }
+        }
+      },
+      "summary": {
+        "th": "ลุงศักดิ์ชงชาสมุนไพรให้อาจารย์คงพักคอ ลดสวดเสียงดังและลดเพ่งเล็งทั้งชั้น",
+        "en": "Uncle Sak's herbal tea soothes Master Kong's voice, lowering floor heat."
+      },
+      "effects": {
+        "heatDelta": -1,
+        "peaceDelta": 6,
+        "chatTemplateId": "chat_34_herbal_shrine"
+      }
+    },
+    {
+      "id": "combo_tum_ac_fix",
+      "batch": 4,
+      "status": "active",
+      "name": {
+        "th": "ช่างตั้มกู้ชีพแอร์มือสอง",
+        "en": "Tum's Sketchy AC Rescue"
+      },
+      "condition": {
+        "adjacentToUpgrade": {
+          "tenant": "chang_tum",
+          "upgrade": "secondhand_ac"
+        }
+      },
+      "engineCombo": {
+        "id": "tum_ac_fix",
+        "name": "ช่างตั้มกู้ชีพแอร์มือสอง",
+        "a": "chang_tum",
+        "b": "secondhand_ac",
+        "relation": "upgrade",
+        "effect": {
+          "daily": {
+            "peace": 2
+          },
+          "once": {
+            "cash": 700
+          }
+        }
+      },
+      "summary": {
+        "th": "ช่างตั้มเดินสายไฟแอร์มือสองข้างห้องให้เนียนกริบ ลดความวุ่นและช่วยประหยัดค่าซ่อม",
+        "en": "Mechanic Tum stabilizes the sketchy secondhand AC next door."
+      },
+      "effects": {
+        "acBreakdownChance": 0,
+        "cashReward": 700,
+        "chatTemplateId": "chat_35_tum_ac_fix"
+      }
+    },
+    {
+      "id": "combo_somsri_meter_alliance",
+      "batch": 4,
+      "status": "active",
+      "name": {
+        "th": "สภามิเตอร์หน้าห้อง",
+        "en": "Hallway Meter Watch"
+      },
+      "condition": {
+        "adjacentAny": [
+          "pa_somsri",
+          "lung_somchai"
+        ]
+      },
+      "engineCombo": {
+        "id": "somsri_meter_alliance",
+        "name": "สภามิเตอร์หน้าห้อง",
+        "a": "pa_somsri",
+        "b": "lung_somchai",
+        "relation": "adjacent",
+        "effect": {
+          "once": {
+            "revealOne": true,
+            "peace": 5
+          }
+        }
+      },
+      "summary": {
+        "th": "ป้าสมศรีจับมือลุงสมชายตั้งหน่วยสอดแนมทางเดิน เฉลยนิสัยลับเพื่อนบ้านฟรีทันที",
+        "en": "Auntie Somsri and Uncle Somchai team up to expose a neighbor's secret free."
+      },
+      "effects": {
+        "revealAdjacentSecret": true,
+        "peaceDelta": 5,
+        "chatTemplateId": "chat_36_somsri_meter_alliance"
+      }
     }
   ],
   "uninvitedVisitors": [
     {
       "id": "visitor_police",
-      "name": { "th": "สายตรวจ สน.ท้องที่", "en": "Local Police Patrol" },
+      "name": {
+        "th": "สายตรวจ สน.ท้องที่",
+        "en": "Local Police Patrol"
+      },
       "trigger": "heat >= 65",
       "entryLine": {
         "th": "สวัสดีครับเจ้าของหอ มีคนแจ้ง 191 ว่าตึกนี้เสียงดังและมีกิจกรรมน่าสงสัย ขอตรวจหน่อยครับ",
@@ -80,19 +350,36 @@
       "choices": [
         {
           "id": "cooperate",
-          "label": { "th": "เชิญตรวจเลย (เสียค่าปรับ 1,500)", "en": "Cooperate (Pay 1,500 fine)" },
-          "effects": { "cash": -1500, "heat": -30, "peace": 5 }
+          "label": {
+            "th": "เชิญตรวจเลย (เสียค่าปรับ 1,500)",
+            "en": "Cooperate (Pay 1,500 fine)"
+          },
+          "effects": {
+            "cash": -1500,
+            "heat": -30,
+            "peace": 5
+          }
         },
         {
           "id": "bluff",
-          "label": { "th": "แถว่าลูกบ้านซ้อมละคร (เสี่ยงเพ่งเล็งพุ่ง)", "en": "Bluff 'Acting Rehearsal' (Risky)" },
-          "effects": { "cash": 0, "heat": 15, "peace": -5 }
+          "label": {
+            "th": "แถว่าลูกบ้านซ้อมละคร (เสี่ยงเพ่งเล็งพุ่ง)",
+            "en": "Bluff 'Acting Rehearsal' (Risky)"
+          },
+          "effects": {
+            "cash": 0,
+            "heat": 15,
+            "peace": -5
+          }
         }
       ]
     },
     {
       "id": "visitor_loan_shark",
-      "name": { "th": "แก๊งทวงหนี้หมวกกันน็อก", "en": "Helmet Loan Sharks" },
+      "name": {
+        "th": "แก๊งทวงหนี้หมวกกันน็อก",
+        "en": "Helmet Loan Sharks"
+      },
       "trigger": "tenant == oat",
       "entryLine": {
         "th": "เฮ้ย! ไอ้โอ๊ตอยู่ห้องไหน?! ไม่ส่งตัวมันมา เดี๋ยวพวกกูเคาะเรียกทีละห้องเอง!",
@@ -101,19 +388,36 @@
       "choices": [
         {
           "id": "pay_off",
-          "label": { "th": "จ่ายค่าน้ำชาไล่ไป", "en": "Pay 'Tea Money'" },
-          "effects": { "cash": -1200, "peace": 5, "heat": -5 }
+          "label": {
+            "th": "จ่ายค่าน้ำชาไล่ไป",
+            "en": "Pay 'Tea Money'"
+          },
+          "effects": {
+            "cash": -1200,
+            "peace": 5,
+            "heat": -5
+          }
         },
         {
           "id": "call_cops",
-          "label": { "th": "ขู่แจ้งตำรวจ / ใช้ผ้ายันต์กันเจ้าหนี้", "en": "Threaten Police / Use Talisman" },
-          "effects": { "cash": 0, "peace": -6, "heat": 8 }
+          "label": {
+            "th": "ขู่แจ้งตำรวจ / ใช้ผ้ายันต์กันเจ้าหนี้",
+            "en": "Threaten Police / Use Talisman"
+          },
+          "effects": {
+            "cash": 0,
+            "peace": -6,
+            "heat": 8
+          }
         }
       ]
     },
     {
       "id": "visitor_exorcist",
-      "name": { "th": "หมอผีสายโซเชียล", "en": "Viral Exorcist Crew" },
+      "name": {
+        "th": "หมอผีสายโซเชียล",
+        "en": "Viral Exorcist Crew"
+      },
       "trigger": "tenant == ghost_404",
       "entryLine": {
         "th": "ได้ข่าวว่าหอนี้มีผีห้อง 404 เฮี้ยนจัด! ขอขึ้นไปทำพิธีไล่ผีพร้อมไลฟ์สดได้มั้ยครับ?",
@@ -122,19 +426,36 @@
       "choices": [
         {
           "id": "charge_ticket",
-          "label": { "th": "เก็บค่าสถานที่ถ่ายทำ", "en": "Charge a Filming Fee" },
-          "effects": { "cash": 2000, "peace": -10, "heat": 6 }
+          "label": {
+            "th": "เก็บค่าสถานที่ถ่ายทำ",
+            "en": "Charge a Filming Fee"
+          },
+          "effects": {
+            "cash": 2000,
+            "peace": -10,
+            "heat": 6
+          }
         },
         {
           "id": "shoo_away",
-          "label": { "th": "ไล่กลับไป น้องลดาเค้าอยู่ของเค้าดีๆ!", "en": "Turn Them Away (Protect Lada)" },
-          "effects": { "cash": 0, "peace": 10, "heat": -2 }
+          "label": {
+            "th": "ไล่กลับไป น้องลดาเค้าอยู่ของเค้าดีๆ!",
+            "en": "Turn Them Away (Protect Lada)"
+          },
+          "effects": {
+            "cash": 0,
+            "peace": 10,
+            "heat": -2
+          }
         }
       ]
     },
     {
       "id": "visitor_exposer_page",
-      "name": { "th": "แอดมินเพจแฉหอพัก", "en": "Dorm-Exposer Page Admin" },
+      "name": {
+        "th": "แอดมินเพจแฉหอพัก",
+        "en": "Dorm-Exposer Page Admin"
+      },
       "trigger": "peace <= 35 || overcharge_utilities",
       "entryLine": {
         "th": "สวัสดี จากเพจ 'แฉหอพักมหาภัย' มีลูกบ้านส่งบิลค่าไฟกับแชตมาฟ้อง ขอสัมภาษณ์หน่อย!",
@@ -143,13 +464,27 @@
       "choices": [
         {
           "id": "pr_apology",
-          "label": { "th": "แจกคูปองลดค่าห้องปิดข่าว", "en": "Issue Rent Vouchers" },
-          "effects": { "cash": -1800, "peace": 15, "heat": -15 }
+          "label": {
+            "th": "แจกคูปองลดค่าห้องปิดข่าว",
+            "en": "Issue Rent Vouchers"
+          },
+          "effects": {
+            "cash": -1800,
+            "peace": 15,
+            "heat": -15
+          }
         },
         {
           "id": "ignore_media",
-          "label": { "th": "ปิดประตูใส่กล้อง (ทัวร์ลงหนัก)", "en": "Slam the Door (Viral Backlash)" },
-          "effects": { "cash": 0, "peace": -15, "heat": 18 }
+          "label": {
+            "th": "ปิดประตูใส่กล้อง (ทัวร์ลงหนัก)",
+            "en": "Slam the Door (Viral Backlash)"
+          },
+          "effects": {
+            "cash": 0,
+            "peace": -15,
+            "heat": 18
+          }
         }
       ]
     },
@@ -217,8 +552,8 @@
       },
       "trigger": "Guaranteed on Day 22",
       "entryLine": {
-        "th": "เฮียชัย: อีกไม่กี่วันครบ 28 วันแล้วนะ เฮียแวะมาดูหอหน่อยว่าคนยังอยู่แน่นตึกหรือเปล่า!",
-        "en": "Hia Chai: Only a few days until Day 28. I came to see how the dorm is doing!"
+        "th": "เฮียชัย: ผ่านมาครึ่งทางของ 42 วันแล้วนะ เฮียแวะมาดูหอหน่อยว่าคนยังอยู่แน่นตึกหรือเปล่า!",
+        "en": "Hia Chai: Halfway through the 42-day run! I came to see how the dorm is holding up!"
       },
       "choices": [
         {
@@ -340,38 +675,390 @@
           }
         }
       ]
+    },
+    {
+      "id": "visitor_jae_pook",
+      "name": {
+        "th": "เจ๊ปุ๊กหอตรงข้ามบุกตัดราคา",
+        "en": "Jae Pook's Rival Flyer Raid"
+      },
+      "trigger": "Week 5-6 (Days 29-42), 4+ tenants; 7-day cooldown",
+      "rule": {
+        "minDay": 29,
+        "maxDay": 42,
+        "cooldown": 7,
+        "chance": 0.4,
+        "minActive": 4,
+        "buildingWide": true
+      },
+      "entryLine": {
+        "th": "เจ๊ปุ๊ก: อุ๊ยตาย~ หอนี้ยังเก็บแพงอยู่เหรอจ๊ะ? ย้ายไปหอเจ๊ฝั่งตรงข้าม ลดค่าห้องให้ทันที แถมฟรีไวไฟด้วยนะเด็กๆ!",
+        "en": "Jae Pook: Still paying full rent here, sweetie? Hop across the street to my dorm for an instant discount and free Wi-Fi!"
+      },
+      "choices": [
+        {
+          "id": "cut_rent_promo",
+          "label": {
+            "th": "อัดโปรลดค่าห้องสู้เจ๊ปุ๊กดึงลูกบ้าน",
+            "en": "Launch a matching tenant promo"
+          },
+          "effects": {
+            "cash": -1200,
+            "moodAll": 10,
+            "peace": 6
+          }
+        },
+        {
+          "id": "flaunt_dorm_free",
+          "label": {
+            "th": "ขิงความน่าอยู่ของหอเราสู้แบบฟรี",
+            "en": "Flex our dorm quality for free"
+          },
+          "effects": {
+            "cash": 0,
+            "peace": 6,
+            "moodAll": 4,
+            "heat": 2
+          }
+        },
+        {
+          "id": "rumor_counter",
+          "label": {
+            "th": "แซวกลับเรื่องหอเจ๊ปุ๊กปั๊มน้ำพังบ่อย",
+            "en": "Clap back about her broken water pump"
+          },
+          "effects": {
+            "cash": 0,
+            "peace": -4,
+            "heat": 5,
+            "moodAll": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "visitor_utility_shock",
+      "name": {
+        "th": "บิลน้ำไฟช็อกโลก & จับคนพ่วงไฟ",
+        "en": "Shock Utility Spike & Power-Tap Probe"
+      },
+      "trigger": "Week 5-6 (Days 30-42), 4+ tenants; 8-day cooldown",
+      "rule": {
+        "minDay": 30,
+        "maxDay": 42,
+        "cooldown": 8,
+        "chance": 0.38,
+        "minActive": 4,
+        "buildingWide": true
+      },
+      "entryLine": {
+        "th": "เสียงโวยในกลุ่ม: เจ้าของหอ! มิเตอร์ไฟรวมเดือนนี้พุ่งผิดปกติ มีห้องไหนแอบพ่วงไฟหรือเปล่าเนี่ย?!",
+        "en": "Group chat alert: Landlord! The master meter just skyrocketed—is someone tapping extra power?!"
+      },
+      "choices": [
+        {
+          "id": "subsidize_bill",
+          "label": {
+            "th": "ควักเงินช่วยอุดหนุนค่าไฟส่วนกลาง",
+            "en": "Subsidize the shared power spike"
+          },
+          "effects": {
+            "cash": -1500,
+            "moodAll": 8,
+            "peace": 8
+          }
+        },
+        {
+          "id": "fine_by_hint",
+          "label": {
+            "th": "จับปรับห้องต้องสงสัยตามคำใบ้มิเตอร์",
+            "en": "Fine the suspicious meter room"
+          },
+          "effects": {
+            "cash": 900,
+            "peace": -5,
+            "heat": 4,
+            "moodAll": -3
+          }
+        },
+        {
+          "id": "save_power_talk",
+          "label": {
+            "th": "ขอความร่วมมือทั้งตึกช่วยประหยัดไฟ",
+            "en": "Ask the whole dorm to save power"
+          },
+          "effects": {
+            "cash": 0,
+            "peace": -2,
+            "moodAll": -4
+          }
+        }
+      ]
+    },
+    {
+      "id": "visitor_inspector_lobby",
+      "name": {
+        "th": "เทศกิจตรวจความปลอดภัยชั้นรับรอง",
+        "en": "Lobby Safety Inspection"
+      },
+      "trigger": "Week 5-6 (Days 31-42), 4+ tenants; 9-day cooldown",
+      "rule": {
+        "minDay": 31,
+        "maxDay": 42,
+        "cooldown": 9,
+        "chance": 0.35,
+        "minActive": 4,
+        "buildingWide": true
+      },
+      "entryLine": {
+        "th": "เทศกิจ: ขออนุญาตตรวจถังดับเพลิงและจุดรับรองหน้าหอหน่อยครับ ช่วงนี้ซอยเราคนแน่นต้องเน้นปลอดภัย!",
+        "en": "Inspector: Checking lobby fire gear and entry safety today—busy dorms need proper safety!"
+      },
+      "choices": [
+        {
+          "id": "upgrade_safety_kit",
+          "label": {
+            "th": "จ่ายค่าติดตั้งถังดับเพลิงครบทุกชั้น",
+            "en": "Pay for extra fire extinguishers"
+          },
+          "effects": {
+            "cash": -1400,
+            "peace": 6,
+            "heat": -8
+          }
+        },
+        {
+          "id": "lobby_guard_pass",
+          "label": {
+            "th": "พาตรวจป้อมยามหน้าหอผ่านฉลุย",
+            "en": "Show off the Guard Booth (passes free)"
+          },
+          "effects": {
+            "cash": 0,
+            "peace": 6,
+            "heat": -6
+          },
+          "requires": {
+            "active": 4,
+            "peace": 50
+          }
+        },
+        {
+          "id": "promise_fix",
+          "label": {
+            "th": "เซ็นรับคำมั่นเร่งปรับปรุงสัปดาห์หน้า",
+            "en": "Sign pledge to fix by next week"
+          },
+          "effects": {
+            "cash": 0,
+            "peace": -4,
+            "heat": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "visitor_ghost_youtuber",
+      "name": {
+        "th": "ยูทูบเบอร์สายล่าผีบุกหน้าหอ",
+        "en": "Ghost-Hunter YouTuber Crew"
+      },
+      "trigger": "Week 6 (Days 36-42) when Room 404 ghost is housed; 7-day cooldown",
+      "rule": {
+        "minDay": 36,
+        "maxDay": 42,
+        "cooldown": 7,
+        "chance": 0.4,
+        "requiresTenant": "ghost_404",
+        "buildingWide": true
+      },
+      "entryLine": {
+        "th": "ยูทูบเบอร์: หวัดดีครับเจ้าของหอ! คลิปห้อง 404 กำลังไวรัล ขอตั้งกล้องถ่ายหน้าตึกคืนนี้ได้ไหมครับ ยอดวิวพุ่งแน่นอน!",
+        "en": "YouTuber: Yo landlord! Room 404 is trending—let us set up ghost-hunt cameras outside tonight?!"
+      },
+      "choices": [
+        {
+          "id": "charge_shoot_fee",
+          "label": {
+            "th": "เก็บค่าเช่าพื้นที่ถ่ายหน้าตึก",
+            "en": "Charge a sidewalk filming fee"
+          },
+          "effects": {
+            "cash": 1600,
+            "peace": -8,
+            "heat": 8
+          }
+        },
+        {
+          "id": "oracle_negotiate",
+          "label": {
+            "th": "เชิญอาจารย์หมอดูช่วยเคลียร์ทางอ้อม",
+            "en": "Ask Master Oracle to shoo them gently"
+          },
+          "effects": {
+            "cash": -400,
+            "peace": 8,
+            "heat": -4
+          }
+        },
+        {
+          "id": "shoo_politely",
+          "label": {
+            "th": "ขอความร่วมมือกลับไปเพื่อความสงบ",
+            "en": "Turn them away calmly"
+          },
+          "effects": {
+            "cash": 0,
+            "peace": 6,
+            "heat": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "visitor_hia_chai_final",
+      "name": {
+        "th": "เฮียชัยตรวจใหญ่โค้งสุดท้าย",
+        "en": "Hia Chai's Final Inspection"
+      },
+      "trigger": "Guaranteed on Day 36",
+      "rule": {
+        "exactDay": 36,
+        "cooldown": 42,
+        "buildingWide": true
+      },
+      "entryLine": {
+        "th": "เฮียชัย: เข้าสัปดาห์สุดท้ายแล้วนะ! เฮียแวะมาดูหอก่อนครบ 42 วัน ทั้งความสงบและสภาพห้องพร้อมรับโฉนดหรือยัง?",
+        "en": "Hia Chai: Final week already! Checking your dorm before Day 42—ready to claim that deed?"
+      },
+      "choices": [
+        {
+          "id": "grand_tour",
+          "label": {
+            "th": "พาเฮียเดินตรวจทั้งตึกแบบมั่นใจ",
+            "en": "Give a proud full-building tour"
+          },
+          "effects": {
+            "cash": 1200,
+            "peace": 8,
+            "heat": -6
+          },
+          "requires": {
+            "active": 6,
+            "peace": 60
+          }
+        },
+        {
+          "id": "treat_coffee",
+          "label": {
+            "th": "เลี้ยงกาแฟเฮียขอคำแนะนำโค้งสุดท้าย",
+            "en": "Treat coffee for final-week tips"
+          },
+          "effects": {
+            "cash": -500,
+            "heat": -10,
+            "moodAll": 6
+          }
+        },
+        {
+          "id": "promise_finish",
+          "label": {
+            "th": "รับคำมั่นว่าจะคุมหอรอดถึงวันสุดท้าย",
+            "en": "Promise to finish strong on Day 42"
+          },
+          "effects": {
+            "cash": 0,
+            "peace": 4,
+            "heat": -2
+          }
+        }
+      ]
     }
   ],
   "reportCardTitles": [
     {
       "id": "title_gossip_mogul",
       "condition": "finesCollected >= 15000 && stirCount >= 5",
-      "title": { "th": "เจ้าพ่อหอพักสายเสือก", "en": "Supreme Gossip Mogul" },
-      "tagline": { "th": "ค่าห้องแค่เศษเงิน รวยจริงจากค่าปรับดราม่า!", "en": "Rent is pocket change—drama fines built this empire!" }
+      "title": {
+        "th": "เจ้าพ่อหอพักสายเสือก",
+        "en": "Supreme Gossip Mogul"
+      },
+      "tagline": {
+        "th": "ค่าห้องแค่เศษเงิน รวยจริงจากค่าปรับดราม่า!",
+        "en": "Rent is pocket change—drama fines built this empire!"
+      }
     },
     {
       "id": "title_saint_landlord",
       "condition": "avgPeace >= 75 && heatMax < 40",
-      "title": { "th": "เจ้าของหอในฝัน (มีอยู่จริง)", "en": "Mythical Saint Landlord" },
-      "tagline": { "th": "หอสงบจนกลุ่มไลน์มีแต่รูปสวัสดีวันจันทร์", "en": "So peaceful the group chat is 100% floral morning stickers." }
+      "title": {
+        "th": "เจ้าของหอในฝัน (มีอยู่จริง)",
+        "en": "Mythical Saint Landlord"
+      },
+      "tagline": {
+        "th": "หอสงบจนกลุ่มไลน์มีแต่รูปสวัสดีวันจันทร์",
+        "en": "So peaceful the group chat is 100% floral morning stickers."
+      }
     },
     {
       "id": "title_shady_kingpin",
       "condition": "shadyTenantsHoused >= 3",
-      "title": { "th": "นายทุนหอสีเทา", "en": "Underworld Dorm Kingpin" },
-      "tagline": { "th": "รวยไวสุดในซอย แต่ตำรวจจำหน้าได้ทั้งโรงพัก", "en": "Richest in the soi in record time; every precinct knows your face." }
+      "title": {
+        "th": "นายทุนหอสีเทา",
+        "en": "Underworld Dorm Kingpin"
+      },
+      "tagline": {
+        "th": "รวยไวสุดในซอย แต่ตำรวจจำหน้าได้ทั้งโรงพัก",
+        "en": "Richest in the soi in record time; every precinct knows your face."
+      }
     },
     {
       "id": "title_ghost_whisperer",
       "condition": "combosUnlocked >= 3 && hasGhost404",
-      "title": { "th": "เจ้าของหอสายมู 4 มิติ", "en": "4D Paranormal Landlord" },
-      "tagline": { "th": "อยู่ร่วมกับผีและหมอดูได้อย่างสันติ แถมประหยัดค่าไฟเบอร์ 5", "en": "Living in harmony with ghosts and oracles—zero AC bills!" }
+      "title": {
+        "th": "เจ้าของหอสายมู 4 มิติ",
+        "en": "4D Paranormal Landlord"
+      },
+      "tagline": {
+        "th": "อยู่ร่วมกับผีและหมอดูได้อย่างสันติ แถมประหยัดค่าไฟเบอร์ 5",
+        "en": "Living in harmony with ghosts and oracles—zero AC bills!"
+      }
+    },
+    {
+      "id": "title_five_star_dorm",
+      "condition": "luxuryRooms >= 3 && avgMood >= 70",
+      "title": {
+        "th": "เจ้าพ่อหอ 5 ดาว",
+        "en": "5-Star Dorm Mogul"
+      },
+      "tagline": {
+        "th": "แต่งห้องหรูจนคุณหนูกับมาดามยอมเทกระเป๋าเช่าทุกชั้น!",
+        "en": "Luxury suites so plush that VIPs happily double the rent!"
+      }
+    },
+    {
+      "id": "title_room_shuffler",
+      "condition": "moveCount >= 3",
+      "title": {
+        "th": "นักสลับห้องสายป่วน",
+        "en": "Master Room Shuffler"
+      },
+      "tagline": {
+        "th": "ย้ายห้องเก่งจนลูกบ้านจำเลขห้องตัวเองแทบไม่ทัน!",
+        "en": "Shuffled so many rooms that tenants check their door numbers twice!"
+      }
     },
     {
       "id": "title_survivor",
       "condition": "default",
-      "title": { "th": "ผู้รอดชีวิต 28 วัน", "en": "28-Day Survivor" },
-      "tagline": { "th": "ผ่านดราม่ามา 28 วัน ตึกยังไม่พังและเฮียชัยยังไม่ต้องมาเก็บคืน ถือว่าชนะ!", "en": "28 days of chaos, building still standing—that's a win!" }
+      "title": {
+        "th": "ผู้รอดชีวิต 42 วัน",
+        "en": "42-Day Survivor"
+      },
+      "tagline": {
+        "th": "ผ่านดราม่ามา 42 วัน ตึกยังไม่พังและเฮียชัยยกโฉนดให้เรียบร้อย ถือว่าชนะ!",
+        "en": "42 days of chaos, building still standing, deed earned—that's a win!"
+      }
     }
   ]
 }

@@ -117,15 +117,16 @@ test('ช่วงสอนปิดระบบนี้ และน้อง�
   assert.equal(E.canFine(s.incidents[0]), false); assert.equal(E.respond(s, 0, 'fine').ok, false); assert.ok(E.respond(s, 0, 'mediate').ok);
 });
 
-test('เซฟ v4: โหลดเซฟ v2/v3 ได้ เติมช่องใหม่ และ load() ตรวจรูปแบบ', () => {
-  assert.equal(E.newGame('x', 1).saveVersion, 4);
-  for (const v of [2, 3]) {
+test('เซฟ v5: โหลดเซฟ v2/v3/v4 ได้ เติมช่องใหม่ และ load() ตรวจรูปแบบ', () => {
+  const curV = E.newGame('x', 1).saveVersion;
+  assert.ok(curV >= 4);
+  for (const v of [2, 3, 4]) {
     const old = E.newGame('x', 5); old.saveVersion = v; for (const k of ['followUps', 'owed', 'pageRisk', 'fuSeq']) delete old[k];
     const s = E.load(JSON.stringify(old)); assert.ok(s, 'v' + v);
-    assert.equal(s.saveVersion, 4); assert.deepEqual([s.followUps, s.owed, s.pageRisk, s.fuSeq], [[], [], 0, 0]);
+    assert.equal(s.saveVersion, curV); assert.deepEqual([s.followUps, s.owed, s.pageRisk, s.fuSeq], [[], [], 0, 0]);
   }
   const g = E.newGame('x', 5); owe(g, 'oat', 900); assert.ok(E.load(JSON.stringify(g)), 'เซฟที่มีค้างปรับโหลดได้');
-  const bad = [x => { x.owed = {}; }, x => { x.owed[0].tenant = 'nobody'; }, x => { x.owed[0].amount = 'a'; }, x => { x.followUps[0].kind = 'zzz'; }, x => { x.pageRisk = 5; }, x => { x.fuSeq = -1; }, x => { x.incidents = [{ kind: 'fu', source: 'oat', victim: 'oat' }]; }, x => { x.saveVersion = 5; }];
+  const bad = [x => { x.owed = {}; }, x => { x.owed[0].tenant = 'nobody'; }, x => { x.owed[0].amount = 'a'; }, x => { x.followUps[0].kind = 'zzz'; }, x => { x.pageRisk = 5; }, x => { x.fuSeq = -1; }, x => { x.incidents = [{ kind: 'fu', source: 'oat', victim: 'oat' }]; }, x => { x.saveVersion = curV + 1; }];
   for (const f of bad) { const c = structuredClone(g); f(c); assert.equal(E.load(JSON.stringify(c)), null, f.toString()); }
 });
 

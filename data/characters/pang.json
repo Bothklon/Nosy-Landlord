@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "id": "pang",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 3,
+  "group": "A_normal",
+  "gender": "f",
+  "trait": "polite",
+  "minDay": 5,
+  "debutGuaranteed": true,
+  "name": {
+    "th": "พี่แป้ง",
+    "en": "Pang"
+  },
+  "role": {
+    "th": "ครูสอนโยคะออนไลน์",
+    "en": "Online yoga teacher"
+  },
+  "rentWeekly": 4000,
+  "deposit": 4000,
+  "heatDaily": 0,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "yoga",
+      "th": "สอนโยคะออนไลน์",
+      "en": "Online yoga teacher"
+    }
+  ],
+  "secretTrait": {
+    "id": "tibetan_bowl",
+    "name": {
+      "th": "ชามทิเบตสู้เบส",
+      "en": "Bass-fighting singing bowl"
+    },
+    "desc": {
+      "th": "ตีชามสู้เสียงดังหลังทนสองคืน",
+      "en": "Strikes a singing bowl after two nights of bass."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 0,
+      "smell": 0,
+      "weird": 0,
+      "safety": 1
+    },
+    "emitDirections": [
+      "left",
+      "right",
+      "up",
+      "down"
+    ],
+    "sensitivities": {
+      "noise": 1,
+      "smell": 1,
+      "weird": 0.5
+    },
+    "specialRule": "Calms neighbors and dislikes loud bass."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [],
+    "moveStubborn": "normal",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "แป้งสอนโยคะอยู่ที่ห้องค่ะ เงียบเรียบร้อยค่ะ",
+      "en": "I teach yoga from home and keep things quiet."
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "ถ้าข้างห้องเปิดเพลงดัง?",
+          "en": "What if the neighbor plays loud music?"
+        },
+        "reply": {
+          "th": "หายใจลึกๆ ก่อนค่ะ ถ้าสองคืนคงตีชามค่ะ",
+          "en": "I breathe first. After two nights, the bowl comes out."
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "สอนคลาสกี่โมง?",
+          "en": "When are your classes?"
+        },
+        "reply": {
+          "th": "ช่วงเช้าค่ะ ก่อนทุกคนตื่นนิดหน่อยค่ะ",
+          "en": "In the morning, just before everyone wakes up."
+        },
+        "clueLevel": "low"
+      }
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "ออร่านิ่งเหมือนผิวน้ำเลยจ้าคุณลูกดวง! ครูโยคะคนนี้ช่วยดึงพลังสงบให้ตึกได้ แต่ถ้าห้องข้างๆ เปิดเบสหนักเกินสองคืน มีชามทิเบตดังสู้แน่นอน!",
+      "en": "Still-water aura, darling! This yoga teacher calms the building—just keep heavy bass away, or her singing bowl strikes back!"
+    },
+    "bluff": {
+      "th": "สายตี้หนักมากคุณน้อง ชวนเพื่อนมาเต้นแอโรบิกเปิดลำโพงตีสองทุกคืน!",
+      "en": "Total party animal! Hosts 2 AM speaker-blasting aerobics every night!"
+    }
+  },
+  "almanac": {
+    "th": "ครูโยคะผู้ใจเย็นที่เก็บชามทิเบตไว้รับมือเสียงเบส",
+    "en": "A calm yoga teacher with a singing bowl for loud bass."
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "พี่แป้ง",
+      "en": "Pang"
+    },
+    "style": {
+      "th": "ใจเย็นแต่มีขีดจำกัด",
+      "en": "Calm until pushed too far"
+    }
+  },
+  "storyHooks": {
+    "templateId": null,
+    "channels": []
+  },
+  "utilityHint": null,
+  "art": {
+    "dollId": "pang",
+    "activity": null,
+    "personalProps": [
+      "yoga_mat",
+      "singing_bowl"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "steps",
+    "caseSfx": null
+  }
+}

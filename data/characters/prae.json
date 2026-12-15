@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "id": "prae",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 2,
+  "group": "D_vip_supernatural",
+  "gender": "f",
+  "trait": "proud",
+  "minDay": 1,
+  "debutGuaranteed": false,
+  "name": {
+    "th": "คุณหนูแพร",
+    "en": "Lady Prae"
+  },
+  "role": {
+    "th": "ไฮโซหนีออกจากบ้าน",
+    "en": "Runaway Heiress"
+  },
+  "rentWeekly": 6000,
+  "deposit": 6000,
+  "heatDaily": 0,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "designer_bags",
+      "th": "แบรนด์เนมทั้งตัว",
+      "en": "Head-to-Toe Luxury"
+    },
+    {
+      "id": "diva_attitude",
+      "th": "เหวี่ยงวีนง่าย",
+      "en": "High-Maintenance"
+    }
+  ],
+  "secretTrait": {
+    "id": "ultra_generous_vip",
+    "name": {
+      "th": "ใจป้ำสุดขีด",
+      "en": "Ultra-Generous Tipper"
+    },
+    "desc": {
+      "th": "ถ้าอยู่ห้องแอร์อินเวอร์เตอร์+เฟอร์หรู และรอบข้างสงบ จะจ่ายค่าเช่า 2 เท่า (12,000) + ทิปหนักทุกสัปดาห์",
+      "en": "In a luxury room with peaceful neighbors, pays 2x rent (12,000) plus massive weekly tips."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 0,
+      "smell": 0,
+      "weird": 0,
+      "safety": 1
+    },
+    "emitDirections": [
+      "left",
+      "right"
+    ],
+    "sensitivities": {
+      "noise": 2,
+      "smell": 2,
+      "weird": 1.8
+    },
+    "specialRule": "Requires Luxury Room upgrade to stay happy; pays 2x rent + 2,000 tip when room peace >= 75."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 2,
+    "luxuryBonus": true,
+    "favFurnTags": [
+      "luxury"
+    ],
+    "moveStubborn": "warn",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "อี๋... หอนี้มีห้องที่แอร์ไม่ดังแล้วก็เฟอร์สวยๆ มั้ยคะ? แพรทะเลาะกับป๊า จะอยู่เองให้ดู!",
+      "en": "Ew... do you have a room with quiet AC and decent furniture? I'm proving to Dad I can live alone!"
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "ค่าเช่าห้องหรูที่นี่ค่อนข้างสูงนะ ไหวไหม?",
+          "en": "Our luxury room is pretty pricey. Are you sure?"
+        },
+        "reply": {
+          "th": "หกพัน? แค่ค่ากาแฟแพรเองค่ะ! ถ้าห้องดีเงียบสงบ แพรให้เบิ้ลสองเท่าเลย เอาป่ะล่ะ?",
+          "en": "Six thousand? That's my coffee budget! Keep it quiet and plush and I'll pay double, deal?"
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "ทนกลิ่นอาหารหรือเสียงดังได้บ้างไหม?",
+          "en": "Can you handle a bit of cooking smell or noise?"
+        },
+        "reply": {
+          "th": "ไม่ได้ค่ะ! แค่กลิ่นปลาร้าติดกระเป๋าแอร์เมสแพรก็ย้ายออกทันที!",
+          "en": "Absolutely not! One whiff of fish sauce on my Birkin and I'm gone!"
+        },
+        "clueLevel": "medium"
+      }
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "ว้าย! บ่อเงินบ่อทองเดินได้นะคุณน้อง! รีบอัปเกรดห้องหรู+ผนังกันเสียงรอเลย ถ้าคุณหนูแฮปปี้ ค่าเช่าเบิ้ลสองเท่า!",
+      "en": "Walking goldmine, darling! Upgrade a luxury quiet room fast—keep her happy and rent doubles!"
+    },
+    "bluff": {
+      "th": "คุณหนูกระเป๋าแบนจ้า หนีหนี้บัตรเครดิตมาแน่ๆ!",
+      "en": "Totally broke! Probably maxed out all her cards!"
+    }
+  },
+  "almanac": {
+    "th": "คุณหนูหนีออกจากบ้านที่จ่ายค่าเช่าเบิ้ลสองเท่า ขอแค่ห้องหรูและไม่มีกลิ่นปลาร้า",
+    "en": "Runaway heiress who doubles rent—just keep it posh and 100% pla-ra free."
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "Prae_Official",
+      "en": "Prae_Official"
+    },
+    "style": {
+      "th": "จิกกัดแบบคุณหนู แต่พร้อมเปย์ค่าซ่อม/ค่าอัปเกรดทั้งหอถ้าถูกใจ",
+      "en": "Snobby diva who casually pays for building perks when pampered"
+    }
+  },
+  "storyHooks": {
+    "templateId": "chat_18_prae_luxury_complaint",
+    "channels": []
+  },
+  "utilityHint": null,
+  "art": {
+    "dollId": "prae",
+    "activity": "flash",
+    "personalProps": [
+      "designer_bags",
+      "perfume_mirror"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "swipe",
+    "caseSfx": null
+  }
+}

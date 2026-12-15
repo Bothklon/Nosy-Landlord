@@ -185,8 +185,8 @@
       "messages": [
         {
           "sender": "lung_somchai",
-          "th": "ไอ้หนู เปิดห้องใต้หลังคา 404 แล้วเหรอ? เมื่อกี้ลุงเดินผ่านบันไดชั้น 3 รู้สึกเย็นวาบถึงต้นคอเลยนะ",
-          "en": "Kid, you unlocked Attic Room 404? Just walked past the stairs and got goosebumps."
+          "th": "ไอ้หนู ห้อง 404 บนชั้น 4 ประตูแง้มเปิดเองเมื่อคืนเหรอ?! เมื่อกี้ลุงเดินผ่านบันได รู้สึกเย็นวาบถึงต้นคอเลยนะ",
+          "en": "Kid, did Room 404 on Floor 4 swing open by itself last night?! Just walked past the stairs and got goosebumps."
         },
         {
           "sender": "ghost_404",
@@ -253,12 +253,12 @@
       "id": "chat_28_debt_free_party",
       "batch": 2,
       "category": "milestone",
-      "trigger": { "type": "day_reached", "day": 28 },
+      "trigger": { "type": "day_reached", "day": 42 },
       "messages": [
         {
           "sender": "pa_toi",
-          "th": "ได้ข่าวว่าวันนี้ครบ 28 วัน ได้โฉนดหอแล้วเหรอลูก?! ป้าเตรียมส้มตำไก่ย่างเลี้ยงทั้งหอเลย!",
-          "en": "Heard it's Day 28 and the deed is yours, dear?! Auntie's making som tum and grilled chicken for the whole dorm!"
+          "th": "ได้ข่าวว่าวันนี้ครบ 42 วัน ได้โฉนดหอแล้วเหรอลูก?! ป้าเตรียมส้มตำไก่ย่างเลี้ยงทั้งหอเลย!",
+          "en": "Heard it's Day 42 and the deed is yours, dear?! Auntie's making som tum and grilled chicken for the whole dorm!"
         },
         {
           "sender": "paper_oracle_master",
@@ -268,7 +268,7 @@
       ],
       "responses": {
         "mediate": {
-          "reply": { "th": "ขอบคุณลูกบ้านทุกคน (และอาจารย์หมอดู) ที่อยู่สู้ดราม่าด้วยกันมา 28 วันเลย!", "en": "Thanks to every tenant (and Master Oracle) for surviving 28 days of chaos with me!" },
+          "reply": { "th": "ขอบคุณลูกบ้านทุกคน (และอาจารย์หมอดู) ที่อยู่สู้ดราม่าด้วยกันมา 42 วันเลย!", "en": "Thanks to every tenant (and Master Oracle) for surviving 42 days of chaos with me!" },
           "effects": { "cash": 0, "peace": 20, "heat": -10 }
         },
         "stir": {
@@ -276,12 +276,300 @@
           "effects": { "cash": 0, "peace": 15, "heat": 5 }
         },
         "fine": {
-          "reply": { "th": "ฉลองโฉนด... แต่ค่าห้องกับค่าน้ำค่าไฟพรุ่งนี้ยังเก็บตรงเวลาเหมือนเดิมนะทุกคน ฮ่าๆ!", "en": "Deed celebration... and tomorrow's rent and utilities are still due on time, folks! Haha!" },
+          "reply": { "th": "ฉลองโฉนด... แต่ค่าห้องกับค่าน้ำค่าไฟพรุ่งนี้ยังเก็บตรงเวลาเหมือนเดิมนะทุกคน ขอเก็บค่าทำความสะอาดลานปาร์ตี้ 1,000 บาท ฮ่าๆ!", "en": "Deed celebration... and collecting a 1,000 THB party cleanup fee tomorrow, folks! Haha!" },
           "effects": { "cash": 1000, "peace": 5, "heat": 0 }
         },
         "ghost": {
           "reply": { "th": "(เจ้าของหอถือโฉนดตึกยิ้มน้ำตาคลอ — พร้อมลุยโหมด Endless ต่อ!)", "en": "(Landlord hugs the building deed with happy tears — ready for Endless Mode!)" },
           "effects": { "cash": 0, "peace": 10, "heat": 0 }
+        }
+      }
+    },
+    {
+      "id": "chat_29_guard_booth_installed",
+      "batch": 4,
+      "category": "upgrade_hook",
+      "trigger": { "type": "building_upgrade", "upgrade": "guard_booth" },
+      "messages": [
+        {
+          "sender": "ja_khem",
+          "th": "เยี่ยมเลยเจ้าของหอ! ตั้งป้อมยามหน้าตึกแล้ว มีคนเฝ้าประตูแบบนี้สายตรวจผ่านหน้าซอยอุ่นใจขึ้นเยอะ",
+          "en": "Nice move, landlord! With a guard booth at the lobby, street patrols look much friendlier already."
+        },
+        {
+          "sender": "neighbor",
+          "th": "ลุงยามหน้าป้อมใจดีมาก ช่วยรับข้าวกล่องแทนให้ด้วย แต่เมื่อกี้แอบเห็นแกจดชื่อคนกลับดึกทุกคนเลยนะ!",
+          "en": "The lobby guard is super friendly—even held my food delivery, though I saw him logging everyone's curfew!"
+        }
+      ],
+      "responses": {
+        "mediate": {
+          "reply": { "th": "ลุงยามช่วยดูแลความปลอดภัยทั้งหอ มีอะไรฝากแกหน้าป้อมได้เลย!", "en": "Our guard keeps everyone safe—say hi when you pass the lobby!" },
+          "effects": { "cash": 0, "peace": 8, "heat": -2 }
+        },
+        "stir": {
+          "reply": { "th": "จริงด้วย! เดี๋ยวขอให้ลุงยามส่งรายชื่อคนแอบย่องเข้าหอตอนตีสองมาแชร์ในกลุ่มทุกเช้าเลย!", "en": "Good idea—maybe I'll have the guard post the 2 AM sneak-in list every morning!" },
+          "effects": { "cash": 0, "peace": -6, "heat": 2 }
+        },
+        "fine": {
+          "reply": { "th": "ใครลืมคีย์การ์ดให้ลุงยามเปิดประตูให้ คิดค่าบริการเปิดประตู 400 บาทนะ!", "en": "400 THB guard-gate unlock fee if anyone forgets their keycard!" },
+          "effects": { "cash": 400, "peace": -2, "heat": 0 }
+        },
+        "ghost": {
+          "reply": { "th": "(ลุงยามเป่านกหวีดเบาๆ ทักทายลูกบ้านที่เดินเข้าออกอย่างเป็นระเบียบ)", "en": "(The guard tips his cap from the booth as tenants walk in peacefully)" },
+          "effects": { "cash": 0, "peace": 4, "heat": 0 }
+        }
+      }
+    },
+    {
+      "id": "chat_30_guard_blocks_visitor",
+      "batch": 4,
+      "category": "upgrade_hook",
+      "trigger": { "type": "guard_block_visitor", "upgrade": "guard_booth" },
+      "messages": [
+        {
+          "sender": "neighbor",
+          "th": "เจ้าของหอ! เมื่อกี้มีคนแปลกหน้าจะเดินเข้ามาแจกใบปลิวหน้าห้อง แต่ลุงยามหน้าป้อมกางไม้กั้นไล่กลับปากซอยไปแล้ว!",
+          "en": "Landlord! Some stranger tried to slip flyers under our doors, and the guard blocked them right at the gate!"
+        },
+        {
+          "sender": "pa_toi",
+          "th": "ป้าเห็นกับตา! ยกนิ้วให้ลุงยามเลยลูก หอเรามีป้อมยามแล้วดูแพงขึ้นตั้งเยอะ!",
+          "en": "Saw it myself! Ten out of ten for our guard—this dorm feels way safer now!"
+        }
+      ],
+      "responses": {
+        "mediate": {
+          "reply": { "th": "ต้องขอบคุณลุงยามหน้าป้อม เดี๋ยวซื้อกาแฟเย็นไปฝากแกหน่อย!", "en": "Shoutout to our guard—sending an iced coffee down to the booth!" },
+          "effects": { "cash": 0, "peace": 8, "heat": -3 }
+        },
+        "stir": {
+          "reply": { "th": "ใครส่งคนมาป่วนหน้าหอ เดี๋ยวลุงยามถ่ายป้ายทะเบียนเก็บไว้หมดแล้วนะ!", "en": "Whoever sent them, our guard already snapped their license plate!" },
+          "effects": { "cash": 0, "peace": -4, "heat": 2 }
+        },
+        "fine": {
+          "reply": { "th": "เก็บค่าปรับใบปลิวเรี่ยราดหน้าตึก 500 บาท ส่งบิลข้ามถนนไปเลย!", "en": "500 THB flyer-litter fine—sending the invoice straight across the street!" },
+          "effects": { "cash": 500, "peace": 2, "heat": 2 }
+        },
+        "ghost": {
+          "reply": { "th": "(ลุงยามยืนกอดอกเฝ้าหน้าป้อมนิ่งๆ ไม่มีใครกล้าแอบเข้ามาอีก)", "en": "(The guard stands firm at the booth; nobody dares sneak in again)" },
+          "effects": { "cash": 0, "peace": 5, "heat": 0 }
+        }
+      }
+    },
+    {
+      "id": "chat_31_room_swap_drama",
+      "batch": 4,
+      "category": "system_hook",
+      "trigger": { "type": "room_move", "mode": "swap" },
+      "messages": [
+        {
+          "sender": "neighbor",
+          "th": "เจ้าของหอ! อยู่ดีๆ ให้ขนของสลับห้องกันกลางสัปดาห์ แขนล้าหมดแล้วนะเนี่ย!",
+          "en": "Landlord! Making us haul boxes to swap rooms mid-week nearly broke my back!"
+        },
+        {
+          "sender": "prae",
+          "th": "ใช่ค่ะ! ถ้าห้องใหม่ดูจนหรือไม่สมฐานะนะ บอกเลยว่าวีนยันตีสองแน่นอน!",
+          "en": "Seriously! Put anyone in a shabby room and expect complaints till 2 AM!"
+        }
+      ],
+      "responses": {
+        "mediate": {
+          "reply": { "th": "ขอโทษที่ให้ย้ายกะทันหัน เดี๋ยวหอช่วยค่าน้ำเย็นปลอบใจทุกห้องเลย!", "en": "Sorry for the sudden move—iced drinks on the house for the hassle!" },
+          "effects": { "cash": -150, "peace": 8, "heat": 0 }
+        },
+        "stir": {
+          "reply": { "th": "สลับห้องเพื่อฮวงจุ้ยตึกที่ดีขึ้น เดี๋ยวลองอยู่คืนนึงก็ชินเองแหละน่า!", "en": "Think of it as a feng-shui refresh—you'll love the new view by tomorrow!" },
+          "effects": { "cash": 0, "peace": -6, "heat": 2 }
+        },
+        "fine": {
+          "reply": { "th": "ใครทำผนังทางเดินเป็นรอยตอนขนของ ปรับค่าสี 600 บาทนะ!", "en": "600 THB hallway scuff fine if anyone scraped the paint while moving!" },
+          "effects": { "cash": 600, "peace": -5, "heat": 2 }
+        },
+        "ghost": {
+          "reply": { "th": "(ลูกบ้านช่วยกันเข็นลังเงียบๆ จนเข้าห้องใหม่เรียบร้อย)", "en": "(Tenants finish rolling boxes into their new rooms with quiet grumbles)" },
+          "effects": { "cash": 0, "peace": -3, "heat": 0 }
+        }
+      }
+    },
+    {
+      "id": "chat_32_cat_club",
+      "batch": 4,
+      "category": "combo",
+      "trigger": { "type": "combo", "combo": "cat_club" },
+      "messages": [
+        {
+          "sender": "madam_chaba",
+          "th": "อุ๊ย! น้องเนยข้างห้องก็มีเจ้าส้มเหมือนกันเหรอคะ?! เดี๊ยนเอาแซลมอนอบแห้งมาฝากน้องแมวค่ะ!",
+          "en": "Ooh, Noey next door has an orange tabby too?! Let me bring over freeze-dried salmon for the kitties!"
+        },
+        {
+          "sender": "noey",
+          "th": "กรี๊ด ขอบคุณค่ามาดาม! น้องส้มรีบวิ่งไปอ้อนหน้าประตูแล้วเนี่ย!",
+          "en": "Omg thank you, Madam! My orange boy is already purring at your door!"
+        }
+      ],
+      "responses": {
+        "mediate": {
+          "reply": { "th": "น่ารักจัง ตั้งชมรมทาสแมวประจำชั้นไปเลย แต่ขอให้ช่วยกันกวาดขนหน้าห้องด้วยนะ!", "en": "Adorable! Official floor cat club—just sweep the hallway fur, please!" },
+          "effects": { "cash": 0, "peace": 10, "heat": 0 }
+        },
+        "stir": {
+          "reply": { "th": "ระวังแมวเจ็ดตัวของน้องเนยย้ายไปนอนบนเบาะกำมะหยี่มาดามนะ!", "en": "Careful—Noey's seven cats might stage a sleepover on Madam's velvet bed!" },
+          "effects": { "cash": 0, "peace": -5, "heat": 2 }
+        },
+        "fine": {
+          "reply": { "th": "เปิดชมรมแมวในหอ เก็บค่าสมาชิกดูแลความสะอาดส่วนกลาง 600 บาท!", "en": "600 THB dorm cat-club sanitation fee!" },
+          "effects": { "cash": 600, "peace": 0, "heat": 0 }
+        },
+        "ghost": {
+          "reply": { "th": "(เสียงเหมียวประสานเสียงเบาๆ เต็มชั้นด้วยความอบอุ่น)", "en": "(Gentle purrs echo across the hallway)" },
+          "effects": { "cash": 0, "peace": 6, "heat": 0 }
+        }
+      }
+    },
+    {
+      "id": "chat_33_live_parcel_chaos",
+      "batch": 4,
+      "category": "combo",
+      "trigger": { "type": "combo", "combo": "live_parcel_chaos" },
+      "messages": [
+        {
+          "sender": "noo_na",
+          "th": "ว้าย! ถุงพัสดุชมพูหน้าห้องหายไปสามถุงกลางไลฟ์ตีหนึ่งเลยค่ะ! ห้องข้างๆ เห็นใครหยิบไปไหม?!",
+          "en": "Wait! Three pink parcel bags vanished from my doorstep during my 1 AM stream! Did someone grab them?!"
+        },
+        {
+          "sender": "mind",
+          "th": "อุ๊ย มายด์นึกว่าของแจกฟรีหน้าห้องเห็นวางเต็มทางเดินเลยหยิบมาส่องดูเฉยๆ ค่ะ เดี๋ยววางคืนให้น้า!",
+          "en": "Oops! Thought it was a free giveaway box in the hall—I'll put them right back!"
+        }
+      ],
+      "responses": {
+        "mediate": {
+          "reply": { "th": "ได้คืนครบก็ดีแล้ว คราวหน้าหนูนาเอาถุงเข้าห้อง แต่มายด์ก็ห้ามหยิบของใครอีกนะ!", "en": "Glad they're back! Keep stock inside, Noo Na, and hands off, Mind!" },
+          "effects": { "cash": 0, "peace": 8, "heat": -2 }
+        },
+        "stir": {
+          "reply": { "th": "ถ่ายติดหน้าคนหยิบกลางไลฟ์แบบนี้ ยอดคนดูพุ่งกระฉูดเลยไหมหนูนา!", "en": "Caught red-handed on livestream—bet your viewer count just doubled!" },
+          "effects": { "cash": 0, "peace": -8, "heat": 4 }
+        },
+        "fine": {
+          "reply": { "th": "กองของขวางทางเดินและหยิบของคนอื่น ปรับคนละครึ่งรวม 800 บาท!", "en": "800 THB combined fine for hallway clutter and stray fingers!" },
+          "effects": { "cash": 800, "peace": -2, "heat": 2 }
+        },
+        "ghost": {
+          "reply": { "th": "(ถุงพัสดุถูกวางคืนหน้าห้องเงียบๆ พร้อมป้ายชื่อตัวใหญ่กว่าเดิม)", "en": "(Parcel bags quietly reappear with oversized name tags)" },
+          "effects": { "cash": 0, "peace": -4, "heat": 0 }
+        }
+      }
+    },
+    {
+      "id": "chat_34_herbal_shrine",
+      "batch": 4,
+      "category": "combo",
+      "trigger": { "type": "combo", "combo": "herbal_shrine" },
+      "messages": [
+        {
+          "sender": "lung_sak",
+          "th": "อาจารย์คงครับ สวดเสียงดังนานๆ คอแห้งแย่ ลุงชงชาสมุนไพรอุ่นๆ มาวางหน้าประตูให้นะครับ",
+          "en": "Master Kong, all that chanting must dry your throat—left a warm mug of herbal tea at your door."
+        },
+        {
+          "sender": "aj_kong",
+          "th": "เออ! ขอบใจนะไอ้น้องศักดิ์ ชาอุ่นๆ ชุ่มคอดีจริง คืนนี้ข้าลดเสียงสวดให้เบาลงหน่อยก็ได้!",
+          "en": "Hmph! Thanks, Sak—that tea hits the spot. Guess I can tone down the 3 AM chants a notch!"
+        }
+      ],
+      "responses": {
+        "mediate": {
+          "reply": { "th": "น่ารักมากทั้งสองห้อง สายมูสามัคคีกันแบบนี้หอสงบขึ้นเยอะ!", "en": "Love this mystic harmony—the whole floor just got calmer!" },
+          "effects": { "cash": 0, "peace": 10, "heat": -3 }
+        },
+        "stir": {
+          "reply": { "th": "เอ๊ะ อาจารย์คงยอมลดเสียงเพราะชงชา หรือกลัวลุงศักดิ์เปิดซุ้มแข่งกันแน่?", "en": "Did Master Kong lower the volume out of kindness, or fear of herbal competition?" },
+          "effects": { "cash": 0, "peace": -5, "heat": 2 }
+        },
+        "fine": {
+          "reply": { "th": "ต้มน้ำชากับจุดธูปคู่กันหน้าห้อง ขอเก็บค่าดูแลกลิ่นทางเดิน 500 บาท!", "en": "500 THB hallway incense-and-tea upkeep fee!" },
+          "effects": { "cash": 500, "peace": -2, "heat": 0 }
+        },
+        "ghost": {
+          "reply": { "th": "(กลิ่นชาสมุนไพรกลบกลิ่นธูปจนทั้งชั้นหลับสบาย)", "en": "(Herbal tea aroma softens the incense and everyone sleeps peacefully)" },
+          "effects": { "cash": 0, "peace": 6, "heat": -2 }
+        }
+      }
+    },
+    {
+      "id": "chat_35_tum_ac_fix",
+      "batch": 4,
+      "category": "combo",
+      "trigger": { "type": "combo", "combo": "tum_ac_fix" },
+      "messages": [
+        {
+          "sender": "chang_tum",
+          "th": "พี่เจ้าของหอ แอร์มือสองห้องข้างๆ เสียงคอมเพรสเซอร์หอนแปลกๆ ผมเลยช่วยจูนสายให้เย็นเจี๊ยบเลยครับ!",
+          "en": "Hey boss, the secondhand AC next door was rattling badly, so I tuned it up—ice cold now!"
+        },
+        {
+          "sender": "neighbor",
+          "th": "จริงด้วย! เมื่อคืนไม่ไฟตกเลยสักรอบ เย็นนิ่งยังกะของใหม่!",
+          "en": "Whoa, zero power trips last night! Feels brand new!"
+        }
+      ],
+      "responses": {
+        "mediate": {
+          "reply": { "th": "ขอบใจช่างตั้มมาก ช่วยเซฟค่าซ่อมไปเยอะเลย!", "en": "Thanks, Mechanic Tum! Saved us a huge repair bill!" },
+          "effects": { "cash": 0, "peace": 8, "heat": 0 }
+        },
+        "stir": {
+          "reply": { "th": "จูนแอร์แรงขนาดนี้ มิเตอร์ไฟไม่ได้หมุนถอยหลังใช่ไหมช่างตั้ม!", "en": "Tuned it that well—hope the meter isn't spinning backwards, Tum!" },
+          "effects": { "cash": 0, "peace": -4, "heat": 3 }
+        },
+        "fine": {
+          "reply": { "th": "ดัดแปลงเครื่องใช้ไฟฟ้าในห้องโดยพลการ ปรับเป็นพิธี 400 บาทนะช่าง!", "en": "400 THB unauthorized electrical tinkering fee, Mechanic!" },
+          "effects": { "cash": 400, "peace": -3, "heat": 0 }
+        },
+        "ghost": {
+          "reply": { "th": "(คอมเพรสเซอร์แอร์เดินเงียบกริบทั้งคืน)", "en": "(The AC purrs smoothly all night long)" },
+          "effects": { "cash": 0, "peace": 4, "heat": 0 }
+        }
+      }
+    },
+    {
+      "id": "chat_36_somsri_meter_alliance",
+      "batch": 4,
+      "category": "combo",
+      "trigger": { "type": "combo", "combo": "somsri_meter_alliance" },
+      "messages": [
+        {
+          "sender": "pa_somsri",
+          "th": "ลุงสมชายคะ เช้านี้ป้าจดเลขมิเตอร์ไว้แล้ว ส่วนตาแมวทางเดินลุงเห็นใครเดินแปลกๆ บ้างไหม?",
+          "en": "Uncle Somchai, I logged the morning meters—did your peephole catch anyone acting sketchy?"
+        },
+        {
+          "sender": "lung_somchai",
+          "th": "เพียบเลยป้า! มีอยู่ห้องนึงแอบขนของเข้าตอนตีสาม เดี๋ยวลุงกระซิบให้เจ้าของหอฟังเอง",
+          "en": "Plenty, Auntie! One room hauled mystery crates at 3 AM—let me tip off the landlord!"
+        }
+      ],
+      "responses": {
+        "mediate": {
+          "reply": { "th": "หน่วยข่าวกรองประจำหอทำงานไวจริงๆ ขอบคุณทั้งคู่เลย!", "en": "Fastest intel squad in the building—thanks you two!" },
+          "effects": { "cash": 0, "peace": 8, "heat": -2 }
+        },
+        "stir": {
+          "reply": { "th": "มีเบาะแสเด็ดขนาดนี้ พิมพ์ใบ้ในกลุ่มมาสักนิดสิลุงกับป้า!", "en": "Got juicy dirt like that? Drop a little hint in group chat!" },
+          "effects": { "cash": 0, "peace": -6, "heat": 2 }
+        },
+        "fine": {
+          "reply": { "th": "เก็บค่าจดมิเตอร์และค่าสายตรวจตาแมว... เอ๊ะ หรือควรเก็บห้องต้นเรื่อง 600 บาทดี!", "en": "600 THB mystery-crate fine straight to the culprit's door!" },
+          "effects": { "cash": 600, "peace": -2, "heat": 0 }
+        },
+        "ghost": {
+          "reply": { "th": "(ป้าสมศรีกับลุงสมชายยืนจิบกาแฟเฝ้าทางเดินต่ออย่างเงียบเชียบ)", "en": "(Auntie Somsri and Uncle Somchai sip coffee while watching the hallway)" },
+          "effects": { "cash": 0, "peace": 5, "heat": 0 }
         }
       }
     }

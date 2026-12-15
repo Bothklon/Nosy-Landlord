@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "phi_jack",
+  "kind": "visitor",
+  "origin": "cross_paper_oracle",
+  "status": "active",
+  "name": {
+    "th": "พี่แจ็ค",
+    "en": "Phi Jack"
+  },
+  "role": {
+    "th": "วินมอเตอร์ไซค์สายมูแวะมาจาก Paper Oracle",
+    "en": "Mystic Motorbike Rider from Paper Oracle"
+  },
+  "rule": {
+    "minDay": 29,
+    "maxDay": 42,
+    "exactDay": null,
+    "cooldown": 7,
+    "chance": 0.35,
+    "minActive": 4,
+    "buildingWide": false
+  },
+  "entryLine": {
+    "th": "พี่แจ็ค: หวัดดีครับเจ้าของหอ! เมื่อกี้ไปส่งลูกค้าที่ตำหนักมา ได้ข่าววงในปากซอยมาฝาก อยากฟังไหมครับ?",
+    "en": "Phi Jack: Hey landlord! Just dropped a fare at the Oracle clinic and picked up hot street intel—want the scoop?"
+  },
+  "choices": [
+    {
+      "id": "buy_intel",
+      "label": {
+        "th": "อุดหนุนค่าวินขอข่าวสายตรวจล่วงหน้า",
+        "en": "Tip for patrol route intel"
+      },
+      "effects": {
+        "cash": -400,
+        "heat": -8,
+        "peace": 4
+      }
+    },
+    {
+      "id": "swap_gossip_free",
+      "label": {
+        "th": "แลกข่าวเม้าท์หน้าหอกันฟรีๆ",
+        "en": "Swap free neighborhood gossip"
+      },
+      "effects": {
+        "cash": 0,
+        "peace": 3,
+        "heat": 2
+      }
+    },
+    {
+      "id": "skip_rumors",
+      "label": {
+        "th": "ขอบใจพี่แจ็ค คืนนี้ขอเงียบๆ ดีกว่า",
+        "en": "Pass tonight and keep quiet"
+      },
+      "effects": {
+        "cash": 0,
+        "peace": 1
+      }
+    }
+  ],
+  "art": {
+    "visitorId": "visitor_phi_jack",
+    "bannerId": null
+  },
+  "audio": {
+    "entrySfx": "chat",
+    "caseSfx": "oracle",
+    "lifeSfx": null
+  }
+}

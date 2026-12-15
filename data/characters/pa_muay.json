@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "pa_muay",
+  "kind": "visitor",
+  "origin": "original",
+  "status": "active",
+  "name": {
+    "th": "ป้าหมวย",
+    "en": "Auntie Muay"
+  },
+  "role": {
+    "th": "แม่ค้าพวงมาลัยปากซอยขาเม้าท์",
+    "en": "Soi Corner Garland Seller"
+  },
+  "rule": {
+    "minDay": 29,
+    "maxDay": 42,
+    "exactDay": null,
+    "cooldown": 7,
+    "chance": 0.35,
+    "minActive": 4,
+    "buildingWide": false
+  },
+  "entryLine": {
+    "th": "ป้าหมวย: น้องเจ้าของหอจ๋า ป้าเอาพวงมาลัยมะลิสดกับข่าวเม้าท์จากตลาดหน้าซอยมาฝาก เห็นเขาพูดถึงหอเราด้วยนะ!",
+    "en": "Auntie Muay: Hey landlord dear! Brought fresh jasmine garlands and piping-hot market gossip about your dorm!"
+  },
+  "choices": [
+    {
+      "id": "buy_garland",
+      "label": {
+        "th": "อุดหนุนพวงมาลัยแขวนหน้ารับโชค",
+        "en": "Buy a fresh garland for good luck"
+      },
+      "effects": {
+        "cash": -350,
+        "peace": 8,
+        "heat": -4
+      }
+    },
+    {
+      "id": "chat_market_free",
+      "label": {
+        "th": "คุยแลกข่าวซุบซิบปากซอยฟรี",
+        "en": "Chat for free street rumors"
+      },
+      "effects": {
+        "cash": 0,
+        "peace": 2,
+        "heat": 2
+      }
+    },
+    {
+      "id": "thank_and_back",
+      "label": {
+        "th": "ไหว้ขอบคุณป้าหมวยแล้วขอตัวดูตึก",
+        "en": "Thank Auntie Muay and head inside"
+      },
+      "effects": {
+        "cash": 0,
+        "peace": 1
+      }
+    }
+  ],
+  "art": {
+    "visitorId": "visitor_pa_muay",
+    "bannerId": null
+  },
+  "audio": {
+    "entrySfx": "door",
+    "caseSfx": "chat",
+    "lifeSfx": null
+  }
+}

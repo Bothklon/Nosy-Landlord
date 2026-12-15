@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "jae_pook",
+  "kind": "visitor",
+  "origin": "original",
+  "status": "active",
+  "name": {
+    "th": "เจ๊ปุ๊ก หอตรงข้าม",
+    "en": "Jae Pook (Rival Dorm)"
+  },
+  "role": {
+    "th": "คู่แข่งหอตรงข้ามมาแจกใบปลิวตัดราคา",
+    "en": "Rival Dorm Owner"
+  },
+  "rule": {
+    "minDay": 29,
+    "maxDay": 42,
+    "exactDay": null,
+    "cooldown": 7,
+    "chance": 0.4,
+    "minActive": 4,
+    "buildingWide": true
+  },
+  "entryLine": {
+    "th": "เจ๊ปุ๊ก: อุ๊ยตาย~ หอนี้ยังเก็บแพงอยู่เหรอจ๊ะ? ย้ายไปหอเจ๊ฝั่งตรงข้าม ลดค่าห้องให้ทันที แถมฟรีไวไฟด้วยนะเด็กๆ!",
+    "en": "Jae Pook: Still charging full price over here, sweetie? Move across the street to my dorm—instant discount and free Wi-Fi!"
+  },
+  "choices": [
+    {
+      "id": "promo_counter",
+      "label": {
+        "th": "อัดโปรลดค่าห้องสู้เจ๊ปุ๊กดึงลูกบ้าน",
+        "en": "Run a matching tenant discount"
+      },
+      "effects": {
+        "cash": -1200,
+        "moodAll": 10,
+        "peace": 6
+      }
+    },
+    {
+      "id": "flaunt_comfort_free",
+      "label": {
+        "th": "ขิงความน่าอยู่ของหอเราสู้แบบไม่เสียเงิน",
+        "en": "Brag about our dorm perks for free"
+      },
+      "effects": {
+        "cash": 0,
+        "peace": 6,
+        "moodAll": 4,
+        "heat": 2
+      }
+    },
+    {
+      "id": "spill_rival_tea",
+      "label": {
+        "th": "แซวกลับเรื่องหอเจ๊ปุ๊กปั๊มน้ำพังบ่อย",
+        "en": "Clap back with rival-dorm gossip"
+      },
+      "effects": {
+        "cash": 0,
+        "peace": -4,
+        "heat": 5,
+        "moodAll": 2
+      }
+    }
+  ],
+  "art": {
+    "visitorId": "visitor_jae_pook",
+    "bannerId": "event_jae_pook"
+  },
+  "audio": {
+    "entrySfx": "eventScene",
+    "caseSfx": "stir",
+    "lifeSfx": null
+  }
+}

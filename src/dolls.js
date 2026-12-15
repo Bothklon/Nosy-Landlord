@@ -1,5 +1,6 @@
 import { DOLLS_M2 } from './art_m2.js';
-// หุ่นกระดาษลูกบ้าน: แยกหัว ตัว แขน ขา แล้วขยับด้วย CSS
+import { DOLLS_V1 } from './art_v1.js';
+// หุ่นกระดาษลูกบ้าน: แยกหัว ตัว แขน ขา (0 อนิเมชันวนใน SVG)
 const INK = '#231a14', CREAM = '#f4ecd8', r = (x, y, w, h, f, o = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`, p = (d, f) => `<path d="${d}" fill="${f}"/>`, c = (x, y, q, f) => `<circle cx="${x}" cy="${y}" r="${q}" fill="${f}"/>`, l = (d, s, w = 2) => `<path class="ln" d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round"/>`;
 const SHORT = 'M27 42Q22 8 50 6Q78 8 73 42L69 30Q60 20 46 24L31 31Z';
 const GLASS = l('M33 42h13v10H33zM54 42h13v10H54zM46 45h8', INK, 2.5);
@@ -17,7 +18,9 @@ const D = {
   // อาจารย์หมอดูข้างหอ: ฆราวาส เสื้อเชิ้ตลายดอก แว่น หนวด ถือไพ่
   aj_oracle: { skin: '#d9a679', hair: '#3b3330', top: '#2f7f78', dark: '#24625c', leg: '#5a4632', hat: p('M27 34Q30 8 54 9q20 2 19 25l-5-9q-14 2-30-4z', '#5d5550') + GLASS + p('M39 58q11-7 22 0-5 3-11 1-6 2-11-1z', '#3b3330'), body: p('M43 79l7 9 7-9 3 4-10 9-10-9z', CREAM) + [[38, 96], [58, 92], [46, 112], [62, 118], [36, 124], [54, 128]].map(([x, y]) => c(x, y, 4, '#e2b04a') + c(x, y, 1.6, '#b23a30')).join(''), hand: [-18, 0, 18].map(a => `<rect x="80" y="96" width="12" height="18" rx="1.5" fill="${CREAM}" stroke="#8b2626" stroke-width="1.5" transform="rotate(${a} 86 116)"/>`).join('') },
 };
-Object.assign(D, DOLLS_M2);
+Object.assign(D, DOLLS_M2, DOLLS_V1);
+export const DOLL_IDS = Object.keys(D);
+export const hasDoll = id => Boolean(D[id]);
 const FALL = { skin: '#e0b48f', hair: '#3a2a22', top: '#7d8f73', dark: '#5d6e54', leg: '#3f3a35', hat: '', body: '', hand: '' };
 function parts(id, plain) {
   const d = plain ? { ...(D[id] || FALL), hat: "" } : D[id] || FALL;

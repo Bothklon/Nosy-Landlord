@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="หอนี้มีเรื่อง Nosy Landlord เกมบริหารหอพักกระดาษตัด">
+  <defs>
+    <pattern id="og-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="5" r="1.1" fill="#a98e68" opacity="0.24"/>
+      <circle cx="14" cy="15" r="0.9" fill="#8b6f4e" opacity="0.2"/>
+    </pattern>
+    <filter id="og-sh" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#231a14" flood-opacity="0.24"/>
+    </filter>
+    <filter id="og-sh-sm" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#231a14" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <!-- พื้นกระดาษครีมและกรอบแดง-ทองสไตล์ละครกระดาษตัด -->
+  <rect width="1200" height="630" fill="#e6d6b5"/>
+  <rect width="1200" height="630" fill="url(#og-dots)"/>
+  <rect x="24" y="24" width="1152" height="582" rx="18" fill="#f5edd9" stroke="#8b2626" stroke-width="6" filter="url(#og-sh)"/>
+  <rect x="38" y="38" width="1124" height="554" rx="12" fill="none" stroke="#c99a3b" stroke-width="2.5" stroke-dasharray="10 6"/>
+  <path d="M38 72V38h34M1162 72V38h-34M38 558v34h34M1162 558v34h-34" fill="none" stroke="#8b2626" stroke-width="5"/>
+
+  <!-- ฉากหลังเมืองยามเย็นแบบกระดาษตัดฝั่งซ้าย -->
+  <g>
+    <rect x="56" y="56" width="528" height="518" rx="12" fill="#e5cca0" stroke="#c9b48a" stroke-width="2"/>
+    <!-- ดวงอาทิตย์ + เมฆกระดาษตัด -->
+    <circle cx="136" cy="124" r="36" fill="#e8b84f"/>
+    <path d="M72 152q10-20 30-14 14-20 36-4 22-4 22 18z" fill="#f5edd9"/>
+    <path d="M446 112q10-18 28-12 12-18 32-4 20-4 20 16z" fill="#f5edd9"/>
+    <!-- เงาตึกไกล -->
+    <path d="M56 574V360h54v-46h48v64h64v-80h58v50h72v-34h54v56h62v-44h52v60h64v188z" fill="#c7ab82"/>
+    <rect x="56" y="520" width="528" height="54" fill="#57463a"/>
+    <rect x="56" y="520" width="528" height="6" fill="#3a2a1f"/>
+  </g>
+
+  <!-- ซุ้มหมอดูข้างหอ (ฆราวาส Paper Oracle มวยผม + ชุดแดงขลิบทอง ไม่ใช่พระ) -->
+  <g transform="translate(72, 372)" filter="url(#og-sh-sm)">
+    <!-- อาจารย์หมอดูฆราวาส -->
+    <circle cx="52" cy="40" r="9" fill="#231a14"/>
+    <rect x="38" y="38" width="28" height="3" rx="1.5" fill="#c99a3b"/>
+    <circle cx="67" cy="39.5" r="3.2" fill="#8b2626"/>
+    <ellipse cx="52" cy="60" rx="15" ry="17" fill="#f0d5b3" stroke="#231a14" stroke-width="2"/>
+    <path d="M37 56q15-16 30 0q-15-6-30 0z" fill="#231a14"/>
+    <circle cx="46" cy="60" r="2.2" fill="#231a14"/>
+    <circle cx="58" cy="60" r="2.2" fill="#231a14"/>
+    <circle cx="46" cy="60" r="6" fill="none" stroke="#c99a3b" stroke-width="1.8"/>
+    <circle cx="58" cy="60" r="6" fill="none" stroke="#c99a3b" stroke-width="1.8"/>
+    <path d="M47 69q5 4 10 0" fill="none" stroke="#8b2626" stroke-width="2" stroke-linecap="round"/>
+    <path d="M29 102l6-24q17-8 34 0l6 24z" fill="#8b2626" stroke="#231a14" stroke-width="2"/>
+    <path d="M44 76l8 12 8-12" fill="none" stroke="#c99a3b" stroke-width="3"/>
+    <!-- โต๊ะผ้าแดงขลิบทอง + ลูกแก้ว + ไพ่ -->
+    <rect x="8" y="96" width="88" height="58" rx="4" fill="#8b2626" stroke="#231a14" stroke-width="2.5"/>
+    <rect x="4" y="92" width="96" height="10" rx="3" fill="#a83a30" stroke="#231a14" stroke-width="2"/>
+    <rect x="8" y="102" width="88" height="5" fill="#c99a3b"/>
+    <circle cx="74" cy="84" r="10" fill="#bcd9d6" stroke="#231a14" stroke-width="2"/>
+    <circle cx="70" cy="80" r="3" fill="#fff"/>
+    <rect x="20" y="80" width="12" height="15" rx="2" fill="#f4ecd8" stroke="#8b2626" stroke-width="1.5"/>
+    <rect x="35" y="82" width="12" height="15" rx="2" fill="#f4ecd8" stroke="#4a6b5d" stroke-width="1.5"/>
+    <rect x="14" y="138" width="76" height="18" rx="4" fill="#f4ecd8" stroke="#231a14" stroke-width="1.5"/>
+    <text x="52" y="151" text-anchor="middle" font-family="Mitr, Leelawadee UI, Sukhumvit Set, Noto Sans Thai, sans-serif" font-size="11" font-weight="700" fill="#8b2626">หมอดูข้างหอ</text>
+  </g>
+
+  <!-- ตึกหอพักกระดาษตัด 5 ชั้น 15 ห้อง (x=196..556, y=88..532) -->
+  <g filter="url(#og-sh)">
+    <!-- เงาซ้อนหลังตึก -->
+    <rect x="208" y="128" width="352" height="404" rx="4" fill="#b89f76"/>
+    <!-- ตัวตึก -->
+    <rect x="196" y="120" width="352" height="406" fill="#f5edd9" stroke="#231a14" stroke-width="3.5"/>
+    <!-- หลังคาแดง-ทอง + ป้ายหอ -->
+    <path d="M184 122L372 78l188 44v14H184z" fill="#8b2626" stroke="#231a14" stroke-width="3.5"/>
+    <rect x="186" y="126" width="372" height="9" fill="#c99a3b"/>
+    <rect x="282" y="96" width="180" height="28" rx="5" fill="#f5edd9" stroke="#231a14" stroke-width="2.2"/>
+    <text x="372" y="116" text-anchor="middle" font-family="Mitr, Leelawadee UI, Sukhumvit Set, Noto Sans Thai, sans-serif" font-size="17" font-weight="800" fill="#8b2626">หอพักสายเสือก</text>
+
+    <!-- ชั้น 5 (501-503) -->
+    <g transform="translate(210, 146)">
+      <rect x="0" y="0" width="98" height="58" fill="#efe2c8" stroke="#231a14" stroke-width="2.2"/>
+      <rect x="113" y="0" width="98" height="58" fill="#a9c4c6" stroke="#231a14" stroke-width="2.2"/>
+      <rect x="226" y="0" width="98" height="58" fill="#f0d4dc" stroke="#231a14" stroke-width="2.2"/>
+      <!-- หุ่นเงาหน้าต่าง -->
+      <circle cx="49" cy="30" r="11" fill="#d6a47c"/><path d="M35 56q14-16 28 0z" fill="#246b54"/>
+      <circle cx="162" cy="30" r="11" fill="#f2d4be"/><path d="M144 26q18-10 36 0z" fill="#e9dec2"/><path d="M148 56q14-16 28 0z" fill="#4a6b5d"/>
+      <circle cx="275" cy="30" r="11" fill="#f4d4b8"/><path d="M261 56q14-16 28 0z" fill="#8c6aa8"/>
+    </g>
+
+    <!-- ชั้น 4 (401, 404 อาถรรพ์, 403) -->
+    <g transform="translate(210, 214)">
+      <rect x="0" y="0" width="98" height="58" fill="#c9b89e" stroke="#231a14" stroke-width="2.2"/>
+      <!-- ห้อง 404 ม่วง-ฟ้าอาถรรพ์ -->
+      <rect x="113" y="0" width="98" height="58" fill="#3b374f" stroke="#c99a3b" stroke-width="2.5"/>
+      <rect x="119" y="5" width="32" height="15" rx="3" fill="#6d4e87"/>
+      <text x="135" y="16" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="800" fill="#f2cf6b">404</text>
+      <circle cx="166" cy="31" r="10.5" fill="#dde6e8"/><path d="M153 56q13-16 26 0z" fill="#eef2f5"/>
+      <rect x="226" y="0" width="98" height="58" fill="#5d4a80" stroke="#231a14" stroke-width="2.2"/>
+      <!-- หุ่นชั้น 4 ซ้าย/ขวา -->
+      <circle cx="49" cy="30" r="11" fill="#c9966e"/><path d="M35 56q14-16 28 0z" fill="#f4f0e4"/>
+      <circle cx="275" cy="30" r="11" fill="#efcaa9"/><path d="M262 28q13-16 26 0" fill="none" stroke="#2f8f88" stroke-width="4"/><path d="M261 56q14-16 28 0z" fill="#c04a7d"/>
+    </g>
+
+    <!-- ชั้น 3 (301-303) -->
+    <g transform="translate(210, 282)">
+      <rect x="0" y="0" width="98" height="58" fill="#e9b48a" stroke="#231a14" stroke-width="2.2"/>
+      <rect x="113" y="0" width="98" height="58" fill="#e3c37b" stroke="#231a14" stroke-width="2.2"/>
+      <rect x="226" y="0" width="98" height="58" fill="#4f6154" stroke="#231a14" stroke-width="2.2"/>
+      <circle cx="49" cy="30" r="11" fill="#f0cbaa"/><path d="M38 22l4-8 6 6zM60 22l-4-8-6 6z" fill="#e2b04a"/><path d="M35 56q14-16 28 0z" fill="#e0853c"/>
+      <circle cx="162" cy="30" r="11" fill="#d9a27a"/><circle cx="162" cy="16" r="6" fill="#33251f"/><path d="M148 56q14-16 28 0z" fill="#4f8064"/>
+      <circle cx="275" cy="30" r="11" fill="#d6a27c"/><rect x="264" y="27" width="22" height="6" rx="2" fill="#16130f"/><path d="M261 56q14-16 28 0z" fill="#3d3b42"/>
+    </g>
+
+    <!-- ชั้น 2 (201-203) -->
+    <g transform="translate(210, 350)">
+      <rect x="0" y="0" width="98" height="58" fill="#c5d6cc" stroke="#231a14" stroke-width="2.2"/>
+      <rect x="113" y="0" width="98" height="58" fill="#d8e3e6" stroke="#231a14" stroke-width="2.2"/>
+      <rect x="226" y="0" width="98" height="58" fill="#e4cfa5" stroke="#231a14" stroke-width="2.2"/>
+      <circle cx="49" cy="30" r="11" fill="#f0cbb0"/><path d="M35 56q14-16 28 0z" fill="#f4f0e6"/>
+      <circle cx="162" cy="30" r="11" fill="#e9c3a0"/><path d="M148 56q14-16 28 0z" fill="#f0ead9"/>
+      <circle cx="275" cy="30" r="11" fill="#d9a47a"/><path d="M265 20q10-14 20 0z" fill="#fffdf6"/><path d="M261 56q14-16 28 0z" fill="#f6f2e8"/>
+    </g>
+
+    <!-- ชั้น 1 + ชั้นรับรอง (ซักผ้า / พัสดุ / ป้อมยาม) -->
+    <g transform="translate(210, 418)">
+      <rect x="0" y="0" width="98" height="44" fill="#d6dfd8" stroke="#231a14" stroke-width="2"/>
+      <rect x="14" y="10" width="28" height="32" rx="3" fill="#fffaf0" stroke="#231a14" stroke-width="1.5"/>
+      <circle cx="28" cy="28" r="8" fill="#4f7c8c"/>
+      <rect x="52" y="10" width="28" height="32" rx="3" fill="#fffaf0" stroke="#231a14" stroke-width="1.5"/>
+      <circle cx="66" cy="28" r="8" fill="#4f7c8c"/>
+
+      <rect x="113" y="0" width="98" height="44" fill="#e5d8bd" stroke="#231a14" stroke-width="2"/>
+      <rect x="125" y="7" width="74" height="35" rx="3" fill="#8b2626" stroke="#231a14" stroke-width="1.5"/>
+      <rect x="131" y="12" width="26" height="10" fill="#f4ecd8"/>
+      <rect x="163" y="12" width="28" height="10" fill="#f4ecd8"/>
+      <rect x="131" y="26" width="26" height="10" fill="#c99a3b"/>
+      <rect x="163" y="26" width="28" height="10" fill="#b98a56"/>
+
+      <rect x="226" y="0" width="98" height="44" fill="#d9d0be" stroke="#231a14" stroke-width="2"/>
+      <path d="M236 12l39-8 39 8v4h-78z" fill="#8b2626"/>
+      <rect x="242" y="16" width="66" height="26" fill="#f4ecd8" stroke="#231a14" stroke-width="1.5"/>
+      <rect x="250" y="19" width="50" height="14" fill="#bcd9d6"/>
+      <circle cx="275" cy="27" r="5" fill="#b8835a"/>
+      <rect x="268" y="21" width="14" height="4" fill="#2b384a"/>
+    </g>
+
+    <!-- ฐานตึก -->
+    <rect x="196" y="472" width="352" height="54" fill="#6e4a30" stroke="#231a14" stroke-width="3"/>
+    <rect x="210" y="484" width="324" height="30" rx="5" fill="#231a14"/>
+    <text x="372" y="505" text-anchor="middle" font-family="Mitr, Leelawadee UI, Sukhumvit Set, Noto Sans Thai, sans-serif" font-size="15" font-weight="700" fill="#f2cf6b">5 ชั้น 15 ห้อง · 42 วัน · 4 ทิศสุดป่วน</text>
+  </g>
+
+  <!-- ฟองแชตซุบซิบกระดาษตัดลอยนิ่ง -->
+  <g filter="url(#og-sh-sm)">
+    <g transform="translate(154, 212) rotate(-8)">
+      <rect x="-42" y="-22" width="84" height="40" rx="18" fill="#fffaf0" stroke="#231a14" stroke-width="2.5"/>
+      <path d="M18 16l10 12-20-6z" fill="#fffaf0" stroke="#231a14" stroke-width="2.2"/>
+      <text x="0" y="5" text-anchor="middle" font-family="Mitr, Leelawadee UI, sans-serif" font-size="16" font-weight="800" fill="#8b2626">ห้องข้างๆ!</text>
+    </g>
+    <g transform="translate(534, 154) rotate(7)">
+      <rect x="-34" y="-20" width="68" height="38" rx="16" fill="#f2cf6b" stroke="#231a14" stroke-width="2.5"/>
+      <text x="0" y="6" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="800" fill="#231a14">404?!</text>
+    </g>
+  </g>
+
+  <!-- ฝั่งขวา: แบรนด์ หอนี้มีเรื่อง · Nosy Landlord (อ่านชัดแม้ย่อเล็กในแชต) -->
+  <g transform="translate(616, 0)">
+    <!-- ริบบิ้นแดงบน -->
+    <g filter="url(#og-sh-sm)">
+      <path d="M0 98h374l-14 22 14 22H0l14-22z" fill="#8b2626" stroke="#231a14" stroke-width="2.5"/>
+      <path d="M16 105h342M16 135h342" stroke="#c99a3b" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="187" y="127" text-anchor="middle" font-family="Mitr, Leelawadee UI, Sukhumvit Set, Noto Sans Thai, sans-serif" font-size="22" font-weight="700" fill="#f4ecd8">เกมบริหารหอพักกระดาษตัด</text>
+    </g>
+
+    <!-- ชื่อเกมไทยใหญ่คมชัด -->
+    <text x="4" y="266" font-family="Mitr, Leelawadee UI, Sukhumvit Set, Noto Sans Thai, sans-serif" font-size="94" font-weight="900" fill="#231a14" opacity="0.16">หอนี้มีเรื่อง</text>
+    <text x="0" y="260" font-family="Mitr, Leelawadee UI, Sukhumvit Set, Noto Sans Thai, sans-serif" font-size="94" font-weight="900" fill="#8b2626" stroke="#231a14" stroke-width="2.5" paint-order="stroke">หอนี้มีเรื่อง</text>
+
+    <!-- ชื่อแบรนด์ภาษาอังกฤษ (Nosy Landlord เท่านั้น) -->
+    <text x="4" y="316" font-family="Georgia, Mitr, serif" font-size="38" font-weight="800" fill="#9a7426" letter-spacing="1.5">Nosy Landlord</text>
+
+    <!-- เส้นคั่นทอง -->
+    <rect x="0" y="338" width="496" height="4" rx="2" fill="#c99a3b"/>
+
+    <!-- คำโปรยอ่านไว -->
+    <text x="0" y="392" font-family="Mitr, Leelawadee UI, Sukhumvit Set, Noto Sans Thai, sans-serif" font-size="27" font-weight="700" fill="#231a14">ค่าห้องไม่แพง แต่ดราม่าห้องข้างๆ</text>
+    <text x="0" y="432" font-family="Mitr, Leelawadee UI, Sukhumvit Set, Noto Sans Thai, sans-serif" font-size="27" font-weight="700" fill="#5a3a26">แถมฟรีทุกห้อง!</text>
+
+    <!-- ป้ายไฮไลต์ 3 ชิ้น -->
+    <g transform="translate(0, 468)" filter="url(#og-sh-sm)">
+      <rect x="0" y="0" width="154" height="46" rx="8" fill="#fffaf0" stroke="#8b2626" stroke-width="2.5"/>
+      <text x="77" y="29" text-anchor="middle" font-family="Mitr, Leelawadee UI, Noto Sans Thai, sans-serif" font-size="18" font-weight="700" fill="#8b2626">ตึก 5 ชั้น 15 ห้อง</text>
+
+      <rect x="168" y="0" width="142" height="46" rx="8" fill="#fffaf0" stroke="#4a6b5d" stroke-width="2.5"/>
+      <text x="239" y="29" text-anchor="middle" font-family="Mitr, Leelawadee UI, Noto Sans Thai, sans-serif" font-size="18" font-weight="700" fill="#4a6b5d">ลูกบ้าน 28 คน</text>
+
+      <rect x="324" y="0" width="172" height="46" rx="8" fill="#fffaf0" stroke="#c99a3b" stroke-width="2.5"/>
+      <text x="410" y="29" text-anchor="middle" font-family="Mitr, Leelawadee UI, Noto Sans Thai, sans-serif" font-size="18" font-weight="700" fill="#8a6424">แชตกลุ่มสุดเดือด</text>
+    </g>
+
+    <!-- ตราประทับแดง-ทองมุมขวาล่าง -->
+    <g transform="translate(466, 118) rotate(12)" filter="url(#og-sh-sm)">
+      <circle cx="0" cy="0" r="46" fill="#8b2626" stroke="#c99a3b" stroke-width="4"/>
+      <circle cx="0" cy="0" r="37" fill="none" stroke="#f2cf6b" stroke-width="2" stroke-dasharray="5 3"/>
+      <text x="0" y="-4" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="900" fill="#f4ecd8">V.1</text>
+      <text x="0" y="18" text-anchor="middle" font-family="Mitr, Leelawadee UI, Noto Sans Thai, sans-serif" font-size="13" font-weight="700" fill="#f2cf6b">42 วัน</text>
+    </g>
+  </g>
+</svg>

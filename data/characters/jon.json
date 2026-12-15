@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "id": "jon",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 3,
+  "group": "B_chaos",
+  "gender": "m",
+  "trait": "broke",
+  "minDay": 8,
+  "debutGuaranteed": true,
+  "name": {
+    "th": "ไอ้จ้อน",
+    "en": "Jon"
+  },
+  "role": {
+    "th": "มือกีตาร์อกหัก",
+    "en": "Heartbroken guitarist"
+  },
+  "rentWeekly": 4600,
+  "deposit": 4600,
+  "heatDaily": 0,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "guitar",
+      "th": "ซ้อมกีตาร์ดึก",
+      "en": "Late-night guitar"
+    }
+  ],
+  "secretTrait": {
+    "id": "breakup_song",
+    "name": {
+      "th": "เพลงอกหักวน 20 รอบ",
+      "en": "Twenty-loop breakup song"
+    },
+    "desc": {
+      "th": "ซ้อมเพลงเศร้าจนเพื่อนบ้านจำได้",
+      "en": "Repeats the same sad song until neighbors know it."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 2,
+      "smell": 0,
+      "weird": 0,
+      "safety": 0
+    },
+    "emitDirections": [
+      "left",
+      "right",
+      "up"
+    ],
+    "sensitivities": {
+      "noise": 0.4,
+      "smell": 1,
+      "weird": 0.5
+    },
+    "specialRule": "Makes noise but tolerates it; can duet with Room 404."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [],
+    "moveStubborn": "normal",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "ขอซ้อมกีตาร์หน่อยนะครับ อกหักนิดหน่อย เพลงเลยเศร้าครับ",
+      "en": "Let me practice guitar. Heartbreak makes the songs sad."
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "ซ้อมกี่โมง?",
+          "en": "When do you practice?"
+        },
+        "reply": {
+          "th": "หลังเที่ยงคืนครับ",
+          "en": "After midnight."
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "เพลงนี้แต่งให้ใคร?",
+          "en": "Who is the song about?"
+        },
+        "reply": {
+          "th": "ให้คนที่ไม่กลับมาฟังแล้วครับ",
+          "en": "Someone who will not come back to listen."
+        },
+        "clueLevel": "medium"
+      }
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "โอ๊ย ดวงช้ำรักลอยมาแต่ไกลเลยน้องเจ้าของหอ! ชอบเกากีตาร์เพลงอกหักวนยี่สิบรอบหลังเที่ยงคืน แถมกระเป๋าแบนอาจค้างค่าปรับ แต่ถ้าอยู่ใกล้ห้อง 404 มีลุ้นดูเอ็ตหวานซึ้งนะจ๊ะ!",
+      "en": "Oof, heartbreak aura from a mile away, landlord! Loops sad guitar riffs past midnight and stalls on fines—yet works magic next to Room 404!"
+    },
+    "bluff": {
+      "th": "หนุ่มเรียบร้อยกระเป๋าหนัก นอนตั้งแต่สองทุ่มไม่เคยหยิบเครื่องดนตรีเลยจ้า!",
+      "en": "Flush, tidy early-sleeper! Hasn't touched an instrument in years!"
+    }
+  },
+  "almanac": {
+    "th": "มือกีตาร์อกหักที่ซ้อมเพลงเดิมจนทั้งชั้นร้องตามได้",
+    "en": "A heartbroken guitarist who repeats one song until the floor knows it."
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "จ้อนมือกีตาร์",
+      "en": "Jon the guitarist"
+    },
+    "style": {
+      "th": "พูดเหมือนเพลงเศร้าและมักค้างค่าปรับ",
+      "en": "Talks like a sad song and often owes fines"
+    }
+  },
+  "storyHooks": {
+    "templateId": null,
+    "channels": []
+  },
+  "utilityHint": null,
+  "art": {
+    "dollId": "jon",
+    "activity": null,
+    "personalProps": [
+      "acoustic_guitar",
+      "chord_sheet"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "steps",
+    "caseSfx": null
+  }
+}
