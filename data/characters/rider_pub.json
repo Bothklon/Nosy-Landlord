@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "rider_pub",
+  "kind": "visitor",
+  "origin": "original",
+  "status": "active",
+  "name": {
+    "th": "ไรเดอร์ปั๊บ",
+    "en": "Rider Pub"
+  },
+  "role": {
+    "th": "ไรเดอร์ส่งของประจำซอย",
+    "en": "Soi Delivery Rider"
+  },
+  "rule": {
+    "minDay": 29,
+    "maxDay": 42,
+    "exactDay": null,
+    "cooldown": 7,
+    "chance": 0.35,
+    "minActive": 4,
+    "buildingWide": false
+  },
+  "entryLine": {
+    "th": "ไรเดอร์ปั๊บ: พี่ครับ! วันนี้ดวงชงอีกแล้ว กล่องพัสดุหอนี้ป้ายชื่อหลุดเต็มตะกร้าเลย ช่วยเช็กหน่อยได้ไหมครับว่าของห้องไหน?",
+    "en": "Rider Pub: Hey boss! My cursed streak continues—parcel labels peeled off in my basket! Help me match these to the right rooms?"
+  },
+  "choices": [
+    {
+      "id": "tip_organize",
+      "label": {
+        "th": "ทิปค่าน้ำมันช่วยเรียงพัสดุให้ครบห้อง",
+        "en": "Tip fuel money to sort all parcels"
+      },
+      "effects": {
+        "cash": -300,
+        "peace": 6,
+        "moodAll": 4
+      }
+    },
+    {
+      "id": "help_sort_free",
+      "label": {
+        "th": "เดินช่วยดูป้ายชื่อให้ฟรีหน้าป้อม",
+        "en": "Help check parcel labels for free"
+      },
+      "effects": {
+        "cash": 0,
+        "peace": 4
+      }
+    },
+    {
+      "id": "leave_at_lobby",
+      "label": {
+        "th": "บอกให้วางกองหน้าป้อมแล้วถ่ายรูปส่งกลุ่ม",
+        "en": "Leave them at the lobby and snap a photo"
+      },
+      "effects": {
+        "cash": 0,
+        "peace": -3,
+        "heat": 2
+      }
+    }
+  ],
+  "art": {
+    "visitorId": "visitor_rider_pub",
+    "bannerId": null
+  },
+  "audio": {
+    "entrySfx": "knock",
+    "caseSfx": "paper",
+    "lifeSfx": null
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "id": "moo",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 3,
+  "group": "C_shady",
+  "gender": "m",
+  "trait": "hush",
+  "minDay": 10,
+  "debutGuaranteed": true,
+  "name": {
+    "th": "พี่หมู",
+    "en": "Moo"
+  },
+  "role": {
+    "th": "นักสืบเอกชนสายซุ่ม",
+    "en": "Undercover private investigator"
+  },
+  "rentWeekly": 7800,
+  "deposit": 7800,
+  "heatDaily": 3,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "private_eye",
+      "th": "นักสืบเอกชน",
+      "en": "Private investigator"
+    }
+  ],
+  "secretTrait": {
+    "id": "zoom_lens",
+    "name": {
+      "th": "เลนส์ซูมส่องห้องตรงข้าม",
+      "en": "Long-lens peeping"
+    },
+    "desc": {
+      "th": "เก็บข้อมูลเพื่อนบ้านเก่งเกินอาชีพ",
+      "en": "Collects too much neighbor intelligence."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 0,
+      "smell": 0,
+      "weird": 1,
+      "safety": -1
+    },
+    "emitDirections": [
+      "left",
+      "right"
+    ],
+    "sensitivities": {
+      "noise": 0.8,
+      "smell": 1,
+      "weird": 0.5
+    },
+    "specialRule": "Watches the hallway and makes neighbors uneasy."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [],
+    "moveStubborn": "normal",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "ผมทำงานอิสระครับ เข้าออกไม่เป็นเวลา ขอห้องวิวดีๆ ก็พอครับ",
+      "en": "Freelance work, odd hours. I just want a room with a view."
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "เห็นอะไรจากห้องบ้าง?",
+          "en": "What can you see from the room?"
+        },
+        "reply": {
+          "th": "เห็นทางเดินชัดครับ ชัดเกินไปหน่อย",
+          "en": "The hallway, clearly. Perhaps too clearly."
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "ทำงานแถวนี้มานานหรือยัง?",
+          "en": "How long have you worked here?"
+        },
+        "reply": {
+          "th": "นานพอจะรู้ตารางเข้าออกของทุกคนครับ",
+          "en": "Long enough to know everyone's schedule."
+        },
+        "clueLevel": "medium"
+      }
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "ระวังสายตาพี่คนนี้นะคุณลูกดวง! ออร่าสายลับเลนส์ซูมชัดมาก จ่ายค่าเช่าหนักจริงแต่ทำเพื่อนบ้านอึดอัดและดันเกจเพ่งเล็งพุ่งได้นะจ๊ะ!",
+      "en": "Watch those eagle eyes, darling! Big rent from this long-lens detective, sure, but he creeps neighbors out and bumps Police Heat!"
+    },
+    "bluff": {
+      "th": "พ่อหนุ่มพนักงานบริษัทธรรมดา กลับตรงเวลาและไม่เคยมองทางเดินเลยจ้า!",
+      "en": "Ordinary 9-to-5 office guy who never peeks out into the hallway!"
+    }
+  },
+  "almanac": {
+    "th": "นักสืบค่าเช่าสูงที่มองทางเดินชัดเกินความจำเป็น",
+    "en": "An expensive private eye with an overly clear view of the hallway."
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "พี่หมูนักสืบ",
+      "en": "Moo the detective"
+    },
+    "style": {
+      "th": "พูดสั้นและรู้เรื่องที่ไม่ควรรู้",
+      "en": "Brief, guarded, and oddly well-informed"
+    }
+  },
+  "storyHooks": {
+    "templateId": null,
+    "channels": []
+  },
+  "utilityHint": null,
+  "art": {
+    "dollId": "moo",
+    "activity": null,
+    "personalProps": [
+      "camera_lens",
+      "case_files"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "steps",
+    "caseSfx": "listen"
+  }
+}

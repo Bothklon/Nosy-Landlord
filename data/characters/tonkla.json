@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "id": "tonkla",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 3,
+  "group": "D_vip_supernatural",
+  "gender": "m",
+  "trait": "hush",
+  "minDay": 12,
+  "debutGuaranteed": true,
+  "name": {
+    "th": "พี่ต้นกล้า",
+    "en": "Tonkla"
+  },
+  "role": {
+    "th": "นักเขียนนิยายผีหมดไฟ",
+    "en": "Burned-out ghost-story writer"
+  },
+  "rentWeekly": 6200,
+  "deposit": 6200,
+  "heatDaily": 0,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "horror_writer",
+      "th": "เขียนนิยายผี",
+      "en": "Writes horror"
+    }
+  ],
+  "secretTrait": {
+    "id": "plot_at_three",
+    "name": {
+      "th": "จุดธูปหาพล็อตตีสาม",
+      "en": "Three-AM plot ritual"
+    },
+    "desc": {
+      "th": "ไม่กลัวผีและได้แรงบันดาลใจจาก 404",
+      "en": "Unafraid of ghosts and inspired by Room 404."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 0,
+      "smell": 0,
+      "weird": 1,
+      "safety": 0
+    },
+    "emitDirections": [
+      "left",
+      "right"
+    ],
+    "sensitivities": {
+      "noise": 1,
+      "smell": 1,
+      "weird": 0
+    },
+    "specialRule": "Unafraid of paranormal activity; Room 404 inspires his bestseller."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [],
+    "moveStubborn": "normal",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "ผมกำลังปิดต้นฉบับนิยายผีครับ มีเรื่องเล่าแปลกๆ แถวชั้นบนไหมครับ",
+      "en": "I'm finishing a ghost novel. Any strange stories upstairs?"
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "กลัวผีไหม?",
+          "en": "Are you afraid of ghosts?"
+        },
+        "reply": {
+          "th": "ไม่ครับ ถ้าเจอจริงคงขอสัมภาษณ์ก่อนครับ",
+          "en": "No. If I meet one, I'll ask for an interview."
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "เขียนนิยายแนวไหน?",
+          "en": "What do you write?"
+        },
+        "reply": {
+          "th": "แนวสยองขวัญครับ แต่ตอนจบยังตันอยู่ครับ",
+          "en": "Horror, though I am stuck on the ending."
+        },
+        "clueLevel": "low"
+      }
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "หนุ่มแว่นคนนี้เส้นประสาทแข็งปั๋งไม่กลัวผีเลยคุณน้อง! แถมชอบจุดธูปหาพล็อตตีสาม เอาไปอยู่ติดห้อง 404 หรืออาจารย์คงสิ ได้เรื่องดังทำเงินแน่!",
+      "en": "Nerves of steel, honey! Burns incense for 3 AM plot ideas and isn't scared of ghosts—put him near Room 404 or Master Kong for bestseller cash!"
+    },
+    "bluff": {
+      "th": "คนนี้ขวัญอ่อนสุดขีด แค่ได้ยินเสียงลมพัดหน้าต่างก็เก็บกระเป๋าหนีแล้วจ้า!",
+      "en": "Super jumpy! One creaky window and he's packing his bags!"
+    }
+  },
+  "almanac": {
+    "th": "นักเขียนนิยายผีที่อยากสัมภาษณ์คนห้อง 404",
+    "en": "A ghost-story writer hoping to interview Room 404."
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "ต้นกล้านักเขียน",
+      "en": "Tonkla the writer"
+    },
+    "style": {
+      "th": "ชอบถามหาเรื่องผีเพื่อเป็นพล็อต",
+      "en": "Always asks about ghosts for plot ideas"
+    }
+  },
+  "storyHooks": {
+    "templateId": null,
+    "channels": []
+  },
+  "utilityHint": null,
+  "art": {
+    "dollId": "tonkla",
+    "activity": null,
+    "personalProps": [
+      "laptop_draft",
+      "ghost_notes"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "swipe",
+    "caseSfx": "ghost"
+  }
+}

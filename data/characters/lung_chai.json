@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "lung_chai",
+  "kind": "visitor",
+  "origin": "cross_paper_oracle",
+  "status": "active",
+  "name": {
+    "th": "ลุงชัย",
+    "en": "Uncle Chai"
+  },
+  "role": {
+    "th": "รปภ. กะดึกแวะมาจาก Paper Oracle",
+    "en": "Night Guard Visitor from Paper Oracle"
+  },
+  "rule": {
+    "minDay": 29,
+    "maxDay": 42,
+    "exactDay": null,
+    "cooldown": 7,
+    "chance": 0.35,
+    "minActive": 4,
+    "buildingWide": false
+  },
+  "entryLine": {
+    "th": "ลุงชัย: แวะมาจากตำหนักหน้าซอยครับเจ้าของหอ เห็นคืนนี้ซอยคึกคัก ให้ลุงช่วยเดินตรวจหน้าประตูให้ไหมครับ?",
+    "en": "Uncle Chai: Stopping by from the shrine lane, landlord. Busy night out there—want me to watch the front gate?"
+  },
+  "choices": [
+    {
+      "id": "hire_night_watch",
+      "label": {
+        "th": "จ้างลุงชัยช่วยเฝ้าหน้าหอกะดึก",
+        "en": "Hire Uncle Chai for night watch"
+      },
+      "effects": {
+        "cash": -500,
+        "peace": 8,
+        "heat": -8
+      }
+    },
+    {
+      "id": "coffee_tip_free",
+      "label": {
+        "th": "ชงกาแฟร้อนให้ลุงช่วยสอดส่องฟรี",
+        "en": "Pour hot coffee for a friendly watch"
+      },
+      "effects": {
+        "cash": 0,
+        "peace": 4,
+        "heat": -2
+      }
+    },
+    {
+      "id": "wave_thanks",
+      "label": {
+        "th": "ขอบคุณลุงชัย คืนนี้หอเรียบร้อยดี",
+        "en": "Thank him and wave goodnight"
+      },
+      "effects": {
+        "cash": 0,
+        "peace": 1
+      }
+    }
+  ],
+  "art": {
+    "visitorId": "visitor_lung_chai",
+    "bannerId": null
+  },
+  "audio": {
+    "entrySfx": "steps",
+    "caseSfx": "knock",
+    "lifeSfx": null
+  }
+}

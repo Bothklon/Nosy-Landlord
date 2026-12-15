@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "id": "boss_k",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 1,
+  "group": "C_shady",
+  "gender": "m",
+  "trait": "hush",
+  "minDay": 1,
+  "debutGuaranteed": false,
+  "name": {
+    "th": "กลุ่มบอสเค",
+    "en": "Boss K's Crew"
+  },
+  "role": {
+    "th": "ทีมงาน WFH ปิดม่าน",
+    "en": "Curtains-Closed 'WFH' Team"
+  },
+  "rentWeekly": 9000,
+  "deposit": 10000,
+  "heatDaily": 8,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "wfh_team",
+      "th": "ทำงาน WFH",
+      "en": "WFH Crew"
+    },
+    {
+      "id": "blackout_curtains",
+      "th": "ปิดม่านตลอด",
+      "en": "Blackout Curtains"
+    }
+  ],
+  "engineTraits": [
+    "ทำงาน WFH",
+    "ปิดม่าน"
+  ],
+  "secretTrait": {
+    "id": "scam_call_center",
+    "name": {
+      "th": "แก๊งสแกมเมอร์",
+      "en": "Scam Call Center"
+    },
+    "desc": {
+      "th": "จ่ายค่าเช่าแพงสุดในเกม แต่โทรหลอกคนทั้งวัน เพิ่มเพ่งเล็งทุกคืนและเสี่ยงตำรวจบุก",
+      "en": "Highest rent in the game, but runs a phone scam hub that raises Heat nightly."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 1,
+      "smell": 0,
+      "weird": 3,
+      "safety": -3
+    },
+    "emitDirections": [
+      "left",
+      "right",
+      "up",
+      "down"
+    ],
+    "engineEmits": [
+      {
+        "type": "weird",
+        "level": 2,
+        "dirs": [
+          "left",
+          "right"
+        ]
+      }
+    ],
+    "sensitivities": {},
+    "specialRule": "Adds +10 Heat/day while housed; triggers Sting Operation combo if adjacent to Sgt. Khem."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [],
+    "moveStubborn": "refuse",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "ผมเช่าทำออฟฟิศคอลเซ็นเตอร์เล็กๆ ครับ จ่ายล่วงหน้า 2 เดือนเลย ขอแค่ไม่ต้องยุ่งเรื่องส่วนตัว",
+      "en": "Renting for a small 'customer support' team. Cash upfront—just respect our privacy."
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "บริษัททำธุรกิจเกี่ยวกับอะไรเหรอ?",
+          "en": "What industry is your company in?"
+        },
+        "reply": {
+          "th": "การเงินระหว่างประเทศครับ... เอ่อ โทรแจ้งพัสดุตกค้างด่วนให้ลูกค้าน่ะครับ ฮ่าๆ",
+          "en": "International finance... mostly urgent 'unclaimed parcel' hotline calls, haha."
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "ทำไมขนมือถือมาตั้ง 40 เครื่อง?",
+          "en": "Why do you have 40 smartphones?"
+        },
+        "reply": {
+          "th": "เทสต์แอปครับพี่ สายเทคก็งี้แหละ พี่รับทิปค่าดูแลความลับเพิ่มมั้ย?",
+          "en": "App testing, boss. Tech startup life. Want a little discretion bonus?"
+        },
+        "clueLevel": "high"
+      }
+    ],
+    "engineQa": [
+      [
+        "ทำงานอะไร?",
+        "ฝ่ายบริการลูกค้า โทรหาลูกค้าที่ยังไม่รู้ตัว"
+      ],
+      [
+        "ใช้เน็ตเยอะไหม?",
+        "ขอซิมการ์ดสัก 400 เบอร์พอ"
+      ],
+      [
+        "ทำไมปิดม่าน?",
+        "พนักงานเราแพ้แสง...ไฟไซเรน"
+      ]
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "เฮียคนนี้ดวงเงินหนาแต่กลิ่นคุกคลุ้งเลยนะคุณน้อง! รับไว้ได้เงินไว แต่ระวังรถตำรวจจอดหน้าหอ",
+      "en": "Thick wallet, thick jail aura! Great for fast cash, terrible if cops sniff around."
+    },
+    "bluff": {
+      "th": "ออร่าข้าราชการชั้นผู้ใหญ่ ซื่อตรงโปร่งใสสุดๆ!",
+      "en": "Pure civil-servant energy! Squeaky clean!"
+    }
+  },
+  "almanac": {
+    "th": "จ่ายค่าเช่าแพงสุดในหอ แต่คำว่า 'สวัสดีจากกรมสรรพากร' ดังลอดประตูทั้งวัน",
+    "en": "Pays top rent while 'Hello from the Tax Office' echoes under the doorframe."
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "K_Trading",
+      "en": "K_Trading"
+    },
+    "style": {
+      "th": "พูดน้อย เอะอะโอนเงินปิดปาก ใช้คำว่า 'บอสไม่สะดวก'",
+      "en": "Terse, throws hush money at problems, never shows face"
+    }
+  },
+  "storyHooks": {
+    "templateId": "chat_10_boss_k_scam_calls",
+    "channels": [
+      "noise",
+      "weird"
+    ]
+  },
+  "utilityHint": null,
+  "art": {
+    "dollId": "boss_k",
+    "activity": null,
+    "personalProps": [
+      "sim_boxes",
+      "blackout_curtain"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "tv",
+    "caseSfx": "siren"
+  }
+}

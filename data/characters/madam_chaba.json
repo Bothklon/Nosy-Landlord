@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "id": "madam_chaba",
+  "kind": "room",
+  "origin": "cross_paper_oracle",
+  "status": "active",
+  "batch": 4,
+  "group": "D_vip_supernatural",
+  "gender": "f",
+  "trait": "proud",
+  "minDay": 25,
+  "debutGuaranteed": true,
+  "name": {
+    "th": "มาดามชบา",
+    "en": "Madam Chaba"
+  },
+  "role": {
+    "th": "ไฮโซสายเปย์ทาสแมวจาก Paper Oracle",
+    "en": "High-Society Paper Oracle Guest"
+  },
+  "rentWeekly": 7200,
+  "deposit": 7200,
+  "heatDaily": 0,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "cat_vip",
+      "th": "ทาสแมวร้อยล้าน",
+      "en": "Wealthy Cat Lover"
+    },
+    {
+      "id": "luxury_snob",
+      "th": "เกลียดห้องดูจน",
+      "en": "Demands Luxury Room"
+    }
+  ],
+  "secretTrait": {
+    "id": "pampered_cat_entourage",
+    "name": {
+      "th": "คุณนายแมวกับห้องหรู",
+      "en": "Pampered Cat & Luxury Snob"
+    },
+    "desc": {
+      "th": "พกแมวพันธุ์หรูมาอยู่ด้วย ถ้าห้องหรูระดับ 2 จะจ่ายค่าเช่าเบิ้ล แต่ถ้าห้องดูจนหรือจับสลับห้องจะบ่นยับและขู่ย้ายหนี",
+      "en": "Doubles rent in Luxury Grade 2 rooms; adores Cat Condo decor, but rants and threatens to leave in bare rooms or forced swaps."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 1,
+      "smell": 1,
+      "weird": 0,
+      "safety": 0
+    },
+    "emitDirections": [
+      "left",
+      "right"
+    ],
+    "sensitivities": {
+      "noise": 1.6,
+      "smell": 1.6,
+      "weird": 1.2
+    },
+    "specialRule": "Doubles rent in Grade 2 Luxury rooms; loves Cat Condo furniture; triggers Cat Club combo with Noey."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 2,
+    "luxuryBonus": true,
+    "favFurnTags": [
+      "luxury",
+      "cat"
+    ],
+    "moveStubborn": "warn",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "อุ๊ย สวัสดีค่ะเจ้าของหอ อาจารย์หมอดูแนะนำมาว่าหอนี้เงียบหรู เดี๊ยนขอดูห้องระดับห้าดาวสำหรับเดี๊ยนกับน้องแมวหน่อยค่ะ",
+      "en": "Darling! Master Oracle recommended your dorm. Show me your finest five-star suite for me and my darling cat!"
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "ถ้าห้องยังแต่งไม่หรูพอ มาดามรับได้ไหมคะ?",
+          "en": "What if the room isn't fully luxury yet?"
+        },
+        "reply": {
+          "th": "ว้าย! พื้นปูนเปลือยแบบนี้แมวเดี๊ยนเล็บหักหมด! ถ้าห้องดูจนเดี๊ยนบ่นยับและขู่ย้ายออกแน่นอนค่ะ แต่ถ้าหรูเริ่ด เดี๊ยนจ่ายเบิ้ล!",
+          "en": "Ew! Bare floors ruin my kitty's claws! Bare rooms get nonstop rants—luxury gets double rent!"
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "ถ้าวันหลังขอสลับห้องกับลูกบ้านอื่นสะดวกไหมคะ?",
+          "en": "Would you swap rooms later if needed?"
+        },
+        "reply": {
+          "th": "เรื่องใหญ่เลยนะ! ถ้าสลับไปห้องโทรมๆ เดี๊ยนขนกระเป๋ากำมะหยี่ออกพรุ่งนี้เลยค่ะ!",
+          "en": "Excuse me?! Swap me to a shabby room and I'm packing my velvet bags tomorrow!"
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "น้องแมวของมาดามเรียบร้อยไหมคะ?",
+          "en": "Is your cat well-behaved?"
+        },
+        "reply": {
+          "th": "เรียบร้อยค่ะ แค่ชอบคอนโดแมวกับกินแซลมอนวันละสามมื้อเองค่ะ",
+          "en": "An angel! Just needs a plush cat condo and three salmon meals a day."
+        },
+        "clueLevel": "medium"
+      }
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "ว้าย มาดามชบาตัวแม่แห่งตำหนักแก้กรรม! กระเป๋าหนักมากคุณน้อง แต่ถ้าห้องดูจนหรือไม่มีเบาะนุ่มให้ลูกแมว เดี๊ยนเหวี่ยงตึกแตกแน่ แต่งห้องหรูรอรับทรัพย์เลยจ้ะ!",
+      "en": "Ooh, Madam Chaba, VIP icon of the Karma Clinic! Loaded with cash, zero patience for bare rooms—prep Grade 2 Luxury and a cat condo!"
+    },
+    "bluff": {
+      "th": "มาดามแกสมถะจะตาย นอนเสื่อผืนหมอนใบก็ยิ้มได้ แถมไม่เลี้ยงสัตว์สักตัวเลยจ้า!",
+      "en": "Super minimalist! Happy on a reed mat and totally pet-free!"
+    }
+  },
+  "almanac": {
+    "th": "ไฮโซสายมูผู้พกกระเป๋ากำมะหยี่และเบาะแมวคู่ใจ จากลูกค้าตำหนักหมอดูสู่ผู้เช่า VIP สุดเรื่องมากประจำตึก",
+    "en": "Paper Oracle VIP turned picky tenant with velvet luggage, pampered cat, and double rent."
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "Madam_Chaba",
+      "en": "Madam_Chaba"
+    },
+    "style": {
+      "th": "จริตผู้ดีแทนตัวว่า 'เดี๊ยน' เอ็นดูแมวสุดขีด แต่วีนแรงทันทีถ้าห้องดูจน",
+      "en": "Posh diva voice, pampers her cat, and roasts bare rooms instantly"
+    }
+  },
+  "storyHooks": {
+    "templateId": null,
+    "channels": [
+      "noise",
+      "smell"
+    ]
+  },
+  "utilityHint": {
+    "th": "มิเตอร์ไฟห้อง {room} ({name}) พุ่งสูงทั้งวัน เพราะเปิดแอร์เย็นฉ่ำให้น้องแมวขนฟูนอนสบาย!",
+    "en": "Room {room} ({name})'s AC runs all day to keep her fluffy cat cool!"
+  },
+  "art": {
+    "dollId": "madam_chaba",
+    "activity": "flash",
+    "personalProps": [
+      "velvet_bag",
+      "cat_cushion"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "swipe",
+    "caseSfx": "cat",
+    "entrySfx": "door"
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "id": "lung_somchai",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 1,
+  "group": "D_vip_supernatural",
+  "gender": "m",
+  "trait": "grumbler",
+  "minDay": 1,
+  "debutGuaranteed": false,
+  "name": {
+    "th": "ลุงสมชาย",
+    "en": "Uncle Somchai"
+  },
+  "role": {
+    "th": "ช่างไฟเก่าพกไขควง",
+    "en": "Retired Electrician"
+  },
+  "rentWeekly": 3500,
+  "deposit": 3500,
+  "heatDaily": 0,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "low_profile",
+      "th": "อยู่เงียบๆ",
+      "en": "Low-Profile"
+    },
+    {
+      "id": "carries_tools",
+      "th": "พกไขควงติดตัว",
+      "en": "Always Has Tools"
+    }
+  ],
+  "engineTraits": [
+    "อยู่เงียบๆ",
+    "พกไขควง"
+  ],
+  "secretTrait": {
+    "id": "peephole_spy",
+    "name": {
+      "th": "สายส่องตาแมว",
+      "en": "Peephole Informant"
+    },
+    "desc": {
+      "th": "รู้ความลับทั้งตึก ซ่อมไฟ/แอร์ห้องตัวเองและข้างๆ ฟรี + เฉลย [นิสัยลับ] ห้องติดกันฟรีใน 1 คืน",
+      "en": "Repairs nearby AC/power for free and reveals adjacent tenants' secret traits in 1 night."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 0,
+      "smell": 0,
+      "weird": 1,
+      "safety": 2
+    },
+    "emitDirections": [
+      "left",
+      "right",
+      "up",
+      "down"
+    ],
+    "engineEmits": [
+      {
+        "type": "safety",
+        "level": 2,
+        "dirs": [
+          "left",
+          "right",
+          "up",
+          "down"
+        ]
+      }
+    ],
+    "sensitivities": {
+      "noise": 0.5
+    },
+    "specialRule": "Auto-fixes secondhand AC breakdowns in adjacent rooms; reveals secretTrait of adjacent tenants after 1 night."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [],
+    "moveStubborn": "grumble",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "ลุงเกษียณแล้ว อยู่เงียบๆ ไฟช็อตแอร์เสียบอกลุงได้ ลุงซ่อมให้ฟรี",
+      "en": "I'm retired and quiet. If a breaker trips or AC dies, call me—I fix it free."
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "ลุงมีงานอดิเรกอะไรเวลาว่าง?",
+          "en": "What do you do in your free time, Uncle?"
+        },
+        "reply": {
+          "th": "ก็... ชงกาแฟแล้วยืนส่องตาแมวหน้าประตูเพลินๆ แถวนี้มีอะไรสนุกๆ เยอะดีนะไอ้หนู",
+          "en": "Oh, sip coffee and peek through my peephole. Plenty of juicy secrets in this hallway, kid."
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "อยู่ใกล้ห้องเสียงดังได้ไหม?",
+          "en": "Do you mind noisy neighbors?"
+        },
+        "reply": {
+          "th": "สบาย หูลุงตึงนิดหน่อย แต่ตาดีมาก!",
+          "en": "No problem! Ears are a bit weak, but my eyes miss nothing!"
+        },
+        "clueLevel": "medium"
+      }
+    ],
+    "engineQa": [
+      [
+        "งานอดิเรกคืออะไร?",
+        "ชงกาแฟแล้วยืนส่องตาแมวเพลินๆ ไอ้หนู"
+      ],
+      [
+        "ทนเสียงดังได้ไหม?",
+        "หูลุงตึงนิดหน่อย แต่ตาดีมาก!"
+      ]
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "คุณลุงคนนี้ตาวิเศษกว่าอาจารย์อีก! เอาไปวางติดห้องน่าสงสัยสิ คืนเดียวรู้ไส้รู้พุงหมด แถมซ่อมแอร์ฟรีด้วยนะ",
+      "en": "Better eyes than mine! Park him next to a suspicious room and he'll spill their secret overnight—plus free AC repairs!"
+    },
+    "bluff": {
+      "th": "ลุงแกสายตาสั้นมาก มองอะไรไม่ค่อยเห็นหรอก อย่าไปหวังพึ่งเลย!",
+      "en": "Blind as a bat! Won't notice a thing!"
+    }
+  },
+  "almanac": {
+    "th": "ช่างไฟเกษียณสายส่องตาแมว ซ่อมแอร์ฟรีและรู้ความลับทุกห้องไวกว่ากล้องวงจรปิด",
+    "en": "Retired electrician and peephole spy who fixes AC free and knows every secret."
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "สมชาย ช่างไฟ",
+      "en": "Somchai_FixIt"
+    },
+    "style": {
+      "th": "โผล่มาปล่อยคำใบ้เด็ดสั้นๆ แล้วหายตัวไป",
+      "en": "Drops one devastatingly accurate rumor in chat, then vanishes"
+    }
+  },
+  "storyHooks": {
+    "templateId": null,
+    "channels": []
+  },
+  "utilityHint": null,
+  "art": {
+    "dollId": "lung_somchai",
+    "activity": null,
+    "personalProps": [
+      "toolbox",
+      "coffee_mug"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "tv",
+    "caseSfx": "listen"
+  }
+}

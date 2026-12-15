@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "id": "pam",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 2,
+  "group": "B_chaos",
+  "gender": "f",
+  "trait": "hothead",
+  "minDay": 1,
+  "debutGuaranteed": false,
+  "name": {
+    "th": "เจ๊แพม",
+    "en": "Pam the Influencer"
+  },
+  "role": {
+    "th": "อินฟลูสายรีวิว",
+    "en": "Lifestyle Reviewer"
+  },
+  "rentWeekly": 5500,
+  "deposit": 5500,
+  "heatDaily": 0,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "always_filming",
+      "th": "ถ่ายคลิปตลอด",
+      "en": "Always Filming"
+    },
+    {
+      "id": "fast_payer",
+      "th": "จ่ายไว",
+      "en": "Instant Payer"
+    }
+  ],
+  "secretTrait": {
+    "id": "viral_snitch",
+    "name": {
+      "th": "ขี้ฟ้องลงเพจ",
+      "en": "Viral Drama Snitch"
+    },
+    "desc": {
+      "th": "ห้องดีรีวิวอวยจนคนแห่เช่า แต่ถ้าแอร์พังหรือสกปรก ถ่ายลงเพจแฉจนทัวร์ลง",
+      "en": "Upgraded room boosts hype; broken AC or filth triggers viral callout and Heat spike."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 1,
+      "smell": 0,
+      "weird": 1,
+      "safety": 0
+    },
+    "emitDirections": [
+      "left",
+      "right"
+    ],
+    "sensitivities": {
+      "noise": 1.2,
+      "smell": 1.8,
+      "weird": 0.5
+    },
+    "specialRule": "Bonus peace/rent applicants if room upgraded; triggers Social Exposer event if AC breaks."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [],
+    "moveStubborn": "normal",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "สวัสดีค่าทุกคน วันนี้แพมมาดูหอใหม่กันนะคะ! พี่เจ้าของหอยิ้มให้กล้องหน่อยค่า",
+      "en": "Hey besties, touring a new apartment today! Smile for the vlog, landlord!"
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "ถ้าในห้องมีอะไรเสียเล็กน้อย แจ้งเราในแชตส่วนตัวได้เลยนะ",
+          "en": "If anything breaks, you'll message me privately first, right?"
+        },
+        "reply": {
+          "th": "แน่นอนค่า... หลังจากแพมลงรีล 60 วิถามความเห็นลูกเพจ 2 แสนคนก่อนนะค้า!",
+          "en": "Of course! Right after I post a 60-second Reel asking my 200k followers!"
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "ปกติทำคอนเทนต์แนวไหน?",
+          "en": "What kind of content do you film?"
+        },
+        "reply": {
+          "th": "รีวิวหอ รีวิวอาหาร แล้วก็... ล่าท้าผีค่ะ ถ้าหอนี้มีเรื่องหลอนๆ บอกแพมเลยนะ!",
+          "en": "Room tours, food reviews, and... ghost hunting! Tell me if this place is haunted!"
+        },
+        "clueLevel": "medium"
+      }
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "คุณน้องคนนี้ปากเป็นสื่อ! เอาใจดีๆ หอจะดังเป็นพลุแตก แต่ถ้าแอร์เสียเมื่อไหร่ทัวร์ลงหน้าหอแน่นอน",
+      "en": "Walking megaphone! Treat her room right for free hype, let the AC die and Twitter mobs arrive."
+    },
+    "bluff": {
+      "th": "คนนี้ไม่เล่นโซเชียลเลยจ้า มือถือยังใช้รุ่นปุ่มกดอยู่เลย!",
+      "en": "Doesn't even use social media! Still rocks a flip phone!"
+    }
+  },
+  "almanac": {
+    "th": "ห้องหรู = รีวิวอวย 5 ดาว / แอร์ดับ 5 นาที = แฮชแท็ก #หอนี้แอร์ทิพย์ ขึ้นเทรนด์",
+    "en": "Nice room = 5-star vlog. Broken AC for 5 mins = #FakeAC trending nationwide."
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "PamReview แซ่บทุกซอย",
+      "en": "PamReviewsAll"
+    },
+    "style": {
+      "th": "พูดเหมือนไลฟ์สดตลอดเวลา มีคำว่า 'ลูกเพจ' และแฮชแท็ก",
+      "en": "Talks like she's livestreaming, uses hashtags in every message"
+    }
+  },
+  "storyHooks": {
+    "templateId": null,
+    "channels": []
+  },
+  "utilityHint": null,
+  "art": {
+    "dollId": "pam",
+    "activity": "flash",
+    "personalProps": [
+      "ring_light",
+      "tripod"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "swipe",
+    "caseSfx": "spark"
+  }
+}

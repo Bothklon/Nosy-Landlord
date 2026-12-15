@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "id": "beam",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 1,
+  "group": "B_chaos",
+  "gender": "m",
+  "trait": "hothead",
+  "minDay": 1,
+  "debutGuaranteed": false,
+  "name": {
+    "th": "บีมเกมเมอร์",
+    "en": "Beam the Streamer"
+  },
+  "role": {
+    "th": "สตรีมเมอร์แรงก์เดือด",
+    "en": "Rage-Gaming Streamer"
+  },
+  "rentWeekly": 5000,
+  "deposit": 5000,
+  "heatDaily": 0,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "screen_glued",
+      "th": "ติดจอ 24 ชม.",
+      "en": "Screen-Glued"
+    },
+    {
+      "id": "late_delivery",
+      "th": "สั่งแกร็บดึก",
+      "en": "Midnight Delivery"
+    }
+  ],
+  "engineTraits": [
+    "ติดจอ",
+    "สั่งแกร็บดึก"
+  ],
+  "secretTrait": {
+    "id": "desk_slammer",
+    "name": {
+      "th": "ทุบโต๊ะตะโกน",
+      "en": "Desk-Slamming Rager"
+    },
+    "desc": {
+      "th": "หัวร้อนตอนแพ้แรงก์ ทุบโต๊ะ+ตะโกนระดับ 3 ทะลุพื้นลงล่างและซ้าย-ขวา",
+      "en": "Slams desk and screams at level-3 volume when losing ranked matches. Hits below and sides."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 3,
+      "smell": 0,
+      "weird": 0,
+      "safety": 0
+    },
+    "emitDirections": [
+      "left",
+      "right",
+      "down"
+    ],
+    "engineEmits": [
+      {
+        "type": "noise",
+        "level": 3,
+        "dirs": [
+          "left",
+          "right",
+          "down"
+        ]
+      }
+    ],
+    "sensitivities": {},
+    "specialRule": "Emits heavy level-3 noise down, left, and right. Triggers Ceiling War if placed directly above Dr. Ton."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [
+      "gamer"
+    ],
+    "moveStubborn": "grumble",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "หวัดดีครับพี่ ผมทำงานสตรีมเกมในห้อง เน็ตหอแรงมั้ยครับ? ผมใช้หูฟังนะ",
+      "en": "Yo! I stream games from my room. Is the Wi-Fi fast? Don't worry, I wear headphones."
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "เวลาเล่นเกมแพ้ น้องคุมอารมณ์ได้ใช่มั้ย?",
+          "en": "Do you stay calm when you lose a match?"
+        },
+        "reply": {
+          "th": "ก็... ปกติคีย์บอร์ดผมพังเดือนละอันเองครับพี่ ไม่ได้ดังขนาดนั้น!",
+          "en": "Uh... I only break like one keyboard a month, bro. Not even that loud!"
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "สตรีมช่วงกี่โมง?",
+          "en": "What hours do you stream?"
+        },
+        "reply": {
+          "th": "สี่ทุ่มถึงตีสี่ครับ ช่วงไพรม์ไทม์คนดูเยอะ!",
+          "en": "10 PM to 4 AM! Peak viewer hours!"
+        },
+        "clueLevel": "medium"
+      }
+    ],
+    "engineQa": [
+      [
+        "ทำงานอะไร?",
+        "สตรีมเมอร์ครับ คนดูเยอะเฉพาะตอนผมแพ้"
+      ],
+      [
+        "แพ้แล้วเป็นไง?",
+        "เปลี่ยนโต๊ะมาสามตัวแล้วปีนี้"
+      ],
+      [
+        "กินข้าวกี่โมง?",
+        "แกร็บมาส่งตีหนึ่งครับ"
+      ]
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "ไอ้หนุ่มหัวร้อนคนนี้พลังเสียงทะลุพื้นคอนกรีต! อย่าจับไปอยู่บนหัวหมอหรือคนนอนกลางวันเชียว เดี๋ยวมีมวยนะคุณน้อง",
+      "en": "This hothead's voice pierces concrete! Never put him above a light sleeper unless you want a brawl."
+    },
+    "bluff": {
+      "th": "ออร่านิ่งสงบเหมือนสาย ASMR กระซิบเบาๆ ทั้งคืนแน่นอน!",
+      "en": "Pure ASMR whisper vibes! You won't hear a peep!"
+    }
+  },
+  "almanac": {
+    "th": "ทำลายคีย์บอร์ดไปแล้ว 12 ตัว และทำให้หมอต้นซื้อไม้กวาดด้ามเหล็ก",
+    "en": "Destroyed 12 keyboards and forced Dr. Ton to upgrade to a steel broom."
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "BeamGG_TV",
+      "en": "BeamGG_TV"
+    },
+    "style": {
+      "th": "พิมพ์ศัพท์เกม ชอบพิมพ์ 'โทษทีครับพี่ ลืมตัว' แล้วก็ทำอีก",
+      "en": "Gamer slang, says 'my bad bro' then slams desk 5 minutes later"
+    }
+  },
+  "storyHooks": {
+    "templateId": "chat_05_beam_rage_stream",
+    "channels": [
+      "noise"
+    ]
+  },
+  "utilityHint": null,
+  "art": {
+    "dollId": "beam",
+    "activity": "notes",
+    "personalProps": [
+      "gaming_monitor",
+      "energy_cans"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "swipe",
+    "caseSfx": "rage"
+  }
+}

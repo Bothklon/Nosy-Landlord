@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "tradeInRate": 0.5,
+  "slots": {
+    "decor": { "th": "ผนัง & พื้น", "en": "Wall & Floor", "defaultLabel": "ปูนเปลือย / พื้นไม้เก่า" },
+    "bed": { "th": "มุมนอน (เตียง)", "en": "Bed & Sleep", "defaultLabel": "ฟูกบางปูพื้น" },
+    "desk": { "th": "มุมนั่ง / โต๊ะ-ตู้", "en": "Desk & Seating", "defaultLabel": "ลังกระดาษ / โต๊ะพับ" },
+    "ac": { "th": "แอร์ & โคมไฟ", "en": "AC & Lighting", "defaultLabel": "หลอดไฟห้อยสาย / พัดลมเก่า" }
+  },
+  "gradeThresholds": {
+    "0": { "minScore": 0, "th": "ห้องดูจน", "en": "Bare" },
+    "1": { "minScore": 2, "th": "ห้องธรรมดา", "en": "Cozy" },
+    "2": { "minScore": 5, "th": "ห้องหรูดูดี", "en": "Luxury" }
+  },
+  "items": [
+    {
+      "id": "wall_cozy",
+      "slot": "decor",
+      "tier": 1,
+      "cost": 1200,
+      "gradeScore": 1,
+      "rentWeekly": 300,
+      "tags": ["cozy"],
+      "allowIn404": false,
+      "name": { "th": "ทาสีครีมอบอุ่น + พื้นสะอาด", "en": "Warm Cream Paint & Clean Floor" },
+      "desc": { "th": "ทาสีผนังใหม่พร้อมเสื่อทอเรียบร้อย ห้องดูน่าอยู่ขึ้นทันที", "en": "Fresh warm paint and tidy mat make the room welcoming." },
+      "installQuip": { "th": "ทาสีใหม่ปุ๊บ กลิ่นปูนเก่าหาย ห้องสว่างขึ้นเยอะ!", "en": "Fresh paint done—bright and welcoming!" }
+    },
+    {
+      "id": "wall_luxury",
+      "slot": "decor",
+      "tier": 2,
+      "cost": 3200,
+      "gradeScore": 2,
+      "rentWeekly": 700,
+      "tags": ["luxury"],
+      "allowIn404": false,
+      "name": { "th": "วอลเปเปอร์คิ้วทอง + ผ้าม่าน + พรมนุ่ม", "en": "Gold-Trim Wallpaper, Curtains & Rug" },
+      "desc": { "th": "ผนังลายหรูพร้อมผ้าม่านและพรมนุ่ม เอาใจสายเปย์ระดับมาดาม", "en": "Posh wallpaper, curtains, and plush rug fit for VIPs." },
+      "installQuip": { "th": "ติดวอลเปเปอร์คิ้วทองเสร็จ ห้องดูแพงระดับคอนโด!", "en": "Gold-trim walls up—pure condo luxury!" }
+    },
+    {
+      "id": "bed_wood",
+      "slot": "bed",
+      "tier": 1,
+      "cost": 1400,
+      "gradeScore": 1,
+      "rentWeekly": 350,
+      "tags": ["cozy"],
+      "allowIn404": true,
+      "name": { "th": "เตียงไม้หอพัก + ผ้าปูเรียบ", "en": "Wooden Dorm Bed & Linen" },
+      "desc": { "th": "เตียงไม้แข็งแรงพร้อมฟูกมาตรฐาน นอนสบายไม่ปวดหลัง", "en": "Sturdy wooden bed with clean sheets." },
+      "installQuip": { "th": "ตั้งเตียงไม้เรียบร้อย เลิกนอนฟูกติดพื้นสักที!", "en": "Wooden bed set up—no more floor mattress!" }
+    },
+    {
+      "id": "bed_luxury",
+      "slot": "bed",
+      "tier": 2,
+      "cost": 3600,
+      "gradeScore": 2,
+      "rentWeekly": 800,
+      "tags": ["luxury"],
+      "allowIn404": true,
+      "name": { "th": "เตียงใหญ่หัวเบาะกำมะหยี่", "en": "Velvet Headboard King Bed" },
+      "desc": { "th": "เตียงใหญ่หนานุ่มหัวเบาะกำมะหยี่ ยกระดับห้องสู่เกรดหรู", "en": "Plush king bed with velvet headboard for top rent." },
+      "installQuip": { "th": "เตียงกำมะหยี่นุ่มยวบ คุณหนูกับมาดามเห็นเป็นต้องปลื้ม!", "en": "Velvet king bed in place—VIPs will adore this!" }
+    },
+    {
+      "id": "desk_wood",
+      "slot": "desk",
+      "tier": 1,
+      "cost": 1200,
+      "gradeScore": 1,
+      "rentWeekly": 300,
+      "tags": ["cozy"],
+      "allowIn404": true,
+      "name": { "th": "โต๊ะทำงานไม้ + เก้าอี้", "en": "Wooden Study Desk & Chair" },
+      "desc": { "th": "โต๊ะไม้พร้อมเก้าอี้นั่งทำงานหรืออ่านหนังสือได้จริงจัง", "en": "Proper wooden desk and chair for work or study." },
+      "installQuip": { "th": "วางโต๊ะไม้เข้ามุมแล้ว ดูเป็นห้องคนทำงานขึ้นมาทันที!", "en": "Desk and chair set—looks proper right away!" }
+    },
+    {
+      "id": "desk_luxury",
+      "slot": "desk",
+      "tier": 2,
+      "cost": 3500,
+      "gradeScore": 2,
+      "rentWeekly": 750,
+      "tags": ["luxury"],
+      "allowIn404": true,
+      "name": { "th": "โซฟาหรู + โต๊ะกระจกกรอบทอง", "en": "Plush Sofa & Gold-Framed Vanity" },
+      "desc": { "th": "มุมนั่งเล่นและโต๊ะกระจกกรอบทอง เหมาะรับแขกสายหรู", "en": "Velvet sofa and gold-framed mirror desk for luxury guests." },
+      "installQuip": { "th": "วางโซฟากับตู้กระจกกรอบทองปุ๊บ ถ่ายลงโซเชียลได้ทุกมุม!", "en": "Sofa and gold vanity installed—insta-ready!" }
+    },
+    {
+      "id": "ac_standard",
+      "slot": "ac",
+      "tier": 1,
+      "cost": 2200,
+      "gradeScore": 1,
+      "rentWeekly": 600,
+      "tags": ["cozy"],
+      "allowIn404": true,
+      "name": { "th": "แอร์มาตรฐาน + โคมไฟโป๊ะ", "en": "Standard AC & Pendant Lamp" },
+      "desc": { "th": "เย็นนิ่งไฟไม่ตก พร้อมโคมไฟโป๊ะแสงอุ่นสบายตา", "en": "Reliable cool air with a warm pendant lamp." },
+      "installQuip": { "th": "ติดแอร์มาตรฐานคู่โคมไฟอุ่นๆ เย็นนิ่งไม่วัดใจ!", "en": "Standard AC and warm lamp installed!" }
+    },
+    {
+      "id": "ac_inverter_ch",
+      "slot": "ac",
+      "tier": 2,
+      "cost": 4800,
+      "gradeScore": 2,
+      "rentWeekly": 1200,
+      "tags": ["luxury"],
+      "allowIn404": true,
+      "name": { "th": "แอร์อินเวอร์เตอร์ + โคมไฟระย้ากระดาษตัด", "en": "Inverter AC & Paper Chandelier" },
+      "desc": { "th": "เย็นเงียบกริบคู่โคมระย้ากระดาษตัด อัปค่าเช่าและอารมณ์จัดเต็ม", "en": "Whisper-quiet inverter AC paired with a paper-cut chandelier." },
+      "installQuip": { "th": "เย็นฉ่ำเงียบกริบ แถมโคมระย้าสวยจนห้องข้างๆ แอบอิจฉา!", "en": "Whisper-cool AC and paper chandelier looking royal!" }
+    },
+    {
+      "id": "desk_gaming",
+      "slot": "desk",
+      "tier": 1,
+      "cost": 3200,
+      "gradeScore": 1,
+      "rentWeekly": 700,
+      "tags": ["gamer"],
+      "special": true,
+      "allowIn404": true,
+      "name": { "th": "ชุดโต๊ะเกมมิ่งไฟวิบวับ", "en": "Neon Gaming Desk Setup" },
+      "desc": { "th": "โต๊ะสายเกมพร้อมเก้าอี้เกมมิ่ง เอาใจสายสตรีมและสายปาร์ตี้", "en": "Gaming desk and chair loved by streamers and DJs." },
+      "installQuip": { "th": "เปิดไฟโต๊ะเกมมิ่งปุ๊บ เฟรมเรตในห้องพุ่งทันที!", "en": "Gaming desk lit up—instant streamer paradise!" }
+    },
+    {
+      "id": "bed_cat_condo",
+      "slot": "bed",
+      "tier": 1,
+      "cost": 2800,
+      "gradeScore": 1,
+      "rentWeekly": 600,
+      "tags": ["cat", "cozy"],
+      "special": true,
+      "allowIn404": true,
+      "name": { "th": "คอนโดแมว + เบาะนุ่ม", "en": "Cat Condo & Plush Cushion" },
+      "desc": { "th": "มุมนอนนุ่มๆ คู่คอนโดแมว เอาใจทาสแมวและมาดามรักสัตว์", "en": "Cozy bed corner with a cat tree for pet lovers." },
+      "installQuip": { "th": "ตั้งคอนโดแมวเสร็จ เหมือนได้ยินเสียงเหมียวพอใจเบาๆ!", "en": "Cat condo up—purr-fection!" }
+    },
+    {
+      "id": "decor_shrine",
+      "slot": "decor",
+      "tier": 1,
+      "cost": 2600,
+      "gradeScore": 1,
+      "rentWeekly": 550,
+      "tags": ["mu"],
+      "special": true,
+      "allowIn404": true,
+      "name": { "th": "หิ้งบูชา & พรมสายมู", "en": "Mystic Shelf & Gold-Trim Rug" },
+      "desc": { "th": "มุมเสริมดวงขลิบทอง แต่งได้แม้ในห้อง 404 เอาใจสายมูเต็มขั้น", "en": "Gold-trimmed mystic corner—even fits Room 404's vibe." },
+      "installQuip": { "th": "จัดหิ้งสายมูเข้าที่ รู้สึกดวงเจ้าของหอพุ่งขึ้นทันที!", "en": "Mystic corner set—good vibes radiating!" }
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "id": "pa_toi",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 1,
+  "group": "A_normal",
+  "gender": "f",
+  "trait": "grumbler",
+  "minDay": 1,
+  "debutGuaranteed": false,
+  "name": {
+    "th": "ป้าต้อย",
+    "en": "Auntie Toi"
+  },
+  "role": {
+    "th": "แม่ค้าส้มตำรถเข็น",
+    "en": "Som Tum Vendor"
+  },
+  "rentWeekly": 3000,
+  "deposit": 3200,
+  "heatDaily": 0,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "kind_hearted",
+      "th": "ใจดีมีน้ำใจ",
+      "en": "Warm-Hearted"
+    },
+    {
+      "id": "neat_freak",
+      "th": "รักสะอาด",
+      "en": "Spotless"
+    }
+  ],
+  "engineTraits": [
+    "ใจดี",
+    "รักสะอาด"
+  ],
+  "secretTrait": {
+    "id": "2am_mortar",
+    "name": {
+      "th": "ตำครกตีสอง",
+      "en": "2 AM Mortar & Pestle"
+    },
+    "desc": {
+      "th": "ตื่นมาตำพริกกระเทียม+เคี่ยวปลาร้าตีสองทุกคืน สะเทือนซ้าย-ขวา-ล่าง",
+      "en": "Pounds chili and simmers fermented fish at 2 AM nightly. Shakes sides and downstairs."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 2,
+      "smell": 3,
+      "weird": 0,
+      "safety": 1
+    },
+    "emitDirections": [
+      "left",
+      "right",
+      "down"
+    ],
+    "engineEmits": [
+      {
+        "type": "noise",
+        "level": 1,
+        "dirs": [
+          "left",
+          "right",
+          "down"
+        ]
+      },
+      {
+        "type": "smell",
+        "level": 2,
+        "dirs": [
+          "left",
+          "right",
+          "down"
+        ]
+      }
+    ],
+    "sensitivities": {},
+    "specialRule": "Emits mortar noise + fermented fish smell to left, right, and down at night."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [],
+    "moveStubborn": "grumble",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "ป้าอยู่คนเดียวลูก เรียบร้อย สะอาด มีส้มตำเหลือเดี๋ยวฝากป้อมยามนะ",
+      "en": "Just me, dear. Neat, tidy, and I'll share leftover papaya salad with you!"
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "ป้าเตรียมของขายตั้งแต่กี่โมง?",
+          "en": "What time do you prep ingredients?"
+        },
+        "reply": {
+          "th": "ก็... ตีสองนิดๆ เองลูก ตำกระเทียมเบาๆ ครกหินอ่างศิลามันหนักหน่อยนะ",
+          "en": "Oh, around 2 AM, dear. Just gently pounding garlic in a heavy granite mortar."
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "ชอบห้องชั้นไหนเป็นพิเศษไหม?",
+          "en": "Any floor preference?"
+        },
+        "reply": {
+          "th": "ชั้นไหนก็ได้ ป้าแข็งแรง ยกไหปลาร้าขึ้นบันไดสบาย!",
+          "en": "Any floor! I can haul my fish-sauce jars up stairs easy!"
+        },
+        "clueLevel": "medium"
+      }
+    ],
+    "engineQa": [
+      [
+        "ทำงานอะไร?",
+        "ขายส้มตำจ้ะ ครกใบนี้อยู่กันมา 20 ปี"
+      ],
+      [
+        "ปกตินอนกี่โมง?",
+        "ตีสองป้าต้องเตรียมของ เสียงนิดเดียวเอง"
+      ],
+      [
+        "ห้องสะอาดไหม?",
+        "ถูพื้นวันละสองรอบจ้ะ"
+      ]
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "คุณป้าคนนี้มีกลิ่นโชคลาภ... เอ๊ะ หรือกลิ่นปลาร้าต้มสุก! ตีสองเมื่อไหร่พื้นสะเทือนนะน้องเจ้าของหอ จับลงชั้นล่างเถอะ",
+      "en": "I smell fortune on her... wait, that's boiled pla-ra! Put her on the ground floor before 2 AM shakes the ceiling."
+    },
+    "bluff": {
+      "th": "คนนี้เงียบเป็นเป่าสาก วันๆ กินแต่น้ำเปล่ากับสลัดคลีน!",
+      "en": "Silent as a monk! Lives strictly on kale salads and tap water!"
+    }
+  },
+  "almanac": {
+    "th": "ตำครกตีสองจนพื้นสั่น แต่ทุกคนให้อภัยเพราะไก่ย่างฟรีหน้าห้อง",
+    "en": "Shakes the floor at 2 AM, forgiven instantly thanks to free grilled chicken."
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "ป้าต้อย ส้มตำแซ่บ",
+      "en": "Auntie Toi Spicy"
+    },
+    "style": {
+      "th": "ส่งสวัสดีวันจันทร์ + เรียกลูกหลาน + เอาของกินมาปิดปาก",
+      "en": "Sends floral Good Morning stickers and bribes neighbors with grilled chicken"
+    }
+  },
+  "storyHooks": {
+    "templateId": "chat_02_2am_somtum",
+    "channels": [
+      "smell",
+      "noise"
+    ]
+  },
+  "utilityHint": null,
+  "art": {
+    "dollId": "pa_toi",
+    "activity": null,
+    "personalProps": [
+      "somtum_mortar",
+      "spice_jars"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "noodle",
+    "caseSfx": "mortar"
+  }
+}

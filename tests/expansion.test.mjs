@@ -65,7 +65,7 @@ test('หมูกระทะเกิดจริงในเกมเต็�
   assert.ok(log.some(x => x.cases > 0), 'should appear on evenings that already have cases');
   const bySeed = Object.groupBy(log, x => x.seed);
   for (const runs of Object.values(bySeed)) {
-    for (const x of runs) assert.ok(x.day >= 8 && x.day <= 28, `day ${x.day}`);
+    for (const x of runs) assert.ok(x.day >= 8 && x.day <= E.B.days, `day ${x.day}`);
     for (let k = 1; k < runs.length; k++) assert.ok(runs[k].day - runs[k - 1].day >= 7, 'cooldown 7 days');
   }
 });
@@ -131,7 +131,7 @@ test('คอมโบตัวละครใหม่ให้ผลราย�
   s.phase = 'evening'; s.incidents = []; assert.ok(E.endDay(s).ok);
   assert.equal(E.info(s, 'dr_ton').mood, mood + 7); // ความปลอดภัยและกลิ่นอาหาร + คอมโบ
   assert.equal(s.peace, peace + 7); // ความสงบประจำวันปัดเศษ + คอมโบ
-  const g = E.newGame('test', 22); E.room(g, '302').tenantId = 'jon'; E.info(g, 'jon').joined = 1; E.room(g, '404').tenantId = 'ghost_404'; E.info(g, 'ghost_404').joined = 1;
+  const g = E.newGame('test', 22); const under404 = E.neighborsOf(g)['404'].down; E.room(g, under404).tenantId = 'jon'; E.info(g, 'jon').joined = 1; E.room(g, '404').tenantId = 'ghost_404'; E.info(g, 'ghost_404').joined = 1;
   g.building.push('attic_404'); g.phase = 'evening'; g.incidents = []; const cash = g.cash, rent = E.rentToday(g); // ค่าเช่ารายวันเข้าตอนนอน แยกจากโบนัสคอมโบ
   assert.ok(E.endDay(g).ok); assert.equal(g.cash, cash + rent + 600); assert.ok(g.stats.combos.includes('jon_lada_duet'));
 });

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="หอนี้มีเรื่อง Nosy Landlord ไอคอนตราประทับ">
+  <!-- พื้นตราประทับแดง-ทองกระดาษตัด -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#8b2626"/>
+  <rect x="5.5" y="5.5" width="53" height="53" rx="11" fill="none" stroke="#c99a3b" stroke-width="2.2" stroke-dasharray="5 3"/>
+  <!-- เงาตัวตึก -->
+  <path d="M16 30L34 15l18 15v22H16z" fill="#5a1515" opacity="0.45"/>
+  <!-- ตึกหอพักกระดาษตัดสีครีม + หลังคาทอง-แดง -->
+  <path d="M13 28L32 12l19 16v23H13z" fill="#f4ecd8" stroke="#231a14" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M10 29L32 10l22 19H10z" fill="#c99a3b" stroke="#231a14" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M14 27L32 13l18 14z" fill="#a8322b"/>
+  <!-- หน้าต่างไฟอุ่น 2 บาน + ห้อง 404 จุดม่วงเล็กบนจั่ว -->
+  <circle cx="32" cy="21" r="3" fill="#f2cf6b" stroke="#231a14" stroke-width="1.4"/>
+  <rect x="18" y="33" width="9" height="9" rx="1.5" fill="#f2cf6b" stroke="#231a14" stroke-width="1.8"/>
+  <rect x="37" y="33" width="9" height="9" rx="1.5" fill="#f2cf6b" stroke="#231a14" stroke-width="1.8"/>
+  <!-- ประตูทอง -->
+  <rect x="27.5" y="36" width="9" height="15" rx="1.5" fill="#c99a3b" stroke="#231a14" stroke-width="1.8"/>
+  <circle cx="34" cy="44" r="1.2" fill="#8b2626"/>
+</svg>

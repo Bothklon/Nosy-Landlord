@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "id": "pa_somsri",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 4,
+  "group": "A_normal",
+  "gender": "f",
+  "trait": "grumbler",
+  "minDay": 15,
+  "debutGuaranteed": true,
+  "name": {
+    "th": "ป้าสมศรี",
+    "en": "Auntie Somsri"
+  },
+  "role": {
+    "th": "แม่บ้านรีไทร์นักสืบมิเตอร์",
+    "en": "Retired Meter-Watching Housekeeper"
+  },
+  "rentWeekly": 4000,
+  "deposit": 4000,
+  "heatDaily": 0,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "meter_watcher",
+      "th": "จดมิเตอร์ทุกเช้า",
+      "en": "Checks Meters Daily"
+    },
+    {
+      "id": "neat_freak",
+      "th": "รักความสะอาดเป๊ะ",
+      "en": "Ultra Tidy"
+    }
+  ],
+  "secretTrait": {
+    "id": "utility_snitch",
+    "name": {
+      "th": "นักสืบมิเตอร์ & ถังขยะ",
+      "en": "Meter & Trash Detective"
+    },
+    "desc": {
+      "th": "ชอบถ่ายรูปบิลน้ำไฟและกล่องหน้าห้องลงกลุ่มไลน์ ช่วยใบ้คนใช้น้ำไฟผิดปกติ แต่บ่นหนักถ้าสั่งสลับห้อง",
+      "en": "Snaps photos of utility bills and hallway clutter for group chat; spots power hogs but grumbles hard if forced to swap rooms."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 0,
+      "smell": 0,
+      "weird": 0,
+      "safety": 1
+    },
+    "emitDirections": [
+      "left",
+      "right"
+    ],
+    "sensitivities": {
+      "noise": 1.2,
+      "smell": 1.5,
+      "weird": 1
+    },
+    "specialRule": "Boosts floor tidiness; sensitive to hallway trash and cooking smells; spots abnormal utility usage."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [
+      "cozy"
+    ],
+    "moveStubborn": "grumble",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "ป้าเกษียณงานแม่บ้านมาอยู่เงียบๆ ค่ะ ชอบตึกสะอาด มีระเบียบ ไม่ทิ้งขยะเรี่ยราด",
+      "en": "I'm a retired housekeeper looking for a clean, orderly building with zero hallway clutter."
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "ป้าดูซีเรียสเรื่องค่าน้ำค่าไฟส่วนกลางไหมคะ?",
+          "en": "Are you strict about shared utility bills?"
+        },
+        "reply": {
+          "th": "โอย ป้าเดินผ่านตู้มิเตอร์ทุกเช้า ใครเปิดแอร์หรือพ่วงไฟเกินหน้าเกินตา ป้าจดลงสมุดไว้หมดเลยค่ะ!",
+          "en": "Oh, I walk past the meter board every morning. Anyone hogging power goes straight into my notebook!"
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "ถ้าวันหลังจำเป็นต้องสลับห้อง ป้าสะดวกย้ายไหม?",
+          "en": "Would you mind swapping rooms later if needed?"
+        },
+        "reply": {
+          "th": "อืม... ป้าจัดถังขยะกับไม้กวาดเข้ามุมไว้แล้วนะ ถ้าสั่งย้ายป้ามีบ่นหูชาแน่ค่ะ",
+          "en": "Hmm... once I set my brooms and bins in place, moving me is gonna earn you an earful."
+        },
+        "clueLevel": "medium"
+      },
+      {
+        "question": {
+          "th": "ทนกลิ่นอาหารหรือแมวข้างห้องได้ไหม?",
+          "en": "Can you handle strong smells next door?"
+        },
+        "reply": {
+          "th": "อย่าให้กลิ่นคาวลอยมาถึงห้องป้านะคะ ไม่งั้นป้าถ่ายรูปส่งกลุ่มไลน์ทันทีเลย!",
+          "en": "Keep fishy smells away from my door, or I'm snapping evidence straight to group chat!"
+        },
+        "clueLevel": "low"
+      }
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "คุณน้อง! ป้าคนนี้ตาไวกว่ากล้องวงจรปิดอีกนะ ชอบจดมิเตอร์น้ำไฟจับผิดทั้งชั้น แต่ถ้าใครทำเหม็นหรือสั่งป้าสลับห้อง ป้าบ่นสามวันไม่จบจ้า!",
+      "en": "Honey, her eyes are sharper than CCTV! She tracks every utility meter on the floor, though smells or room swaps will make her nag for days!"
+    },
+    "bluff": {
+      "th": "ป้าแกสายชิล ไม่ค่อยสนใจเรื่องชาวบ้านหรอก นอนดูละครเงียบๆ ทั้งวันจ้า!",
+      "en": "Super chill auntie! Never notices what neighbors do, just watches soaps quietly!"
+    }
+  },
+  "almanac": {
+    "th": "แม่บ้านรีไทร์ผู้ถือไม้กวาดและมือถือถ่ายมิเตอร์ ใครพ่วงไฟหรือทิ้งขยะไม่ลงถังเป็นโดนแฉลงกลุ่มไลน์",
+    "en": "Retired housekeeper armed with a broom and camera—power hogs and litterbugs end up exposed in group chat."
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "ป้าสมศรี (สายตรวจมิเตอร์)",
+      "en": "Somsri_MeterWatch"
+    },
+    "style": {
+      "th": "พูดจาฉะฉาน ชอบส่งรูปหลักฐานมิเตอร์กับถังขยะ และบ่นเก่งเวลาโดนสลับห้อง",
+      "en": "Brisk, observant, drops meter receipts in chat and grumbles when moved"
+    }
+  },
+  "storyHooks": {
+    "templateId": null,
+    "channels": [
+      "smell"
+    ]
+  },
+  "utilityHint": {
+    "th": "ป้าสมศรีแจ้งข่าวเช้า: \"เมื่อคืนมิเตอร์ห้อง {room} ({name}) หมุนติ้วยังกะพัดลมเบอร์สามเลยนะเจ้าของหอ!\"",
+    "en": "Auntie Somsri tips you off: \"Room {room} ({name})'s meter spun like a jet engine all night!\""
+  },
+  "art": {
+    "dollId": "pa_somsri",
+    "activity": null,
+    "personalProps": [
+      "meter_calendar",
+      "broom"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "wash",
+    "caseSfx": "listen",
+    "entrySfx": "door"
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "id": "chef_toon",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 3,
+  "group": "A_normal",
+  "gender": "m",
+  "trait": "polite",
+  "minDay": 1,
+  "debutGuaranteed": true,
+  "name": {
+    "th": "เชฟตูน",
+    "en": "Chef Toon"
+  },
+  "role": {
+    "th": "พ่อครัวข้าวกล่องรอบดึก",
+    "en": "Late-night meal-box cook"
+  },
+  "rentWeekly": 3800,
+  "deposit": 3800,
+  "heatDaily": 0,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "late_cook",
+      "th": "ทำข้าวกล่องรอบดึก",
+      "en": "Late-night cook"
+    }
+  ],
+  "secretTrait": {
+    "id": "comfort_food",
+    "name": {
+      "th": "ข้าวกล่องปลอบใจ",
+      "en": "Comfort food"
+    },
+    "desc": {
+      "th": "แบ่งข้าวช่วยให้อารมณ์ดี",
+      "en": "Shares meals to cheer neighbors."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 0,
+      "smell": 1,
+      "weird": 0,
+      "safety": 1
+    },
+    "emitDirections": [
+      "left",
+      "right"
+    ],
+    "sensitivities": {
+      "noise": 0.6,
+      "smell": 1,
+      "weird": 1
+    },
+    "specialRule": "Late-night meals comfort the adjacent doctor."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [],
+    "moveStubborn": "normal",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "ผมทำข้าวกล่องขายรอบดึกครับ กลิ่นกะเพราอาจลอยหน่อยครับ",
+      "en": "I cook meal boxes late at night; the basil aroma may drift."
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "ทำอาหารเสียงดังไหม?",
+          "en": "Is cooking noisy?"
+        },
+        "reply": {
+          "th": "เตรียมของเงียบๆ ครับ แต่กลิ่นห้ามไม่ได้ครับ",
+          "en": "I prep quietly, though I can't contain the smell."
+        },
+        "clueLevel": "low"
+      },
+      {
+        "question": {
+          "th": "แบ่งข้าวให้เพื่อนบ้านไหม?",
+          "en": "Do you share meals?"
+        },
+        "reply": {
+          "th": "ใครหิวมาเคาะห้องได้เลยครับ",
+          "en": "Hungry neighbors can knock."
+        },
+        "clueLevel": "medium"
+      }
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "พ่อหนุ่มคนนี้มีดวงกระทะทองคำนะคุณน้อง! ทำกับข้าวดึกกลิ่นกะเพราลอยฟุ้งทั้งชั้น แต่ใจดีแบ่งข้าวปลอบใจเพื่อนบ้านจนอารมณ์ดีขึ้นทันตา!",
+      "en": "Golden wok aura, honey! Cooks late-night basil stir-fry that scents the hall, yet cheers neighbors up with free comfort meals!"
+    },
+    "bluff": {
+      "th": "คนนี้ไม่แตะเตาเลยจ้า กินแต่สลัดเย็นกับเปิดเพลงดังลั่นครัวทั้งคืน!",
+      "en": "Never touches a stove! Only eats cold salads and blasts kitchen rock all night!"
+    }
+  },
+  "almanac": {
+    "th": "พ่อครัวรอบดึกที่กลิ่นกะเพราลอยไปปลอบใจห้องข้างๆ",
+    "en": "A late-night cook whose basil aroma cheers the next room."
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "เชฟตูน",
+      "en": "Chef Toon"
+    },
+    "style": {
+      "th": "สุภาพและชอบแบ่งอาหาร",
+      "en": "Polite and likes sharing food"
+    }
+  },
+  "storyHooks": {
+    "templateId": null,
+    "channels": []
+  },
+  "utilityHint": null,
+  "art": {
+    "dollId": "chef_toon",
+    "activity": null,
+    "personalProps": [
+      "bento_boxes",
+      "wok_ladle"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "noodle",
+    "caseSfx": null
+  }
+}

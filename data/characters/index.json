@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "active": [
+    "dr_ton",
+    "pa_toi",
+    "mind",
+    "ek",
+    "beam",
+    "dj_kong",
+    "pam",
+    "noey",
+    "boss_k",
+    "ja_khem",
+    "oat",
+    "nuch",
+    "ghost_404",
+    "aj_kong",
+    "prae",
+    "lung_somchai",
+    "chef_toon",
+    "pang",
+    "jon",
+    "tim",
+    "moo",
+    "tonkla",
+    "pa_somsri",
+    "chang_tum",
+    "noo_na",
+    "sia_peng",
+    "lung_sak",
+    "madam_chaba"
+  ],
+  "planned": {
+    "room_original": [],
+    "room_cross": [],
+    "visitor": []
+  },
+  "templates": {
+    "room": "_template.room.json",
+    "visitor": "_template.visitor.json"
+  },
+  "visitors": [
+    "lung_chai",
+    "khun_rin",
+    "phi_jack",
+    "coach_ken",
+    "jae_pook",
+    "rider_pub",
+    "pa_muay"
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "id": "character_id_here",
+  "kind": "room",
+  "origin": "original",
+  "status": "planned",
+  "batch": 4,
+  "group": "A_normal",
+  "gender": "f",
+  "trait": "polite",
+  "minDay": 15,
+  "debutGuaranteed": true,
+  "name": {
+    "th": "ชื่อตัวละคร",
+    "en": "Character Name"
+  },
+  "role": {
+    "th": "อาชีพหรือบทบาท",
+    "en": "Role"
+  },
+  "rentWeekly": 4200,
+  "deposit": 4200,
+  "heatDaily": 0,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "trait_1",
+      "th": "นิสัยภายนอก 1",
+      "en": "Visible Trait 1"
+    },
+    {
+      "id": "trait_2",
+      "th": "นิสัยภายนอก 2",
+      "en": "Visible Trait 2"
+    }
+  ],
+  "secretTrait": {
+    "id": "secret_id",
+    "name": {
+      "th": "นิสัยลับสั้นๆ",
+      "en": "Secret Trait"
+    },
+    "desc": {
+      "th": "คำอธิบายนิสัยลับ",
+      "en": "Secret description"
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 0,
+      "smell": 0,
+      "weird": 0,
+      "safety": 0
+    },
+    "emitDirections": [
+      "left",
+      "right"
+    ],
+    "sensitivities": {
+      "noise": 1,
+      "smell": 1,
+      "weird": 1
+    },
+    "specialRule": ""
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [],
+    "moveStubborn": "normal",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "คำแนะนำตัวตอนมาสมัคร",
+      "en": "Intro line"
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "คำถามลองเชิง 1",
+          "en": "Bait question 1"
+        },
+        "reply": {
+          "th": "คำตอบมีพิรุธ 1",
+          "en": "Reply 1"
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "คำถามลองเชิง 2",
+          "en": "Bait question 2"
+        },
+        "reply": {
+          "th": "คำตอบ 2",
+          "en": "Reply 2"
+        },
+        "clueLevel": "low"
+      }
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "คำทายแม่นจากอาจารย์หมอดูฆราวาส (ห้ามใช้คำต้องห้าม)",
+      "en": "Accurate oracle hint"
+    },
+    "bluff": {
+      "th": "คำทายพลาดจากอาจารย์หมอดู",
+      "en": "Bluff oracle hint"
+    }
+  },
+  "almanac": {
+    "th": "คำบรรยายสั้นในสมุดทำเนียบลูกบ้าน",
+    "en": "Almanac entry"
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "ชื่อเล่นในไลน์",
+      "en": "Chat nickname"
+    },
+    "style": {
+      "th": "โทนการพูดในแชต",
+      "en": "Voice style"
+    }
+  },
+  "storyHooks": {
+    "templateId": null,
+    "channels": []
+  },
+  "utilityHint": {
+    "th": "คำใบ้เช้าวันที่ 6 เมื่อห้องนี้ใช้น้ำไฟผิดปกติ",
+    "en": "Day-6 utility hint"
+  },
+  "art": {
+    "dollId": "character_id_here",
+    "activity": null,
+    "personalProps": [
+      "prop_1",
+      "prop_2"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "steps",
+    "caseSfx": null
+  }
+}

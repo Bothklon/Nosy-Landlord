@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "id": "dr_ton",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 1,
+  "group": "A_normal",
+  "gender": "m",
+  "trait": "polite",
+  "minDay": 1,
+  "debutGuaranteed": false,
+  "name": {
+    "th": "หมอต้น",
+    "en": "Dr. Ton"
+  },
+  "role": {
+    "th": "หมอเข้าเวรดึก",
+    "en": "Night-Shift Doctor"
+  },
+  "rentWeekly": 3500,
+  "deposit": 3800,
+  "heatDaily": 0,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "day_sleeper",
+      "th": "นอนกลางวัน",
+      "en": "Day Sleeper"
+    },
+    {
+      "id": "on_time_payer",
+      "th": "จ่ายตรงเป๊ะ",
+      "en": "Pays On Time"
+    }
+  ],
+  "engineTraits": [
+    "นอนกลางวัน",
+    "จ่ายตรง"
+  ],
+  "secretTrait": {
+    "id": "sleep_deprived_rage",
+    "name": {
+      "th": "โหดตอนอดนอน",
+      "en": "Sleep-Deprived Fury"
+    },
+    "desc": {
+      "th": "โดนรบกวนตอนหลับเมื่อไหร่ เอาไม้กวาดกระทุ้งเพดาน+ด่ากราดทั้งกลุ่มไลน์",
+      "en": "Interrupt his sleep and he bangs the ceiling with a broom and explodes in group chat."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 0,
+      "smell": 0,
+      "weird": 0,
+      "safety": 1
+    },
+    "emitDirections": [
+      "left",
+      "right"
+    ],
+    "engineEmits": [],
+    "sensitivities": {
+      "noise": 2
+    },
+    "specialRule": "Takes 2x peace penalty from noise above or beside; triggers ceiling-bang counter-noise when peace < 50."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [],
+    "moveStubborn": "grumble",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "สวัสดีครับ ผมเข้าเวรดึกบ่อย แค่อยากได้ห้องเงียบๆ นอนกลางวันครับ",
+      "en": "Hi, I work night shifts. I just need a quiet room to sleep during the day."
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "ถ้าห้องข้างบนทำของหล่นตอนบ่าย หมอโอเคมั้ย?",
+          "en": "What if upstairs drops something in the afternoon?"
+        },
+        "reply": {
+          "th": "อ๋อ... ปกติผมใจเย็นครับ ยกเว้นตอนนอนไม่ครบ 6 ชม. มือมันจะลั่นไปคว้าด้ามไม้กวาดเอง",
+          "en": "Oh, I'm calm... unless I get under 6 hours of sleep. Then my hand reaches for a broom."
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "มีเพื่อนมาหาที่ห้องบ่อยไหม?",
+          "en": "Do you have friends over often?"
+        },
+        "reply": {
+          "th": "ไม่มีครับ แค่เวลานอนยังไม่พอเลย",
+          "en": "Never. I barely have time to sleep as is."
+        },
+        "clueLevel": "low"
+      }
+    ],
+    "engineQa": [
+      [
+        "ตารางชีวิตเป็นไง?",
+        "เข้าเวรดึกครับ กลางวันขอนอนเงียบๆ"
+      ],
+      [
+        "เพื่อนบ้านเสียงดังทำไง?",
+        "เคาะเพดานก่อน ถ้าไม่หยุด... เคาะประตู"
+      ],
+      [
+        "จ่ายค่าห้องยังไง?",
+        "ตัดบัตรอัตโนมัติครับ"
+      ]
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "พ่อหนุ่มคนนี้หน้าตาใจบุญ แต่ดวงชะตาดาวอังคารทับหมอน! อย่าให้ใครทำเสียงดังบนหัวเชียว เดี๋ยวไม้กวาดบินนะคุณน้อง",
+      "en": "Looks like a saint, honey, but Mars is crushing his pillow! Keep upstairs quiet or brooms will fly."
+    },
+    "bluff": {
+      "th": "โหงวเฮ้งดีมาก คนนี้สายปาร์ตี้แน่นอน ชอบเปิดเพลงแดนซ์ตอนตีสาม!",
+      "en": "Total party aura! Definitely blasts EDM at 3 AM!"
+    }
+  },
+  "almanac": {
+    "th": "หมอเข้าเวรผู้สุภาพที่สุดในตึก... จนกว่าห้องบนจะทุบโต๊ะตอนบ่ายสอง",
+    "en": "The politest doctor on earth... until upstairs slams a desk at 2 PM."
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "ต้น (302)",
+      "en": "Ton (MD)"
+    },
+    "style": {
+      "th": "สุภาพตอนตื่น หยาบสุภาพแบบหมอตอนอดนอน",
+      "en": "Polite when rested, icy passive-aggressive when sleep-deprived"
+    }
+  },
+  "storyHooks": {
+    "templateId": null,
+    "channels": []
+  },
+  "utilityHint": null,
+  "art": {
+    "dollId": "dr_ton",
+    "activity": "zzz",
+    "personalProps": [
+      "stethoscope_mug",
+      "broom_stick"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "steps",
+    "caseSfx": "knock"
+  }
+}

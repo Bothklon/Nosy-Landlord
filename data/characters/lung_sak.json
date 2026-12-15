@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "id": "lung_sak",
+  "kind": "room",
+  "origin": "cross_paper_oracle",
+  "status": "active",
+  "batch": 4,
+  "group": "A_normal",
+  "gender": "m",
+  "trait": "polite",
+  "minDay": 17,
+  "debutGuaranteed": true,
+  "name": {
+    "th": "ลุงศักดิ์",
+    "en": "Uncle Sak"
+  },
+  "role": {
+    "th": "แขกรับเชิญจาก Paper Oracle สายมูใจเย็น",
+    "en": "Paper Oracle Crossover Regular"
+  },
+  "rentWeekly": 3900,
+  "deposit": 3900,
+  "heatDaily": 0,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "calm_amulet_collector",
+      "th": "สายมูใจเย็น",
+      "en": "Calm Amulet Collector"
+    },
+    {
+      "id": "herbal_tea_lover",
+      "th": "ชงชาสมุนไพร",
+      "en": "Herbal Tea Brewer"
+    }
+  ],
+  "secretTrait": {
+    "id": "soothing_incense_aura",
+    "name": {
+      "th": "ออร่าสมุนไพรกันหลอน",
+      "en": "Soothing Herbal Aura"
+    },
+    "desc": {
+      "th": "ชอบมุมหิ้งสายมูและชงชาสมุนไพรหอมอ่อนๆ ช่วยให้เพื่อนบ้านใจเย็นลงและทนความหลอนได้ดี",
+      "en": "Loves mystic decor corners, brews soothing herbal tea, calms neighbors, and shrugs off eerie chills."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 0,
+      "smell": 1,
+      "weird": 0,
+      "safety": 1
+    },
+    "emitDirections": [
+      "left",
+      "right"
+    ],
+    "sensitivities": {
+      "noise": 0.8,
+      "smell": 0.7,
+      "weird": 0.3
+    },
+    "specialRule": "Calms adjacent rooms; forms Herbal Shrine combo with Master Kong; loves mystic decor."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [
+      "mu"
+    ],
+    "moveStubborn": "normal",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "สวัสดีเจ้าของหอ ลุงเป็นลูกค้าประจำตำหนักแก้กรรมหน้าปากซอย เห็นหอนี้น่าอยู่เลยแวะมาขอเช่าสักห้องครับ",
+      "en": "Hello landlord! I'm a regular at the Karma Clinic—thought I'd rent a quiet room here."
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "ลุงรู้จักอาจารย์หมอดูหน้าหอดีเลยเหรอครับ?",
+          "en": "Do you know the sidewalk Oracle well?"
+        },
+        "reply": {
+          "th": "รู้จักสิครับ อาจารย์เคยทักให้ลุงพกกระติกชาสมุนไพรติดตัว แล้วชีวิตจะสงบขึ้นเยอะเลย",
+          "en": "Sure do! Told me to carry my herbal thermos everywhere for good karma and calm vibes."
+        },
+        "clueLevel": "medium"
+      },
+      {
+        "question": {
+          "th": "ถ้าชั้นบนมีเสียงสวดหรือเรื่องแปลกๆ ลุงกลัวไหม?",
+          "en": "Are you spooked by chanting or weirdness upstairs?"
+        },
+        "reply": {
+          "th": "ไม่กลัวหรอกครับ ลุงมีหิ้งสายมูกับพระเครื่องเต็มกล่อง ใจนิ่งเหมือนน้ำในกระติกเลย!",
+          "en": "Not at all! Got my amulet box and calm heart—ghosts don't rattle me one bit."
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "ลุงแต่งห้องแนวไหนเป็นพิเศษไหม?",
+          "en": "Any special room decor you like?"
+        },
+        "reply": {
+          "th": "ห้องธรรมดาก็อยู่ได้สบายครับ แต่ถ้ามีหิ้งบูชาสายมูให้สักมุม ลุงจะปลื้มมากเลย",
+          "en": "Any simple room works, though a mystic shelf corner makes my day!"
+        },
+        "clueLevel": "low"
+      }
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "อ้าว ลุงศักดิ์ลูกดวงขาประจำตำหนักใหญ่ของอาจารย์เองคุณน้อง! ลุงแกใจเย็น ชอบมุมหิ้งสายมู ไม่กลัวผี แถมชงชาสมุนไพรเก่ง เอาไปอยู่ใกล้ชั้นบนได้เลยจ้า!",
+      "en": "Hey, that's Uncle Sak, my regular from the Grand Clinic! Calm as tea, loves mystic shelves, zero ghost fear—great near upstairs!"
+    },
+    "bluff": {
+      "th": "ตาลุงคนนี้ขี้ตกใจสุดๆ แค่เห็นเงาแมวยังกรี๊ดลั่นหอเลยนะคุณลูกดวง!",
+      "en": "Total scaredy-cat! Screams at his own shadow!"
+    }
+  },
+  "almanac": {
+    "th": "ลูกดวงขาประจำจากตำหนักแก้กรรมที่ย้ายมาอยู่หอ พกกระติกน้ำร้อนกับกล่องพระเครื่องมาอยู่ด้วยความสงบ",
+    "en": "A serene Paper Oracle regular who moved in with his amulet box and herbal thermos."
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "ลุงศักดิ์ (สายชิล)",
+      "en": "UncleSak_Zen"
+    },
+    "style": {
+      "th": "สุภาพ ใจเย็น พูดติดตลกแบบผู้ใหญ่ใจดี และคุยถูกคอกับอาจารย์หมอดู",
+      "en": "Gentle, wise, casually chats about herbal tea and good karma"
+    }
+  },
+  "storyHooks": {
+    "templateId": null,
+    "channels": [
+      "smell"
+    ]
+  },
+  "utilityHint": {
+    "th": "มิเตอร์น้ำห้อง {room} ({name}) ขยับขึ้นนิดหน่อย เพราะมีคนต้มน้ำร้อนชงชาสมุนไพรแจกเพื่อนบ้านทั้งวัน",
+    "en": "Room {room} ({name})'s water meter ticked up from endless herbal tea kettles."
+  },
+  "art": {
+    "dollId": "lung_sak",
+    "activity": null,
+    "personalProps": [
+      "amulet_box",
+      "thermos"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "noodle",
+    "caseSfx": "oracle",
+    "entrySfx": "door"
+  }
+}

@@ -40,8 +40,8 @@ test('หมอดูวันละครั้งและเงินไม�
   const s = E.newGame('x', 5); assert.ok(E.oraclePeek(s, s.applicants[0]).ok); assert.equal(E.oracleCharm(s, 'toy').ok, false);
   const b = E.newGame('x', 5); b.cash = 10; assert.equal(E.oracleCharm(b, 'toy').ok, false); assert.equal(b.cash, 10);
 });
-test('ไม่มีหนี้แล้ว: วันที่ 28 เงิน 0 ก็ชนะ / ค่าเช่าเก็บทุกคืน', () => {
-  const s = E.newGame('x', 1); s.day = 28; s.cash = 0; E.toEvening(s); s.bill = null; E.endDay(s); assert.equal(s.result, 'win');
+test('ไม่มีหนี้แล้ว: ครบวันสุดท้าย (42 วัน) เงิน 0 ก็ชนะ / ค่าเช่าเก็บทุกคืน', () => {
+  const s = E.newGame('x', 1); s.day = E.B.days; s.cash = 0; E.toEvening(s); s.bill = null; E.endDay(s); assert.equal(s.result, 'win');
   const t = set({ 101: 'dr_ton', 102: 'pa_toi' }), want = E.rentToday(t); assert.ok(want > 0); assert.equal(want, E.rentOf(t, 'dr_ton') + E.rentOf(t, 'pa_toi'));
   assert.equal(E.dayRent('dr_ton'), Math.round(E.T.dr_ton.rent / 70) * 10);
   E.toEvening(t); close(t); t.bill = null; const c = t.cash; E.endDay(t); assert.equal(t.cash, c + want); assert.ok(t.news.some(n => n.includes('เก็บค่าเช่า')));
@@ -92,7 +92,7 @@ test('สุ่มเล่น 1,400 เกมจนจบ ค่าไม่ห
 test('กฎเหล็ก: ไม่มีคำต้องห้ามในเกม + ข้อมูลอ้าง id ถูก', () => {
   for (const d of ['../data/', '../src/']) for (const f of readdirSync(new URL(d, import.meta.url))) if (/\.(json|js)$/.test(f)) assert.ok(!readFileSync(new URL(d + f, import.meta.url), 'utf8').replace(/"strictRule":.*/g, '').includes('โ' + 'ยม'), f);
   for (const c of data.adjacency.combos) assert.ok(E.T[c.a] && (E.T[c.b] || E.U[c.b] || c.relation === 'group'));
-  for (const t of data.story.templates) assert.ok(E.S[t.id]); assert.equal(Object.keys(E.S).length, 28);
+  for (const t of data.story.templates) assert.ok(E.S[t.id]); assert.equal(Object.keys(E.S).length, 36);
 });
 
 test('ไม่มีระบบหนี้แล้ว: ข้อความที่ผู้เล่นเห็นไม่พูดถึงหนี้ธนาคาร/ปลดหนี้/งวดหนี้ (แก๊งทวงหนี้ของโอ๊ตยังมีได้)', () => {
@@ -108,8 +108,8 @@ test('ครบ 7 วัน: ไม่มีหนี้ เพ่งเล็�
   assert.equal(E.B.debt, undefined);
 });
 
-test('M5: ลูกบ้านครบ 22 คน มีข้อมูลพอเล่น', () => {
-  assert.equal(Object.keys(E.T).length, 22);
+test('V1: ลูกบ้านครบ 28 คน มีข้อมูลพอเล่น', () => {
+  assert.equal(Object.keys(E.T).length, 28);
   for (const t of Object.values(E.T)) assert.ok(t.name && t.qa.length >= 2 && t.traits.length && t.secret && Number.isFinite(t.rent), t.id);
 });
 test('M2: ชั้น 3 และห้อง 404 ต้องสร้างก่อนถึงเข้าได้', () => {
@@ -130,16 +130,27 @@ test('M2: ปรับเงินถี่ๆ ได้เงินลดลง
   const s = E.newGame('x', 1), x = { source: 'beam', victim: 'dr_ton', severity: 2, tpl: null };
   const a = E.effects(s, x, 'fine'); s.weekFines = 4; const b = E.effects(s, x, 'fine'); assert.ok(b.cash < a.cash && b.heat >= 2);
 });
-test('M2: รอดครบ 28 วันแล้วเล่นต่อแบบไม่จบได้', () => {
-  const s = E.newGame('x', 1); s.day = 28; s.cash = 0; E.toEvening(s); close(s); E.endDay(s); assert.equal(s.result, 'win');
-  assert.ok(E.goEndless(s).ok); assert.equal(s.day, 29); assert.equal(s.endless, true); assert.deepEqual(E.load(JSON.stringify(s)), s);
-  s.day = 35; s.cash = 0; E.toEvening(s); close(s); E.endDay(s); assert.equal(s.phase, 'morning'); assert.equal(s.day, 36);
+test('M2: รอดครบ 42 วันแล้วเล่นต่อแบบไม่จบได้', () => {
+  const s = E.newGame('x', 1); s.day = E.B.days; s.cash = 0; E.toEvening(s); close(s); E.endDay(s); assert.equal(s.result, 'win');
+  assert.ok(E.goEndless(s).ok); assert.equal(s.day, E.B.days + 1); assert.equal(s.endless, true); assert.deepEqual(E.load(JSON.stringify(s)), s);
+  s.day = E.B.days + 7; s.cash = 0; E.toEvening(s); close(s); E.endDay(s); assert.equal(s.phase, 'morning'); assert.equal(s.day, E.B.days + 8);
 });
-test('M5: คอมโบผีแอร์ฟรี + ลุงสมชายส่อง + คอมโบตัวละครใหม่', () => {
-  assert.equal(data.adjacency.combos.length, 14);
-  const s = set({ 302: 'pam', 301: 'lung_somchai' }); s.building.push('floor_3', 'attic_404'); E.room(s, '404').tenantId = 'ghost_404'; E.info(s, 'ghost_404').joined = 1;
-  E.room(s, '302').upgrades.push('secondhand_ac'); E.room(s, '303').tenantId = 'oat'; E.room(s, '201').tenantId = 'boss_k';
+test('V1: คอมโบผีแอร์ฟรี + ลุงสมชายส่อง + คอมโบตัวละครใหม่ครบ 19 ชุด', () => {
+  assert.equal(data.adjacency.combos.length, 19);
+  const s = set({}); const under404 = E.neighborsOf(s)['404'].down;
+  E.room(s, under404).tenantId = 'pam'; E.info(s, 'pam').joined = 1;
+  E.room(s, '201').tenantId = 'lung_somchai'; E.info(s, 'lung_somchai').joined = 1;
+  s.building.push('floor_3', 'attic_404'); E.room(s, '404').tenantId = 'ghost_404'; E.info(s, 'ghost_404').joined = 1;
+  E.room(s, under404).upgrades.push('secondhand_ac'); E.room(s, '101').tenantId = 'boss_k'; E.info(s, 'boss_k').joined = 1;
   const ids = E.comboPairs(s).map(k => k.id); for (const k of ['free_ghost_ac', 'ghost_hunt', 'peephole_spy']) assert.ok(ids.includes(k), k);
+  // ตรวจคอมโบใหม่ V.1 ทั้ง 5 ชุด
+  const s2 = set({ 101: 'madam_chaba', 102: 'noey', 201: 'noo_na', 202: 'mind', 103: 'lung_sak', 203: 'aj_kong' });
+  const ids2 = E.comboPairs(s2).map(k => k.id);
+  for (const k of ['cat_club', 'live_parcel_chaos', 'herbal_shrine']) assert.ok(ids2.includes(k), k);
+  const s3 = set({ 101: 'chang_tum', 102: 'pa_somsri', 103: 'lung_somchai' });
+  E.room(s3, '102').upgrades.push('secondhand_ac');
+  const ids3 = E.comboPairs(s3).map(k => k.id);
+  for (const k of ['tum_ac_fix', 'somsri_meter_alliance']) assert.ok(ids3.includes(k), k);
 });
 test('M2: น้องลดาเข้าได้เฉพาะห้อง 404 เท่านั้น', () => {
   const s = E.newGame('x', 1); s.cash = 99999; E.buyB(s, 'floor_3'); E.buyB(s, 'attic_404'); s.applicants = ['ghost_404'];
@@ -188,9 +199,11 @@ test('every report card title is reachable, shady kingpin needs 3 C-group tenant
   assert.notEqual(E.reportTitle(k).id, 'title_shady_kingpin');
   k.rooms[2].tenantId = shady[2]; assert.equal(E.reportTitle(k).id, 'title_shady_kingpin');
   const g = E.newGame('x', 1); g.stats.fineCash = 15000; g.stats.stirs = 5; g.stats.heatMax = 60; assert.equal(E.reportTitle(g).id, 'title_gossip_mogul');
-  const p = E.newGame('x', 1); p.stats.peaceSum = 80 * 28; p.stats.peaceDays = 28; p.stats.heatMax = 30; p.heat = 10; assert.equal(E.reportTitle(p).id, 'title_saint_landlord');
+  const p = E.newGame('x', 1); p.stats.peaceSum = 80 * 42; p.stats.peaceDays = 42; p.stats.heatMax = 30; p.heat = 10; assert.equal(E.reportTitle(p).id, 'title_saint_landlord');
   const h = E.newGame('x', 1); h.stats.heatMax = 60; h.stats.combos = ['a', 'b', 'c']; E.info(h, 'ghost_404').joined = 5; assert.equal(E.reportTitle(h).id, 'title_ghost_whisperer');
-  assert.deepEqual(ids.sort(), ['title_ghost_whisperer', 'title_gossip_mogul', 'title_saint_landlord', 'title_shady_kingpin']);
+  const f = E.newGame('x', 1); f.stats.heatMax = 60; ['101', '102', '103'].forEach(rid => { E.room(f, rid).upgrades.push('luxury_room'); }); E.room(f, '101').tenantId = 'dr_ton'; E.info(f, 'dr_ton').mood = 80; assert.equal(E.reportTitle(f).id, 'title_five_star_dorm');
+  const mv = E.newGame('x', 1); mv.stats.heatMax = 60; mv.stats.moves = 3; assert.equal(E.reportTitle(mv).id, 'title_room_shuffler');
+  assert.deepEqual(ids.sort(), ['title_five_star_dorm', 'title_ghost_whisperer', 'title_gossip_mogul', 'title_room_shuffler', 'title_saint_landlord', 'title_shady_kingpin']);
 });
 
 test('real play feeds title stats: fine cash, average peace and max heat', () => {

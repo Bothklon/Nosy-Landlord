@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "id": "ja_khem",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 1,
+  "group": "C_shady",
+  "gender": "m",
+  "trait": "proud",
+  "minDay": 1,
+  "debutGuaranteed": false,
+  "name": {
+    "th": "จ่าเข้ม",
+    "en": "Sgt. Khem"
+  },
+  "role": {
+    "th": "พนักงานส่งของขรึมๆ",
+    "en": "Stoic 'Delivery Guy'"
+  },
+  "rentWeekly": 7500,
+  "deposit": 7500,
+  "heatDaily": -4,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "stoic_quiet",
+      "th": "เงียบขรึม",
+      "en": "Dead-Serious"
+    },
+    {
+      "id": "early_riser",
+      "th": "ตื่นเช้าทุกวัน",
+      "en": "Early Riser"
+    }
+  ],
+  "engineTraits": [
+    "เงียบขรึม",
+    "ตื่นเช้า"
+  ],
+  "secretTrait": {
+    "id": "undercover_cop",
+    "name": {
+      "th": "ตำรวจนอกเครื่องแบบ",
+      "en": "Undercover Detective"
+    },
+    "desc": {
+      "th": "ซุ่มสืบคดี ช่วยลดเพ่งเล็งฟรีทุกวัน แต่ถ้าอยู่ติดสายเทาจะบุกจับทันที",
+      "en": "Lowers building Heat daily, but launches a raid if placed next to any Shady tenant."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 0,
+      "smell": 0,
+      "weird": 0,
+      "safety": 3
+    },
+    "emitDirections": [
+      "left",
+      "right",
+      "up",
+      "down"
+    ],
+    "engineEmits": [
+      {
+        "type": "safety",
+        "level": 1,
+        "dirs": [
+          "left",
+          "right",
+          "up",
+          "down"
+        ]
+      }
+    ],
+    "sensitivities": {},
+    "specialRule": "Reduces Heat by -6/day; adjacent to Boss K or Nuch triggers Sting Operation raid event."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [],
+    "moveStubborn": "refuse",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "ผมขับส่งของแถวนี้ อยากได้ห้องเงียบๆ มองเห็นทางเข้า-ออกหอชัดๆ ครับ",
+      "en": "Local courier. Need a quiet room with a clear view of the main entrance."
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "เอ๊ะ ที่เอวพี่นั่น... วิทยุสื่อสารเหรอ?",
+          "en": "Uh, is that a police radio on your belt?"
+        },
+        "reply": {
+          "th": "ว.2... เอ๊ย วอล์กกี้ทอล์กกี้ไว้คุยกับร้านก๋วยเตี๋ยวครับ น้องไม่ต้องคิดมาก",
+          "en": "Roger—I mean, walkie-talkie for noodle orders. Don't overthink it, kid."
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "พี่อยู่คนเดียวใช่ไหม?",
+          "en": "Living alone?"
+        },
+        "reply": {
+          "th": "คนเดียวครับ แต่อาจมี 'เพื่อนร่วมงาน' มาสับเปลี่ยนเวรบ้าง",
+          "en": "Alone. Might have a 'coworker' swap shifts with me occasionally."
+        },
+        "clueLevel": "medium"
+      }
+    ],
+    "engineQa": [
+      [
+        "ทำงานอะไร?",
+        "ส่งของ ไม่เคยถามว่าส่งอะไร"
+      ],
+      [
+        "ทำไมยืนหลังตรงจัง?",
+        "ฝึกมา... เอ่อ ฟิตเนส"
+      ],
+      [
+        "อยากได้ห้องแบบไหน?",
+        "ห้องที่เห็นประตูทุกบาน"
+      ]
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "เฮียคนนี้ไม่ใช่เด็กส่งของธรรมดาหรอกคุณลูกดวง! ออร่าเครื่องแบบสีกากีสว่างจ้า เอาไว้กันเรื่องร้ายได้ แต่อย่าวางติดโจรนะ",
+      "en": "No ordinary courier! Badge aura is blinding. Great for keeping heat down—just don't seat him next to crooks."
+    },
+    "bluff": {
+      "th": "ดวงนี้ศิลปินอินดี้ชัดๆ ชอบวาดรูปสีน้ำตอนเช้า!",
+      "en": "Total indie artist! Loves painting watercolors at dawn!"
+    }
+  },
+  "almanac": {
+    "th": "เด็กส่งของที่พกวิทยุตำรวจ เผลอพิมพ์ ว.2 ในกลุ่มไลน์ และรวบตึงแก๊งข้างห้องในคืนเดียว",
+    "en": "Courier with a police radio who accidentally texts '10-4' and busts gangs overnight."
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "เข้ม ส่งไว",
+      "en": "Khem_Express"
+    },
+    "style": {
+      "th": "สั้น ห้วน เผลอพิมพ์ 'รับทราบครับ' 'ว.2' เป็นระยะ",
+      "en": "Clipped, military-brief, accidentally types '10-4' in group chat"
+    }
+  },
+  "storyHooks": {
+    "templateId": null,
+    "channels": []
+  },
+  "utilityHint": null,
+  "art": {
+    "dollId": "ja_khem",
+    "activity": null,
+    "personalProps": [
+      "police_radio",
+      "delivery_box"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "steps",
+    "caseSfx": "siren"
+  }
+}

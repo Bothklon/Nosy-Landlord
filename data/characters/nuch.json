@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "id": "nuch",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 2,
+  "group": "C_shady",
+  "gender": "f",
+  "trait": "grumbler",
+  "minDay": 1,
+  "debutGuaranteed": false,
+  "name": {
+    "th": "เจ๊นุช",
+    "en": "Sis Nuch"
+  },
+  "role": {
+    "th": "แม่ค้าออนไลน์กล่องล้น",
+    "en": "Online 'Skincare' Seller"
+  },
+  "rentWeekly": 8500,
+  "deposit": 8500,
+  "heatDaily": 5,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "workaholic",
+      "th": "ขยันแพ็กของ",
+      "en": "Nonstop Hustler"
+    },
+    {
+      "id": "box_hoarder",
+      "th": "กล่องพัสดุเยอะ",
+      "en": "Mountain of Boxes"
+    }
+  ],
+  "secretTrait": {
+    "id": "illegal_cream_lab",
+    "name": {
+      "th": "ครีมเถื่อนไม่มี อย.",
+      "en": "Bootleg Cream Lab"
+    },
+    "desc": {
+      "th": "กวนครีมสารเคมีในห้อง ปล่อยกลิ่นฉุนซ้าย-ขวา แต่จ่ายโบนัสปิดปากหนักมาก",
+      "en": "Mixes unlicensed chemical creams. Emits sharp fumes to sides, but pays hefty hush bonuses."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 1,
+      "smell": 3,
+      "weird": 2,
+      "safety": -1
+    },
+    "emitDirections": [
+      "left",
+      "right"
+    ],
+    "sensitivities": {
+      "noise": 0.8,
+      "smell": 0.2,
+      "weird": 0.8
+    },
+    "specialRule": "Emits chemical smell left/right; adds +5 Heat/day unless Exhaust Fan installed; pays hush money when fined."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [],
+    "moveStubborn": "normal",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "เจ๊ขายสกินแคร์ออนไลน์จ้ะ กล่องเยอะนิดนึงแต่โอนค่าเช่าตรงเป๊ะ แถมโบนัสให้ด้วยนะ",
+      "en": "I sell online skincare, hon. Lots of boxes, always on time, plus generous tips!"
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "ในห้องมีกลิ่นน้ำยาอะไรแรงๆ มั้ย?",
+          "en": "Will there be any strong chemical smells?"
+        },
+        "reply": {
+          "th": "อุ๊ย กลิ่นสารสกัดธรรมชาติจ้ะ... แค่แสบจมูกนิดหน่อย เดี๋ยวเจ๊ติ๊ปค่าปิดจมูกให้เดือนละพัน!",
+          "en": "Oh, just 'natural extracts'! Stings the nose a tiny bit—here's an extra thousand to ignore it!"
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "ครีมเจ๊มีเลข อย. ครบใช่มั้ย?",
+          "en": "Are your creams FDA-approved?"
+        },
+        "reply": {
+          "th": "เลข... เลขสวยทุกขวดจ้ะน้อง อย่าถามเยอะเดี๋ยวหน้าแก่!",
+          "en": "Every jar has a... lucky number, darling. Don't ask too much!"
+        },
+        "clueLevel": "high"
+      }
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "เจ๊คนนี้กลิ่นปรอทแรงจนธูปอาจารย์ดับ! ติดเครื่องดูดกลิ่นให้ห้องข้างๆ ด้วยนะ ไม่งั้นทั้งชั้นแสบตาแน่",
+      "en": "Her mercury fumes snuffed out my incense! Install an exhaust fan before the whole floor tears up."
+    },
+    "bluff": {
+      "th": "แม่ค้าขายดอกไม้สด กลิ่นหอมชื่นใจทั้งชั้นแน่นอน!",
+      "en": "Fresh flower vendor! The whole hall will smell like jasmine!"
+    }
+  },
+  "almanac": {
+    "th": "กวนครีมหน้าขาวสูตรแสบตา แต่พร้อมเปย์ค่าปิดจมูกหนักกว่าค่าเช่า",
+    "en": "Brews eye-watering bootleg cream, but tips hush money heavier than rent."
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "เจ๊นุช ขาวไว 3 วัน",
+      "en": "Nuch_GlowIn3Days"
+    },
+    "style": {
+      "th": "ขายของแทรกทุกดราม่า เอะอะแจกครีมเทสเตอร์ปิดปากลูกบ้าน",
+      "en": "Plugs her cream during every argument, offers free samples to quiet complaints"
+    }
+  },
+  "storyHooks": {
+    "templateId": "chat_13_nuch_chemical_fumes",
+    "channels": [
+      "smell"
+    ]
+  },
+  "utilityHint": null,
+  "art": {
+    "dollId": "nuch",
+    "activity": null,
+    "personalProps": [
+      "mixing_jars",
+      "cream_tubs"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "wash",
+    "caseSfx": null
+  }
+}

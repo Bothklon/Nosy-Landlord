@@ -1,4 +1,4 @@
-// v0.7.3: ย้ายเซฟข้ามเครื่อง (RR1.) + ตรวจจับการแก้เซฟแบบ 1 + รองรับเซฟเก่า v0.7.2 + ตรวจหน้าจอ 320–390px
+// ย้ายเซฟข้ามเครื่อง (RR2. แบบสั้น + รองรับ RR1. เดิม 100%) + บันทึก/โหลดไฟล์เซฟ + ตรวจจับการแก้เซฟแบบ 1 + ตรวจหน้าจอ 320–390px
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -10,16 +10,21 @@ import { tmpdir } from 'node:os';
 import { extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { E } from '../tools/load.mjs';
+import { run } from '../tools/sim.mjs';
 import { findBrowser } from '../tools/layout-check.mjs';
 import {
   SAVE_CODE_PREFIX,
+  LEGACY_SAVE_CODE_PREFIX,
   TAMPER_BADGE,
   IMPORT_ERROR,
+  IMPORT_ERROR_URL,
+  IMPORT_ERROR_TRUNCATED,
   signPayload,
   sanityCheck,
   packLocalSave,
   unpackLocalSave,
   exportSaveCode,
+  exportSaveCodeV1,
   importSaveCode,
 } from '../src/save.js';
 import { reportCard28SVG } from '../src/art_m3_cards.js';
@@ -49,22 +54,112 @@ function richSave() {
   return s;
 }
 
-test('export -> import รหัสเซฟข้ามเครื่องครบทุกค่า (รวมชื่อหอภาษาไทย ความสัมพันธ์ เรื่องเล่า สมุดลูกบ้าน โปสการ์ด)', () => {
+test('export -> import รหัสเซฟข้ามเครื่องครบทุกค่าทั้ง RR2. ใหม่และ RR1. เดิม (รวมชื่อหอภาษาไทย ความสัมพันธ์ เรื่องเล่า สมุดลูกบ้าน โปสการ์ด)', () => {
   const s = richSave();
   const code = exportSaveCode(s, {
     almanac: ['pa_toi', 'dr_ton'],
     postcards: ['title_survivor'],
   });
-  assert.ok(code.startsWith(SAVE_CODE_PREFIX), 'ต้องขึ้นต้นด้วย RR1.');
+  assert.ok(code.startsWith(SAVE_CODE_PREFIX), 'ต้องขึ้นต้นด้วย RR2.');
+  assert.equal(SAVE_CODE_PREFIX, 'RR2.');
 
   // จำลองการส่งผ่าน LINE/Messenger ที่อาจมีเว้นวรรคหรือตัดบรรทัดแทรก
   const wrapped = code.slice(0, 40) + '\n  ' + code.slice(40, 120) + '\r\n' + code.slice(120);
   const res = importSaveCode(wrapped, E);
   assert.equal(res.ok, true);
+  assert.equal(res.format, 'RR2');
   assert.equal(res.tampered, false);
   assert.deepEqual(res.state, s);
   assert.deepEqual(res.almanac, ['pa_toi', 'dr_ton']);
   assert.deepEqual(res.postcards, ['title_survivor']);
+
+  // รองรับรหัสเก่า RR1. จากรุ่นก่อน 100%
+  const legacyCode = exportSaveCodeV1(s, {
+    almanac: ['pa_toi', 'dr_ton'],
+    postcards: ['title_survivor'],
+  });
+  assert.ok(legacyCode.startsWith(LEGACY_SAVE_CODE_PREFIX), 'รหัสเก่าต้องขึ้นต้นด้วย RR1.');
+  assert.ok(code.length < legacyCode.length, 'RR2. ต้องสั้นกว่า RR1.');
+  const res1 = importSaveCode(legacyCode, E);
+  assert.equal(res1.ok, true);
+  assert.equal(res1.format, 'RR1');
+  assert.deepEqual(res1.state, s);
+  assert.deepEqual(res1.almanac, ['pa_toi', 'dr_ton']);
+  assert.deepEqual(res1.postcards, ['title_survivor']);
+});
+
+test('ขนาดรหัส RR2. ท้ายเกม (15 ห้อง แชต 120 ข้อความ วันที่ 42) สั้นกว่าเกณฑ์ Messenger (< 2,000 ตัวอักษร) และนำเข้าได้ครบ', () => {
+  const late = run('v1_full', 4042, E, { pos404: 2 });
+  assert.equal(late.rooms.length, 15);
+  assert.equal(late.chat.length, 120);
+  assert.equal(late.day, 42);
+
+  const rr1 = exportSaveCodeV1(late, { almanac: Object.keys(late.people), postcards: ['title_survivor'] });
+  const rr2 = exportSaveCode(late, { almanac: Object.keys(late.people), postcards: ['title_survivor'] });
+  assert.ok(rr1.length > 20000, `RR1 ท้ายเกมควรยาวมาก (${rr1.length})`);
+  assert.ok(rr2.startsWith('RR2.'));
+  assert.ok(rr2.length < 2000, `RR2 ท้ายเกมต้องสั้นกว่า 2,000 ตัวอักษรของ Messenger (ได้ ${rr2.length})`);
+  assert.ok(rr2.length <= 1400, `RR2 ท้ายเกมควรอยู่ราว 1,100–1,350 ตัวอักษร (ได้ ${rr2.length})`);
+
+  const imp = importSaveCode(rr2, E);
+  assert.equal(imp.ok, true);
+  assert.equal(imp.format, 'RR2');
+  assert.equal(imp.state.day, 42);
+  assert.equal(imp.state.cash, late.cash);
+  assert.equal(imp.state.peace, late.peace);
+  assert.equal(imp.state.heat, late.heat);
+  assert.equal(imp.state.rooms.length, 15);
+  assert.deepEqual(imp.state.building, late.building);
+  assert.deepEqual(imp.state.arcs, late.arcs);
+  assert.deepEqual(imp.state.rel, late.rel);
+  assert.equal(sanityCheck(imp.state), true);
+});
+
+test('แยกข้อความ error ชัดเจน: เผลอวางลิงก์เว็บ vs รหัส RR1./RR2. โดนตัดท้าย vs ลายเซ็นผิด/ถูกแก้ไข', () => {
+  const s = richSave();
+  const rr2 = exportSaveCode(s);
+  const rr1 = exportSaveCodeV1(s);
+
+  // 1) เผลอวางลิงก์เว็บแทนรหัสเซฟ
+  for (const url of [
+    'https://bothklon.github.io/Nosy-Landlord/',
+    'http://bothklon.github.io/Nosy-Landlord/?fbclid=abc',
+    'ลองเล่นเกมนี้ https://bothklon.github.io/Nosy-Landlord/',
+  ]) {
+    const r = importSaveCode(url, E);
+    assert.equal(r.ok, false);
+    assert.equal(r.reason, 'url');
+    assert.equal(r.error, IMPORT_ERROR_URL);
+  }
+
+  // 2) รหัส RR2. และ RR1. โดนตัดท้ายขาดหรือไม่ครบ
+  for (const cut of [
+    rr2.slice(0, -1),
+    rr2.slice(0, -15),
+    rr2.slice(0, 60),
+    rr2.slice(0, 21),
+    rr2.slice(0, 10),
+    rr2.slice(0, 60) + '...',
+    rr1.slice(0, -1),
+    rr1.slice(0, Math.floor(rr1.length / 2)),
+    rr1.slice(0, 80) + '…',
+  ]) {
+    const r = importSaveCode(cut, E);
+    assert.equal(r.ok, false, `must reject truncated: ${cut.slice(0, 30)}`);
+    assert.equal(r.reason, 'truncated');
+    assert.equal(r.error, IMPORT_ERROR_TRUNCATED);
+  }
+
+  // 3) แก้ลายเซ็นหรือแก้ payload 1 ตัวอักษร (ไม่ได้โดนตัดท้าย) -> ต้องขึ้น IMPORT_ERROR
+  const flipHex = c => (c === 'a' ? 'b' : 'a');
+  const badSig2 = rr2.slice(0, 6) + flipHex(rr2[6]) + rr2.slice(7);
+  assert.equal(importSaveCode(badSig2, E).error, IMPORT_ERROR);
+  const badSig1 = rr1.slice(0, 6) + flipHex(rr1[6]) + rr1.slice(7);
+  assert.equal(importSaveCode(badSig1, E).error, IMPORT_ERROR);
+  const dot2 = rr2.indexOf('.', SAVE_CODE_PREFIX.length);
+  const mid2 = dot2 + 12;
+  const badPay2 = rr2.slice(0, mid2) + (rr2[mid2] === 'A' ? 'B' : 'A') + rr2.slice(mid2 + 1);
+  assert.equal(importSaveCode(badPay2, E).error, IMPORT_ERROR);
 });
 
 test('แก้รหัสเซฟเพียง 1 ตัวอักษร หรือแก้ cash แล้วสร้าง base64 ใหม่ ต้องถูกปฏิเสธตอน import', () => {
@@ -86,17 +181,17 @@ test('แก้รหัสเซฟเพียง 1 ตัวอักษร �
   assert.equal(r2.ok, false);
   assert.equal(r2.error, IMPORT_ERROR);
 
-  // 3. แก้ cash ใน JSON แล้ว encode base64 กลับโดยใช้ลายเซ็นเดิม
+  // 3. แก้ cash ใน JSON แล้ว encode base64 กลับโดยใช้ลายเซ็นเดิม (ทั้ง RR1. และ RR2.)
   const cheated = structuredClone(s);
   cheated.cash = 999999;
   const forgedB64 = Buffer.from(JSON.stringify({ v: 1, s: cheated }), 'utf8').toString('base64url');
   const oldSig = code.slice(SAVE_CODE_PREFIX.length, dot2);
-  const r3 = importSaveCode(SAVE_CODE_PREFIX + oldSig + '.' + forgedB64, E);
+  const r3 = importSaveCode(LEGACY_SAVE_CODE_PREFIX + oldSig + '.' + forgedB64, E);
   assert.equal(r3.ok, false);
   assert.equal(r3.error, IMPORT_ERROR);
 
   // 4. รหัสมั่ว / ว่าง / prefix ผิด
-  for (const bad of ['', '   ', 'hello', 'RR2.0000000000000000.e30', 'RR1.zzzzzzzzzzzzzzzz.e30']) {
+  for (const bad of ['', '   ', 'hello', 'RR3.0000000000000000.e30', 'RR2.0000000000000000.e30', 'RR1.zzzzzzzzzzzzzzzz.e30']) {
     const r = importSaveCode(bad, E);
     assert.equal(r.ok, false);
     assert.equal(r.error, IMPORT_ERROR);
@@ -122,12 +217,17 @@ test('sanityCheck ปฏิเสธค่าผิดปกติ (NaN/Infinity
     const bad = structuredClone(s);
     mutate(bad);
     assert.equal(sanityCheck(bad), false);
-    // แม้สร้างโค้ดที่มีลายเซ็นตรงสำหรับค่าผิดปกติ importSaveCode ก็ต้องปฏิเสธ
+    // แม้สร้างโค้ดที่มีลายเซ็นตรงสำหรับค่าผิดปกติ importSaveCode ก็ต้องปฏิเสธทั้ง RR1. และ RR2.
     const b64 = Buffer.from(JSON.stringify({ v: 1, s: bad }), 'utf8').toString('base64url');
-    const signedBad = SAVE_CODE_PREFIX + signPayload('X1', b64) + '.' + b64;
-    const res = importSaveCode(signedBad, E);
-    assert.equal(res.ok, false);
-    assert.equal(res.error, IMPORT_ERROR);
+    const signedBad1 = LEGACY_SAVE_CODE_PREFIX + signPayload('X1', b64) + '.' + b64;
+    const res1 = importSaveCode(signedBad1, E);
+    assert.equal(res1.ok, false);
+    assert.equal(res1.error, IMPORT_ERROR);
+
+    const signedBad2 = exportSaveCode(bad);
+    const res2 = importSaveCode(signedBad2, E);
+    assert.equal(res2.ok, false);
+    assert.equal(res2.error, IMPORT_ERROR);
   }
 });
 
@@ -187,16 +287,16 @@ test('เซฟในเครื่องที่มีลายเซ็น�
   assert.equal(imp.tampered, true);
 });
 
-test('ใบสรุป reportCard28SVG แสดงป้าย "ปรับแต่งเซฟ" เฉพาะเมื่อ tampered=true และ version/whatsNew เป็น 0.7.3', () => {
+test('ใบสรุป reportCard28SVG แสดงป้าย "ปรับแต่งเซฟ" เฉพาะเมื่อ tampered=true และ version/whatsNew เป็น 1.0.0', () => {
   const cleanSvg = reportCard28SVG({ dormName: 'หอสุขใจ', cash: 10000, peace: 80, heat: 10, days: 28, tampered: false });
   assert.ok(!cleanSvg.includes(TAMPER_BADGE), 'เซฟปกติต้องไม่มีป้ายปรับแต่งเซฟ');
 
   const modSvg = reportCard28SVG({ dormName: 'หอสุขใจ', cash: 999999, peace: 80, heat: 10, days: 28, tampered: true });
   assert.ok(modSvg.includes(TAMPER_BADGE), 'เซฟที่ถูกปรับแต่งต้องมีป้ายปรับแต่งเซฟบนใบสรุป');
 
-  assert.equal(CUR_VER, '0.7.3');
+  assert.equal(CUR_VER, '1.0.0');
   const wn = JSON.parse(fs.readFileSync(new URL('../data/whatsNew.json', import.meta.url), 'utf8'));
-  assert.equal(wn.version, '0.7.3');
+  assert.equal(wn.version, '1.0.0');
   assert.ok(wn.items.join('\n').includes('ย้ายเซฟข้ามเครื่อง'));
   assert.ok(!/โยม|ครับ|ค่ะ/.test(wn.items.join('\n')));
 });
@@ -243,38 +343,39 @@ test('เบราว์เซอร์จริง: ปุ่มย้ายเ
 
       const cov = await ev(`(() => {
         const b = document.querySelector('[data-act=import]');
-        if (!b) return null;
-        const r = b.getBoundingClientRect();
-        return { h: Math.round(r.height), out: r.right > innerWidth + 1 || document.documentElement.scrollWidth > innerWidth + 1 };
+        const note = document.querySelector('.save-note');
+        if (!b || !note) return null;
+        const r = b.getBoundingClientRect(), nr = note.getBoundingClientRect();
+        return { h: Math.round(r.height), noteTxt: note.innerText.trim(), out: r.right > innerWidth + 1 || nr.right > innerWidth + 1 || document.documentElement.scrollWidth > innerWidth + 1 };
       })()`);
-      assert.ok(cov && cov.h >= 44 && !cov.out, `จอ ${w}px ปุ่มนำเข้าหน้าปกล้นหรือเตี้ย: ${JSON.stringify(cov)}`);
+      assert.ok(cov && cov.h >= 44 && cov.noteTxt.includes('เกมเซฟอัตโนมัติในเบราว์เซอร์นี้') && !cov.out, `จอ ${w}px หน้าปกป้ายแจ้งเตือน/ปุ่มนำเข้าล้นหรือเตี้ย: ${JSON.stringify(cov)}`);
 
-      // เปิดตั้งค่า -> ตรวจปุ่มคัดลอกและนำเข้า
+      // เปิดตั้งค่า -> ตรวจป้ายแจ้งเตือน + ปุ่มคัดลอกและนำเข้า
       await ev('document.querySelector("[data-act=set]").click()');
       await sleep(150);
       const setInfo = await ev(`(() => {
-        const d = document.querySelector('#dlg .dl'), ex = document.querySelector('#dlg [data-act=export]'), im = document.querySelector('#dlg [data-act=import]');
-        if (!d || !ex || !im) return null;
-        const dr = d.getBoundingClientRect(), er = ex.getBoundingClientRect(), ir = im.getBoundingClientRect();
-        return { exH: Math.round(er.height), imH: Math.round(ir.height), dis: ex.disabled, over: d.scrollWidth > d.clientWidth + 1 || er.right > dr.right + 1 || ir.right > dr.right + 1 };
+        const d = document.querySelector('#dlg .dl'), ex = document.querySelector('#dlg [data-act=export]'), im = document.querySelector('#dlg [data-act=import]'), note = d?.querySelector('.save-note');
+        if (!d || !ex || !im || !note) return null;
+        const dr = d.getBoundingClientRect(), er = ex.getBoundingClientRect(), ir = im.getBoundingClientRect(), nr = note.getBoundingClientRect();
+        return { exH: Math.round(er.height), imH: Math.round(ir.height), dis: ex.disabled, noteTxt: note.innerText.trim(), over: d.scrollWidth > d.clientWidth + 1 || er.right > dr.right + 1 || ir.right > dr.right + 1 || nr.right > dr.right + 1 };
       })()`);
-      assert.ok(setInfo && !setInfo.dis && setInfo.exH >= 44 && setInfo.imH >= 44 && !setInfo.over, `จอ ${w}px ปุ่มในหน้าตั้งค่าล้น: ${JSON.stringify(setInfo)}`);
+      assert.ok(setInfo && !setInfo.dis && setInfo.exH >= 44 && setInfo.imH >= 44 && setInfo.noteTxt.includes('เกมเซฟอัตโนมัติในเบราว์เซอร์นี้') && !setInfo.over, `จอ ${w}px ปุ่มในหน้าตั้งค่าล้น: ${JSON.stringify(setInfo)}`);
 
-      // กดคัดลอกรหัสเซฟ -> เปิดหน้าต่างมี textarea รหัส RR1. ไม่ล้น
+      // กดคัดลอกรหัสเซฟ -> เปิดหน้าต่างมี textarea รหัส RR2. + ปุ่มคัดลอก + ปุ่มบันทึกเป็นไฟล์เซฟ ไม่ล้น
       await ev('document.querySelector("#dlg [data-act=export]").click()');
       await sleep(150);
       const exDlg = await ev(`(() => {
-        const d = document.querySelector('#dlg .dl'), ta = document.querySelector('#savecode'), cp = document.querySelector('#dlg [data-act=copycode]');
-        if (!d || !ta || !cp) return null;
-        const dr = d.getBoundingClientRect(), tr = ta.getBoundingClientRect(), cr = cp.getBoundingClientRect();
-        return { val: ta.value.slice(0, 6), len: ta.value.length, cpH: Math.round(cr.height), over: d.scrollWidth > d.clientWidth + 1 || tr.right > dr.right + 1 || cr.right > dr.right + 1 };
+        const d = document.querySelector('#dlg .dl'), ta = document.querySelector('#savecode'), cp = document.querySelector('#dlg [data-act=copycode]'), sf = document.querySelector('#dlg [data-act=savefile]');
+        if (!d || !ta || !cp || !sf) return null;
+        const dr = d.getBoundingClientRect(), tr = ta.getBoundingClientRect(), cr = cp.getBoundingClientRect(), sr = sf.getBoundingClientRect();
+        return { val: ta.value.slice(0, 6), len: ta.value.length, cpH: Math.round(cr.height), sfH: Math.round(sr.height), over: d.scrollWidth > d.clientWidth + 1 || tr.right > dr.right + 1 || cr.right > dr.right + 1 || sr.right > dr.right + 1 };
       })()`);
-      assert.ok(exDlg && exDlg.val.startsWith('RR1.') && exDlg.len > 60 && exDlg.cpH >= 44 && !exDlg.over, `จอ ${w}px หน้าคัดลอกรหัสล้น: ${JSON.stringify(exDlg)}`);
+      assert.ok(exDlg && exDlg.val.startsWith('RR2.') && exDlg.len > 60 && exDlg.cpH >= 44 && exDlg.sfH >= 44 && !exDlg.over, `จอ ${w}px หน้าคัดลอกรหัสล้น: ${JSON.stringify(exDlg)}`);
     }
 
-    // 2. ส่งออกรหัสจริงจากเบราว์เซอร์ แล้วนำเข้าไปยังเครื่องใหม่ที่ localStorage ว่าง (รวมเทสปฏิเสธรหัสที่แก้ 1 ตัว)
+    // 2. ส่งออกรหัสจริงจากเบราว์เซอร์ (RR2.) แล้วนำเข้าไปยังเครื่องใหม่ (ทดสอบ error ลิงก์เว็บ / ตัดท้าย / แก้ไข / นำเข้าด้วยไฟล์เซฟ / นำเข้า RR1. เดิม)
     const exportedCode = await ev('document.querySelector("#savecode").value');
-    assert.ok(exportedCode.startsWith('RR1.'));
+    assert.ok(exportedCode.startsWith('RR2.'));
 
     // ล้างเครื่องใหม่ (ใส่เซฟเริ่มต้นเดิมไว้ตรวจว่าถ้านำเข้าผิดต้องไม่ทับของเดิม)
     const other = E.newGame('หอเดิมในเครื่อง', 1);
@@ -284,23 +385,61 @@ test('เบราว์เซอร์จริง: ปุ่มย้ายเ
     await ev('document.querySelector("[data-act=import]").click()');
     await sleep(150);
 
+    // ตรวจปุ่มโหลดจากไฟล์เซฟบนหน้านำเข้าไม่ล้น
+    const impDlgInfo = await ev(`(() => {
+      const d = document.querySelector('#dlg .dl'), lf = document.querySelector('#dlg [data-act=loadfile]');
+      if (!d || !lf) return null;
+      const dr = d.getBoundingClientRect(), lr = lf.getBoundingClientRect();
+      return { lfH: Math.round(lr.height), over: d.scrollWidth > d.clientWidth + 1 || lr.right > dr.right + 1 };
+    })()`);
+    assert.ok(impDlgInfo && impDlgInfo.lfH >= 44 && !impDlgInfo.over, `หน้านำเข้าปุ่มโหลดไฟล์ล้นหรือเตี้ย: ${JSON.stringify(impDlgInfo)}`);
+
+    // วางลิงก์เว็บ -> ต้องขึ้นข้อความเตือนลิงก์เว็บ
+    await ev(`(document.querySelector('#impcode').value = 'https://bothklon.github.io/Nosy-Landlord/', document.querySelector('[data-act=tryimport]').click(), 1)`);
+    await sleep(120);
+    assert.equal(await ev('document.querySelector("#imperr")?.innerText.trim()'), IMPORT_ERROR_URL);
+
+    // วางรหัสโดนตัดท้าย -> ต้องขึ้นข้อความเตือนตัดท้าย
+    await ev(`(document.querySelector('#impcode').value = ${JSON.stringify(exportedCode.slice(0, 60))}, document.querySelector('[data-act=tryimport]').click(), 1)`);
+    await sleep(120);
+    assert.equal(await ev('document.querySelector("#imperr")?.innerText.trim()'), IMPORT_ERROR_TRUNCATED);
+
     // วางรหัสที่แก้ 1 ตัว -> ต้องขึ้นข้อความปฏิเสธและไม่ทับหอเดิม
-    const tamperedCode = exportedCode.slice(0, 25) + (exportedCode[25] === 'A' ? 'B' : 'A') + exportedCode.slice(26);
+    const tamperedCode = exportedCode.slice(0, 30) + (exportedCode[30] === 'A' ? 'B' : 'A') + exportedCode.slice(31);
     await ev(`(document.querySelector('#impcode').value = ${JSON.stringify(tamperedCode)}, document.querySelector('[data-act=tryimport]').click(), 1)`);
     await sleep(150);
     const badRes = await ev('({ err: document.querySelector("#imperr")?.innerText.trim(), saved: localStorage.getItem("rentrumors.save.v2") })');
     assert.equal(badRes.err, IMPORT_ERROR);
     assert.equal(badRes.saved, otherPacked, 'รหัสผิดต้องไม่ทับเซฟเดิมในเครื่อง');
 
-    // วางรหัสที่ถูกต้อง -> ขึ้นหน้ายืนยัน -> กดยืนยัน -> เปิดเข้าหอพักเจ๊แดงซอยเก้า วันที่ 12 เงิน 18,500
-    await ev(`(document.querySelector('#impcode').value = ${JSON.stringify(exportedCode)}, document.querySelector('[data-act=tryimport]').click(), 1)`);
-    await sleep(150);
-    const hasConfirm = await ev('!!document.querySelector("#dlg [data-act=okimport]") && document.querySelector("#dlg").innerText.includes("หอพักเจ๊แดงซอยเก้า")');
-    assert.ok(hasConfirm, 'ต้องขึ้นหน้ายืนยันพร้อมชื่อหอที่นำเข้า');
+    // ทดสอบโหลดจากไฟล์เซฟ (#impfile) -> ต้องเข้าหน้ายืนยันนำเข้าเดียวกับ tryimport
+    await ev(`(() => {
+      const dt = new DataTransfer();
+      dt.items.add(new File([${JSON.stringify(exportedCode)}], 'nosy-landlord-day12.rrsave.txt', { type: 'text/plain' }));
+      const inp = document.querySelector('#impfile');
+      inp.files = dt.files;
+      inp.dispatchEvent(new Event('change'));
+      return 1;
+    })()`);
+    await sleep(200);
+    const hasFileConfirm = await ev('!!document.querySelector("#dlg [data-act=okimport]") && document.querySelector("#dlg").innerText.includes("หอพักเจ๊แดงซอยเก้า")');
+    assert.ok(hasFileConfirm, 'โหลดจากไฟล์เซฟต้องขึ้นหน้ายืนยันพร้อมชื่อหอที่นำเข้า');
     await ev('document.querySelector("#dlg [data-act=okimport]").click()');
     await sleep(250);
     const importedHud = await ev('document.querySelector("header")?.innerText || ""');
     assert.ok(importedHud.includes('หอพักเจ๊แดงซอยเก้า') && importedHud.includes('12') && importedHud.includes('18,500'), `นำเข้าแล้ว HUD ต้องตรง: ${importedHud}`);
+
+    // ทดสอบนำเข้ารหัสเก่า RR1. ในเบราว์เซอร์จริงก็ยังทำงานได้ 100%
+    const legacyRR1 = exportSaveCodeV1(s);
+    await ev('document.querySelector("[data-act=set]").click()');
+    await sleep(120);
+    await ev('document.querySelector("#dlg [data-act=import]").click()');
+    await sleep(120);
+    await ev(`(document.querySelector('#impcode').value = ${JSON.stringify(legacyRR1)}, document.querySelector('[data-act=tryimport]').click(), 1)`);
+    await sleep(150);
+    assert.equal(await ev('!!document.querySelector("#dlg [data-act=okimport]")'), true, 'รหัสเก่า RR1. ต้องยังนำเข้าในเบราว์เซอร์ได้');
+    await ev('document.querySelector("#dlg [data-act=close]").click()');
+    await sleep(120);
 
     // 3. เซฟเก่า v0.7.2 (JSON ดิบไม่มีลายเซ็น) ตอนจบเกมต้องไม่มีป้าย "ปรับแต่งเซฟ"
     const legacyWin = richSave();

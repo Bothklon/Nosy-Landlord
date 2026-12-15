@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "ghost_404",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 2,
+  "group": "D_vip_supernatural",
+  "gender": "f",
+  "trait": "polite",
+  "minDay": 1,
+  "debutGuaranteed": false,
+  "name": {
+    "th": "น้องลดา (ผีสาว 404)",
+    "en": "Lada (Room 404 Ghost)"
+  },
+  "role": {
+    "th": "ผู้เช่าหน้าซีดไม่เปิดไฟ",
+    "en": "Pale Lights-Off Tenant"
+  },
+  "rentWeekly": 0,
+  "deposit": 0,
+  "heatDaily": 0,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "pale_face",
+      "th": "หน้าซีดมาก",
+      "en": "Ghostly Pale"
+    },
+    {
+      "id": "no_lights",
+      "th": "ไม่เคยเปิดไฟ",
+      "en": "Never Turns Lights On"
+    }
+  ],
+  "secretTrait": {
+    "id": "actual_ghost",
+    "name": {
+      "th": "ผีตัวจริง",
+      "en": "Actual Ghost"
+    },
+    "desc": {
+      "th": "จ่ายเป็นแบงก์กงเต๊กหรือของเก่าหายาก (ขายได้ 5,000) แผ่ไอเย็นประหยัดค่าแอร์ห้องข้างๆ แต่หลอนคนขวัญอ่อน",
+      "en": "Pays in antique relics (worth 5,000) and chills nearby rooms for free AC, but terrifies timid tenants."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 0,
+      "smell": 0,
+      "weird": 3,
+      "safety": 0
+    },
+    "emitDirections": [
+      "left",
+      "right",
+      "down"
+    ],
+    "sensitivities": {
+      "noise": 0.5,
+      "smell": 0.5,
+      "weird": 0
+    },
+    "specialRule": "Pays 5,000 via antique drop every week; cools adjacent secondhand AC (0% breakdown); triggers Ghost Hunt combo with Pam."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [
+      "mu"
+    ],
+    "moveStubborn": "refuse",
+    "onlyRoom": "404"
+  },
+  "interview": {
+    "intro": {
+      "th": "สวัสดีค่ะ... หนูขอนอนห้องใต้หลังคาได้ไหมคะ... ที่นี่เย็นสบายดี...",
+      "en": "Hello... may I stay in the attic room?... It feels so cool here..."
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "เอ่อ... ทำไมเดินไม่มีเสียงฝีเท้าเลย?",
+          "en": "Uh... why do your footsteps make no sound?"
+        },
+        "reply": {
+          "th": "หนูเกรงใจห้องข้างล่างค่ะ... เลยลอยเอา... แค่กๆ หมายถึงใส่สลิปเปอร์นุ่มๆ ค่ะ",
+          "en": "Didn't want to bother downstairs... so I float... ahem, I mean soft slippers."
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "จ่ายค่าเช่าแบบโอนหรือเงินสด?",
+          "en": "Bank transfer or cash?"
+        },
+        "reply": {
+          "th": "หนูมีแต่แบงก์สีทองกับกำไลโบราณสมัยรัชกาลก่อน... รับไหมคะ?",
+          "en": "I only have joss paper and antique bangles from a century ago... will those do?"
+        },
+        "clueLevel": "high"
+      }
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "อุ๊ยต๊าย! คุณน้อง! นี่มันไม่ใช่คนแล้ว เท้าไม่แตะพื้นเลย! แต่อาจารย์ดูแล้วน้องเค้ามาดี แผ่ไอเย็นช่วยประหยัดค่าไฟได้นะจ๊ะ",
+      "en": "Whoa, honey! Her feet aren't touching the floor! Friendly spirit though—free air conditioning for the neighbors!"
+    },
+    "bluff": {
+      "th": "คนนี้แค่เป็นโลหิตจาง กินตับหวานสองจานก็หายซีดแล้ว!",
+      "en": "Just mild anemia! Two bowls of pork liver and she'll be rosy!"
+    }
+  },
+  "almanac": {
+    "th": "ผีสาวห้องใต้หลังคาผู้สุภาพขี้เหงา จ่ายเป็นของเก่าหายากและแถมแอร์ธรรมชาติ 18 องศา",
+    "en": "Polite, lonely attic ghost who pays in antiques and provides free 18°C cooling."
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "ลดา_404",
+      "en": "Lada_404"
+    },
+    "style": {
+      "th": "พิมพ์ช้า เว้นวรรคหลอนๆ แต่จริงๆ นิสัยสุภาพขี้เหงา",
+      "en": "Eerie ellipses... yet surprisingly polite and lonely"
+    }
+  },
+  "storyHooks": {
+    "templateId": "chat_14_ghost_404_chill",
+    "channels": [
+      "weird"
+    ]
+  },
+  "utilityHint": null,
+  "art": {
+    "dollId": "ghost_404",
+    "activity": "zzz",
+    "personalProps": [
+      "floating_paper",
+      "frost_lantern"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "ghost",
+    "caseSfx": "ghost"
+  }
+}

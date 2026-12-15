@@ -141,8 +141,8 @@ test('เบราว์เซอร์จริง: ตึก 3 ชั้นห
     })()`);
     assert.equal(evePaused, 0, 'เปิดแชตตอนค่ำแล้วฉากหลังยังไม่หยุดแอนิเมชัน');
 
-    // 3. หน้าจบเกมมีปุ่มค่ากาแฟ (เข้าวันที่ 28 ค่ำแล้วกดจบวันให้ขึ้นหน้าชนะจริง)
-    s.day = 28; s.phase = 'evening'; s.incidents = []; s.visitor = null; s.bill = null; s.cash = 50000;
+    // 3. หน้าจบเกมมีปุ่มค่ากาแฟ (เข้าวันสุดท้ายค่ำแล้วกดจบวันให้ขึ้นหน้าชนะจริง)
+    s.day = E.B.days; s.phase = 'evening'; s.incidents = []; s.visitor = null; s.bill = null; s.cash = 50000;
     await ev(`(localStorage.setItem('rentrumors.save.v2', ${JSON.stringify(JSON.stringify(s))}), 1)`);
     await go();
     await ev('document.querySelector("[data-act=cont]").click()');

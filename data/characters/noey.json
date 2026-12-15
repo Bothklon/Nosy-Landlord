@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "id": "noey",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 1,
+  "group": "B_chaos",
+  "gender": "f",
+  "trait": "polite",
+  "minDay": 1,
+  "debutGuaranteed": false,
+  "name": {
+    "th": "น้องเนย",
+    "en": "Noey"
+  },
+  "role": {
+    "th": "สาวหวานรักสัตว์",
+    "en": "Sweet Animal Lover"
+  },
+  "rentWeekly": 4500,
+  "deposit": 4500,
+  "heatDaily": 0,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "polite_sweet",
+      "th": "เรียบร้อย",
+      "en": "Sweet & Polite"
+    },
+    {
+      "id": "animal_lover",
+      "th": "รักสัตว์",
+      "en": "Animal Lover"
+    }
+  ],
+  "engineTraits": [
+    "เรียบร้อย",
+    "รักสัตว์"
+  ],
+  "secretTrait": {
+    "id": "seven_secret_cats",
+    "name": {
+      "th": "แอบเลี้ยงแมว 7 ตัว",
+      "en": "7 Secret Cats"
+    },
+    "desc": {
+      "th": "หอห้ามเลี้ยงสัตว์แต่แอบเลี้ยง 7 ตัว กลิ่นกระบะทราย+เสียงวิ่งลงล่าง แต่ช่วยไล่หนูทั้งชั้น",
+      "en": "Smuggles 7 cats despite no-pet rules. Litter smell + zoomies downstairs, but keeps rats away."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 1,
+      "smell": 2,
+      "weird": 0,
+      "safety": 1
+    },
+    "emitDirections": [
+      "left",
+      "right",
+      "down"
+    ],
+    "engineEmits": [
+      {
+        "type": "noise",
+        "level": 1,
+        "dirs": [
+          "down"
+        ]
+      },
+      {
+        "type": "smell",
+        "level": 2,
+        "dirs": [
+          "down"
+        ]
+      }
+    ],
+    "sensitivities": {},
+    "specialRule": "Emits cat litter smell + paw zoomies downward; triggers Stolen Som Tum combo next to Auntie Toi."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [
+      "cat"
+    ],
+    "moveStubborn": "normal",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "สวัสดีค่ะพี่ หนูอยู่คนเดียวเงียบๆ ไม่ค่อยออกไปไหนค่ะ",
+      "en": "Hello! I live alone, very quiet, rarely even go out."
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "เอ๊ะ ในกระเป๋าเป้ที่ขยับได้นั่น... เสียงอะไรร้องเหมียว?",
+          "en": "Uh, why is your backpack moving and meowing?"
+        },
+        "reply": {
+          "th": "อ๋อ! ริงโทนมือถือหนูเองค่ะพี่ รุ่นใหม่มันสั่นได้ด้วย แหะๆ",
+          "en": "Oh! That's just my new ringtone! It vibrates really realistically, haha!"
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "ทำไมขนถุงทรายขึ้นมาตั้ง 4 กระสอบ?",
+          "en": "Why are you carrying four bags of sand?"
+        },
+        "reply": {
+          "th": "หนู... เอาไว้ยกเวทออกกำลังกายในห้องค่ะ!",
+          "en": "I... use them as dumbbells for home workouts!"
+        },
+        "clueLevel": "high"
+      }
+    ],
+    "engineQa": [
+      [
+        "เลี้ยงสัตว์ไหม?",
+        "ไม่เลยค่ะ! ...เมี้ยว... เสียงท้องค่ะ"
+      ],
+      [
+        "ของเยอะไหม?",
+        "มีทรายแค่แปดกระสอบเองค่ะ"
+      ],
+      [
+        "อยู่กี่คน?",
+        "คนเดียวค่ะ ถ้านับเฉพาะคน"
+      ]
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "แม่หนูคนนี้ไม่ได้มาตัวคนเดียว! อาจารย์เห็นวิญญาณขนฟู 7 ดวงเดินตามต้อยๆ... ไม่ใช่ผีนะ แมวส้มล้วนๆ!",
+      "en": "She's not alone! I see 7 fluffy spirits trailing her... not ghosts, just chonky orange cats!"
+    },
+    "bluff": {
+      "th": "ดวงนี้แพ้ขนสัตว์ขั้นรุนแรง ห่างไกลสัตว์เลี้ยงร้อยเปอร์เซ็นต์!",
+      "en": "Severely allergic to fur! 100% pet-free aura!"
+    }
+  },
+  "almanac": {
+    "th": "ยืนยันว่าอยู่คนเดียว ทั้งที่เสียงเหมียวประสานเสียงดังออกมา 7 คีย์ไม่ซ้ำกัน",
+    "en": "Swears she lives alone despite 7 distinct meows harmonizing behind the door."
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "เนยเนย ✿",
+      "en": "NoeyNoey ✿"
+    },
+    "style": {
+      "th": "น่ารัก ขี้เกรงใจ ชอบส่งรูปสติกเกอร์แมวแล้วรีบยกเลิกข้อความ",
+      "en": "Sweet, apologetic, accidentally sends cat pics then unsends them"
+    }
+  },
+  "storyHooks": {
+    "templateId": "chat_08_noey_secret_cats",
+    "channels": [
+      "smell",
+      "noise"
+    ]
+  },
+  "utilityHint": null,
+  "art": {
+    "dollId": "noey",
+    "activity": null,
+    "personalProps": [
+      "cat_bowls",
+      "litter_bag"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "steps",
+    "caseSfx": "cat"
+  }
+}

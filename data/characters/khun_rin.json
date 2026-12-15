@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "khun_rin",
+  "kind": "visitor",
+  "origin": "cross_paper_oracle",
+  "status": "active",
+  "name": {
+    "th": "คุณริน",
+    "en": "Khun Rin"
+  },
+  "role": {
+    "th": "เจ้าหน้าที่ตรวจบิลนอกเวรจาก Paper Oracle",
+    "en": "Off-Duty Inspector from Paper Oracle"
+  },
+  "rule": {
+    "minDay": 29,
+    "maxDay": 42,
+    "exactDay": null,
+    "cooldown": 7,
+    "chance": 0.35,
+    "minActive": 4,
+    "buildingWide": false
+  },
+  "entryLine": {
+    "th": "คุณริน: สวัสดีค่ะเจ้าของหอ เดินผ่านตึกพอดีเลยแวะดูบิลค่าน้ำค่าไฟกับทะเบียนผู้เช่าหน่อยนะคะ ว่าคิดตรงเรตไหม?",
+    "en": "Khun Rin: Hello, landlord. Just passing by and checking whether your utility rates and tenant logs are by the book."
+  },
+  "choices": [
+    {
+      "id": "settle_paperwork",
+      "label": {
+        "th": "จัดชุดเอกสารพร้อมค่าธรรมเนียมเรียบร้อย",
+        "en": "File full paperwork and fee"
+      },
+      "effects": {
+        "cash": -900,
+        "heat": -10,
+        "peace": 4
+      }
+    },
+    {
+      "id": "open_books_free",
+      "label": {
+        "th": "เปิดสมุดบัญชีให้ดูตรงๆ เลย",
+        "en": "Show the ledger openly"
+      },
+      "effects": {
+        "cash": 0,
+        "peace": 2,
+        "heat": 5
+      }
+    },
+    {
+      "id": "promise_audit",
+      "label": {
+        "th": "ขอเวลารวมบิลส่งตรวจสัปดาห์หน้า",
+        "en": "Ask for time until next week"
+      },
+      "effects": {
+        "cash": 0,
+        "peace": -2,
+        "heat": 3
+      }
+    }
+  ],
+  "art": {
+    "visitorId": "visitor_khun_rin",
+    "bannerId": null
+  },
+  "audio": {
+    "entrySfx": "paper",
+    "caseSfx": "cash",
+    "lifeSfx": null
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "id": "oat",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 2,
+  "group": "C_shady",
+  "gender": "m",
+  "trait": "broke",
+  "minDay": 1,
+  "debutGuaranteed": false,
+  "name": {
+    "th": "โอ๊ต",
+    "en": "Oat"
+  },
+  "role": {
+    "th": "เซลส์หนุ่มใส่ทอง",
+    "en": "Gold-Chain Salesman"
+  },
+  "rentWeekly": 8000,
+  "deposit": 8000,
+  "heatDaily": 4,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "smooth_talker",
+      "th": "พูดเก่ง",
+      "en": "Smooth Talker"
+    },
+    {
+      "id": "gold_chains",
+      "th": "ใส่ทองเส้นโต",
+      "en": "Flashy Gold"
+    }
+  ],
+  "secretTrait": {
+    "id": "loan_shark_target",
+    "name": {
+      "th": "หนีเจ้าหนี้นอกระบบ",
+      "en": "Dodging Loan Sharks"
+    },
+    "desc": {
+      "th": "แอบกบดานในห้อง เรียกแขกพิเศษ 'แก๊งเจ้าหนี้' มาทวงหน้าตึกเป็นระยะ",
+      "en": "Hiding out from loan sharks—periodically summons Debt Collectors to the lobby."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 1,
+      "smell": 0,
+      "weird": 2,
+      "safety": -2
+    },
+    "emitDirections": [
+      "left",
+      "right"
+    ],
+    "sensitivities": {
+      "noise": 1,
+      "smell": 1,
+      "weird": 1
+    },
+    "specialRule": "Chance to summon Debt Collector visitor unless Room has Triple Steel Lock or Paper Oracle Anti-Debt Talisman."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [],
+    "moveStubborn": "normal",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "เฮียครับ ผมเซลส์ขายรถ เงินดีจ่ายหนัก ขอห้องที่คนนอกมองไม่เห็นจากถนนนะเฮีย",
+      "en": "Boss, I sell luxury cars. Big money—just give me a room hidden from the street."
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "ทำไมตอนเดินเข้ามาต้องหันมองซ้ายขวาตลอด?",
+          "en": "Why did you keep looking over your shoulder?"
+        },
+        "reply": {
+          "th": "แฟนคลับเยอะครับเฮีย! เอ่อ... ช่วงนี้ถ้ามีคนใส่หมวกกันน็อกมาถามหาผม บอกว่าไม่มีคนชื่อโอ๊ตนะ",
+          "en": "Too many fans, boss! Uh, if guys in bike helmets ask for Oat, you never saw me."
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "สร้อยทองเส้นนี้หนักกี่บาทเนี่ย?",
+          "en": "How heavy is that gold chain?"
+        },
+        "reply": {
+          "th": "ของแท้... เอ๊ย ชุบหนาหน่อยครับ พอดีเอาไว้สร้างความน่าเชื่อถือ",
+          "en": "100% real... plated! Gotta look trustworthy for clients."
+        },
+        "clueLevel": "medium"
+      }
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "พ่อหนุ่มทองปลอมคนนี้เจ้ากรรมนายเวรขี่มอเตอร์ไซค์ตามมาติดๆ! เตรียมกลอนเหล็กหรือเช่าผ้ายันต์กันเจ้าหนี้ไว้เลยนะคุณน้อง",
+      "en": "Fake gold, very real debt collectors on scooters! Get steel locks or my anti-debt talisman, fast."
+    },
+    "bluff": {
+      "th": "ลูกหลานเศรษฐีตัวจริง มีบอดี้การ์ดคอยคุ้มกันฟรีๆ!",
+      "en": "Genuine billionaire heir! Comes with free bodyguards!"
+    }
+  },
+  "almanac": {
+    "th": "ใส่ทองเส้นโตแต่ซ่อนใต้เตียงทุกครั้งที่ได้ยินเสียงมอเตอร์ไซค์เบิ้ลหน้าหอ",
+    "en": "Flashes chunky gold chains, hides under the bed whenever scooters rev outside."
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "Oat_RichMan",
+      "en": "Oat_RichMan"
+    },
+    "style": {
+      "th": "ขี้โม้ แกล้งรวย แต่พอมีคนเคาะประตูจะรีบพิมพ์ถามในกลุ่มไลน์ว่าใครมา",
+      "en": "Braggy hustler, panics in group chat whenever someone knocks downstairs"
+    }
+  },
+  "storyHooks": {
+    "templateId": "chat_12_oat_loan_sharks",
+    "channels": [
+      "weird",
+      "noise"
+    ]
+  },
+  "utilityHint": null,
+  "art": {
+    "dollId": "oat",
+    "activity": "flash",
+    "personalProps": [
+      "gold_chain_box",
+      "helmet"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "swipe",
+    "caseSfx": "knock"
+  }
+}

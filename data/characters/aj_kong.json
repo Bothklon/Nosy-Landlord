@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "aj_kong",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 2,
+  "group": "D_vip_supernatural",
+  "gender": "m",
+  "trait": "hothead",
+  "minDay": 1,
+  "debutGuaranteed": false,
+  "name": {
+    "th": "อาจารย์คง",
+    "en": "Master Kong"
+  },
+  "role": {
+    "th": "ร่างทรงสายโวยวาย",
+    "en": "Loud Spirit Medium"
+  },
+  "rentWeekly": 5500,
+  "deposit": 5500,
+  "heatDaily": 2,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "white_robes",
+      "th": "ใส่ชุดขาว",
+      "en": "White Robes"
+    },
+    {
+      "id": "incense_burner",
+      "th": "จุดธูปตลอด",
+      "en": "Constant Incense"
+    }
+  ],
+  "secretTrait": {
+    "id": "3am_exorcism",
+    "name": {
+      "th": "สวดไล่ผีตีสาม",
+      "en": "3 AM Exorcism Chants"
+    },
+    "desc": {
+      "th": "สวดโหยหวนตีสามทั้งชั้น กลิ่นธูปคลุ้ง และปะทะตรงกับผีสาว 404 & อาจารย์หมอดูหน้าหอ",
+      "en": "Howls exorcism chants at 3 AM with heavy incense; clashes directly with Room 404 Ghost and Paper Oracle."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 2,
+      "smell": 2,
+      "weird": 2,
+      "safety": 1
+    },
+    "emitDirections": [
+      "left",
+      "right",
+      "up",
+      "down"
+    ],
+    "sensitivities": {
+      "noise": 0.5,
+      "smell": 0.2,
+      "weird": 0
+    },
+    "specialRule": "Neutralizes ghost fear in adjacent rooms, but emits chant noise + incense smell; triggers rivalry event with Paper Oracle."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [
+      "mu"
+    ],
+    "moveStubborn": "grumble",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "หอนี้ฮวงจุ้ยแรงนะเจ้าหนู ข้าขอเช่าไว้ตั้งหิ้งบูชา รับรองผีไม่กล้าหือ!",
+      "en": "Strong feng shui here, kid. Let me set up my altar—no ghost will dare blink!"
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "ปกติลุงตื่นมาทำอะไรช่วงกี่โมง?",
+          "en": "What time do you usually hold rituals?"
+        },
+        "reply": {
+          "th": "ยามวิกาลตีสามสิวะ! ยิ่งสวดดัง วิญญาณยิ่งเกรงใจ ฮ่าๆๆ!",
+          "en": "3 AM sharp! The louder the chant, the faster spirits run, hahaha!"
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "รู้จักหมอดูตรงฟุตบาทหน้าหอไหม?",
+          "en": "Know the fortune teller on the sidewalk outside?"
+        },
+        "reply": {
+          "th": "ชิ! พวกสายมูต้มตุ๋นแย่งลูกค้าข้า อย่าให้เจอหน้าเชียว!",
+          "en": "Tch! That sidewalk rival stealing my clients! Don't let me catch them!"
+        },
+        "clueLevel": "medium"
+      }
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "โอ๊ย คู่แข่งเก่าอาจารย์เอง! ตาแก่นี่ชอบสวดตีสามเสียงดังลั่นหอ ควันธูปท่วมเหมือนไฟไหม้ คิดดีๆ นะน้องเจ้าของหอ",
+      "en": "Ugh, my old rival! Chants at 3 AM with enough incense to trigger fire alarms. Think twice, honey!"
+    },
+    "bluff": {
+      "th": "คนนี้ผู้ทรงศีลเงียบๆ ไม่จุดธูป ไม่ส่งเสียงเลยจ้า!",
+      "en": "Silent meditative sage! Zero incense, zero noise!"
+    }
+  },
+  "almanac": {
+    "th": "ร่างทรงชุดขาวคู่ปรับตลอดกาลของอาจารย์หมอดูหน้าหอ ชอบสวดตีสามและขายน้ำมนต์ในกลุ่มไลน์",
+    "en": "3 AM chanting medium and eternal rival of our sidewalk Paper Oracle."
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "อ.คง ศิษย์ปู่ฤๅษี",
+      "en": "MasterKong_999"
+    },
+    "style": {
+      "th": "พิมพ์ตัวใหญ่ ชอบทักว่าลูกบ้านคนอื่นมีของ แล้วขายน้ำมนต์",
+      "en": "ALL-CAPS drama, insists everyone is cursed, pitches holy water"
+    }
+  },
+  "storyHooks": {
+    "templateId": "chat_17_aj_kong_3am_chant",
+    "channels": []
+  },
+  "utilityHint": null,
+  "art": {
+    "dollId": "aj_kong",
+    "activity": null,
+    "personalProps": [
+      "incense_burner",
+      "amulet_tray"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "chant",
+    "caseSfx": "chant"
+  }
+}

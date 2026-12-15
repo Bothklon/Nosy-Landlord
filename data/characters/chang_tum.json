@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "id": "chang_tum",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 4,
+  "group": "B_chaos",
+  "gender": "m",
+  "trait": "broke",
+  "minDay": 19,
+  "debutGuaranteed": true,
+  "name": {
+    "th": "ช่างตั้ม",
+    "en": "Mechanic Tum"
+  },
+  "role": {
+    "th": "ช่างแอร์ซ่อมของใช้ในห้อง",
+    "en": "Freelance AC Technician"
+  },
+  "rentWeekly": 4600,
+  "deposit": 4600,
+  "heatDaily": 0,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "handyman_tools",
+      "th": "พกกระเป๋าเครื่องมือ",
+      "en": "Carries Tool Bag"
+    },
+    {
+      "id": "odd_job_hours",
+      "th": "ซ่อมเครื่องใช้ในห้อง",
+      "en": "Repairs Gear In-Room"
+    }
+  ],
+  "secretTrait": {
+    "id": "drill_and_ac_saver",
+    "name": {
+      "th": "ลองสว่าน & ซ่อมแอร์ข้างห้อง",
+      "en": "Test Drill & Neighbor AC Saver"
+    },
+    "desc": {
+      "th": "ลองสว่านและหัวแร้งเสียงดังเป็นช่วงๆ แต่ช่วยลดมุกแอร์มือสองไฟตกในห้องข้างๆ ได้",
+      "en": "Tests drills and soldering irons noisily at times, yet prevents secondhand AC breakdowns next door."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 1,
+      "smell": 1,
+      "weird": 0,
+      "safety": 1
+    },
+    "emitDirections": [
+      "left",
+      "right",
+      "down"
+    ],
+    "sensitivities": {
+      "noise": 0.5,
+      "smell": 0.7,
+      "weird": 1
+    },
+    "specialRule": "Emits occasional drill noise and solder smell, while stabilizing secondhand AC units next door."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [],
+    "moveStubborn": "normal",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "หวัดดีครับเจ้าของหอ ผมรับงานซ่อมแอร์กับพัดลมฟรีแลนซ์ มีห้องให้เก็บอะไหล่สักห้องไหมครับ",
+      "en": "Hey landlord, I'm a freelance AC repair guy. Got a room where I can stash a crate of parts?"
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "ในห้องมีซ่อมเสียงดังหรือกลิ่นบัดกรีไหม?",
+          "en": "Do you make noise or soldering smells in the room?"
+        },
+        "reply": {
+          "th": "แหะๆ มีลองสว่านกับหัวแร้งตอนบ่ายบ้างครับ แต่ถ้าแอร์ห้องข้างๆ ไฟตก เรียกผมเช็กให้ฟรีได้เลย!",
+          "en": "Heh, occasional afternoon drill tests and solder fumes—but if a neighbor's sketchy AC trips, I fix it free!"
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "ค่าเช่าหรือค่าปรับจ่ายตรงเวลาไหม?",
+          "en": "Are you good with rent and fine deadlines?"
+        },
+        "reply": {
+          "th": "ช่วงงานเข้าโอนไวครับ ช่วงลูกค้าเบี้ยวอาจขอผ่อนนิดหน่อยนะพี่",
+          "en": "Fast when gigs roll in; if clients stiff me, I might stall a bit."
+        },
+        "clueLevel": "medium"
+      },
+      {
+        "question": {
+          "th": "ชอบห้องแต่งแบบไหน?",
+          "en": "Any room setup preferences?"
+        },
+        "reply": {
+          "th": "ขอแค่มีปลั๊กไฟดีๆ ผมอยู่ได้หมดครับ ไม่เรื่องมาก",
+          "en": "Just decent outlets and I'm good, zero fuss."
+        },
+        "clueLevel": "low"
+      }
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "หนุ่มช่างคนนี้มือดีมีวิชาติดตัวนะคุณน้อง! เอาไปอยู่ติดห้องแอร์มือสองสิ ช่างช่วยดูไม่ให้ไฟตก แต่ระวังเสียงสว่านตอนบ่ายด้วยล่ะ!",
+      "en": "Handy aura on this guy, honey! Park him beside a sketchy secondhand AC and it won't trip—just watch his afternoon drill tests!"
+    },
+    "bluff": {
+      "th": "พ่อหนุ่มพนักงานออฟฟิศนั่งพิมพ์งานเงียบๆ มือไม่เคยจับไขควงเลยจ้า!",
+      "en": "Quiet desk jockey! Never touched a screwdriver in his life!"
+    }
+  },
+  "almanac": {
+    "th": "ช่างแอร์อารมณ์ดีที่หอบสว่านมาลองในห้อง จนข้างห้องสะดุ้งแต่แอร์มือสองรอดตายทุกเครื่อง",
+    "en": "Upbeat AC tech whose afternoon drill tests rattle walls while saving every sketchy AC next door."
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "ตั้ม_ช่างแอร์ซิ่ง",
+      "en": "Tum_ACTech"
+    },
+    "style": {
+      "th": "กันเอง พูดสั้นๆ สไตล์ช่าง พร้อมอาสาเช็กไฟแลกค่าน้ำมัน",
+      "en": "Easygoing handyman slang, always offering quick AC fixes"
+    }
+  },
+  "storyHooks": {
+    "templateId": null,
+    "channels": [
+      "noise",
+      "smell"
+    ]
+  },
+  "utilityHint": {
+    "th": "มิเตอร์ห้อง {room} ({name}) กินไฟกระตุกเป็นจังหวะ ช่างตั้มบอกน่าจะมีคนเสียบเครื่องใช้ไฟหนักหรือต่อพ่วงผิดปกติ",
+    "en": "Room {room} ({name})'s meter keeps spiking in bursts—heavy appliance draw!"
+  },
+  "art": {
+    "dollId": "chang_tum",
+    "activity": null,
+    "personalProps": [
+      "parts_crate",
+      "soldering_iron"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "steps",
+    "caseSfx": "spark",
+    "entrySfx": "door"
+  }
+}
