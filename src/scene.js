@@ -96,6 +96,7 @@ const modularPreset = (decorId, bedId, deskId, acId, tid) => () => {
 Object.assign(ROOM, ROOMS_M2, {
   pa_somsri: modularPreset('wall_cozy', 'bed_wood', 'desk_wood', 'ac_default', 'pa_somsri'),
   chang_tum: modularPreset('decor_default', 'bed_wood', 'desk_wood', 'ac_standard', 'chang_tum'),
+  nong_cha: modularPreset('wall_cozy', 'bed_wood', 'desk_gaming', 'ac_standard', 'nong_cha'),
   noo_na: modularPreset('wall_cozy', 'bed_wood', 'desk_wood', 'ac_standard', 'noo_na'),
   sia_peng: modularPreset('wall_luxury', 'bed_luxury', 'desk_luxury', 'ac_inverter_ch', 'sia_peng'),
   lung_sak: modularPreset('wall_cozy', 'bed_wood', 'desk_wood', 'ac_default', 'lung_sak'),

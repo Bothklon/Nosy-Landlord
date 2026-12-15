@@ -89,7 +89,7 @@ test('export -> import รหัสเซฟข้ามเครื่องค
 });
 
 test('ขนาดรหัส RR2. ท้ายเกม (15 ห้อง แชต 120 ข้อความ วันที่ 42) สั้นกว่าเกณฑ์ Messenger (< 2,000 ตัวอักษร) และนำเข้าได้ครบ', () => {
-  const late = run('v1_full', 4042, E, { pos404: 2 });
+  const late = run('v1_full', 4044, E, { pos404: 2 });
   assert.equal(late.rooms.length, 15);
   assert.equal(late.chat.length, 120);
   assert.equal(late.day, 42);
