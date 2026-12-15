@@ -134,16 +134,17 @@ test('เซฟเก่า v0.7.0 / v0.7.1 ที่ไม่มีช่อง
   assert.equal(E.load(JSON.stringify({ ...saved, evicted: 'yes' })), null, 'ค่า evicted ผิดชนิดต้องไม่ผ่าน');
 });
 
-test('whatsNew.json ตรงกับ version.json มีครบเรื่องเด่น V.1 และไม่มีคำต้องห้าม', () => {
+test('whatsNew.json ตรงกับ version.json มีครบเรื่องเด่น V.1.1 และไม่มีคำต้องห้าม', () => {
   const ver = JSON.parse(fs.readFileSync(new URL('../version.json', import.meta.url), 'utf8')).version;
   const wn = JSON.parse(fs.readFileSync(new URL('../data/whatsNew.json', import.meta.url), 'utf8'));
   assert.equal(wn.version, ver);
   const txt = wn.items.join('\n');
-  assert.ok(txt.includes('5 ชั้น') && txt.includes('42 วัน'), 'ต้องมีเรื่องเด่นขยายตึก 5 ชั้นและ 42 วัน');
-  assert.ok(txt.includes('เฟอร์นิเจอร์'), 'ต้องมีเรื่องเฟอร์นิเจอร์แต่งห้อง');
-  assert.ok(txt.includes('RR2.'), 'ต้องมีเรื่องรหัสย้ายเซฟแบบสั้น RR2.');
+  assert.ok(txt.includes('ห้องเดียวกัน'), 'ต้องมีเรื่องแฟนกันย้ายมาอยู่ห้องเดียวกัน');
+  assert.ok(txt.includes('ทะเลาะ') && txt.includes('ผนังกันเสียง'), 'ต้องมีเรื่องคู่รักทะเลาะและผนังกันเสียง');
+  assert.ok(txt.includes('น้องชา'), 'ต้องมีเรื่องน้องชา');
   assert.ok(!/โยม|ครับ|ค่ะ|Rent & Rumors/i.test(txt), 'โน้ตต้องเป็นกลางและไม่มีคำต้องห้าม');
 });
+
 
 const browser = findBrowser();
 test('เบราว์เซอร์จริง: ปุ่มเชิญออก หน้ายืนยัน เหตุผลตอนกดไม่ได้ และไม่ล้นบนจอ 320/360/390px', { skip: !browser && 'ไม่เจอ Edge/Chrome ในเครื่อง', timeout: 120000 }, async () => {
