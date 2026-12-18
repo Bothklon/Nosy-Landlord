@@ -1,5 +1,6 @@
 import { DOLLS_M2 } from './art_m2.js';
 import { DOLLS_V1 } from './art_v1.js';
+import { v4Ink } from './ink_v4.js';
 // หุ่นกระดาษลูกบ้าน: แยกหัว ตัว แขน ขา (0 อนิเมชันวนใน SVG)
 const INK = '#231a14', CREAM = '#f4ecd8', r = (x, y, w, h, f, o = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`, p = (d, f) => `<path d="${d}" fill="${f}"/>`, c = (x, y, q, f) => `<circle cx="${x}" cy="${y}" r="${q}" fill="${f}"/>`, l = (d, s, w = 2) => `<path class="ln" d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round"/>`;
 const SHORT = 'M27 42Q22 8 50 6Q78 8 73 42L69 30Q60 20 46 24L31 31Z';
@@ -36,6 +37,6 @@ function parts(id, plain) {
 const cut = (g, cls) => `<g class="${cls}"><g class="rim">${g}</g>${g}</g>`;
 export function doll(id) {
   const d = parts(id);
-  return `<svg class="doll" viewBox="0 -8 100 184" aria-hidden="true"><ellipse cx="50" cy="171" rx="34" ry="5" fill="#0004"/>${cut(d.legs, 'legs')}<g class="up">${d.back ? cut(d.back, 'bk') : ''}${cut(d.armL, 'armL')}${cut(d.body, 'torso')}${cut(d.armR, 'armR')}${cut(d.head, 'head')}</g></svg>`;
+  return v4Ink(`<svg class="doll" viewBox="0 -8 100 184" aria-hidden="true"><ellipse cx="50" cy="171" rx="34" ry="5" fill="#0004"/>${cut(d.legs, 'legs')}<g class="up">${d.back ? cut(d.back, 'bk') : ''}${cut(d.armL, 'armL')}${cut(d.body, 'torso')}${cut(d.armR, 'armR')}${cut(d.head, 'head')}</g></svg>`);
 }
-export function face(id, plain) { const d = parts(id, plain); return `<svg class="doll" viewBox="10 -8 80 96" aria-hidden="true">${cut(d.back + d.body + d.head, 'h')}</svg>`; }
+export function face(id, plain) { const d = parts(id, plain); return v4Ink(`<svg class="doll" viewBox="10 -8 80 96" aria-hidden="true">${cut(d.back + d.body + d.head, 'h')}</svg>`); }

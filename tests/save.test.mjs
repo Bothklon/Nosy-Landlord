@@ -90,7 +90,7 @@ test('export -> import รหัสเซฟข้ามเครื่องค
 
 test('ขนาดรหัส RR2. ท้ายเกม (15 ห้อง แชต 120 ข้อความ วันที่ 42) สั้นกว่าเกณฑ์ Messenger (< 2,000 ตัวอักษร) และนำเข้าได้ครบ', () => {
   const late = run('v1_full', 4044, E, { pos404: 2 });
-  assert.equal(late.rooms.length, 15);
+  assert.equal(late.rooms.length, 30);
   assert.equal(late.chat.length, 120);
   assert.equal(late.day, 42);
 
@@ -108,7 +108,7 @@ test('ขนาดรหัส RR2. ท้ายเกม (15 ห้อง แ�
   assert.equal(imp.state.cash, late.cash);
   assert.equal(imp.state.peace, late.peace);
   assert.equal(imp.state.heat, late.heat);
-  assert.equal(imp.state.rooms.length, 15);
+  assert.equal(imp.state.rooms.length, 30);
   assert.deepEqual(imp.state.building, late.building);
   assert.deepEqual(imp.state.arcs, late.arcs);
   assert.deepEqual(imp.state.rel, late.rel);
@@ -287,17 +287,16 @@ test('เซฟในเครื่องที่มีลายเซ็น�
   assert.equal(imp.tampered, true);
 });
 
-test('ใบสรุป reportCard28SVG แสดงป้าย "ปรับแต่งเซฟ" เฉพาะเมื่อ tampered=true และ version/whatsNew เป็น 1.0.0', () => {
+test('ใบสรุป reportCard28SVG แสดงป้าย "ปรับแต่งเซฟ" เฉพาะเมื่อ tampered=true และ version/whatsNew ตรงกัน', () => {
   const cleanSvg = reportCard28SVG({ dormName: 'หอสุขใจ', cash: 10000, peace: 80, heat: 10, days: 28, tampered: false });
   assert.ok(!cleanSvg.includes(TAMPER_BADGE), 'เซฟปกติต้องไม่มีป้ายปรับแต่งเซฟ');
 
   const modSvg = reportCard28SVG({ dormName: 'หอสุขใจ', cash: 999999, peace: 80, heat: 10, days: 28, tampered: true });
   assert.ok(modSvg.includes(TAMPER_BADGE), 'เซฟที่ถูกปรับแต่งต้องมีป้ายปรับแต่งเซฟบนใบสรุป');
 
-  assert.equal(CUR_VER, '1.0.0');
   const wn = JSON.parse(fs.readFileSync(new URL('../data/whatsNew.json', import.meta.url), 'utf8'));
-  assert.equal(wn.version, '1.0.0');
-  assert.ok(wn.items.join('\n').includes('ย้ายเซฟข้ามเครื่อง'));
+  assert.equal(wn.version, CUR_VER);
+  assert.ok(wn.items.join('\n').includes('เซฟเดิมเล่นต่อได้'));
   assert.ok(!/โยม|ครับ|ค่ะ/.test(wn.items.join('\n')));
 });
 
@@ -341,14 +340,28 @@ test('เบราว์เซอร์จริง: ปุ่มย้ายเ
       await ev(`(localStorage.clear(), localStorage.setItem('rentrumors.seenVersion', ${JSON.stringify(CUR_VER)}), localStorage.setItem('rentrumors.save.v2', ${JSON.stringify(packed)}), 1)`);
       await go();
 
+      // หน้าปกไม่มีปุ่มเซฟแล้ว (ย้ายไปตั้งค่า) เหลือคำใบ้สั้น + ไม่ล้นจอ
       const cov = await ev(`(() => {
-        const b = document.querySelector('[data-act=import]');
-        const note = document.querySelector('.save-note');
-        if (!b || !note) return null;
-        const r = b.getBoundingClientRect(), nr = note.getBoundingClientRect();
-        return { h: Math.round(r.height), noteTxt: note.innerText.trim(), out: r.right > innerWidth + 1 || nr.right > innerWidth + 1 || document.documentElement.scrollWidth > innerWidth + 1 };
+        const h = document.querySelector('.cover .cv-hint');
+        if (!h || document.querySelector('.cover [data-act=import], .cover [data-act=savehelp]')) return null;
+        return { txt: h.innerText.trim(), out: h.getBoundingClientRect().right > innerWidth + 1 || document.documentElement.scrollWidth > innerWidth + 1 };
       })()`);
-      assert.ok(cov && cov.h >= 44 && cov.noteTxt.includes('เกมเซฟอัตโนมัติในเบราว์เซอร์นี้') && !cov.out, `จอ ${w}px หน้าปกป้ายแจ้งเตือน/ปุ่มนำเข้าล้นหรือเตี้ย: ${JSON.stringify(cov)}`);
+      assert.ok(cov && cov.txt.includes('ตั้งค่า') && !cov.out, `จอ ${w}px หน้าปกคำใบ้เซฟหายหรือล้น: ${JSON.stringify(cov)}`);
+
+      // ปุ่มสอนเซฟ (อยู่ในตั้งค่า) เปิดภาพครบและหน้าต่างไม่ล้นด้านข้าง
+      await ev('document.querySelector("[data-act=set]").click()');
+      await sleep(150);
+      await ev('document.querySelector("[data-act=savehelp]").click()');
+      await sleep(120);
+      const guide = await ev(`(() => {
+        const d = document.querySelector('#dlg .save-guide'), img = d?.querySelector('.save-guide-img'), ex = d?.querySelector('[data-act=export]'), im = d?.querySelector('[data-act=import]');
+        if (!d || !img || !ex || !im) return null;
+        const dr = d.getBoundingClientRect(), er = ex.getBoundingClientRect(), ir = im.getBoundingClientRect();
+        return { loaded: img.complete && img.naturalWidth > 0, exH: Math.round(er.height), imH: Math.round(ir.height), over: d.scrollWidth > d.clientWidth + 1 || er.right > dr.right + 1 || ir.right > dr.right + 1 };
+      })()`);
+      assert.ok(guide && guide.loaded && guide.exH >= 44 && guide.imH >= 44 && !guide.over, `จอ ${w}px ภาพสอนเซฟไม่ครบหรือหน้าต่างล้น: ${JSON.stringify(guide)}`);
+      await ev('document.querySelector("#dlg [data-act=close]").click()');
+      await sleep(120);
 
       // เปิดตั้งค่า -> ตรวจป้ายแจ้งเตือน + ปุ่มคัดลอกและนำเข้า
       await ev('document.querySelector("[data-act=set]").click()');
@@ -382,7 +395,8 @@ test('เบราว์เซอร์จริง: ปุ่มย้ายเ
     const otherPacked = packLocalSave(other, false);
     await ev(`(localStorage.clear(), localStorage.setItem('rentrumors.seenVersion', ${JSON.stringify(CUR_VER)}), localStorage.setItem('rentrumors.save.v2', ${JSON.stringify(otherPacked)}), 1)`);
     await go();
-    await ev('document.querySelector("[data-act=import]").click()');
+    await ev('document.querySelector("[data-act=set]").click()'); await sleep(150);
+    await ev('document.querySelector("#dlg [data-act=import]").click()');
     await sleep(150);
 
     // ตรวจปุ่มโหลดจากไฟล์เซฟบนหน้านำเข้าไม่ล้น

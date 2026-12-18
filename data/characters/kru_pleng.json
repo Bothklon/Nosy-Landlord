@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "id": "kru_pleng",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 6,
+  "group": "A_normal",
+  "gender": "m",
+  "trait": "broke",
+  "minDay": 28,
+  "debutGuaranteed": true,
+  "name": {
+    "th": "ครูเพลง",
+    "en": "Kru Pleng"
+  },
+  "role": {
+    "th": "นักดนตรีข้างถนน",
+    "en": "Street Musician"
+  },
+  "rentWeekly": 3600,
+  "deposit": 3600,
+  "heatDaily": 0,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "wide_hat",
+      "th": "หมวกปีกกว้าง",
+      "en": "Wide-brim Hat"
+    },
+    {
+      "id": "guitar",
+      "th": "สะพายกีตาร์ไม้",
+      "en": "Wooden Guitar"
+    }
+  ],
+  "secretTrait": {
+    "id": "secret_kru_pleng",
+    "name": {
+      "th": "เคยเป็นนักร้องดัง",
+      "en": "Former Pop Star"
+    },
+    "desc": {
+      "th": "สิบปีก่อนเคยมีเพลงดังทั่วประเทศ แต่ทะเลาะกับค่ายจนหายไป",
+      "en": "Had a national hit ten years ago."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 1,
+      "smell": 0,
+      "weird": 0,
+      "safety": 0
+    },
+    "emitDirections": [
+      "left",
+      "right"
+    ],
+    "sensitivities": {
+      "noise": 0.6,
+      "smell": 1,
+      "weird": 1
+    },
+    "specialRule": "Perk: peace +2 daily (soft evening songs). Downside: pays late, skips 1 day of rent each week."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [],
+    "moveStubborn": "normal",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "สวัสดีครับ ผมเล่นกีตาร์หน้าตลาด ขอห้องเล็กๆ สักห้องครับ ค่าเช่าอาจช้าบ้าง แต่ไม่เคยหนีครับ",
+      "en": "Kru Pleng"
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "จ่ายค่าเช่าตรงไหม?",
+          "en": "จ่ายค่าเช่าตรงไหม?"
+        },
+        "reply": {
+          "th": "บางอาทิตย์ช้าวันนึงครับ รอหมวกใส่เงินเต็มก่อน",
+          "en": "บางอาทิตย์ช้าวันนึงครับ รอหมวกใส่เงินเต็มก่อน"
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "เล่นดนตรีในหอไหม?",
+          "en": "เล่นดนตรีในหอไหม?"
+        },
+        "reply": {
+          "th": "เบาๆ ตอนหัวค่ำครับ คนฟังแล้วหลับสบาย",
+          "en": "เบาๆ ตอนหัวค่ำครับ คนฟังแล้วหลับสบาย"
+        },
+        "clueLevel": "medium"
+      },
+      {
+        "question": {
+          "th": "ชอบห้องแบบไหน?",
+          "en": "ชอบห้องแบบไหน?"
+        },
+        "reply": {
+          "th": "มีหน้าต่างให้ลมเข้าก็พอครับ",
+          "en": "มีหน้าต่างให้ลมเข้าก็พอครับ"
+        },
+        "clueLevel": "low"
+      }
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "ชายหมวกปีกกว้างคนนี้เสียงเพลงช่วยให้หอใจเย็นนะคุณน้อง! แต่กระเป๋าตังค์เบา ค่าเช่าจะมาช้าวันนึงทุกอาทิตย์!",
+      "en": ""
+    },
+    "bluff": {
+      "th": "พ่อหนุ่มคนนี้รวยเงียบ จ่ายค่าเช่าล่วงหน้าทั้งปีจ้า!",
+      "en": ""
+    }
+  },
+  "almanac": {
+    "th": "นักดนตรีหมวกปีกกว้างกับกีตาร์ไม้ เพลงเบาๆ ตอนค่ำทำให้หอสงบ แต่จ่ายค่าเช่าช้าทุกอาทิตย์",
+    "en": ""
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "ครูเพลง_กีตาร์",
+      "en": "ครูเพลง_กีตาร์"
+    },
+    "style": {
+      "th": "ใจดี พูดช้า ชอบยกเนื้อเพลง",
+      "en": ""
+    }
+  },
+  "storyHooks": {
+    "templateId": null,
+    "channels": [
+      "noise"
+    ]
+  },
+  "utilityHint": {
+    "th": "มิเตอร์ห้อง {room} ({name}) ใช้ไฟน้อยมาก ครูเพลงอยู่ตลาดทั้งวัน",
+    "en": ""
+  },
+  "art": {
+    "dollId": "kru_pleng",
+    "activity": null,
+    "personalProps": [
+      "acoustic_guitar",
+      "tip_hat"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "steps",
+    "caseSfx": "knock",
+    "entrySfx": "door"
+  }
+}

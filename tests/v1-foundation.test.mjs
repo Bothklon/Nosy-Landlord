@@ -12,8 +12,8 @@ const readJson = rel => JSON.parse(readText(rel));
 
 test('ซองตัวละคร V.1: 29 ตัวเข้าห้อง active + 7 แขก active + 2 เทมเพลต ครบทุกช่องและผ่าน validateEnvelope', async () => {
   const res = await loadCharacterEnvelopes(f => readJson('data/characters/' + f), { includePlanned: true });
-  assert.equal(res.list.length, 29);
-  assert.equal(res.visitors.length, 7);
+  assert.equal(res.list.length, 35);
+  assert.equal(res.visitors.length, 8);
   assert.equal(res.planned.length, 0);
   for (const c of [...res.list, ...res.visitors]) {
     assert.deepEqual(validateEnvelope(c), [], c.id);
@@ -25,7 +25,7 @@ test('ซองตัวละคร V.1: 29 ตัวเข้าห้อง a
     assert.ok(roomIds.has(id) && E.T[id], 'missing active room tenant ' + id);
   }
   const visIds = new Set(res.visitors.map(c => c.id));
-  for (const id of ['lung_chai', 'khun_rin', 'phi_jack', 'coach_ken', 'jae_pook', 'rider_pub', 'pa_muay']) {
+  for (const id of ['lung_chai', 'khun_rin', 'phi_jack', 'coach_ken', 'jae_pook', 'rider_pub', 'pa_muay', 'hia_tom']) {
     assert.ok(visIds.has(id) && E.V[id], 'missing active visitor ' + id);
   }
   // ตรวจว่าทุกแขกใน E.V มีทางออกฟรีเมื่อเงิน ฿0 (ไม่เกิด soft-lock)
@@ -112,7 +112,7 @@ test('ตึก 5 ชั้น 15 ห้อง + สุ่มตำแหน่�
   for (let seed = 1; seed <= 40; seed++) {
     const s = E.newGame('ตึก5ชั้น', seed);
     seenPos.add(s.pos404);
-    assert.equal(s.rooms.length, 15);
+    assert.equal(s.rooms.length, 30);
     const nb = E.neighborsOf(s);
     for (const a in nb) for (const d in nb[a]) assert.equal(nb[nb[a][d]][opp[d]], a);
     const col404 = E.layoutOf(s)['404'].col;
@@ -127,7 +127,7 @@ test('ตึก 5 ชั้น 15 ห้อง + สุ่มตำแหน่�
   const b4 = E.buyB(s, 'floor_4');
   assert.ok(b4.ok);
   assert.ok(b4.unlock404Day === s.day + 1 || b4.unlock404Day === s.day + 2);
-  const f4Normal = s.rooms.filter(r => E.layoutOf(s)[r.id].floor === 4 && r.id !== '404');
+  const f4Normal = s.rooms.filter(r => E.layoutOf(s)[r.id].floor === 4 && r.id !== '404' && !E.layoutOf(s)[r.id].wing);
   assert.equal(f4Normal.length, 2);
   for (const r of f4Normal) assert.equal(E.isOpen(s, r.id), true);
   assert.equal(E.isOpen(s, '404'), false);
@@ -162,8 +162,8 @@ test('แยก 2 หมวดอัปเกรดห้อง + เฟอร�
   const comf = Object.values(E.U).filter(u => u.cat === 'room' && u.subcat === 'comfort');
   assert.equal(def.length, 5);
   assert.equal(comf.length, 2);
-  assert.equal(Object.keys(E.F).length, 11);
-  assert.deepEqual(FURN_SLOTS, ['bed', 'ac', 'desk', 'decor']);
+  assert.equal(Object.keys(E.F).length, 23);
+  assert.deepEqual(FURN_SLOTS, ['bed', 'ac', 'desk', 'decor', 'sofa', 'kitchen']);
 
   const s = E.newGame('หอเฟอร์', 3); s.cash = 50000;
   assert.equal(E.roomGrade(E.room(s, '101')), 0);
@@ -217,7 +217,7 @@ test('แยก 2 หมวดอัปเกรดห้อง + เฟอร�
 });
 
 test('SAVE_VERSION 4 -> 5 migration + RR1. export/import ของ v0.7.3 ใช้ได้ครบ', () => {
-  assert.equal(SAVE_VERSION, 5);
+  assert.equal(SAVE_VERSION, 6);
   // จำลองเซฟจริงจาก v0.7.3 (saveVersion 4, 10 ห้อง, ซื้อ attic_404 และ parcel_booth ไว้แล้ว)
   const v4 = {
     saveVersion: 4,
@@ -276,14 +276,14 @@ test('SAVE_VERSION 4 -> 5 migration + RR1. export/import ของ v0.7.3 ใช
   assert.equal(u1.ok, true);
   assert.equal(u1.tampered, false);
   const st = u1.state;
-  assert.equal(st.saveVersion, 5);
+  assert.equal(st.saveVersion, 6);
   assert.equal(st.pos404, 2); // เซฟเก่าคง 404 ช่องกลาง
-  assert.equal(st.rooms.length, 15);
+  assert.equal(st.rooms.length, 30);
   assert.equal(st.open404, true);
   assert.ok(st.building.includes('floor_4'), 'เคยซื้อ 404 ต้องปลดชั้น 4 ฟรี');
   assert.ok(st.building.includes('parcel_booth') && st.building.includes('guard_booth'), 'เคยซื้อชุดรวมต้องได้ทั้ง parcel_booth และ guard_booth');
   assert.equal(E.room(st, '404').tenantId, 'ghost_404');
-  assert.deepEqual(E.room(st, '101').furn, { bed: null, ac: null, desk: null, decor: null });
+  assert.deepEqual(E.room(st, '101').furn, { bed: null, ac: null, desk: null, decor: null, sofa: null, kitchen: null });
 
   // 2) รหัสเก่า RR1. (v0.7.3) และรหัสใหม่ RR2. ที่สร้างจากเซฟ v4 ต้อง import เข้า V.1 ได้สมบูรณ์ทั้งคู่
   const codeV4RR1 = exportSaveCodeV1(v4, { almanac: ['pa_toi', 'ghost_404'], postcards: ['title_survivor'] });
@@ -291,8 +291,8 @@ test('SAVE_VERSION 4 -> 5 migration + RR1. export/import ของ v0.7.3 ใช
   const imp1 = importSaveCode(codeV4RR1, E);
   assert.equal(imp1.ok, true);
   assert.equal(imp1.format, 'RR1');
-  assert.equal(imp1.state.saveVersion, 5);
-  assert.equal(imp1.state.rooms.length, 15);
+  assert.equal(imp1.state.saveVersion, 6);
+  assert.equal(imp1.state.rooms.length, 30);
   assert.equal(imp1.state.pos404, 2);
   assert.ok(imp1.state.building.includes('floor_4') && imp1.state.building.includes('guard_booth'));
 
@@ -331,4 +331,97 @@ test('ฐานประหยัดแบตและกฎแบรนด์: 
   assert.ok(!/Rent\s*&\s*Rumors/i.test(arcTxt), 'storyArc ต้องไม่แสดงชื่อ Rent & Rumors');
   const cardsTxt = readText('src/art_m3_cards.js');
   assert.ok(!/Rent\s*&\s*Rumors|Rent\s*&amp;\s*Rumors/i.test(cardsTxt), 'art_m3_cards ต้องไม่แสดงชื่อ Rent & Rumors');
+});
+
+test('ช่วง 1: ปีกห้อง 4-6 ซื้อเพิ่มทีละชั้น เพื่อนบ้าน 4 ทิศต่อกัน และเซฟ v5 แปลงเป็น 30 ห้อง', () => {
+  const s = E.newGame('ปีกใหม่', 7);
+  assert.equal(s.rooms.filter(r => E.isOpen(s, r.id)).length, 6);
+  assert.equal(E.isOpen(s, '104'), false);
+  s.cash = 200000;
+  assert.equal(E.buyB(s, 'wing_2').ok, false); // ต้องมีปีกชั้น 1 ก่อน
+  assert.ok(E.buyB(s, 'wing_1').ok);
+  for (const id of ['104', '105', '106']) assert.equal(E.isOpen(s, id), true);
+  assert.equal(E.neighborsOf(s)['103'].right, '104');
+  assert.equal(E.neighborsOf(s)['104'].up, '204');
+  assert.ok(E.buyB(s, 'wing_2').ok);
+  assert.equal(E.buyB(s, 'wing_3').ok, false); // ต้องมีชั้น 3 ก่อน
+  assert.ok(E.buyB(s, 'floor_3').ok && E.buyB(s, 'wing_3').ok && E.buyB(s, 'floor_4').ok && E.buyB(s, 'wing_4').ok);
+  assert.equal(E.isOpen(s, '405'), true);
+  const c3 = Object.values(E.layoutOf(s)).find(L => L.floor === 4 && L.col === 3).id;
+  assert.equal(E.neighborsOf(s)[c3].right, '405');
+  const old = JSON.parse(JSON.stringify(E.newGame('เซฟเก่า', 9)));
+  old.saveVersion = 5; old.rooms = old.rooms.filter(r => !E.layoutOf(old)[r.id].wing);
+  old.rooms[0].tenantId = 'ek';
+  const back = E.load(JSON.stringify(old));
+  assert.ok(back);
+  assert.equal(back.saveVersion, 6);
+  assert.equal(back.rooms.length, 30);
+  assert.equal(back.rooms[0].tenantId, 'ek');
+});
+
+test('ช่วง 2: ทุบรวมห้องว่างติดกัน ค่าทุบ 5,000 ห้าม 404 ค่าเช่า x2.5 เพื่อนบ้านรวมกัน และเซฟโหลดกลับได้', () => {
+  const s = E.newGame('ทุบรวม', 11);
+  s.cash = 100000; s.phase = 'morning';
+  assert.ok(E.buyB(s, 'wing_1').ok);
+  assert.deepEqual(E.mergeTargets(s, '102').sort(), ['101', '103']);
+  assert.equal(E.mergeRooms(s, '101', '201').ok, false); // ข้ามชั้นไม่ได้
+  assert.equal(E.mergeRooms(s, '101', '103').ok, false); // ไม่ติดกัน
+  E.room(s, '101').tenantId = 'ek';
+  assert.equal(E.mergeRooms(s, '101', '102').ok, false); // ห้องมีคน
+  E.room(s, '101').tenantId = null;
+  const cash = s.cash, x = E.mergeRooms(s, '103', '102');
+  assert.ok(x.ok); assert.equal(x.host, '102'); assert.equal(s.cash, cash - 5000);
+  assert.equal(E.isOpen(s, '103'), false); assert.equal(E.room(s, '102').big, '103');
+  assert.deepEqual(E.mergeTargets(s, '102'), []); // รวมซ้ำไม่ได้
+  const nb = E.neighborsOf(s);
+  assert.equal(nb['102'].left, '101'); assert.equal(nb['102'].right, '104'); assert.equal(nb['104'].left, '102'); assert.equal(nb['101'].right, '102');
+  assert.equal(nb['103'], undefined);
+  s.applicants = ['ek'];
+  assert.equal(E.accept(s, 'ek', '103').ok, false);
+  assert.ok(E.accept(s, 'ek', '102').ok);
+  const big = E.rentOf(s, 'ek'); E.room(s, '102').big = undefined; const small = E.rentOf(s, 'ek'); E.room(s, '102').big = '103';
+  assert.ok(Math.abs(big - small * 2.5) <= 10, big + ' vs ' + small);
+  s.open404 = true; s.building.push('floor_3', 'floor_4');
+  const c404 = Object.values(E.layoutOf(s)).find(L => L.id === '404');
+  assert.deepEqual(E.mergeTargets(s, '404'), []);
+  for (const id of Object.values(E.neighborsOf(s)['404'] || {})) assert.ok(!E.mergeTargets(s, id).includes('404'));
+  assert.ok(c404);
+  const back = E.load(JSON.stringify(s));
+  assert.ok(back); assert.equal(back.rooms.find(r => r.id === '102').big, '103');
+  assert.equal(E.isOpen(back, '103'), false);
+});
+
+test('ช่วง 3: เฟอร์ 6 ช่อง มุมโซฟา/ครัวเฉพาะห้องใหญ่ ซื้อทับคืน 50% เซฟเก่าได้ช่องว่าง และทุบรวมคืนเงินของห้องขวา 50%', () => {
+  const s = E.newGame('หกช่อง', 13);
+  s.cash = 100000; s.phase = 'morning';
+  assert.equal(E.F.sofa_corner.slot, 'sofa'); assert.equal(E.F.kitchen_corner.slot, 'kitchen');
+  assert.equal(E.room(s, '101').furn.sofa, null);
+  assert.equal(E.buyFurn(s, '101', 'sofa_corner').ok, false); // ห้องธรรมดาซื้อไม่ได้
+  E.room(s, '102').furn.bed = 'bed_wood'; E.room(s, '102').upgrades.push('sound1');
+  const exp = Math.round((E.F.bed_wood.cost + E.U.sound1.cost) * 0.5);
+  assert.equal(E.mergeRefund(s, '101', '102'), exp);
+  const c0 = s.cash, x = E.mergeRooms(s, '101', '102');
+  assert.ok(x.ok); assert.equal(x.refund, exp); assert.equal(s.cash, c0 - 5000 + exp);
+  assert.equal(E.room(s, '102').furn.bed, null); assert.deepEqual(E.room(s, '102').upgrades, []);
+  const g0 = E.roomGradeScore(E.room(s, '101'));
+  assert.ok(E.buyFurn(s, '101', 'sofa_corner').ok && E.buyFurn(s, '101', 'kitchen_corner').ok);
+  assert.equal(E.roomGradeScore(E.room(s, '101')), g0 + 5); // 2+2 และโบนัสครบคู่ +1
+  assert.equal(E.roomGrade(E.room(s, '101')), 2);
+  const old = JSON.parse(JSON.stringify(E.newGame('เซฟ 4 ช่อง', 3)));
+  for (const r of old.rooms) { delete r.furn.sofa; delete r.furn.kitchen; }
+  old.rooms[0].furn.bed = 'bed_wood';
+  const back = E.load(JSON.stringify(old));
+  assert.ok(back); assert.equal(back.saveVersion, 6);
+  assert.equal(back.rooms[0].furn.bed, 'bed_wood'); assert.equal(back.rooms[0].furn.sofa, null); assert.equal(back.rooms[0].furn.kitchen, null);
+  const re = E.load(JSON.stringify(s));
+  assert.equal(re.rooms.find(r => r.id === '101').furn.kitchen, 'kitchen_corner');
+});
+
+test('วิศวกร: ต่อชั้น/ปีกลด 20% เมื่ออยู่ในหอ', async () => {
+  const s = E.newGame('หอวิศวกร', 4);
+  const uid = Object.keys(E.U).find(k => /^(floor_|wing_)/.test(k));
+  const full = E.U[uid].cost;
+  assert.equal(E.buildCost(s, uid), full);
+  const r = s.rooms.find(r => !r.tenantId && !r.part); r.tenantId = 'engineer';
+  assert.equal(E.buildCost(s, uid), Math.round(full * 0.8 / 100) * 100);
 });

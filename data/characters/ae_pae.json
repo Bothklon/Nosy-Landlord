@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "id": "ae_pae",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 6,
+  "group": "B_chaos",
+  "gender": "f",
+  "trait": "polite",
+  "minDay": 18,
+  "debutGuaranteed": true,
+  "name": {
+    "th": "แอ๋แพร",
+    "en": "Ae Prae"
+  },
+  "role": {
+    "th": "ช่างทำผมเคลื่อนที่",
+    "en": "Mobile Hairdresser"
+  },
+  "rentWeekly": 4500,
+  "deposit": 4500,
+  "heatDaily": 0,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "big_curls",
+      "th": "ผมหยิกทรงพองใหญ่",
+      "en": "Huge Curls"
+    },
+    {
+      "id": "silver_scissors",
+      "th": "พกกรรไกรเงินคู่",
+      "en": "Silver Scissors"
+    }
+  ],
+  "secretTrait": {
+    "id": "secret_ae_pae",
+    "name": {
+      "th": "ต้นข่าวลือทั้งซอย",
+      "en": "Source Of All Gossip"
+    },
+    "desc": {
+      "th": "ทุกข่าวในซอยผ่านเก้าอี้ตัดผมของแอ๋ก่อน บางข่าวแอ๋ก็เติมเองนิดหน่อย",
+      "en": "Every rumor passes her chair first."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 1,
+      "smell": 1,
+      "weird": 0,
+      "safety": 0
+    },
+    "emitDirections": [
+      "left",
+      "right"
+    ],
+    "sensitivities": {
+      "noise": 0.8,
+      "smell": 0.8,
+      "weird": 1
+    },
+    "specialRule": "Perk: neighbours mood +2 daily. Downside: rumors spread, heat +1 daily."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [],
+    "moveStubborn": "normal",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "หวัดดีค่ะ แอ๋ตัดผมถึงบ้าน ขอห้องไว้นอนกับเก็บอุปกรณ์ค่ะ ลูกบ้านที่นี่ตัดผมลดให้เลย",
+      "en": "Ae Prae"
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "รับลูกค้าในห้องไหม?",
+          "en": "รับลูกค้าในห้องไหม?"
+        },
+        "reply": {
+          "th": "บางทีค่ะ ลูกค้าเจ้าประจำมานั่งคุยกันนิดหน่อย",
+          "en": "บางทีค่ะ ลูกค้าเจ้าประจำมานั่งคุยกันนิดหน่อย"
+        },
+        "clueLevel": "medium"
+      },
+      {
+        "question": {
+          "th": "ชอบคุยไหม?",
+          "en": "ชอบคุยไหม?"
+        },
+        "reply": {
+          "th": "ชอบมากค่ะ ใครมีเรื่องอะไรแอ๋รู้หมด",
+          "en": "ชอบมากค่ะ ใครมีเรื่องอะไรแอ๋รู้หมด"
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "ชอบห้องแบบไหน?",
+          "en": "ชอบห้องแบบไหน?"
+        },
+        "reply": {
+          "th": "มีกระจกบานใหญ่ก็พอค่ะ",
+          "en": "มีกระจกบานใหญ่ก็พอค่ะ"
+        },
+        "clueLevel": "low"
+      }
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "สาวผมพองคนนี้ทำคนข้างห้องยิ้มได้ทั้งวันนะคุณน้อง! แต่ปากไวนะ ข่าวอะไรในหอจะลอยออกไปนอกซอยหมด!",
+      "en": ""
+    },
+    "bluff": {
+      "th": "สาวคนนี้เก็บความลับเก่งที่สุดในซอยจ้า!",
+      "en": ""
+    }
+  },
+  "almanac": {
+    "th": "ช่างทำผมเคลื่อนที่ผมหยิกพอง ข้างห้องอารมณ์ดีทุกวัน แต่ข่าวลือในหอแพร่เร็วจนคนนอกจับตามอง",
+    "en": ""
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "แอ๋_ผมสวย",
+      "en": "แอ๋_ผมสวย"
+    },
+    "style": {
+      "th": "คุยเก่ง ชอบเล่าข่าว",
+      "en": ""
+    }
+  },
+  "storyHooks": {
+    "templateId": null,
+    "channels": [
+      "noise"
+    ]
+  },
+  "utilityHint": {
+    "th": "มิเตอร์ห้อง {room} ({name}) ไฟพุ่งช่วงเย็น แอ๋เปิดไดร์เป่าผมให้ลูกค้าสามคนติดกัน",
+    "en": ""
+  },
+  "art": {
+    "dollId": "ae_pae",
+    "activity": null,
+    "personalProps": [
+      "silver_scissors",
+      "hair_dryer"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "steps",
+    "caseSfx": "knock",
+    "entrySfx": "door"
+  }
+}

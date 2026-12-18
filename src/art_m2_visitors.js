@@ -1,6 +1,7 @@
 // หุ่นกระดาษ Paper-Cut สำหรับแขกไม่ได้รับเชิญ & คู่แข่ง (8 แบบเดิม + 7 แบบใหม่ V.1 = 15 แบบ, 0 อนิเมชันวน)
 // โครงสร้างตรงกับ D ใน src/dolls.js และ src/art_m2.js เพื่อเสียบเข้าฉากได้ทันที
 import { DOLLS_VISITORS_V1 } from './art_v1.js';
+import { v4Ink } from './ink_v4.js';
 
 const INK = '#231a14', CR = '#f4ecd8', GO = '#c99a3b';
 const r = (x, y, w, h, f, o = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
@@ -73,6 +74,12 @@ export const DOLLS_VISITORS = {
     body: r(40, 102, 20, 10, GO, 'rx="2"') + l('M43 107h14', '#8a1f1f', 2) + r(31, 118, 38, 6, GO),
     hand: l('M80 126l6-30', GO, 3) + r(72, 76, 28, 22, '#7a1a1a', 'rx="3"') + r(74, 78, 24, 18, 'none').replace('fill="none"', 'fill="none" stroke="#e2b04a" stroke-width="1.6"') + p('M86 81l2.4 5 5.3.5-4 3.6 1.2 5.2-4.9-2.8-4.9 2.8 1.2-5.2-4-3.6 5.3-.5z', '#ffd45a') + c(76, 80, 1.3, '#ffd45a') + c(96, 80, 1.3, '#ffd45a') + c(76, 94, 1.3, '#ffd45a') + c(96, 94, 1.3, '#ffd45a'),
   },
+  // 9. เฮียต้อมแวะมา (หุ่นสำรอง สีตามภาพ V4 hia_tom: ผิว #E5B58B เชิ้ตขาว กางเกงเทา ผมเข้ม) — เกมใช้ภาพ V4 ผ่าน ALIAS ใน char_v4.js
+  visitor_hia_tom: {
+    skin: '#e5b58b', hair: '#2a1d15', top: '#f2efe6', dark: '#d7d1c5', leg: '#aca496',
+    body: r(46, 82, 8, 30, '#d88668') + c(50, 118, 2, '#2a1d15'),
+    hand: r(74, 104, 16, 20, '#eae0ca', 'rx="2"') + r(76, 108, 12, 3, '#d88668'),
+  },
 };
 Object.assign(DOLLS_VISITORS, DOLLS_VISITORS_V1);
 
@@ -96,10 +103,10 @@ const cut = (g, cls) => `<g class="${cls}"><g class="rim">${g}</g>${g}</g>`;
 
 export function visitorDoll(id) {
   const d = parts(id);
-  return `<svg class="doll visitor" viewBox="0 -8 100 184" aria-hidden="true"><ellipse cx="50" cy="171" rx="34" ry="5" fill="#0004"/>${cut(d.legs, 'legs')}<g class="up">${d.back ? cut(d.back, 'bk') : ''}${cut(d.armL, 'armL')}${cut(d.body, 'torso')}${cut(d.armR, 'armR')}${cut(d.head, 'head')}</g></svg>`;
+  return v4Ink(`<svg class="doll visitor" viewBox="0 -8 100 184" aria-hidden="true"><ellipse cx="50" cy="171" rx="34" ry="5" fill="#0004"/>${cut(d.legs, 'legs')}<g class="up">${d.back ? cut(d.back, 'bk') : ''}${cut(d.armL, 'armL')}${cut(d.body, 'torso')}${cut(d.armR, 'armR')}${cut(d.head, 'head')}</g></svg>`);
 }
 
 export function visitorFace(id) {
   const d = parts(id);
-  return `<svg class="doll visitor-face" viewBox="10 -8 80 96" aria-hidden="true">${cut(d.back + d.body + d.head, 'h')}</svg>`;
+  return v4Ink(`<svg class="doll visitor-face" viewBox="10 -8 80 96" aria-hidden="true">${cut(d.back + d.body + d.head, 'h')}</svg>`);
 }

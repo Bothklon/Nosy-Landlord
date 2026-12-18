@@ -1,6 +1,6 @@
 // ฉากห้องกว้าง 400x200 (2:1): 3 เลเยอร์ (ผนัง / เฟอร์นิเจอร์ & กันป่วน / ของหน้ากล้อง) · 0 อนิเมชันวน
 import { doll } from './dolls.js';
-import { oraclePO } from './oraclePO.js';
+import { v4CharImg, v4CharUrl } from './char_v4.js';
 import { ROOMS_M2, FIT_M2 } from './art_m2.js';
 import {
   FURN_FIT_V1,
@@ -157,7 +157,7 @@ function renderModularRoom(id, upgrades = [], broken = false, opts = {}) {
   const midSvg = defSvg + acSvg + bedSvg + deskSvg + pp[1] + (broken ? BROKEN : '');
   const fgSvg = pp[2];
 
-  return lay('bk0', wallSvg) + lay('mid', midSvg) + whoOf(id, opts?.partner) + lay('fr', fgSvg);
+  return lay('bk0', wallSvg) + lay('mid', midSvg) + whoOf(id, opts?.partner, opts) + lay('fr', fgSvg);
 }
 
 /**
@@ -165,7 +165,8 @@ function renderModularRoom(id, upgrades = [], broken = false, opts = {}) {
  * - เรียกแบบเดิม roomArt(tenantId, upgrades, broken) ใช้งานได้ 100%
  * - เรียกแบบ V.1 roomArt(tenantId, upgrades, broken, { furn, roomId, sealed404 }) เพื่อแยกชั้นเฟอร์นิเจอร์ถาวร 4 ช่องออกจากพร็อพส่วนตัวลูกบ้าน
  */
-const whoOf = (id, mate) => !id ? '' : mate ? `<span class="who duo1">${doll(id)}</span><span class="who duo2">${doll(mate)}</span>` : `<span class="who">${doll(id)}</span>`; // คู่แฟนกันอยู่ห้องเดียว: หุ่น 2 ตัวยืนแยกซ้าย-ขวา
+const charFull = (id, mood) => v4CharImg(id, 'full', mood) || doll(id);
+const whoOf = (id, mate, opts) => !id ? '' : mate ? `<span class="who duo1">${charFull(id, opts?.mood)}</span><span class="who duo2">${charFull(mate, opts?.partnerMood)}</span>` : `<span class="who">${charFull(id, opts?.mood)}</span>`; // คู่แฟนกันอยู่ห้องเดียว: หุ่น 2 ตัวยืนแยกซ้าย-ขวา
 export function roomArt(id, upgrades = [], broken = false, opts = null) {
   if (opts?.sealed404) return sealed404Art();
   if (opts && (opts.furn || opts.useModular || String(opts.roomId || '') === '404')) {
@@ -174,7 +175,7 @@ export function roomArt(id, upgrades = [], broken = false, opts = null) {
   const [a, b, f] = cache[id] ??= (ROOM[id] || EMPTY)();
   return lay('bk0', a)
     + lay('mid', upgrades.filter(u => !(u === 'sound1' && upgrades.includes('sound2'))).map(u => FIT[u] || '').join('') + b + (broken ? BROKEN : ''))
-    + whoOf(id, opts?.partner)
+    + whoOf(id, opts?.partner, opts)
     + lay('fr', f);
 }
 
@@ -184,9 +185,9 @@ export const street = side => side === 'l'
   ? `<svg class="st" viewBox="0 0 70 200" aria-hidden="true">${l('M26 200V34q0-10 22-10', '#3a2a1f', 5)}${p('M40 20h20l5 10H36z', '#8b2626')}<path class="glow" d="M50 30L24 198H70z"/>${plant(50, 200)}</svg>`
   : `<svg class="st" viewBox="0 0 150 200" aria-hidden="true">${r(24, 92, 11, 108, '#523621')}${c(28, 66, 30, '#4a6b5d')}${c(52, 82, 24, '#3c5a4d')}${times(4, i => c(10 + i * 14, 70 + (i % 2) * 24, 4, '#e2b04a'))}${c(66, 184, 14, INK)}${c(126, 184, 14, INK)}${c(66, 184, 6, '#8f9496')}${c(126, 184, 6, '#8f9496')}${p('M62 182l14-26h30l8 14 10 12H86z', '#8b2626')}${r(72, 148, 34, 8, INK)}${l('M116 180l-10-40h-8', '#55504a', 4)}</svg>`;
 
-// โต๊ะหมอดูข้างหอ: ซุ้มตัดกระดาษ + อาจารย์หมอดูฆราวาส Paper Oracle (ห้ามลุคพระ)
+// โต๊ะหมอดูข้างหอ: ซุ้มตัดกระดาษ + อาจารย์หมอดูฆราวาส v4 (ห้ามลุคพระ)
 export const oracleStall = () => `<svg class="stall" viewBox="0 38 170 172" aria-hidden="true">
-<g class="seer">${oraclePO(undefined, '8 0 184 200').replace('<svg', '<svg x="35" y="43" width="100" height="109"')}</g>
+<g class="seer"><image href="${v4CharUrl('oracle', 'full', 'main')}" x="35" y="54" width="100" height="127" preserveAspectRatio="xMidYMax meet"/></g>
 <g class="desk">${p('M30 148h110l8 62H22z', '#8b2626')}${r(26, 142, 118, 10, '#a83a30')}${times(12, i => p(`M${30 + i * 10} 152l5 9 5-9z`, GO))}${p('M70 168h30l-3 26H73z', '#6e1d1d')}${p('M85 172l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z', GO)}
 ${r(42, 130, 14, 18, CR)}${r(58, 132, 14, 18, CR)}${r(43, 132, 12, 4, '#8b2626')}${r(59, 134, 12, 4, '#4a6b5d')}${c(126, 134, 11, '#bcd9d6')}${c(122, 130, 3, '#fff')}${r(116, 143, 20, 5, GO)}</g>
 </svg>`;

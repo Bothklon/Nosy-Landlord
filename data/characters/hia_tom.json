@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "hia_tom",
+  "kind": "visitor",
+  "origin": "cross_what_the_wok",
+  "status": "active",
+  "name": {
+    "th": "เฮียต้อม",
+    "en": "Hia Tom"
+  },
+  "role": {
+    "th": "เจ้าของร้านผัดตามสั่งปากซอย (แขกจาก What the Wok)",
+    "en": "Soi Wok Stall Owner (What the Wok Crossover)"
+  },
+  "rule": {
+    "minDay": 12,
+    "maxDay": 42,
+    "exactDay": null,
+    "cooldown": 8,
+    "chance": 0.3,
+    "minActive": 4,
+    "buildingWide": false
+  },
+  "entryLine": {
+    "th": "เฮียต้อม: เฮ้ย เจ้าของหอ! วันนี้ผัดเยอะไป เหลือเพียบ ลดครึ่งราคาเลย ซื้อไปแจกลูกบ้านไหม ไม่ซื้อก็เซ็นรับรองป้ายหน้าร้านให้เฮียหน่อย เดี๋ยวไม้จิ้มฟันฟรี",
+    "en": "Hia Tom: Hey, landlord! Made too much stir-fry today. Half price! Buy some for your tenants, or at least sign off on my shop sign. Free toothpick."
+  },
+  "choices": [
+    {
+      "id": "buy_for_all",
+      "label": {
+        "th": "ซื้อข้าวผัดแจกทั้งหอ",
+        "en": "Buy stir-fry for the whole dorm"
+      },
+      "effects": {
+        "cash": -300,
+        "peace": 5,
+        "moodAll": 4
+      }
+    },
+    {
+      "id": "sign_the_board",
+      "label": {
+        "th": "เซ็นป้ายให้ แลกส่วนลดครึ่งหนึ่ง",
+        "en": "Sign his sign for a half discount"
+      },
+      "effects": {
+        "cash": 0,
+        "peace": 3
+      }
+    },
+    {
+      "id": "move_the_stove",
+      "label": {
+        "th": "บ่นเรื่องกลิ่นควันลอยขึ้นห้อง",
+        "en": "Complain about smoke drifting upstairs"
+      },
+      "effects": {
+        "cash": 0,
+        "peace": -3,
+        "heat": 2
+      }
+    }
+  ],
+  "art": {
+    "visitorId": "visitor_hia_tom",
+    "bannerId": null
+  },
+  "audio": {
+    "entrySfx": "knock",
+    "caseSfx": "paper",
+    "lifeSfx": null
+  }
+}

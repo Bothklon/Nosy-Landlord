@@ -26,7 +26,7 @@ test('หน้าจอใช้ยอดสุทธิทุกจุดท�
 test('ข้อความปลดล็อกโหมดไม่รู้จบไม่ระบุจำนวนลูกบ้านหรือคอมโบที่ล้าสมัย', () => {
   const d = E.arc.endlessMode.desc;
   for (const t of [d.th, d.en]) assert.ok(!/\b(6|16)\b|ครบ (6|16)/.test(t), t);
-  assert.equal(Object.keys(E.T).length, 29);
+  assert.equal(Object.keys(E.T).length, 35);
 });
 
 test('จอสรุปนับคอมโบจากจำนวนจริง ไม่ใช่ /6 ตายตัว', () => {

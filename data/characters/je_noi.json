@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "id": "je_noi",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 6,
+  "group": "D_vip_supernatural",
+  "gender": "f",
+  "trait": "proud",
+  "minDay": 33,
+  "debutGuaranteed": true,
+  "name": {
+    "th": "เจ๊หน่อย",
+    "en": "Je Noi"
+  },
+  "role": {
+    "th": "เจ้าของร้านของชำ",
+    "en": "Shop Owner"
+  },
+  "rentWeekly": 7400,
+  "deposit": 7400,
+  "heatDaily": 0,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "paper_shawl",
+      "th": "ผ้าคลุมไหล่ลายตัดกระดาษ",
+      "en": "Paper-cut Shawl"
+    },
+    {
+      "id": "gold_earrings",
+      "th": "ตุ้มหูทองใหญ่",
+      "en": "Big Gold Earrings"
+    }
+  ],
+  "secretTrait": {
+    "id": "secret_je_noi",
+    "name": {
+      "th": "ร้านใกล้เจ๊ง",
+      "en": "Shop Near Bankrupt"
+    },
+    "desc": {
+      "th": "ร้านของชำโดนร้านสะดวกซื้อเปิดชน ที่จริงเจ๊กำลังคิดจะขายร้าน",
+      "en": "A convenience store opened next to her shop."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 0,
+      "smell": 0,
+      "weird": 0,
+      "safety": 1
+    },
+    "emitDirections": [
+      "left",
+      "right"
+    ],
+    "sensitivities": {
+      "noise": 1,
+      "smell": 1.2,
+      "weird": 1
+    },
+    "specialRule": "Perk: high rent (the only money bonus). Downside: haggles, rent -20% while her room has no furniture or upgrades."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [],
+    "moveStubborn": "normal",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "เจ๊มีร้านของชำปากซอยนะ ค่าเช่าเจ๊จ่ายดี แต่ห้องต้องดูดีสมราคาหน่อย",
+      "en": "Je Noi"
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "ค่าเช่าเท่าไรถึงโอเค?",
+          "en": "ค่าเช่าเท่าไรถึงโอเค?"
+        },
+        "reply": {
+          "th": "จ่ายสูงได้ แต่ถ้าห้องโล่งๆ เจ๊ขอลดนะ",
+          "en": "จ่ายสูงได้ แต่ถ้าห้องโล่งๆ เจ๊ขอลดนะ"
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "อยู่นานไหม?",
+          "en": "อยู่นานไหม?"
+        },
+        "reply": {
+          "th": "ถ้าห้องดี เจ๊อยู่ยาว",
+          "en": "ถ้าห้องดี เจ๊อยู่ยาว"
+        },
+        "clueLevel": "medium"
+      },
+      {
+        "question": {
+          "th": "ชอบห้องแบบไหน?",
+          "en": "ชอบห้องแบบไหน?"
+        },
+        "reply": {
+          "th": "มีของครบ ไม่ต้องหรูมากแต่ต้องไม่ดูจน",
+          "en": "มีของครบ ไม่ต้องหรูมากแต่ต้องไม่ดูจน"
+        },
+        "clueLevel": "low"
+      }
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "เจ๊ตุ้มหูทองคนนี้กระเป๋าหนักนะคุณน้อง! ค่าเช่าดีที่สุดในหอ แต่ห้องโล่งเมื่อไรจะต่อราคาทันที!",
+      "en": ""
+    },
+    "bluff": {
+      "th": "เจ๊คนนี้ใจดี ไม่เคยต่อราคาอะไรเลยจ้า!",
+      "en": ""
+    }
+  },
+  "almanac": {
+    "th": "เจ้าของร้านของชำผู้ใส่ตุ้มหูทอง จ่ายค่าเช่าสูงที่สุดคนหนึ่ง แต่ถ้าห้องไม่มีของแต่งเลยจะต่อราคาลง",
+    "en": ""
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "เจ๊หน่อย_ร้านชำ",
+      "en": "เจ๊หน่อย_ร้านชำ"
+    },
+    "style": {
+      "th": "มั่นใจ ชอบต่อรอง",
+      "en": ""
+    }
+  },
+  "storyHooks": {
+    "templateId": null,
+    "channels": [
+      "noise"
+    ]
+  },
+  "utilityHint": {
+    "th": "มิเตอร์ห้อง {room} ({name}) ตู้เย็นสองตู้ เจ๊เก็บของร้านไว้ในห้อง",
+    "en": ""
+  },
+  "art": {
+    "dollId": "je_noi",
+    "activity": null,
+    "personalProps": [
+      "gold_earrings",
+      "shop_ledger"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "steps",
+    "caseSfx": "knock",
+    "entrySfx": "door"
+  }
+}

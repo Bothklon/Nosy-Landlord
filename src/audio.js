@@ -13,9 +13,9 @@ const Ctx = win ? (win.AudioContext || win.webkitAudioContext || null) : null;
 
 export const AUDIO_MODES = ['all', 'sfx', 'off'];
 export const AUDIO_MODE_LABELS = {
-  all: '🔊 เปิดเสียงครบ',
-  sfx: '🔔 ปิดเฉพาะเพลง (เหลือเอฟเฟกต์)',
-  off: '🔇 ปิดเสียงทั้งหมด',
+  all: 'เปิดเสียงครบ',
+  sfx: 'ปิดเฉพาะเพลง (เหลือเอฟเฟกต์)',
+  off: 'ปิดเสียงทั้งหมด',
 };
 
 const BASE_UI_SFX_GAIN = 0.55;

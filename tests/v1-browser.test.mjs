@@ -199,7 +199,7 @@ test('ด่าน 5: เบราว์เซอร์จริง 360×740, 39
         const lobby = document.querySelector('.lobby-row');
         const floor1 = document.querySelector('[data-act="room:101"]');
         const oracle = document.querySelector('.lot.l .oracle');
-        const zoomBtn = document.querySelector('[data-act=zoom]');
+        const zoomBtn = document.querySelector('.zoom-pm');
         const lobbySlots = lobby ? lobby.querySelectorAll('.lobby-slot').length : 0;
         const lobbyBelowFloor1 = lobby && floor1 ? lobby.getBoundingClientRect().top >= floor1.getBoundingClientRect().bottom - 4 : false;
         const oracleLeftOfBld = oracle && floor1 ? oracle.getBoundingClientRect().right <= floor1.getBoundingClientRect().left + 12 : false;
@@ -241,11 +241,11 @@ test('ด่าน 5: เบราว์เซอร์จริง 360×740, 39
       if (tag === '360' || tag === '390' || tag === '1280') await snap(`02_building_5floors_${tag}`);
 
       // กดปุ่มซูม -> เช็ก .scene.overview + audioState().overview === true + ซ่อน .wave + ปุ่มซูมไม่ทับห้อง
-      await ev('document.querySelector("[data-act=zoom]").click()');
+      await ev('document.querySelector("[data-act=zoomout]").click()');
       await sleep(250);
       const ov = await ev(`(() => {
         const wavesVisible = [...document.querySelectorAll('.scene.overview .wave')].filter(w => getComputedStyle(w).display !== 'none').length;
-        const zr = document.querySelector('[data-act=zoom]')?.getBoundingClientRect();
+        const zr = document.querySelector('.zoom-pm')?.getBoundingClientRect();
         const vr = document.querySelector('.view')?.getBoundingClientRect();
         const zOver = zr && vr ? [...document.querySelectorAll('.room')].filter(rm => {
           const rr = rm.getBoundingClientRect();
@@ -253,7 +253,7 @@ test('ด่าน 5: เบราว์เซอร์จริง 360×740, 39
           const iy = Math.max(0, Math.min(zr.bottom, rr.bottom) - Math.max(zr.top, rr.top));
           return ix * iy > 1;
         }).length : 0;
-        const zoomHasEmoji = /[🔍🔎]/u.test(document.querySelector('[data-act=zoom]')?.textContent || '');
+        const zoomHasEmoji = /[🔍🔎]/u.test(document.querySelector('.zoom-pm')?.textContent || '');
         return {
           hasOverview: !!document.querySelector('.scene.overview'),
           audioOv: window.rrAudio?.getState()?.overview === true,
@@ -271,7 +271,7 @@ test('ด่าน 5: เบราว์เซอร์จริง 360×740, 39
       assert.equal(ov.zoomHasEmoji, false, `จอ ${tag} โหมด overview ปุ่มซูมห้ามมีอีโมจิซ้อน SVG`);
       if (tag === '360' || tag === '390') await snap(`03_overview_5floors_${tag}`);
       // กดซูมกลับ
-      await ev('document.querySelector("[data-act=zoom]").click()');
+      await ev('document.querySelector("[data-act=zoomin]").click()');
       await sleep(200);
     }
 
@@ -311,8 +311,8 @@ test('ด่าน 5: เบราว์เซอร์จริง 360×740, 39
       const svgPreviews = furnBtns.filter(b => b.querySelector('svg')).length;
       return { count: furnBtns.length, svgPreviews, over: d.scrollWidth > d.clientWidth + 1 };
     })()`);
-    assert.equal(tabComf.count, 11, 'แท็บแต่งห้องต้องมีเฟอร์นิเจอร์ครบ 11 ชิ้น');
-    assert.equal(tabComf.svgPreviews, 11, 'เฟอร์นิเจอร์ทั้ง 11 ชิ้นต้องมีภาพพรีวิว SVG');
+    assert.equal(tabComf.count, 17, 'แท็บแต่งห้องต้องมีเฟอร์นิเจอร์ครบ 17 ชิ้น');
+    assert.equal(tabComf.svgPreviews, 17, 'เฟอร์นิเจอร์ทั้ง 17 ชิ้นต้องมีภาพพรีวิว SVG');
     assert.equal(tabComf.over, false, 'หน้าต่างห้องแท็บแต่งห้องล้นขอบ 360px');
     await snap('04_room_comfort_11furn_360');
 
