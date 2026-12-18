@@ -4,17 +4,17 @@ import fs from 'node:fs';
 import { E } from '../tools/load.mjs';
 
 const ui = fs.readFileSync(new URL('../src/ui.js', import.meta.url), 'utf8');
-const MALE = ['dr_ton', 'ek', 'beam', 'dj_kong', 'boss_k', 'ja_khem', 'oat', 'aj_kong', 'lung_somchai', 'chef_toon', 'jon', 'moo', 'tonkla'];
-const FEMALE = ['pa_toi', 'mind', 'pam', 'noey', 'nuch', 'ghost_404', 'prae', 'pang', 'tim'];
+const MALE = ['dr_ton', 'ek', 'beam', 'dj_kong', 'boss_k', 'ja_khem', 'oat', 'aj_kong', 'lung_somchai', 'chef_toon', 'jon', 'moo', 'tonkla', 'chang_tum', 'sia_peng', 'lung_sak', 'engineer', 'kru_pleng'];
+const FEMALE = ['pa_toi', 'mind', 'pam', 'noey', 'nuch', 'ghost_404', 'prae', 'pang', 'tim', 'noo_na', 'madam_chaba', 'nong_fah', 'ae_pae', 'pi_ploy', 'je_noi'];
 // วางลูกบ้านลงห้องตรงๆ (101 กับ 203 ไม่ติดกัน)
 const mk = (m, day = 5, seed = 7) => { const s = E.newGame('ทดสอบ', seed); for (const [r, t] of Object.entries(m)) { E.room(s, r).tenantId = t; E.info(s, t).joined = 1; E.info(s, t).mood = 50; } s.applicants = []; s.day = day; return s; };
 const tale = (sid, ep, a, b = a) => ({ kind: 'story', sid, ep, source: a, victim: b, channel: 'story', severity: 0, combo: null, tpl: null, done: null });
 const eve = (s, xs) => { s.phase = 'evening'; s.incidents = xs; s.visitor = null; s.bill = null; return s; };
 const sayOk = (who, text) => !(MALE.includes(who) && /ค่ะ|คะ(?!แนน)|ดิฉัน/.test(text) || FEMALE.includes(who) && /ครับ/.test(text));
 
-test('ข้อมูลเรื่องต่อเนื่อง: ลูกบ้านใน tenantStories ครบ 22 คน คนละ 3 ตอนขึ้นไป ทุกตอนมีทางเลือกที่ไม่เสียเงิน', () => {
-  assert.equal(MALE.length + FEMALE.length, 22);
-  assert.equal(Object.keys(E.ARC).length, 22);
+test('ข้อมูลเรื่องต่อเนื่อง: ลูกบ้านใน tenantStories ครบ 33 คน คนละ 3 ตอนขึ้นไป ทุกตอนมีทางเลือกที่ไม่เสียเงิน', () => {
+  assert.equal(MALE.length + FEMALE.length, 33);
+  assert.equal(Object.keys(E.ARC).length, 33);
   for (const id of Object.keys(E.ARC)) {
     assert.ok(E.T[id], id + ' ไม่อยู่ใน E.T');
     const eps = E.ARC[id]; assert.ok(eps && eps.length >= 3, id + ' มีไม่ถึง 3 ตอน');

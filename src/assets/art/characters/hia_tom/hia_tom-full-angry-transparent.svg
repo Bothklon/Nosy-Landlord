@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 330" width="1040" height="1320"><ellipse cx="130" cy="306" rx="78" ry="8" fill="#231A14" opacity="0.16"/><g transform="translate(130,304) scale(0.94) translate(-130,-304)">
+  
+  <g stroke="#FFFDF7" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="#FFFDF7">
+    <path d="M90 228 Q130 238 170 228 L175 270 L137 272 L130 252 L123 272 L85 270 Z"/><path d="M86 299 Q86 293 100 293 L116 293 Q124 295 122 301 Q120 306 110 306 L94 306 Q86 305 86 299 Z"/><path d="M174 299 Q174 293 160 293 L144 293 Q136 295 138 301 Q140 306 150 306 L166 306 Q174 305 174 299 Z"/>
+    <path d="M107 262 L104 294" fill="none" stroke-width="24"/><path d="M153 262 L156 294" fill="none" stroke-width="24"/>
+    <g transform="translate(55,22) translate(75,104) scale(1.04) translate(-75,-104)" stroke-width="7"><path d="M35 184 L39 134 Q40 113 56 111 L94 111 Q110 113 111 134 L115 184 Z"/><path d="M35 183 L115 183 Q117 196 112 207 L38 207 Q33 196 35 183 Z"/>
+      <path d="M44 123 L22 171 L37 155" fill="none" stroke-width="24"/><path d="M106 123 L130 165 L114 146" fill="none" stroke-width="24"/>
+      <circle cx="37" cy="155" r="10"/><circle cx="109" cy="142" r="10"/></g>
+  </g><g transform="translate(55,22) translate(75,104) scale(1.04) translate(-75,-104)"><g transform="" stroke="#FFFDF7" stroke-width="7" stroke-linejoin="round"><path d="M62 98 L88 98 L88 106 Q89 111 97 113 L53 113 Q61 111 62 106 Z" fill="#FFFDF7"/><path d="M33 64 L34 48 L41 35 L54 26 L70 22.6 L87 24 L102 31 L113 43 L117 64 L112 80 Q108 106 75 107 Q42 106 38 80 Z" fill="#e29f7b"/></g></g>
+  
+  <path d="M86 299 Q86 293 100 293 L116 293 Q124 295 122 301 Q120 306 110 306 L94 306 Q86 305 86 299 Z" fill="#2A1D15"/><path d="M174 299 Q174 293 160 293 L144 293 Q136 295 138 301 Q140 306 150 306 L166 306 Q174 305 174 299 Z" fill="#2A1D15"/>
+  <path d="M107 262 L104 294" fill="none" stroke="#e29f7b" stroke-width="17" stroke-linecap="round"/>
+  <path d="M153 262 L156 294" fill="none" stroke="#e29f7b" stroke-width="17" stroke-linecap="round"/>
+  <ellipse cx="104" cy="296" rx="13" ry="6.4" fill="#e29f7b"/><ellipse cx="156" cy="296" rx="13" ry="6.4" fill="#e29f7b"/><path d="M93 296 L104 290.5 L115 296 M104 290.5 L104 299" fill="none" stroke="#B23A30" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M145 296 L156 290.5 L167 296 M156 290.5 L156 299" fill="none" stroke="#B23A30" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M90 228 Q130 238 170 228 L175 270 L137 272 L130 252 L123 272 L85 270 Z" fill="#4A6B5D"/>
+  <path d="M130 233 Q152 233 170 228 L175 270 L137 272 L130 252 Z" fill="#231A14" opacity="0.18"/>
+  <path d="M91 236 Q130 246 171 236" fill="none" stroke="#231A14" stroke-opacity="0.22" stroke-width="3"/>
+  <path d="M86.5 263 L123.5 265 M136.5 265 L174 263" fill="none" stroke="#F4ECD8" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <g transform="translate(55,22) translate(75,104) scale(1.04) translate(-75,-104)">
+    <path d="M106 124 L130 165" fill="none" stroke="#e29f7b" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/><path d="M44 124 L22 171" fill="none" stroke="#e29f7b" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/><path d="M35 184 L39 134 Q40 113 56 111 L94 111 Q110 113 111 134 L115 184 Z" fill="#e29f7b"/>
+    <path d="M35 184 L39 134 Q40 113 56 111 Q75 135 94 111 Q110 113 111 134 L115 184 Z" fill="#FFFDF7"/>
+    <path d="M35 183 L115 183 Q117 196 112 207 L38 207 Q33 196 35 183 Z" fill="#FFFDF7"/>
+    
+      <!-- Wide-neck grandpa white singlet + fold shadow -->
+      <path d="M35 184 L39 134 Q40 113 56 111 Q75 135 94 111 Q110 113 111 134 L115 184 Z" fill="#FFFDF7"/>
+      <path d="M75 126 Q85 122 94 111 Q110 113 111 134 L115 184 L75 184 Z" fill="#EAE0CA" opacity="0.56"/>
+      <path d="M56 111 Q75 135 94 111" fill="none" stroke="#DCD0B6" stroke-width="2.4"/>
+      <!-- Iconic red shoulder towel with cream stripes -->
+      <path d="M89 109 L119 110 L115 178 L85 178 Z" fill="#C93B32"/>
+      <path d="M104 110 L119 110 L115 178 L101 178 Z" fill="#9E251F" opacity="0.42"/>
+      <path d="M88 162 L115 162 M88 169 L115 169" stroke="#F4ECD8" stroke-width="2.3"/>
+      <!-- Chunky gold necklace + mini golden lucky coin/wok medallion -->
+      <path d="M52 114 Q75 147 98 114" fill="none" stroke="#E8BE5A" stroke-width="6.4" stroke-dasharray="6.2 1.8"/>
+      <circle cx="75" cy="140" r="6.8" fill="#C99A3B" />
+      <circle cx="75" cy="140" r="4.2" fill="#E8BE5A"/>
+      <rect x="73.2" y="138.2" width="3.6" height="3.6" rx="0.6" fill="#9E6E1E"/>
+    <path d="M75 184 L115 184 Q117 196 112 207 L75 207 Z" fill="#EAE0CA" opacity="0.56"/>
+    <g transform="translate(112,92) rotate(16)">
+        <path d="M9 18 L9 68" stroke="#6F4A2D" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M2 0 L16 0 L18 17 Q9 22 0 17 Z" fill="#8C9496"/>
+        <path d="M9 0 L16 0 L18 17 Q13 20 9 20 Z" fill="#6D7578" opacity="0.55"/>
+        <path d="M4 4 H14" stroke="#E5ECEE" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+    <g transform="">
+      <path d="M33 64 L34 48 L41 35 L52 64 Z M117 64 L113 43 L106.5 36 L98 64 Z" fill="#ACA496"/>
+    
+    <path d="M62 98 L88 98 L88 106 Q89 111 97 113 L53 113 Q61 111 62 106 Z" fill="#e29f7b"/><path d="M59 98 C65 113 85 113 91 98 Z" fill="#ca8763"/>
+    <ellipse cx="43" cy="70" rx="6" ry="8.5" fill="#e29f7b"/>
+    <ellipse cx="107" cy="70" rx="6" ry="8.5" fill="#d08d69"/>
+    <path d="M44 70 C44 43 56 36 75 36 C94 36 106 43 106 70 C106 94 93 104 75 104 C57 104 44 94 44 70 Z" fill="#e29f7b"/>
+    <path d="M84 38 C98 44 106 55 106 72 C106 92 94 103 77 104 C91 95 95 79 94 64 C93 52 89 43 84 38 Z" fill="#d08d69" opacity="0.52"/><path d="M36 66 Q30 44 47 36 L51 54 Q45 57 42 69 Z M114 66 Q120 44 103 36 L99 54 Q105 57 108 69 Z" fill="#D7D1C5"/>
+         <path d="M37 61 Q34 46 46 39 L48 48 Q42 52 40 62 Z M113 61 Q116 46 104 39 L102 48 Q108 52 110 62 Z" fill="#F2EFE6"/>
+         <path d="M61 36.5 Q67 23 75 33 Q83 24 90 36.5 Q76 34.5 61 36.5 Z" fill="#D7D1C5"/>
+         <path d="M64 35.5 Q68 26.5 75 33 Q82 27.5 87 35.5 Z" fill="#F2EFE6"/>
+         <path d="M40 62 L46 60 L45 73 L41 72 Z M110 62 L104 60 L105 73 L109 72 Z" fill="#ACA496"/>
+      <!-- Forehead pate sheen + weathered wrinkles -->
+      <path d="M59 42.5 Q71 38 84 40.5" fill="none" stroke="#FFF6E2" stroke-width="3" stroke-linecap="round" opacity="0.58"/>
+      <path d="M56 47.5 Q75 45 94 47.5 M61 51.8 Q75 50 89 51.8" fill="none" stroke="#B57F58" stroke-width="1.5" stroke-linecap="round" opacity="0.62"/>
+      <!-- Cheek / smile crease folds -->
+      <path d="M50 78 Q53 84 57 88 M100 78 Q97 84 93 88" fill="none" stroke="#B57F58" stroke-width="1.6" stroke-linecap="round" opacity="0.52"/>
+        <ellipse cx="51" cy="79" rx="5.4" ry="3.1" fill="#D88668" opacity="0.44"/>
+        <ellipse cx="99" cy="79" rx="5.4" ry="3.1" fill="#D88668" opacity="0.44"/>
+        <!-- Steep furious bushy eyebrows -->
+        
+      <path d="M48 52 L70 61" fill="none" stroke="#ACA496" stroke-width="6.8" stroke-linecap="round"/>
+      <path d="M48 52 L70 61" fill="none" stroke="#F2EFE6" stroke-width="4.2" stroke-linecap="round"/>
+        
+      <path d="M102 52 L80 61" fill="none" stroke="#ACA496" stroke-width="6.8" stroke-linecap="round"/>
+      <path d="M102 52 L80 61" fill="none" stroke="#F2EFE6" stroke-width="4.2" stroke-linecap="round"/>
+        <!-- One HUGE glaring eye + one twitching squint eye (peak grumpy troll!) -->
+        <g class="eyes">
+          <circle cx="60.5" cy="64" r="5" fill="#FFFDF7"/><circle cx="61.5" cy="64.2" r="2.6" fill="#231A14"/>
+          <ellipse cx="89.5" cy="64" rx="4.4" ry="2.2" fill="#FFFDF7"/><circle cx="89.5" cy="64.2" r="2" fill="#231A14"/>
+          <path d="M83 61.5 H96" stroke="#ca8763" stroke-width="2.8" stroke-linecap="round"/>
+        </g>
+        
+      <g transform="rotate(-8 75 73)">
+        <ellipse cx="60.5" cy="73" rx="9.4" ry="6.4" fill="rgba(255,252,238,0.36)" stroke="#B6801E" stroke-width="2.5"/>
+        <ellipse cx="89.5" cy="73" rx="9.4" ry="6.4" fill="rgba(255,252,238,0.36)" stroke="#B6801E" stroke-width="2.5"/>
+        <path d="M69.9 72.4 Q75 70.2 80.1 72.4" fill="none" stroke="#B6801E" stroke-width="2.3"/>
+        <path d="M54.5 71 L58.5 68.5 M83.5 71 L87.5 68.5" stroke="#FFFDF7" stroke-width="1.6" stroke-linecap="round" opacity="0.78"/>
+      </g>
+        <path d="M71.5 70.5 Q75 75 78.5 70.5" fill="none" stroke="#B57F58" stroke-width="2" stroke-linecap="round"/>
+        <!-- Shouting mouth with gold tooth + flying toothpick + temple anger vein -->
+        <path d="M61 92 Q75 80 89 92 Q75 96.5 61 92 Z" fill="#87211A"/>
+        <rect x="78" y="86.5" width="4.8" height="4" rx="0.8" fill="#F8CA3A"/>
+        
+      <path d="M56 83.2 Q65 77.6 75 81.4 Q85 77.6 94 83.2 Q86 86.2 75 83.6 Q64 86.2 56 83.2 Z" fill="#ACA496"/>
+      <path d="M57.5 82.6 Q65 78.2 75 81.4 Q85 78.2 92.5 82.6 Q85 84.8 75 82.8 Q65 84.8 57.5 82.6 Z" fill="#F2EFE6"/>
+      <path d="M69.5 98 Q75 107 80.5 98 Q75 100.8 69.5 98 Z" fill="#ACA496"/>
+      <path d="M71.5 99 Q75 104.5 78.5 99 Q75 101 71.5 99 Z" fill="#F2EFE6"/>
+        <line x1="92" y1="89" x2="116" y2="96" stroke="#B2721E" stroke-width="3" stroke-linecap="round"/>
+        <line x1="92" y1="89" x2="116" y2="96" stroke="#EBC066" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M111 38 L116 43 L121 38 M111 48 L116 43 L121 48" fill="none" stroke="#C93B32" stroke-width="2.6" stroke-linecap="round"/></g>
+    
+  <clipPath id="tc-hia-121"><path d="M35 184 L39 134 Q40 113 56 111 L94 111 Q110 113 111 134 L115 184 Z"/><path d="M35 183 L115 183 Q117 196 112 207 L38 207 Q33 196 35 183 Z"/></clipPath><g clip-path="url(#tc-hia-121)"><path d="M130 165 L114 146" fill="none" stroke="#231A14" stroke-opacity="0.2" stroke-width="18" stroke-linecap="round" transform="translate(2,3)"/></g>
+  <path d="M130 165 L114 146" fill="none" stroke="#e29f7b" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>
+  <g transform="translate(110,143) scale(-1,1) rotate(-38)">
+    <ellipse cx="0" cy="0" rx="10" ry="8.6" fill="#e29f7b"/>
+    <path d="M-1 -6 Q8 -7.5 10 1 Q6 8 -1 8.4 Z" fill="#d08d69" opacity="0.5"/>
+    <ellipse cx="-7" cy="-2" rx="4.6" ry="7" transform="rotate(-24 -7 -2)" fill="#e29f7b"/>
+    <path d="M-1 -4 L5 -4 M-1 0 L6 0 M-1 4 L5 4" stroke="#d08d69" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+    
+  <clipPath id="tc-hia-122"><path d="M35 184 L39 134 Q40 113 56 111 L94 111 Q110 113 111 134 L115 184 Z"/><path d="M35 183 L115 183 Q117 196 112 207 L38 207 Q33 196 35 183 Z"/></clipPath><g clip-path="url(#tc-hia-122)"><path d="M22 171 L37 155" fill="none" stroke="#231A14" stroke-opacity="0.2" stroke-width="18" stroke-linecap="round" transform="translate(2,3)"/></g>
+  <path d="M22 171 L37 155" fill="none" stroke="#e29f7b" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(7,134) rotate(-13)">
+        <rect x="-1.5" y="-1.5" width="38" height="26" rx="3.5" fill="#FFFDF7"/>
+        <rect width="35" height="23" rx="2.5" fill="#F7D147"/>
+        <rect x="2" y="2" width="31" height="19" rx="1.5" fill="none" stroke="#8B2626" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <text x="17.5" y="15.5" font-size="11.5" font-weight="700" text-anchor="middle" fill="#8B2626" font-family="sans-serif">-50%</text>
+      </g>
+  <g transform="translate(39,156) scale(1,1) rotate(-38)">
+    <ellipse cx="0" cy="0" rx="10" ry="8.6" fill="#e29f7b"/>
+    <path d="M-1 -6 Q8 -7.5 10 1 Q6 8 -1 8.4 Z" fill="#d08d69" opacity="0.5"/>
+    <ellipse cx="-7" cy="-2" rx="4.6" ry="7" transform="rotate(-24 -7 -2)" fill="#e29f7b"/>
+    <path d="M-1 -4 L5 -4 M-1 0 L6 0 M-1 4 L5 4" stroke="#d08d69" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+  </g></g></svg>

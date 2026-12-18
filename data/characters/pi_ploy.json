@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "id": "pi_ploy",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 6,
+  "group": "C_shady",
+  "gender": "f",
+  "trait": "hothead",
+  "minDay": 22,
+  "debutGuaranteed": true,
+  "name": {
+    "th": "พี่พลอย",
+    "en": "Ploy Live"
+  },
+  "role": {
+    "th": "แม่ค้าไลฟ์ขายของ",
+    "en": "Live Seller"
+  },
+  "rentWeekly": 5600,
+  "deposit": 5600,
+  "heatDaily": 0,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "headset",
+      "th": "ที่คาดหูฟังใบใหญ่",
+      "en": "Big Headset"
+    },
+    {
+      "id": "parcel_pile",
+      "th": "กล่องพัสดุกองโต",
+      "en": "Parcel Pile"
+    }
+  ],
+  "secretTrait": {
+    "id": "secret_pi_ploy",
+    "name": {
+      "th": "ยอดขายปลอม",
+      "en": "Fake Sales Count"
+    },
+    "desc": {
+      "th": "ยอดสั่งซื้อครึ่งหนึ่งในไลฟ์ พลอยจ้างเพื่อนกดเอง เพราะกลัวคนดูหนี",
+      "en": "Half her live orders are friends paid to click."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 2,
+      "smell": 0,
+      "weird": 0,
+      "safety": 1
+    },
+    "emitDirections": [
+      "left",
+      "right"
+    ],
+    "sensitivities": {
+      "noise": 0.6,
+      "smell": 1,
+      "weird": 1
+    },
+    "specialRule": "Perk: heat -2 daily (outsiders avoid a building on live stream). Downside: loud, neighbours mood -2 daily."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [],
+    "moveStubborn": "normal",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "ไลฟ์อยู่นะคะ เอ้ย สวัสดีค่ะ พลอยขายของออนไลน์ ขอห้องที่สัญญาณดีๆ หน่อยค่ะ",
+      "en": "Ploy Live"
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "ไลฟ์ตอนไหน?",
+          "en": "ไลฟ์ตอนไหน?"
+        },
+        "reply": {
+          "th": "สองทุ่มถึงเที่ยงคืนค่ะ เสียงดังนิดนึงนะคะ",
+          "en": "สองทุ่มถึงเที่ยงคืนค่ะ เสียงดังนิดนึงนะคะ"
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "ของเยอะไหม?",
+          "en": "ของเยอะไหม?"
+        },
+        "reply": {
+          "th": "กล่องพัสดุวันละยี่สิบใบค่ะ",
+          "en": "กล่องพัสดุวันละยี่สิบใบค่ะ"
+        },
+        "clueLevel": "medium"
+      },
+      {
+        "question": {
+          "th": "ชอบห้องแบบไหน?",
+          "en": "ชอบห้องแบบไหน?"
+        },
+        "reply": {
+          "th": "ไฟสว่างค่ะ หน้าจะได้ขาวในกล้อง",
+          "en": "ไฟสว่างค่ะ หน้าจะได้ขาวในกล้อง"
+        },
+        "clueLevel": "low"
+      }
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "แม่ค้าไลฟ์คนนี้ดวงมีกล้องคุ้มครองนะคุณน้อง! คนแปลกหน้าไม่กล้าเข้าหอเพราะกลัวติดกล้อง แต่ข้างห้องจะหูอื้อทุกคืน!",
+      "en": ""
+    },
+    "bluff": {
+      "th": "สาวคนนี้เงียบมาก พูดเบาเหมือนกระซิบจ้า!",
+      "en": ""
+    }
+  },
+  "almanac": {
+    "th": "แม่ค้าไลฟ์พร้อมหูฟังใบใหญ่ คนนอกไม่กล้ามาเพ่งเล็งหอเพราะกลัวติดไลฟ์ แต่ห้องข้างๆ เหนื่อยกับเสียงทุกคืน",
+    "en": ""
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "พลอย_ไลฟ์สด",
+      "en": "พลอย_ไลฟ์สด"
+    },
+    "style": {
+      "th": "พูดเร็ว เสียงดัง ชอบพูดว่า \"ซีเอฟ\"",
+      "en": ""
+    }
+  },
+  "storyHooks": {
+    "templateId": null,
+    "channels": [
+      "noise"
+    ]
+  },
+  "utilityHint": {
+    "th": "มิเตอร์ห้อง {room} ({name}) ไฟเปิดไฟวงแหวนทั้งคืน พลอยไลฟ์ขายของถึงเที่ยงคืน",
+    "en": ""
+  },
+  "art": {
+    "dollId": "pi_ploy",
+    "activity": null,
+    "personalProps": [
+      "ring_light",
+      "parcel_box"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "steps",
+    "caseSfx": "knock",
+    "entrySfx": "door"
+  }
+}

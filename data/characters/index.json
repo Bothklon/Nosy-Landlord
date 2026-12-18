@@ -29,7 +29,13 @@
     "sia_peng",
     "lung_sak",
     "madam_chaba",
-    "nong_cha"
+    "nong_cha",
+    "engineer",
+    "nong_fah",
+    "ae_pae",
+    "pi_ploy",
+    "kru_pleng",
+    "je_noi"
   ],
   "planned": {
     "room_original": [],
@@ -47,6 +53,7 @@
     "coach_ken",
     "jae_pook",
     "rider_pub",
-    "pa_muay"
+    "pa_muay",
+    "hia_tom"
   ]
 }

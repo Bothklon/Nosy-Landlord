@@ -17,3 +17,7 @@ test('หน้าเว็บมีที่วางแถบเวอร์�
   assert.ok(read('index.html').includes('id="update"'));
   assert.ok(read('src/ui.js').includes("'version.json?t='"));
 });
+
+test('meta game-version ใน index.html ตรงกับ version.json', () => {
+  assert.equal(read('index.html').match(/name="game-version" content="([^"]+)"/)?.[1], JSON.parse(read('version.json')).version);
+});

@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "id": "nong_fah",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 6,
+  "group": "A_normal",
+  "gender": "f",
+  "trait": "polite",
+  "minDay": 14,
+  "debutGuaranteed": true,
+  "name": {
+    "th": "พี่ฟ้า",
+    "en": "Nurse Fah"
+  },
+  "role": {
+    "th": "พยาบาลกะดึก",
+    "en": "Night-shift Nurse"
+  },
+  "rentWeekly": 4300,
+  "deposit": 4300,
+  "heatDaily": 0,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "coffee_cup",
+      "th": "ถือแก้วกาแฟใบใหญ่ตลอด",
+      "en": "Giant Coffee Cup"
+    },
+    {
+      "id": "day_sleeper",
+      "th": "กลางวันปิดม่านมืด",
+      "en": "Sleeps By Day"
+    }
+  ],
+  "secretTrait": {
+    "id": "secret_nong_fah",
+    "name": {
+      "th": "สอบเรียนต่อแพทย์ไม่ติด",
+      "en": "Failed Med School Entrance"
+    },
+    "desc": {
+      "th": "แอบท่องตำราหมอทุกเช้าหลังเลิกกะ อยากสอบใหม่แต่ไม่กล้าบอกใคร",
+      "en": "Studies medicine every morning after shifts."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 0,
+      "smell": 0,
+      "weird": 0,
+      "safety": 1
+    },
+    "emitDirections": [
+      "left",
+      "right"
+    ],
+    "sensitivities": {
+      "noise": 1.6,
+      "smell": 1,
+      "weird": 0.8
+    },
+    "specialRule": "Perk: peace +1 daily and same-floor neighbours mood +1. Downside: very noise sensitive (sleeps by day)."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [],
+    "moveStubborn": "normal",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "สวัสดีค่ะ พี่ทำงานกะดึกที่โรงพยาบาลหน้าซอย ขอห้องเงียบๆ หน่อยนะคะ กลางวันพี่ต้องนอน",
+      "en": "Nurse Fah"
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "กลางวันอยู่ห้องไหม?",
+          "en": "กลางวันอยู่ห้องไหม?"
+        },
+        "reply": {
+          "th": "อยู่ค่ะ แต่นอนนะคะ ใครเสียงดังพี่ตื่นแล้วหงุดหงิดมาก",
+          "en": "อยู่ค่ะ แต่นอนนะคะ ใครเสียงดังพี่ตื่นแล้วหงุดหงิดมาก"
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "ช่วยดูแลคนในหอได้ไหม?",
+          "en": "ช่วยดูแลคนในหอได้ไหม?"
+        },
+        "reply": {
+          "th": "ใครปวดหัวตัวร้อนเคาะห้องได้เลยค่ะ ยกเว้นตอนบ่าย",
+          "en": "ใครปวดหัวตัวร้อนเคาะห้องได้เลยค่ะ ยกเว้นตอนบ่าย"
+        },
+        "clueLevel": "medium"
+      },
+      {
+        "question": {
+          "th": "ชอบห้องแบบไหน?",
+          "en": "ชอบห้องแบบไหน?"
+        },
+        "reply": {
+          "th": "ม่านทึบค่ะ มืดสนิทยิ่งดี",
+          "en": "ม่านทึบค่ะ มืดสนิทยิ่งดี"
+        },
+        "clueLevel": "low"
+      }
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "คุณผู้หญิงชุดสครับคนนี้ใจบุญนะคุณน้อง! อยู่แล้วหอสงบลง แต่ห้ามมีใครเสียงดังตอนกลางวันเด็ดขาด!",
+      "en": ""
+    },
+    "bluff": {
+      "th": "สาวคนนี้นอนดึกตื่นสาย ชอบปาร์ตี้เสียงดังจ้า!",
+      "en": ""
+    }
+  },
+  "almanac": {
+    "th": "พยาบาลกะดึกถือแก้วกาแฟใบใหญ่ อยู่หอไหนคนหอนั้นใจเย็นลง แต่เสียงดังตอนกลางวันทำให้เธอโกรธง่าย",
+    "en": ""
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "ฟ้า_กะดึก",
+      "en": "ฟ้า_กะดึก"
+    },
+    "style": {
+      "th": "สุภาพ ห่วงสุขภาพคนอื่น",
+      "en": ""
+    }
+  },
+  "storyHooks": {
+    "templateId": null,
+    "channels": [
+      "noise"
+    ]
+  },
+  "utilityHint": {
+    "th": "มิเตอร์ห้อง {room} ({name}) ไฟติดตอนกลางวัน แอร์เย็นจัด ฟ้าบอกว่านอนไม่หลับถ้าร้อน",
+    "en": ""
+  },
+  "art": {
+    "dollId": "nong_fah",
+    "activity": null,
+    "personalProps": [
+      "coffee_cup",
+      "nurse_cap"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "steps",
+    "caseSfx": "knock",
+    "entrySfx": "door"
+  }
+}

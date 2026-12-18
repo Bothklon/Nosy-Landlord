@@ -62,7 +62,7 @@ function playOneFullDay(s) {
 // ============================================================================
 test('ด่าน 1: คลังเซฟ v0.7.3 ครบทุกกรณีแปลง 10 -> 15 ห้อง (pos404=2) โหลดเล่นต่อได้ และ RR1. ผ่าน 100%', () => {
   const { valid, corrupted } = buildV073Fixtures();
-  assert.equal(SAVE_VERSION, 5);
+  assert.equal(SAVE_VERSION, 6);
 
   for (const [name, fx] of Object.entries(valid)) {
     // 1) โหลดจาก JSON ดิบ (v0.7.2) และแบบมีลายเซ็น (v0.7.3)
@@ -83,9 +83,9 @@ test('ด่าน 1: คลังเซฟ v0.7.3 ครบทุกกรณ�
 
     // 3) ตรวจโครงสร้างหลัง Migration v4 -> v5
     for (const st of [uRaw.state, uPack.state, imp.state]) {
-      assert.equal(st.saveVersion, 5, `${name}: saveVersion`);
+      assert.equal(st.saveVersion, 6, `${name}: saveVersion`);
       assert.equal(st.pos404, 2, `${name}: legacy save must pin pos404=2`);
-      assert.equal(st.rooms.length, 15, `${name}: migrated room count must be 15`);
+      assert.equal(st.rooms.length, 30, `${name}: migrated room count must be 30`);
       assert.equal(sanityCheck(st), true, `${name}: sanityCheck after migration`);
       for (const r of st.rooms) {
         assert.deepEqual(Object.keys(r.furn).sort(), [...FURN_SLOTS].sort(), `${name}: room ${r.id} furn slots`);
@@ -154,7 +154,7 @@ test('ด่าน 1: คลังเซฟ v0.7.3 ครบทุกกรณ�
 
   // 8) วัดขนาด RR2. ช่วงท้ายเกม (วันที่ 42, 15 ห้อง, แชต 120 ข้อความ) ต้องสั้นกว่าเกณฑ์ Messenger (< 2,000 ตัวอักษร) และแยก error ชัดเจน
   const late = run('v1_full', 4044, E, { pos404: 2 });
-  assert.equal(late.rooms.length, 15);
+  assert.equal(late.rooms.length, 30);
   assert.equal(late.chat.length, 120);
   assert.equal(late.day, 42);
   const lateRR2 = exportSaveCode(late, { almanac: Object.keys(late.people), postcards: ['title_survivor'] });
@@ -165,7 +165,7 @@ test('ด่าน 1: คลังเซฟ v0.7.3 ครบทุกกรณ�
   assert.equal(lateImp.ok, true);
   assert.equal(lateImp.state.day, 42);
   assert.equal(lateImp.state.cash, late.cash);
-  assert.equal(lateImp.state.rooms.length, 15);
+  assert.equal(lateImp.state.rooms.length, 30);
   assert.equal(importSaveCode('https://bothklon.github.io/Nosy-Landlord/', E).error, IMPORT_ERROR_URL);
   assert.equal(importSaveCode(lateRR2.slice(0, -1), E).error, IMPORT_ERROR_TRUNCATED);
   assert.equal(importSaveCode(lateRR2.slice(0, 6) + (lateRR2[6] === 'a' ? 'b' : 'a') + lateRR2.slice(7), E).error, IMPORT_ERROR);
@@ -176,7 +176,7 @@ test('ด่าน 1: คลังเซฟ v0.7.3 ครบทุกกรณ�
 // ============================================================================
 test('ด่าน 2: ตรวจช่องโหว่ซื้อทับ-ขายคืน 50% (0 exploit), ระยะคืนทุนเฟอร์ฯ 11 ชิ้น, และ Endless 120 วันไม่ค้าง', () => {
   const econ = analyzeFurnitureEconomy(E);
-  assert.equal(econ.items.length, 11, 'ต้องมีเฟอร์นิเจอร์ครบ 11 ชิ้น');
+  assert.equal(econ.items.length, 23, 'ต้องมีเฟอร์นิเจอร์ครบ 23 ชิ้น');
   assert.deepEqual(econ.exploitPairs, [], 'ห้ามมีช่องโหว่ซื้อทับ-ขายคืน 50% ปั๊มเงิน');
   for (const it of econ.items) {
     assert.ok(it.cost > 0 && it.dailyRent > 0 && Number.isFinite(it.paybackDays), `bad economy for ${it.id}`);
@@ -352,7 +352,7 @@ test('ด่าน 4: กฎเหล็กทุกไฟล์ (index.html, sr
 test('ด่าน 4: ความครบถ้วน 28 ลูกบ้าน + 19 แขก + ป้ายสอน UX 4 ข้อ + การ์ดแชร์ 5 ชั้น 3 ตำแหน่ง 404 + เสียงกันสปอยล์', async () => {
   // 1) ลูกบ้านครบ 28 ตัว: หุ่นจริง + พร็อพส่วนตัว + บทหมอดูฆราวาส + สมุดทำเนียบ + lifeSfx + เพศ
   const ids = Object.keys(E.T);
-  assert.equal(ids.length, 29);
+  assert.equal(ids.length, 35);
   for (const id of ids) {
     assert.equal(hasDoll(id), true, `missing doll: ${id}`);
     assert.ok(PERSONAL_PROPS_V1[id], `missing personal prop: ${id}`);

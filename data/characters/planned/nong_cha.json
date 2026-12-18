@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "nong_cha",
+  "kind": "room",
+  "origin": "original",
+  "status": "planned",
+  "batch": 4,
+  "group": "A_normal",
+  "gender": "f",
+  "trait": "hush",
+  "minDay": 15,
+  "debutGuaranteed": false,
+  "name": {
+    "th": "น้องชา",
+    "en": "Nong Cha"
+  },
+  "role": {
+    "th": "สตรีมเมอร์กลางคืน + ขายของออนไลน์",
+    "en": "Night Streamer + Online Seller"
+  },
+  "rentWeekly": 4200,
+  "deposit": 4200,
+  "heatDaily": 0,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "night_worker",
+      "th": "ทำงานกลางคืน ไลฟ์ยันตีสอง",
+      "en": "Works Nights, Streams Till 2 AM"
+    },
+    {
+      "id": "instant_noodle_run",
+      "th": "ออกเซเว่นตีสองหามาม่า",
+      "en": "Midnight Convenience Store Runs"
+    }
+  ],
+  "secretTrait": {
+    "id": "not_a_spy",
+    "name": {
+      "th": "ไม่ได้สอดรู้ใคร",
+      "en": "Not Actually Nosy"
+    },
+    "desc": {
+      "th": "ไม่รู้จักใครในหอเลย ไม่มีแฟนและไม่ค่อยออกไปเจอใคร เดินสวนคนอื่นแค่เพราะออกไปหาของกิน แต่ถ้าโดนเข้าใจผิด จะเจ็บตัวเองมากกว่า",
+      "en": "Knows nobody in the building and has no partner. She only crosses paths while hunting for food, and gets hurt more than anyone when she is misjudged."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 1,
+      "smell": 1,
+      "weird": 0,
+      "safety": 0
+    },
+    "emitDirections": [
+      "left",
+      "right"
+    ],
+    "sensitivities": {
+      "noise": 1.2,
+      "smell": 1,
+      "weird": 0.8
+    },
+    "specialRule": ""
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [
+      "gamer"
+    ],
+    "moveStubborn": "grumble",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "สวัสดีค่ะ หนูทำงานกลางคืน ไลฟ์ขายของกับทำคอนเทนต์ค่ะ เสียงไม่ดังนะคะ ขอแค่ไม่มีใครเคาะประตูตอนตีสองค่ะ",
+      "en": "Hi! I work nights, streaming and selling online. I'm quiet, I promise. Just don't knock at 2 AM."
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "ตีสองแล้วยังไม่นอนเหรอ?",
+          "en": "Still up at 2 AM?"
+        },
+        "reply": {
+          "th": "ไลฟ์ค่ะ แล้วก็ลงไปซื้อมาม่าเซเว่นด้วย หนูไม่ได้มองใครเลยนะคะ แค่หิว",
+          "en": "Streaming! And I go down for instant noodles. I'm not watching anyone, I'm just hungry."
+        },
+        "clueLevel": "medium"
+      },
+      {
+        "question": {
+          "th": "ห้องข้างๆ เห็นคนเข้าออกบ่อยนะ รู้จักไหม?",
+          "en": "The neighbors see lots of visitors. Do you know them?"
+        },
+        "reply": {
+          "th": "ไม่รู้จักเลยค่ะ หนูไม่สอดรู้เรื่องใครจริงๆ แค่... ตอนนี้เริ่มกลัวออกจากห้องแล้วค่ะ",
+          "en": "Not at all! I don't pry. Now I'm just scared to leave my room."
+        },
+        "clueLevel": "high"
+      }
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "สาวกลางคืนคนนี้ไม่ได้มองใครเลย แต่ถูกมองจนเหนื่อย ระวังคำพูดของคนรอบข้างให้ดี ดวงเธอพลาดเพราะความบังเอิญ ไม่ใช่เพราะความผิด",
+      "en": "This night owl isn't prying at all, but she's being watched too hard. Her bad luck is coincidence, not guilt."
+    },
+    "bluff": {
+      "th": "คนนี้เป็นสายสืบตัวจริง ส่งข่าวเพื่อนบ้านทุกคืนตีสอง!",
+      "en": "She's a real spy, feeding gossip to the neighbors every 2 AM!"
+    }
+  },
+  "almanac": {
+    "th": "สาวไลฟ์กลางคืนที่หิวมาม่าตีสอง เดินเข้าออกหอเงียบๆ จนห้องข้างๆ ตั้งข้อสงสัยว่าเป็นสายสืบ",
+    "en": "A night streamer who hunts instant noodles at 2 AM. Her silent comings and goings made the neighbors suspect she's a spy."
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "ชา_ไลฟ์ดึก",
+      "en": "Cha_LateLive"
+    },
+    "style": {
+      "th": "สุภาพ ลงท้ายค่ะ/นะคะ ขำตัวเอง บ่นเรื่องมาม่าและยอดขาย แต่ถ้าโดนหาว่าเป็นสายสืบจะเริ่มเครียดทันที",
+      "en": "Polite, self-deprecating, complains about noodles and sales numbers, gets tense the moment she's called a spy."
+    }
+  },
+  "storyHooks": {
+    "templateId": null,
+    "channels": []
+  },
+  "utilityHint": {
+    "th": "คำใบ้เช้าวันที่ 6 เมื่อห้องนี้ใช้น้ำไฟผิดปกติ (ไลฟ์ดึกใช้ไฟเยอะ)",
+    "en": "Day-6 utility hint when this room's usage spikes (late-night streaming lights)"
+  },
+  "art": {
+    "dollId": "nong_cha",
+    "activity": null,
+    "personalProps": [
+      "ring_light",
+      "instant_noodle_cup"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "steps",
+    "caseSfx": null
+  }
+}

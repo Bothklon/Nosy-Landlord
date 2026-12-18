@@ -1,9 +1,18 @@
 {
   "schemaVersion": 1,
   "categories": {
-    "room": { "th": "อัปเกรดรายห้อง", "en": "Room Upgrades" },
-    "building": { "th": "ส่วนกลาง & ขยายตึก", "en": "Building & Expansion" },
-    "perk": { "th": "อุปกรณ์ & สกิลสายเสือก", "en": "Landlord Gear & Perks" }
+    "room": {
+      "th": "อัปเกรดรายห้อง",
+      "en": "Room Upgrades"
+    },
+    "building": {
+      "th": "ส่วนกลาง & ขยายตึก",
+      "en": "Building & Expansion"
+    },
+    "perk": {
+      "th": "อุปกรณ์ & สกิลสายเสือก",
+      "en": "Landlord Gear & Perks"
+    }
   },
   "items": [
     {
@@ -12,9 +21,18 @@
       "subcat": "defense",
       "milestone": 1,
       "cost": 2500,
-      "name": { "th": "ผนังกันเสียง 50%", "en": "Soundproof Foam (50%)" },
-      "desc": { "th": "ซับเสียงทะลุห้องลงครึ่งหนึ่ง กันหมอต้นเคาะเพดานเบื้องต้น", "en": "Cuts outgoing and incoming noise by 50%." },
-      "installQuip": { "th": "แปะฟองน้ำรังไข่เรียบร้อย เสียงตะโกนเบาลงครึ่งนึงแล้ว!", "en": "Egg-crate foam installed—rage screams cut in half!" },
+      "name": {
+        "th": "ผนังกันเสียง 50%",
+        "en": "Soundproof Foam (50%)"
+      },
+      "desc": {
+        "th": "ซับเสียงทะลุห้องลงครึ่งหนึ่ง กันหมอต้นเคาะเพดานเบื้องต้น",
+        "en": "Cuts outgoing and incoming noise by 50%."
+      },
+      "installQuip": {
+        "th": "แปะฟองน้ำรังไข่เรียบร้อย เสียงตะโกนเบาลงครึ่งนึงแล้ว!",
+        "en": "Egg-crate foam installed—rage screams cut in half!"
+      },
       "visualProp": "foam_panels_half"
     },
     {
@@ -24,9 +42,18 @@
       "milestone": 1,
       "requires": "sound1",
       "cost": 6000,
-      "name": { "th": "ผนังกันเสียง 100%", "en": "Studio Soundproofing (100%)" },
-      "desc": { "th": "บล็อกเสียง 4 ทิศสนิท 100% เปิดตี้ดีเจก้องได้สบายใจ", "en": "Blocks 100% of noise in all 4 directions—DJ-proof." },
-      "installQuip": { "th": "เงียบกริบระดับห้องอัด! ข้างในจะทุบโต๊ะหรือเปิดเบสก็ไม่มีใครได้ยิน", "en": "Studio-grade silence! Slam desks or blast bass all night." },
+      "name": {
+        "th": "ผนังกันเสียง 100%",
+        "en": "Studio Soundproofing (100%)"
+      },
+      "desc": {
+        "th": "บล็อกเสียง 4 ทิศสนิท 100% เปิดตี้ดีเจก้องได้สบายใจ",
+        "en": "Blocks 100% of noise in all 4 directions—DJ-proof."
+      },
+      "installQuip": {
+        "th": "เงียบกริบระดับห้องอัด! ข้างในจะทุบโต๊ะหรือเปิดเบสก็ไม่มีใครได้ยิน",
+        "en": "Studio-grade silence! Slam desks or blast bass all night."
+      },
       "visualProp": "foam_panels_full"
     },
     {
@@ -35,9 +62,18 @@
       "subcat": "comfort",
       "milestone": 2,
       "cost": 1500,
-      "name": { "th": "แอร์มือสอง (รุ่นวัดใจ)", "en": "Secondhand AC (Sketchy)" },
-      "desc": { "th": "ค่าเช่า +500/สัปดาห์ แต่สุ่มไฟตก 25% ให้ลูกบ้านวีน (ยกเว้นติดผี 404)", "en": "+500 weekly rent, 25% breakdown chance unless chilled by Room 404." },
-      "installQuip": { "th": "แอร์มือสองเสียงดังนิดหน่อย... แต่เย็นอยู่นะ (มั้ง)", "en": "Rattles like a tractor, but hey—cold air is cold air!" },
+      "name": {
+        "th": "แอร์มือสอง (รุ่นวัดใจ)",
+        "en": "Secondhand AC (Sketchy)"
+      },
+      "desc": {
+        "th": "ค่าเช่า +500/สัปดาห์ แต่สุ่มไฟตก 25% ให้ลูกบ้านวีน (ยกเว้นติดผี 404)",
+        "en": "+500 weekly rent, 25% breakdown chance unless chilled by Room 404."
+      },
+      "installQuip": {
+        "th": "แอร์มือสองเสียงดังนิดหน่อย... แต่เย็นอยู่นะ (มั้ง)",
+        "en": "Rattles like a tractor, but hey—cold air is cold air!"
+      },
       "visualProp": "ac_old"
     },
     {
@@ -46,9 +82,18 @@
       "subcat": "comfort",
       "milestone": 2,
       "cost": 7000,
-      "name": { "th": "แอร์อินเวอร์เตอร์ + เฟอร์หรู", "en": "Inverter AC + Luxury Decor" },
-      "desc": { "th": "ค่าเช่า +1,500/สัปดาห์ เย็นเงียบ ปลดล็อก 'คุณหนูแพร' จ่าย 2 เท่า", "en": "+1,500 weekly rent, whisper-quiet, unlocks Lady Prae's 2x rent." },
-      "installQuip": { "th": "ห้องหรูระดับคอนโด! ถ่ายลงรีลเจ๊แพมหรือรับคุณหนูแพรได้สบาย", "en": "Condo-level glow-up! Ready for influencers and runaway heiresses." },
+      "name": {
+        "th": "แอร์อินเวอร์เตอร์ + เฟอร์หรู",
+        "en": "Inverter AC + Luxury Decor"
+      },
+      "desc": {
+        "th": "ค่าเช่า +1,500/สัปดาห์ เย็นเงียบ ปลดล็อก 'คุณหนูแพร' จ่าย 2 เท่า",
+        "en": "+1,500 weekly rent, whisper-quiet, unlocks Lady Prae's 2x rent."
+      },
+      "installQuip": {
+        "th": "ห้องหรูระดับคอนโด! ถ่ายลงรีลเจ๊แพมหรือรับคุณหนูแพรได้สบาย",
+        "en": "Condo-level glow-up! Ready for influencers and runaway heiresses."
+      },
       "visualProp": "ac_luxury_bed"
     },
     {
@@ -57,9 +102,18 @@
       "subcat": "defense",
       "milestone": 1,
       "cost": 2000,
-      "name": { "th": "เครื่องดูดกลิ่นเทอร์โบ", "en": "Turbo Exhaust Fan" },
-      "desc": { "th": "ดูดกลิ่นปลาร้า ทรายแมว และควันธูปไม่ให้ลอยข้ามห้อง", "en": "Blocks pla-ra, cat litter, and incense smells from spreading." },
-      "installQuip": { "th": "พัดลมดูดอากาศหมุนติ้ว! กลิ่นปลาร้าหายวับในพริบตา", "en": "Exhaust fan spinning—odor drama officially sucked away!" },
+      "name": {
+        "th": "เครื่องดูดกลิ่นเทอร์โบ",
+        "en": "Turbo Exhaust Fan"
+      },
+      "desc": {
+        "th": "ดูดกลิ่นปลาร้า ทรายแมว และควันธูปไม่ให้ลอยข้ามห้อง",
+        "en": "Blocks pla-ra, cat litter, and incense smells from spreading."
+      },
+      "installQuip": {
+        "th": "พัดลมดูดอากาศหมุนติ้ว! กลิ่นปลาร้าหายวับในพริบตา",
+        "en": "Exhaust fan spinning—odor drama officially sucked away!"
+      },
       "visualProp": "exhaust_fan"
     },
     {
@@ -68,9 +122,18 @@
       "subcat": "defense",
       "milestone": 2,
       "cost": 2500,
-      "name": { "th": "กลอนเหล็ก 3 ชั้น", "en": "Triple Steel Deadbolt" },
-      "desc": { "th": "กันแก๊งเจ้าหนี้บุกเคาะห้องและกันขโมยพัสดุหน้าประตู", "en": "Blocks loan sharks from busting in and deters porch pirates." },
-      "installQuip": { "th": "ล็อกแน่นเหมือนตู้เซฟ หมวกกันน็อกหน้าไหนก็งัดไม่เข้า!", "en": "Vault-grade locks—no helmeted debt collector is getting past this!" },
+      "name": {
+        "th": "กลอนเหล็ก 3 ชั้น",
+        "en": "Triple Steel Deadbolt"
+      },
+      "desc": {
+        "th": "กันแก๊งเจ้าหนี้บุกเคาะห้องและกันขโมยพัสดุหน้าประตู",
+        "en": "Blocks loan sharks from busting in and deters porch pirates."
+      },
+      "installQuip": {
+        "th": "ล็อกแน่นเหมือนตู้เซฟ หมวกกันน็อกหน้าไหนก็งัดไม่เข้า!",
+        "en": "Vault-grade locks—no helmeted debt collector is getting past this!"
+      },
       "visualProp": "triple_lock"
     },
     {
@@ -79,9 +142,18 @@
       "subcat": "defense",
       "milestone": 2,
       "cost": 1800,
-      "name": { "th": "ยันต์กันผีสายมู", "en": "Mystic Anti-Ghost Ward" },
-      "desc": { "th": "กันความหลอนจากห้อง 404 ให้คนขวัญอ่อนนอนหลับสบาย", "en": "Shields timid tenants from supernatural chills next door." },
-      "installQuip": { "th": "แปะหน้าประตูแล้ว อุ่นใจทั้งคนอยู่ทั้งเจ้าของหอ!", "en": "Taped to the doorframe—ghostly chills neutralized!" },
+      "name": {
+        "th": "ยันต์กันผีสายมู",
+        "en": "Mystic Anti-Ghost Ward"
+      },
+      "desc": {
+        "th": "กันความหลอนจากห้อง 404 ให้คนขวัญอ่อนนอนหลับสบาย",
+        "en": "Shields timid tenants from supernatural chills next door."
+      },
+      "installQuip": {
+        "th": "แปะหน้าประตูแล้ว อุ่นใจทั้งคนอยู่ทั้งเจ้าของหอ!",
+        "en": "Taped to the doorframe—ghostly chills neutralized!"
+      },
       "visualProp": "paper_ward"
     },
     {
@@ -89,9 +161,18 @@
       "category": "building",
       "milestone": 2,
       "cost": 12000,
-      "name": { "th": "ต่อเติมชั้น 3 (+3 ห้อง)", "en": "Build Floor 3 (+3 Rooms)" },
-      "desc": { "th": "ขยายตึกเป็น 9 ห้อง เพิ่มรายได้ค่าเช่าและจุดปะทะ 4 ทิศ", "en": "Expands dorm to 9 rooms for bigger rent and wilder 4-way drama." },
-      "installQuip": { "th": "ชั้น 3 เสร็จแล้ว! เตรียมรับลูกบ้านใหม่เข้ามาร่วมวงดราม่า!", "en": "Floor 3 is open! More rent, more neighbors, more chaos!" },
+      "name": {
+        "th": "ต่อเติมชั้น 3 (+3 ห้อง)",
+        "en": "Build Floor 3 (+3 Rooms)"
+      },
+      "desc": {
+        "th": "ขยายตึกเป็น 9 ห้อง เพิ่มรายได้ค่าเช่าและจุดปะทะ 4 ทิศ",
+        "en": "Expands dorm to 9 rooms for bigger rent and wilder 4-way drama."
+      },
+      "installQuip": {
+        "th": "ชั้น 3 เสร็จแล้ว! เตรียมรับลูกบ้านใหม่เข้ามาร่วมวงดราม่า!",
+        "en": "Floor 3 is open! More rent, more neighbors, more chaos!"
+      },
       "visualProp": "floor_3_structure"
     },
     {
@@ -101,9 +182,18 @@
       "milestone": 2,
       "requires": "floor_3",
       "cost": 8000,
-      "name": { "th": "เปิดห้องใต้หลังคา 404 (+1 ห้อง)", "en": "Unlock Attic Room 404 (+1 Room)" },
-      "desc": { "th": "ปลดล็อกห้อง 404 และ 'น้องลดา (ผีสาวห้อง 404)'", "en": "Unlocks Room 404 and Lada, the Room 404 Ghost." },
-      "installQuip": { "th": "เปิดประตูห้อง 404 ปุ๊บ ลมเย็นวูบออกมาทันที... ประหยัดค่าแอร์แน่!", "en": "Opened Room 404 and an icy breeze rolled out... free AC incoming!" },
+      "name": {
+        "th": "เปิดห้องใต้หลังคา 404 (+1 ห้อง)",
+        "en": "Unlock Attic Room 404 (+1 Room)"
+      },
+      "desc": {
+        "th": "ปลดล็อกห้อง 404 และ 'น้องลดา (ผีสาวห้อง 404)'",
+        "en": "Unlocks Room 404 and Lada, the Room 404 Ghost."
+      },
+      "installQuip": {
+        "th": "เปิดประตูห้อง 404 ปุ๊บ ลมเย็นวูบออกมาทันที... ประหยัดค่าแอร์แน่!",
+        "en": "Opened Room 404 and an icy breeze rolled out... free AC incoming!"
+      },
       "visualProp": "attic_404_structure"
     },
     {
@@ -112,9 +202,18 @@
       "milestone": 3,
       "requires": "floor_3",
       "cost": 16000,
-      "name": { "th": "ต่อเติมชั้น 4 (+3 ห้อง รวมห้องปริศนา 404)", "en": "Build Floor 4 (+3 Rooms incl. Room 404)" },
-      "desc": { "th": "เปิด 2 ห้องปกติเข้าอยู่ได้ทันที ส่วนห้อง 404 จะค่อยๆ แง้มเปิดใน 1-2 คืน", "en": "Opens 2 normal rooms immediately; mysterious Room 404 unlocks in 1-2 nights." },
-      "installQuip": { "th": "ชั้น 4 สร้างเสร็จแล้ว! แต่ประตูอีกห้องดูแปลกๆ เหมือนกำลังจะเปิดเองในไม่กี่คืนนี้...", "en": "Floor 4 is built! Two rooms are ready, and the third door feels oddly cold..." },
+      "name": {
+        "th": "ต่อเติมชั้น 4 (+3 ห้อง รวมห้องปริศนา 404)",
+        "en": "Build Floor 4 (+3 Rooms incl. Room 404)"
+      },
+      "desc": {
+        "th": "เปิด 2 ห้องปกติเข้าอยู่ได้ทันที ส่วนห้อง 404 จะค่อยๆ แง้มเปิดใน 1-2 คืน",
+        "en": "Opens 2 normal rooms immediately; mysterious Room 404 unlocks in 1-2 nights."
+      },
+      "installQuip": {
+        "th": "ชั้น 4 สร้างเสร็จแล้ว! แต่ประตูอีกห้องดูแปลกๆ เหมือนกำลังจะเปิดเองในไม่กี่คืนนี้...",
+        "en": "Floor 4 is built! Two rooms are ready, and the third door feels oddly cold..."
+      },
       "visualProp": "floor_4_structure"
     },
     {
@@ -123,19 +222,136 @@
       "milestone": 3,
       "requires": "floor_4",
       "cost": 22000,
-      "name": { "th": "ต่อเติมชั้น 5 (+3 ห้อง · ครบ 15 ห้อง)", "en": "Build Floor 5 (+3 Rooms · Full 15 Rooms)" },
-      "desc": { "th": "ขยายตึกครบ 5 ชั้น 15 ห้อง เปิดรับลูกบ้านเต็มพิกัดทั้งตึก", "en": "Completes the 5-floor, 15-room building for maximum rent and 4-way combos." },
-      "installQuip": { "th": "ต่อเติมชั้น 5 สำเร็จ! ตึก 5 ชั้นสง่าสุดในซอยแล้ว!", "en": "Floor 5 complete! Tallest drama tower in the soi!" },
+      "name": {
+        "th": "ต่อเติมชั้น 5 (+3 ห้อง · ครบ 15 ห้อง)",
+        "en": "Build Floor 5 (+3 Rooms · Full 15 Rooms)"
+      },
+      "desc": {
+        "th": "ขยายตึกครบ 5 ชั้น 15 ห้อง เปิดรับลูกบ้านเต็มพิกัดทั้งตึก",
+        "en": "Completes the 5-floor, 15-room building for maximum rent and 4-way combos."
+      },
+      "installQuip": {
+        "th": "ต่อเติมชั้น 5 สำเร็จ! ตึก 5 ชั้นสง่าสุดในซอยแล้ว!",
+        "en": "Floor 5 complete! Tallest drama tower in the soi!"
+      },
       "visualProp": "floor_5_structure"
+    },
+    {
+      "id": "wing_1",
+      "category": "building",
+      "milestone": 2,
+      "cost": 17000,
+      "name": {
+        "th": "ต่อปีกชั้น 1 (+3 ห้อง)",
+        "en": "Floor 1 Wing (+3 Rooms)"
+      },
+      "desc": {
+        "th": "ขยายชั้น 1 เป็น 6 ห้อง (104-106)",
+        "en": "Expands floor 1 to 6 rooms."
+      },
+      "installQuip": {
+        "th": "ปีกชั้น 1 เสร็จแล้ว ห้องใหม่ 3 ห้องรอคนเช่า",
+        "en": "Floor 1 wing is open."
+      },
+      "visualProp": "floor_3_structure"
+    },
+    {
+      "id": "wing_2",
+      "category": "building",
+      "milestone": 2,
+      "requires": "wing_1",
+      "cost": 20000,
+      "name": {
+        "th": "ต่อปีกชั้น 2 (+3 ห้อง)",
+        "en": "Floor 2 Wing (+3 Rooms)"
+      },
+      "desc": {
+        "th": "ขยายชั้น 2 เป็น 6 ห้อง (204-206)",
+        "en": "Expands floor 2 to 6 rooms."
+      },
+      "installQuip": {
+        "th": "ปีกชั้น 2 เสร็จแล้ว ห้องใหม่ 3 ห้องรอคนเช่า",
+        "en": "Floor 2 wing is open."
+      },
+      "visualProp": "floor_3_structure"
+    },
+    {
+      "id": "wing_3",
+      "category": "building",
+      "milestone": 3,
+      "requires": "floor_3",
+      "cost": 26000,
+      "name": {
+        "th": "ต่อปีกชั้น 3 (+3 ห้อง)",
+        "en": "Floor 3 Wing (+3 Rooms)"
+      },
+      "desc": {
+        "th": "ขยายชั้น 3 เป็น 6 ห้อง (304-306)",
+        "en": "Expands floor 3 to 6 rooms."
+      },
+      "installQuip": {
+        "th": "ปีกชั้น 3 เสร็จแล้ว ห้องใหม่ 3 ห้องรอคนเช่า",
+        "en": "Floor 3 wing is open."
+      },
+      "visualProp": "floor_3_structure"
+    },
+    {
+      "id": "wing_4",
+      "category": "building",
+      "milestone": 3,
+      "requires": "floor_4",
+      "cost": 34000,
+      "name": {
+        "th": "ต่อปีกชั้น 4 (+3 ห้อง)",
+        "en": "Floor 4 Wing (+3 Rooms)"
+      },
+      "desc": {
+        "th": "ขยายชั้น 4 เป็น 6 ห้อง (405-407)",
+        "en": "Expands floor 4 to 6 rooms."
+      },
+      "installQuip": {
+        "th": "ปีกชั้น 4 เสร็จแล้ว ห้องใหม่ 3 ห้องรอคนเช่า",
+        "en": "Floor 4 wing is open."
+      },
+      "visualProp": "floor_3_structure"
+    },
+    {
+      "id": "wing_5",
+      "category": "building",
+      "milestone": 3,
+      "requires": "floor_5",
+      "cost": 44000,
+      "name": {
+        "th": "ต่อปีกชั้น 5 (+3 ห้อง)",
+        "en": "Floor 5 Wing (+3 Rooms)"
+      },
+      "desc": {
+        "th": "ขยายชั้น 5 เป็น 6 ห้อง (504-506)",
+        "en": "Expands floor 5 to 6 rooms."
+      },
+      "installQuip": {
+        "th": "ปีกชั้น 5 เสร็จแล้ว ห้องใหม่ 3 ห้องรอคนเช่า",
+        "en": "Floor 5 wing is open."
+      },
+      "visualProp": "floor_3_structure"
     },
     {
       "id": "cctv_hallway",
       "category": "building",
       "milestone": 2,
       "cost": 4500,
-      "name": { "th": "กล้องวงจรปิดทางเดิน", "en": "Hallway CCTV System" },
-      "desc": { "th": "มีกล้องคอยส่อง ตำรวจเพ่งเล็งลดลงวันละ 2", "en": "Cameras keep things in check: Heat -2 every day." },
-      "installQuip": { "th": "ติดกล้องครบทุกมุม! ใครหยิบของหน้าห้องชาวบ้าน เตรียมโดนแคปลงกลุ่ม!", "en": "Cameras live! Porch pirates are about to get exposed in 4K!" },
+      "name": {
+        "th": "กล้องวงจรปิดทางเดิน",
+        "en": "Hallway CCTV System"
+      },
+      "desc": {
+        "th": "มีกล้องคอยส่อง ตำรวจเพ่งเล็งลดลงวันละ 2",
+        "en": "Cameras keep things in check: Heat -2 every day."
+      },
+      "installQuip": {
+        "th": "ติดกล้องครบทุกมุม! ใครหยิบของหน้าห้องชาวบ้าน เตรียมโดนแคปลงกลุ่ม!",
+        "en": "Cameras live! Porch pirates are about to get exposed in 4K!"
+      },
       "visualProp": "cctv_camera"
     },
     {
@@ -144,9 +360,18 @@
       "lobbySlot": "laundry",
       "milestone": 2,
       "cost": 4000,
-      "name": { "th": "เครื่องซักผ้าหยอดเหรียญ", "en": "Coin Laundry Row" },
-      "desc": { "th": "รับรายได้เสริมวันละ +400 บาท (ติดตั้งที่ชั้นรับรอง)", "en": "+400 THB passive daily income (Ground Lobby)." },
-      "installQuip": { "th": "หยอดเหรียญดังกริ๊งๆ เงินไหลเข้ากระเป๋าทุกวัน!", "en": "Coins clinking all day—passive income unlocked!" },
+      "name": {
+        "th": "เครื่องซักผ้าหยอดเหรียญ",
+        "en": "Coin Laundry Row"
+      },
+      "desc": {
+        "th": "รับรายได้เสริมวันละ +400 บาท (ติดตั้งที่ชั้นรับรอง)",
+        "en": "+400 THB passive daily income (Ground Lobby)."
+      },
+      "installQuip": {
+        "th": "หยอดเหรียญดังกริ๊งๆ เงินไหลเข้ากระเป๋าทุกวัน!",
+        "en": "Coins clinking all day—passive income unlocked!"
+      },
       "visualProp": "coin_washers"
     },
     {
@@ -155,9 +380,18 @@
       "lobbySlot": "parcel",
       "milestone": 2,
       "cost": 2000,
-      "name": { "th": "ตู้รับพัสดุอัจฉริยะ", "en": "Smart Parcel Locker" },
-      "desc": { "th": "เพิ่มความสงบ +3 ทุกวัน และกันพัสดุหายถาวร (ติดตั้งที่ชั้นรับรอง)", "en": "+3 daily Peace and permanently stops parcel theft (Ground Lobby)." },
-      "installQuip": { "th": "วางพัสดุเป็นระเบียบ พี่ไรเดอร์ยิ้ม น้องมายด์อดหยิบ!", "en": "Parcels locked safe—couriers rejoice, porch pirates cry!" },
+      "name": {
+        "th": "ตู้รับพัสดุอัจฉริยะ",
+        "en": "Smart Parcel Locker"
+      },
+      "desc": {
+        "th": "เพิ่มความสงบ +3 ทุกวัน และกันพัสดุหายถาวร (ติดตั้งที่ชั้นรับรอง)",
+        "en": "+3 daily Peace and permanently stops parcel theft (Ground Lobby)."
+      },
+      "installQuip": {
+        "th": "วางพัสดุเป็นระเบียบ พี่ไรเดอร์ยิ้ม น้องมายด์อดหยิบ!",
+        "en": "Parcels locked safe—couriers rejoice, porch pirates cry!"
+      },
       "visualProp": "parcel_locker"
     },
     {
@@ -166,9 +400,18 @@
       "lobbySlot": "guard",
       "milestone": 3,
       "cost": 2500,
-      "name": { "th": "ป้อมยามรักษาความปลอดภัย", "en": "Security Guard Booth" },
-      "desc": { "th": "เพิ่มความสงบ +2 และลดความเพ่งเล็ง -1 ทุกวัน (ติดตั้งที่ชั้นรับรอง)", "en": "+2 daily Peace and -1 daily Heat (Ground Lobby)." },
-      "installQuip": { "th": "ตั้งป้อมยามหน้าตึกเรียบร้อย มีคนคอยส่องทางเข้าแล้วอุ่นใจขึ้นเยอะ!", "en": "Guard booth open at the lobby—everyone sleeps easier!" },
+      "name": {
+        "th": "ป้อมยามรักษาความปลอดภัย",
+        "en": "Security Guard Booth"
+      },
+      "desc": {
+        "th": "เพิ่มความสงบ +2 และลดความเพ่งเล็ง -1 ทุกวัน (ติดตั้งที่ชั้นรับรอง)",
+        "en": "+2 daily Peace and -1 daily Heat (Ground Lobby)."
+      },
+      "installQuip": {
+        "th": "ตั้งป้อมยามหน้าตึกเรียบร้อย มีคนคอยส่องทางเข้าแล้วอุ่นใจขึ้นเยอะ!",
+        "en": "Guard booth open at the lobby—everyone sleeps easier!"
+      },
       "visualProp": "guard_booth"
     },
     {
@@ -176,9 +419,18 @@
       "category": "building",
       "milestone": 2,
       "cost": 5000,
-      "name": { "th": "ซุ้มเช่าหน้าตึก (เชิญอาจารย์กลับ)", "en": "Front Rental Stall (Oracle Returns)" },
-      "desc": { "th": "เชิญหมอดู Paper Oracle กลับมาเปิดสาขา หมอดูจ่ายค่าเช่าให้เรา วันละ 300 + ใช้บริการได้ตลอดเกม", "en": "Invites Paper Oracle back permanently for +300 THB/day rent and daily readings." },
-      "installQuip": { "th": "ซุ้มผ้าแดงใหม่เอี่ยม! อาจารย์หอบลูกแก้วกับแมวกวักกลับมาประจำการแล้ว!", "en": "Brand-new red stall! Master Oracle and the lucky cat are back in business!" },
+      "name": {
+        "th": "ซุ้มเช่าหน้าตึก (เชิญอาจารย์กลับ)",
+        "en": "Front Rental Stall (Oracle Returns)"
+      },
+      "desc": {
+        "th": "เชิญหมอดู Paper Oracle กลับมาเปิดสาขา หมอดูจ่ายค่าเช่าให้เรา วันละ 300 + ใช้บริการได้ตลอดเกม",
+        "en": "Invites Paper Oracle back permanently for +300 THB/day rent and daily readings."
+      },
+      "installQuip": {
+        "th": "ซุ้มผ้าแดงใหม่เอี่ยม! อาจารย์หอบลูกแก้วกับแมวกวักกลับมาประจำการแล้ว!",
+        "en": "Brand-new red stall! Master Oracle and the lucky cat are back in business!"
+      },
       "visualProp": "oracle_permanent_stall"
     },
     {
@@ -186,9 +438,18 @@
       "category": "perk",
       "milestone": 2,
       "cost": 3000,
-      "name": { "th": "แก้วแนบผนัง & ตาแมวส่องทะลุ", "en": "Wall-Cup & Spy Peephole" },
-      "desc": { "th": "แอบฟังห้องไหนก็ได้เพื่อเฉลย [นิสัยลับ] ใน 1 คืน (เสี่ยงเพ่งเล็งเพิ่ม +4)", "en": "Eavesdrop any room to reveal its secret trait overnight (+4 Heat risk)." },
-      "installQuip": { "th": "อุปกรณ์มาตรฐานเจ้าของหอสายเสือก! แนบปุ๊บรู้ปั๊บ!", "en": "Essential nosy-landlord gear! Press to wall, learn all secrets!" },
+      "name": {
+        "th": "แก้วแนบผนัง & ตาแมวส่องทะลุ",
+        "en": "Wall-Cup & Spy Peephole"
+      },
+      "desc": {
+        "th": "แอบฟังห้องไหนก็ได้เพื่อเฉลย [นิสัยลับ] ใน 1 คืน (เสี่ยงเพ่งเล็งเพิ่ม +4)",
+        "en": "Eavesdrop any room to reveal its secret trait overnight (+4 Heat risk)."
+      },
+      "installQuip": {
+        "th": "อุปกรณ์มาตรฐานเจ้าของหอสายเสือก! แนบปุ๊บรู้ปั๊บ!",
+        "en": "Essential nosy-landlord gear! Press to wall, learn all secrets!"
+      },
       "visualProp": "spy_glass_icon"
     },
     {
@@ -196,9 +457,18 @@
       "category": "perk",
       "milestone": 2,
       "cost": 3500,
-      "name": { "th": "แอคหลุมในกลุ่มไลน์", "en": "Burner Account in Group Chat" },
-      "desc": { "th": "กด 'ปั่นให้ตีกัน' โดยไม่เสียความสงบฝั่งเจ้าของหอ และลดเพ่งเล็งครึ่งหนึ่ง", "en": "Use 'Stir Drama' anonymously with zero landlord blame and half Heat." },
-      "installQuip": { "th": "สร้างแอคชื่อ 'ลูกบ้านผู้หวังดี007' เรียบร้อย พร้อมโยนไฟแบบเนียนๆ!", "en": "Logged in as 'ConcernedTenant007'—time to stir the pot incognito!" },
+      "name": {
+        "th": "แอคหลุมในกลุ่มไลน์",
+        "en": "Burner Account in Group Chat"
+      },
+      "desc": {
+        "th": "กด 'ปั่นให้ตีกัน' โดยไม่เสียความสงบฝั่งเจ้าของหอ และลดเพ่งเล็งครึ่งหนึ่ง",
+        "en": "Use 'Stir Drama' anonymously with zero landlord blame and half Heat."
+      },
+      "installQuip": {
+        "th": "สร้างแอคชื่อ 'ลูกบ้านผู้หวังดี007' เรียบร้อย พร้อมโยนไฟแบบเนียนๆ!",
+        "en": "Logged in as 'ConcernedTenant007'—time to stir the pot incognito!"
+      },
       "visualProp": "burner_mask_icon"
     },
     {
@@ -206,9 +476,18 @@
       "category": "perk",
       "milestone": 2,
       "cost": 2500,
-      "name": { "th": "สกิลอ่านไม่ตอบ (แกล้งตายไม่จำกัด)", "en": "Unlimited 'Read & Ghost' Mode" },
-      "desc": { "th": "แกล้งตายครั้งแรกของวันฟรีอยู่แล้ว ซื้อแล้วครั้งที่ 2 เป็นต้นไปของวันก็ไม่เสียความสงบของตึก", "en": "Your first 'Read & Ghost' each day is free anyway; this makes every extra one that day cost zero Building Peace too." },
-      "installQuip": { "th": "ปิดสถานะอ่านแล้วเรียบร้อย ใครทักดึกๆ ก็ไม่เห็น!", "en": "Read receipts off! Midnight complaints simply cease to exist!" },
+      "name": {
+        "th": "สกิลอ่านไม่ตอบ (แกล้งตายไม่จำกัด)",
+        "en": "Unlimited 'Read & Ghost' Mode"
+      },
+      "desc": {
+        "th": "แกล้งตายครั้งแรกของวันฟรีอยู่แล้ว ซื้อแล้วครั้งที่ 2 เป็นต้นไปของวันก็ไม่เสียความสงบของตึก",
+        "en": "Your first 'Read & Ghost' each day is free anyway; this makes every extra one that day cost zero Building Peace too."
+      },
+      "installQuip": {
+        "th": "ปิดสถานะอ่านแล้วเรียบร้อย ใครทักดึกๆ ก็ไม่เห็น!",
+        "en": "Read receipts off! Midnight complaints simply cease to exist!"
+      },
       "visualProp": "ghost_mode_icon"
     },
     {
@@ -216,9 +495,18 @@
       "category": "perk",
       "milestone": 2,
       "cost": 2000,
-      "name": { "th": "บิลค่าน้ำไฟหน่วยละ 9 บาท", "en": "9-Baht Utility Markup" },
-      "desc": { "th": "เพิ่มรายได้ค่าเช่า +25% ทุกสัปดาห์ แต่เพิ่มเพ่งเล็ง +3/วัน และเสี่ยงโดนเพจแฉ", "en": "+25% weekly rent income, but +3 Heat/day and risks Exposer Page visits." },
-      "installQuip": { "th": "ค่าไฟหน่วยละ 9 บาท ค่าน้ำเหมา 300! รวยไวแต่ระวังทัวร์ลงนะ!", "en": "9 THB per unit! Cash pours in, just pray nobody screenshots the bill!" },
+      "name": {
+        "th": "บิลค่าน้ำไฟหน่วยละ 9 บาท",
+        "en": "9-Baht Utility Markup"
+      },
+      "desc": {
+        "th": "เพิ่มรายได้ค่าเช่า +25% ทุกสัปดาห์ แต่เพิ่มเพ่งเล็ง +3/วัน และเสี่ยงโดนเพจแฉ",
+        "en": "+25% weekly rent income, but +3 Heat/day and risks Exposer Page visits."
+      },
+      "installQuip": {
+        "th": "ค่าไฟหน่วยละ 9 บาท ค่าน้ำเหมา 300! รวยไวแต่ระวังทัวร์ลงนะ!",
+        "en": "9 THB per unit! Cash pours in, just pray nobody screenshots the bill!"
+      },
       "visualProp": "utility_bill_icon"
     },
     {
@@ -226,9 +514,18 @@
       "category": "perk",
       "milestone": 2,
       "cost": 4000,
-      "name": { "th": "สกิลโยนขี้ใส่ห้องอื่น", "en": "Blame-Shift Mastery" },
-      "desc": { "th": "ตอนโดนแขกพิเศษหรือลูกบ้านโวย โยนความผิดให้ห้องข้างๆ เพื่อลดเพ่งเล็ง -10 (ใช้วันละ 1 ครั้ง)", "en": "Deflect complaints onto a neighbor room to drop -10 Heat once per day." },
-      "installQuip": { "th": "ไม่ใช่เรานะ น่าจะห้องข้างๆ มากกว่า... เนียนกริบ!", "en": "'Wasn't me, pretty sure it was next door!' Works every time!" },
+      "name": {
+        "th": "สกิลโยนขี้ใส่ห้องอื่น",
+        "en": "Blame-Shift Mastery"
+      },
+      "desc": {
+        "th": "ตอนโดนแขกพิเศษหรือลูกบ้านโวย โยนความผิดให้ห้องข้างๆ เพื่อลดเพ่งเล็ง -10 (ใช้วันละ 1 ครั้ง)",
+        "en": "Deflect complaints onto a neighbor room to drop -10 Heat once per day."
+      },
+      "installQuip": {
+        "th": "ไม่ใช่เรานะ น่าจะห้องข้างๆ มากกว่า... เนียนกริบ!",
+        "en": "'Wasn't me, pretty sure it was next door!' Works every time!"
+      },
       "visualProp": "blame_arrow_icon"
     }
   ]

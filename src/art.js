@@ -1,9 +1,10 @@
 import { face } from './dolls.js';
-// ภาพสำรองแบบกระดาษตัด เมื่อ PNG จริงมา ให้ใส่ id ใน READY (ชื่อไฟล์ตาม docs/ART_SPEC.md)
-const READY = new Set([]);
-export function portrait(id, plain) {
-  return READY.has(id) ? `<i class="pt" style="background-image:url(assets/art/characters/${id}_portrait_sheet.png)"></i>` : face(id, plain);
+import { v4CharImg, v4CharUrl, mapV4Mood, resolveV4Id } from './char_v4.js';
+// ภาพตัวละคร v4 พื้นใส (38 ตัว) พร้อม fallback กลับไปหุ่น dolls.js กรณีฉุกเฉิน
+export function portrait(id, plain, mood = 'main') {
+  return v4CharImg(id, 'half', mood) || face(id, plain);
 }
+export { v4CharImg, v4CharUrl, mapV4Mood, resolveV4Id };
 export { oracleStall as oracleArt } from './scene.js';
 export { doll, face, hasDoll, DOLL_IDS } from './dolls.js';
 export { visitorDoll, visitorFace, hasVisitorDoll } from './art_m2_visitors.js';

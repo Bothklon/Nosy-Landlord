@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="366" viewBox="0 0 440 366" role="img" aria-labelledby="title desc">
+  <title id="title">วิธีเซฟและย้ายเครื่อง</title>
+  <desc id="desc">เล่นเครื่องเดิมเซฟอัตโนมัติ จากนั้นคัดลอกรหัสหรือบันทึกไฟล์ แล้วนำเข้าในเครื่องใหม่</desc>
+  <g font-family="Mitr, Leelawadee UI, Tahoma, sans-serif">
+    <path d="M22 12H418L428 22V100L418 110H22L12 100V22Z" fill="#fff8e6" stroke="#8b2626" stroke-width="3"/>
+    <circle cx="48" cy="61" r="22" fill="#8b2626"/>
+    <text x="48" y="69" fill="#f4ecd8" font-size="24" font-weight="800" text-anchor="middle">1</text>
+    <g transform="translate(82 34)" fill="none" stroke="#231a14" stroke-width="4" stroke-linejoin="round">
+      <rect x="0" y="0" width="60" height="42" rx="3" fill="#e6dcbc"/>
+      <path d="M0 10H60M10 5h3m5 0h3" stroke-width="3"/>
+      <path d="M22 51H38M30 42v9"/>
+      <path d="M22 25l6 6 13-14" stroke="#4a6b5d" stroke-width="5"/>
+    </g>
+    <text x="164" y="51" fill="#231a14" font-size="21" font-weight="800">เล่นเครื่องเดิม</text>
+    <text x="164" y="79" fill="#5a4630" font-size="16">เซฟอัตโนมัติในเบราว์เซอร์นี้</text>
+    <path d="M220 114v15m-8-7 8 8 8-8" fill="none" stroke="#c99a3b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <path d="M22 132H418L428 142V220L418 230H22L12 220V142Z" fill="#f1e4c7" stroke="#c99a3b" stroke-width="3"/>
+    <circle cx="48" cy="181" r="22" fill="#c99a3b"/>
+    <text x="48" y="189" fill="#231a14" font-size="24" font-weight="800" text-anchor="middle">2</text>
+    <g transform="translate(91 149)" stroke="#231a14" stroke-width="3" stroke-linejoin="round">
+      <path d="M4 3H44L59 18V58H4Z" fill="#fff8e6"/>
+      <path d="M44 3v15h15" fill="#e6dcbc"/>
+      <path d="M14 31h30M14 39h24" stroke="#8b2626" stroke-width="3"/>
+      <path d="M18 48h23" stroke="#4a6b5d" stroke-width="4"/>
+    </g>
+    <text x="164" y="171" fill="#231a14" font-size="21" font-weight="800">กำลังย้ายเครื่อง?</text>
+    <text x="164" y="198" fill="#5a4630" font-size="16">ตั้งค่า › คัดลอกรหัส / บันทึกไฟล์</text>
+    <path d="M220 234v15m-8-7 8 8 8-8" fill="none" stroke="#c99a3b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <path d="M22 252H418L428 262V340L418 350H22L12 340V262Z" fill="#fff8e6" stroke="#4a6b5d" stroke-width="3"/>
+    <circle cx="48" cy="301" r="22" fill="#4a6b5d"/>
+    <text x="48" y="309" fill="#f4ecd8" font-size="24" font-weight="800" text-anchor="middle">3</text>
+    <g transform="translate(97 265)" stroke="#231a14" stroke-width="3" stroke-linejoin="round">
+      <rect x="0" y="0" width="43" height="68" rx="6" fill="#e6dcbc"/>
+      <rect x="5" y="8" width="33" height="44" fill="#fff8e6"/>
+      <circle cx="21.5" cy="60" r="2.5" fill="#231a14"/>
+      <path d="M14 30h18m-6-7 7 7-7 7" fill="none" stroke="#4a6b5d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="164" y="292" fill="#231a14" font-size="21" font-weight="800">เปิดเครื่องใหม่</text>
+    <text x="164" y="319" fill="#5a4630" font-size="16">กดนำเข้า แล้ววางรหัส / เลือกไฟล์</text>
+  </g>
+</svg>

@@ -1,0 +1,442 @@
+{
+  "ja_khem": [
+    "ja_khem-full-angry-transparent.svg",
+    "ja_khem-full-dead-transparent.svg",
+    "ja_khem-full-happy-transparent.svg",
+    "ja_khem-full-main-transparent.svg",
+    "ja_khem-half-angry-transparent.svg",
+    "ja_khem-half-dead-transparent.svg",
+    "ja_khem-half-happy-transparent.svg",
+    "ja_khem-half-main-transparent.svg"
+  ],
+  "moo": [
+    "moo-full-angry-transparent.svg",
+    "moo-full-dead-transparent.svg",
+    "moo-full-happy-transparent.svg",
+    "moo-full-main-transparent.svg",
+    "moo-half-angry-transparent.svg",
+    "moo-half-dead-transparent.svg",
+    "moo-half-happy-transparent.svg",
+    "moo-half-main-transparent.svg"
+  ],
+  "jon": [
+    "jon-full-angry-transparent.svg",
+    "jon-full-dead-transparent.svg",
+    "jon-full-happy-transparent.svg",
+    "jon-full-main-transparent.svg",
+    "jon-half-angry-transparent.svg",
+    "jon-half-dead-transparent.svg",
+    "jon-half-happy-transparent.svg",
+    "jon-half-main-transparent.svg"
+  ],
+  "dj_kong": [
+    "dj_kong-full-angry-transparent.svg",
+    "dj_kong-full-dead-transparent.svg",
+    "dj_kong-full-happy-transparent.svg",
+    "dj_kong-full-main-transparent.svg",
+    "dj_kong-half-angry-transparent.svg",
+    "dj_kong-half-dead-transparent.svg",
+    "dj_kong-half-happy-transparent.svg",
+    "dj_kong-half-main-transparent.svg"
+  ],
+  "lung_sak": [
+    "lung_sak-full-angry-transparent.svg",
+    "lung_sak-full-dead-transparent.svg",
+    "lung_sak-full-happy-transparent.svg",
+    "lung_sak-full-main-transparent.svg",
+    "lung_sak-half-angry-transparent.svg",
+    "lung_sak-half-dead-transparent.svg",
+    "lung_sak-half-happy-transparent.svg",
+    "lung_sak-half-main-transparent.svg"
+  ],
+  "beam": [
+    "beam-full-angry-transparent.svg",
+    "beam-full-dead-transparent.svg",
+    "beam-full-happy-transparent.svg",
+    "beam-full-main-transparent.svg",
+    "beam-half-angry-transparent.svg",
+    "beam-half-dead-transparent.svg",
+    "beam-half-happy-transparent.svg",
+    "beam-half-main-transparent.svg"
+  ],
+  "nuch": [
+    "nuch-full-angry-transparent.svg",
+    "nuch-full-dead-transparent.svg",
+    "nuch-full-happy-transparent.svg",
+    "nuch-full-main-transparent.svg",
+    "nuch-half-angry-transparent.svg",
+    "nuch-half-dead-transparent.svg",
+    "nuch-half-happy-transparent.svg",
+    "nuch-half-main-transparent.svg"
+  ],
+  "noo_na": [
+    "noo_na-full-angry-transparent.svg",
+    "noo_na-full-dead-transparent.svg",
+    "noo_na-full-happy-transparent.svg",
+    "noo_na-full-main-transparent.svg",
+    "noo_na-half-angry-transparent.svg",
+    "noo_na-half-dead-transparent.svg",
+    "noo_na-half-happy-transparent.svg",
+    "noo_na-half-main-transparent.svg"
+  ],
+  "visitor_jae_pook": [
+    "visitor_jae_pook-full-angry-transparent.svg",
+    "visitor_jae_pook-full-dead-transparent.svg",
+    "visitor_jae_pook-full-happy-transparent.svg",
+    "visitor_jae_pook-full-main-transparent.svg",
+    "visitor_jae_pook-half-angry-transparent.svg",
+    "visitor_jae_pook-half-dead-transparent.svg",
+    "visitor_jae_pook-half-happy-transparent.svg",
+    "visitor_jae_pook-half-main-transparent.svg"
+  ],
+  "aj_kong": [
+    "aj_kong-full-angry-transparent.svg",
+    "aj_kong-full-dead-transparent.svg",
+    "aj_kong-full-happy-transparent.svg",
+    "aj_kong-full-main-transparent.svg",
+    "aj_kong-half-angry-transparent.svg",
+    "aj_kong-half-dead-transparent.svg",
+    "aj_kong-half-happy-transparent.svg",
+    "aj_kong-half-main-transparent.svg"
+  ],
+  "chang_tum": [
+    "chang_tum-full-angry-transparent.svg",
+    "chang_tum-full-dead-transparent.svg",
+    "chang_tum-full-happy-transparent.svg",
+    "chang_tum-full-main-transparent.svg",
+    "chang_tum-half-angry-transparent.svg",
+    "chang_tum-half-dead-transparent.svg",
+    "chang_tum-half-happy-transparent.svg",
+    "chang_tum-half-main-transparent.svg"
+  ],
+  "hia_tom": [
+    "hia_tom-full-angry-transparent.svg",
+    "hia_tom-full-dead-transparent.svg",
+    "hia_tom-full-happy-transparent.svg",
+    "hia_tom-full-main-transparent.svg",
+    "hia_tom-half-angry-transparent.svg",
+    "hia_tom-half-dead-transparent.svg",
+    "hia_tom-half-happy-transparent.svg",
+    "hia_tom-half-main-transparent.svg"
+  ],
+  "boss_k": [
+    "boss_k-full-angry-transparent.svg",
+    "boss_k-full-dead-transparent.svg",
+    "boss_k-full-happy-transparent.svg",
+    "boss_k-full-main-transparent.svg",
+    "boss_k-half-angry-transparent.svg",
+    "boss_k-half-dead-transparent.svg",
+    "boss_k-half-happy-transparent.svg",
+    "boss_k-half-main-transparent.svg"
+  ],
+  "visitor_lung_chai": [
+    "visitor_lung_chai-full-angry-transparent.svg",
+    "visitor_lung_chai-full-dead-transparent.svg",
+    "visitor_lung_chai-full-happy-transparent.svg",
+    "visitor_lung_chai-full-main-transparent.svg",
+    "visitor_lung_chai-half-angry-transparent.svg",
+    "visitor_lung_chai-half-dead-transparent.svg",
+    "visitor_lung_chai-half-happy-transparent.svg",
+    "visitor_lung_chai-half-main-transparent.svg"
+  ],
+  "visitor_coach_ken": [
+    "visitor_coach_ken-full-angry-transparent.svg",
+    "visitor_coach_ken-full-dead-transparent.svg",
+    "visitor_coach_ken-full-happy-transparent.svg",
+    "visitor_coach_ken-full-main-transparent.svg",
+    "visitor_coach_ken-half-angry-transparent.svg",
+    "visitor_coach_ken-half-dead-transparent.svg",
+    "visitor_coach_ken-half-happy-transparent.svg",
+    "visitor_coach_ken-half-main-transparent.svg"
+  ],
+  "chef_toon": [
+    "chef_toon-full-angry-transparent.svg",
+    "chef_toon-full-dead-transparent.svg",
+    "chef_toon-full-happy-transparent.svg",
+    "chef_toon-full-main-transparent.svg",
+    "chef_toon-half-angry-transparent.svg",
+    "chef_toon-half-dead-transparent.svg",
+    "chef_toon-half-happy-transparent.svg",
+    "chef_toon-half-main-transparent.svg"
+  ],
+  "ghost_404": [
+    "ghost_404-full-angry-transparent.svg",
+    "ghost_404-full-dead-transparent.svg",
+    "ghost_404-full-happy-transparent.svg",
+    "ghost_404-full-main-transparent.svg",
+    "ghost_404-half-angry-transparent.svg",
+    "ghost_404-half-dead-transparent.svg",
+    "ghost_404-half-happy-transparent.svg",
+    "ghost_404-half-main-transparent.svg"
+  ],
+  "prae": [
+    "prae-full-angry-transparent.svg",
+    "prae-full-dead-transparent.svg",
+    "prae-full-happy-transparent.svg",
+    "prae-full-main-transparent.svg",
+    "prae-half-angry-transparent.svg",
+    "prae-half-dead-transparent.svg",
+    "prae-half-happy-transparent.svg",
+    "prae-half-main-transparent.svg"
+  ],
+  "nong_cha": [
+    "nong_cha-full-angry-transparent.svg",
+    "nong_cha-full-dead-transparent.svg",
+    "nong_cha-full-happy-transparent.svg",
+    "nong_cha-full-main-transparent.svg",
+    "nong_cha-half-angry-transparent.svg",
+    "nong_cha-half-dead-transparent.svg",
+    "nong_cha-half-happy-transparent.svg",
+    "nong_cha-half-main-transparent.svg"
+  ],
+  "pang": [
+    "pang-full-angry-transparent.svg",
+    "pang-full-dead-transparent.svg",
+    "pang-full-happy-transparent.svg",
+    "pang-full-main-transparent.svg",
+    "pang-half-angry-transparent.svg",
+    "pang-half-dead-transparent.svg",
+    "pang-half-happy-transparent.svg",
+    "pang-half-main-transparent.svg"
+  ],
+  "dr_ton": [
+    "dr_ton-full-angry-transparent.svg",
+    "dr_ton-full-dead-transparent.svg",
+    "dr_ton-full-happy-transparent.svg",
+    "dr_ton-full-main-transparent.svg",
+    "dr_ton-half-angry-transparent.svg",
+    "dr_ton-half-dead-transparent.svg",
+    "dr_ton-half-happy-transparent.svg",
+    "dr_ton-half-main-transparent.svg"
+  ],
+  "pa_somsri": [
+    "pa_somsri-full-angry-transparent.svg",
+    "pa_somsri-full-dead-transparent.svg",
+    "pa_somsri-full-happy-transparent.svg",
+    "pa_somsri-full-main-transparent.svg",
+    "pa_somsri-half-angry-transparent.svg",
+    "pa_somsri-half-dead-transparent.svg",
+    "pa_somsri-half-happy-transparent.svg",
+    "pa_somsri-half-main-transparent.svg"
+  ],
+  "visitor_pa_muay": [
+    "visitor_pa_muay-full-angry-transparent.svg",
+    "visitor_pa_muay-full-dead-transparent.svg",
+    "visitor_pa_muay-full-happy-transparent.svg",
+    "visitor_pa_muay-full-main-transparent.svg",
+    "visitor_pa_muay-half-angry-transparent.svg",
+    "visitor_pa_muay-half-dead-transparent.svg",
+    "visitor_pa_muay-half-happy-transparent.svg",
+    "visitor_pa_muay-half-main-transparent.svg"
+  ],
+  "visitor_rider_pub": [
+    "visitor_rider_pub-full-angry-transparent.svg",
+    "visitor_rider_pub-full-dead-transparent.svg",
+    "visitor_rider_pub-full-happy-transparent.svg",
+    "visitor_rider_pub-full-main-transparent.svg",
+    "visitor_rider_pub-half-angry-transparent.svg",
+    "visitor_rider_pub-half-dead-transparent.svg",
+    "visitor_rider_pub-half-happy-transparent.svg",
+    "visitor_rider_pub-half-main-transparent.svg"
+  ],
+  "madam_chaba": [
+    "madam_chaba-full-angry-transparent.svg",
+    "madam_chaba-full-dead-transparent.svg",
+    "madam_chaba-full-happy-transparent.svg",
+    "madam_chaba-full-main-transparent.svg",
+    "madam_chaba-half-angry-transparent.svg",
+    "madam_chaba-half-dead-transparent.svg",
+    "madam_chaba-half-happy-transparent.svg",
+    "madam_chaba-half-main-transparent.svg"
+  ],
+  "visitor_khun_rin": [
+    "visitor_khun_rin-full-angry-transparent.svg",
+    "visitor_khun_rin-full-dead-transparent.svg",
+    "visitor_khun_rin-full-happy-transparent.svg",
+    "visitor_khun_rin-full-main-transparent.svg",
+    "visitor_khun_rin-half-angry-transparent.svg",
+    "visitor_khun_rin-half-dead-transparent.svg",
+    "visitor_khun_rin-half-happy-transparent.svg",
+    "visitor_khun_rin-half-main-transparent.svg"
+  ],
+  "pam": [
+    "pam-full-angry-transparent.svg",
+    "pam-full-dead-transparent.svg",
+    "pam-full-happy-transparent.svg",
+    "pam-full-main-transparent.svg",
+    "pam-half-angry-transparent.svg",
+    "pam-half-dead-transparent.svg",
+    "pam-half-happy-transparent.svg",
+    "pam-half-main-transparent.svg"
+  ],
+  "oat": [
+    "oat-full-angry-transparent.svg",
+    "oat-full-dead-transparent.svg",
+    "oat-full-happy-transparent.svg",
+    "oat-full-main-transparent.svg",
+    "oat-half-angry-transparent.svg",
+    "oat-half-dead-transparent.svg",
+    "oat-half-happy-transparent.svg",
+    "oat-half-main-transparent.svg"
+  ],
+  "oracle": [
+    "oracle-full-angry-transparent.svg",
+    "oracle-full-dead-transparent.svg",
+    "oracle-full-happy-transparent.svg",
+    "oracle-full-main-transparent.svg",
+    "oracle-half-angry-transparent.svg",
+    "oracle-half-dead-transparent.svg",
+    "oracle-half-happy-transparent.svg",
+    "oracle-half-main-transparent.svg"
+  ],
+  "noey": [
+    "noey-full-angry-transparent.svg",
+    "noey-full-dead-transparent.svg",
+    "noey-full-happy-transparent.svg",
+    "noey-full-main-transparent.svg",
+    "noey-half-angry-transparent.svg",
+    "noey-half-dead-transparent.svg",
+    "noey-half-happy-transparent.svg",
+    "noey-half-main-transparent.svg"
+  ],
+  "visitor_phi_jack": [
+    "visitor_phi_jack-full-angry-transparent.svg",
+    "visitor_phi_jack-full-dead-transparent.svg",
+    "visitor_phi_jack-full-happy-transparent.svg",
+    "visitor_phi_jack-full-main-transparent.svg",
+    "visitor_phi_jack-half-angry-transparent.svg",
+    "visitor_phi_jack-half-dead-transparent.svg",
+    "visitor_phi_jack-half-happy-transparent.svg",
+    "visitor_phi_jack-half-main-transparent.svg"
+  ],
+  "tim": [
+    "tim-full-angry-transparent.svg",
+    "tim-full-dead-transparent.svg",
+    "tim-full-happy-transparent.svg",
+    "tim-full-main-transparent.svg",
+    "tim-half-angry-transparent.svg",
+    "tim-half-dead-transparent.svg",
+    "tim-half-happy-transparent.svg",
+    "tim-half-main-transparent.svg"
+  ],
+  "ek": [
+    "ek-full-angry-transparent.svg",
+    "ek-full-dead-transparent.svg",
+    "ek-full-happy-transparent.svg",
+    "ek-full-main-transparent.svg",
+    "ek-half-angry-transparent.svg",
+    "ek-half-dead-transparent.svg",
+    "ek-half-happy-transparent.svg",
+    "ek-half-main-transparent.svg"
+  ],
+  "pa_toi": [
+    "pa_toi-full-angry-transparent.svg",
+    "pa_toi-full-dead-transparent.svg",
+    "pa_toi-full-happy-transparent.svg",
+    "pa_toi-full-main-transparent.svg",
+    "pa_toi-half-angry-transparent.svg",
+    "pa_toi-half-dead-transparent.svg",
+    "pa_toi-half-happy-transparent.svg",
+    "pa_toi-half-main-transparent.svg"
+  ],
+  "sia_peng": [
+    "sia_peng-full-angry-transparent.svg",
+    "sia_peng-full-dead-transparent.svg",
+    "sia_peng-full-happy-transparent.svg",
+    "sia_peng-full-main-transparent.svg",
+    "sia_peng-half-angry-transparent.svg",
+    "sia_peng-half-dead-transparent.svg",
+    "sia_peng-half-happy-transparent.svg",
+    "sia_peng-half-main-transparent.svg"
+  ],
+  "mind": [
+    "mind-full-angry-transparent.svg",
+    "mind-full-dead-transparent.svg",
+    "mind-full-happy-transparent.svg",
+    "mind-full-main-transparent.svg",
+    "mind-half-angry-transparent.svg",
+    "mind-half-dead-transparent.svg",
+    "mind-half-happy-transparent.svg",
+    "mind-half-main-transparent.svg"
+  ],
+  "tonkla": [
+    "tonkla-full-angry-transparent.svg",
+    "tonkla-full-dead-transparent.svg",
+    "tonkla-full-happy-transparent.svg",
+    "tonkla-full-main-transparent.svg",
+    "tonkla-half-angry-transparent.svg",
+    "tonkla-half-dead-transparent.svg",
+    "tonkla-half-happy-transparent.svg",
+    "tonkla-half-main-transparent.svg"
+  ],
+  "lung_somchai": [
+    "lung_somchai-full-angry-transparent.svg",
+    "lung_somchai-full-dead-transparent.svg",
+    "lung_somchai-full-happy-transparent.svg",
+    "lung_somchai-full-main-transparent.svg",
+    "lung_somchai-half-angry-transparent.svg",
+    "lung_somchai-half-dead-transparent.svg",
+    "lung_somchai-half-happy-transparent.svg",
+    "lung_somchai-half-main-transparent.svg"
+  ],
+  "engineer": [
+    "engineer-full-angry-transparent.svg",
+    "engineer-full-dead-transparent.svg",
+    "engineer-full-happy-transparent.svg",
+    "engineer-full-main-transparent.svg",
+    "engineer-half-angry-transparent.svg",
+    "engineer-half-dead-transparent.svg",
+    "engineer-half-happy-transparent.svg",
+    "engineer-half-main-transparent.svg"
+  ],
+  "nong_fah": [
+    "nong_fah-full-angry-transparent.svg",
+    "nong_fah-full-dead-transparent.svg",
+    "nong_fah-full-happy-transparent.svg",
+    "nong_fah-full-main-transparent.svg",
+    "nong_fah-half-angry-transparent.svg",
+    "nong_fah-half-dead-transparent.svg",
+    "nong_fah-half-happy-transparent.svg",
+    "nong_fah-half-main-transparent.svg"
+  ],
+  "ae_pae": [
+    "ae_pae-full-angry-transparent.svg",
+    "ae_pae-full-dead-transparent.svg",
+    "ae_pae-full-happy-transparent.svg",
+    "ae_pae-full-main-transparent.svg",
+    "ae_pae-half-angry-transparent.svg",
+    "ae_pae-half-dead-transparent.svg",
+    "ae_pae-half-happy-transparent.svg",
+    "ae_pae-half-main-transparent.svg"
+  ],
+  "pi_ploy": [
+    "pi_ploy-full-angry-transparent.svg",
+    "pi_ploy-full-dead-transparent.svg",
+    "pi_ploy-full-happy-transparent.svg",
+    "pi_ploy-full-main-transparent.svg",
+    "pi_ploy-half-angry-transparent.svg",
+    "pi_ploy-half-dead-transparent.svg",
+    "pi_ploy-half-happy-transparent.svg",
+    "pi_ploy-half-main-transparent.svg"
+  ],
+  "kru_pleng": [
+    "kru_pleng-full-angry-transparent.svg",
+    "kru_pleng-full-dead-transparent.svg",
+    "kru_pleng-full-happy-transparent.svg",
+    "kru_pleng-full-main-transparent.svg",
+    "kru_pleng-half-angry-transparent.svg",
+    "kru_pleng-half-dead-transparent.svg",
+    "kru_pleng-half-happy-transparent.svg",
+    "kru_pleng-half-main-transparent.svg"
+  ],
+  "je_noi": [
+    "je_noi-full-angry-transparent.svg",
+    "je_noi-full-dead-transparent.svg",
+    "je_noi-full-happy-transparent.svg",
+    "je_noi-full-main-transparent.svg",
+    "je_noi-half-angry-transparent.svg",
+    "je_noi-half-dead-transparent.svg",
+    "je_noi-half-happy-transparent.svg",
+    "je_noi-half-main-transparent.svg"
+  ]
+}

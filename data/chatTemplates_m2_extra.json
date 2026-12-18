@@ -298,25 +298,25 @@
         },
         {
           "sender": "neighbor",
-          "th": "ลุงยามหน้าป้อมใจดีมาก ช่วยรับข้าวกล่องแทนให้ด้วย แต่เมื่อกี้แอบเห็นแกจดชื่อคนกลับดึกทุกคนเลยนะ!",
+          "th": "ลุงชัยหน้าป้อมใจดีมาก ช่วยรับข้าวกล่องแทนให้ด้วย แต่เมื่อกี้แอบเห็นแกจดชื่อคนกลับดึกทุกคนเลยนะ!",
           "en": "The lobby guard is super friendly—even held my food delivery, though I saw him logging everyone's curfew!"
         }
       ],
       "responses": {
         "mediate": {
-          "reply": { "th": "ลุงยามช่วยดูแลความปลอดภัยทั้งหอ มีอะไรฝากแกหน้าป้อมได้เลย!", "en": "Our guard keeps everyone safe—say hi when you pass the lobby!" },
+          "reply": { "th": "ลุงชัยช่วยดูแลความปลอดภัยทั้งหอ มีอะไรฝากแกหน้าป้อมได้เลย!", "en": "Our guard keeps everyone safe—say hi when you pass the lobby!" },
           "effects": { "cash": 0, "peace": 8, "heat": -2 }
         },
         "stir": {
-          "reply": { "th": "จริงด้วย! เดี๋ยวขอให้ลุงยามส่งรายชื่อคนแอบย่องเข้าหอตอนตีสองมาแชร์ในกลุ่มทุกเช้าเลย!", "en": "Good idea—maybe I'll have the guard post the 2 AM sneak-in list every morning!" },
+          "reply": { "th": "จริงด้วย! เดี๋ยวขอให้ลุงชัยส่งรายชื่อคนแอบย่องเข้าหอตอนตีสองมาแชร์ในกลุ่มทุกเช้าเลย!", "en": "Good idea—maybe I'll have the guard post the 2 AM sneak-in list every morning!" },
           "effects": { "cash": 0, "peace": -6, "heat": 2 }
         },
         "fine": {
-          "reply": { "th": "ใครลืมคีย์การ์ดให้ลุงยามเปิดประตูให้ คิดค่าบริการเปิดประตู 400 บาทนะ!", "en": "400 THB guard-gate unlock fee if anyone forgets their keycard!" },
+          "reply": { "th": "ใครลืมคีย์การ์ดให้ลุงชัยเปิดประตูให้ คิดค่าบริการเปิดประตู 400 บาทนะ!", "en": "400 THB guard-gate unlock fee if anyone forgets their keycard!" },
           "effects": { "cash": 400, "peace": -2, "heat": 0 }
         },
         "ghost": {
-          "reply": { "th": "(ลุงยามเป่านกหวีดเบาๆ ทักทายลูกบ้านที่เดินเข้าออกอย่างเป็นระเบียบ)", "en": "(The guard tips his cap from the booth as tenants walk in peacefully)" },
+          "reply": { "th": "(ลุงชัยเป่านกหวีดเบาๆ ทักทายลูกบ้านที่เดินเข้าออกอย่างเป็นระเบียบ)", "en": "(The guard tips his cap from the booth as tenants walk in peacefully)" },
           "effects": { "cash": 0, "peace": 4, "heat": 0 }
         }
       }
@@ -329,22 +329,22 @@
       "messages": [
         {
           "sender": "neighbor",
-          "th": "เจ้าของหอ! เมื่อกี้มีคนแปลกหน้าจะเดินเข้ามาแจกใบปลิวหน้าห้อง แต่ลุงยามหน้าป้อมกางไม้กั้นไล่กลับปากซอยไปแล้ว!",
+          "th": "เจ้าของหอ! เมื่อกี้มีคนแปลกหน้าจะเดินเข้ามาแจกใบปลิวหน้าห้อง แต่ลุงชัยหน้าป้อมกางไม้กั้นไล่กลับปากซอยไปแล้ว!",
           "en": "Landlord! Some stranger tried to slip flyers under our doors, and the guard blocked them right at the gate!"
         },
         {
           "sender": "pa_toi",
-          "th": "ป้าเห็นกับตา! ยกนิ้วให้ลุงยามเลยลูก หอเรามีป้อมยามแล้วดูแพงขึ้นตั้งเยอะ!",
+          "th": "ป้าเห็นกับตา! ยกนิ้วให้ลุงชัยเลยลูก หอเรามีป้อมยามแล้วดูแพงขึ้นตั้งเยอะ!",
           "en": "Saw it myself! Ten out of ten for our guard—this dorm feels way safer now!"
         }
       ],
       "responses": {
         "mediate": {
-          "reply": { "th": "ต้องขอบคุณลุงยามหน้าป้อม เดี๋ยวซื้อกาแฟเย็นไปฝากแกหน่อย!", "en": "Shoutout to our guard—sending an iced coffee down to the booth!" },
+          "reply": { "th": "ต้องขอบคุณลุงชัยหน้าป้อม เดี๋ยวซื้อกาแฟเย็นไปฝากแกหน่อย!", "en": "Shoutout to our guard—sending an iced coffee down to the booth!" },
           "effects": { "cash": 0, "peace": 8, "heat": -3 }
         },
         "stir": {
-          "reply": { "th": "ใครส่งคนมาป่วนหน้าหอ เดี๋ยวลุงยามถ่ายป้ายทะเบียนเก็บไว้หมดแล้วนะ!", "en": "Whoever sent them, our guard already snapped their license plate!" },
+          "reply": { "th": "ใครส่งคนมาป่วนหน้าหอ เดี๋ยวลุงชัยถ่ายป้ายทะเบียนเก็บไว้หมดแล้วนะ!", "en": "Whoever sent them, our guard already snapped their license plate!" },
           "effects": { "cash": 0, "peace": -4, "heat": 2 }
         },
         "fine": {
@@ -352,7 +352,7 @@
           "effects": { "cash": 500, "peace": 2, "heat": 2 }
         },
         "ghost": {
-          "reply": { "th": "(ลุงยามยืนกอดอกเฝ้าหน้าป้อมนิ่งๆ ไม่มีใครกล้าแอบเข้ามาอีก)", "en": "(The guard stands firm at the booth; nobody dares sneak in again)" },
+          "reply": { "th": "(ลุงชัยยืนกอดอกเฝ้าหน้าป้อมนิ่งๆ ไม่มีใครกล้าแอบเข้ามาอีก)", "en": "(The guard stands firm at the booth; nobody dares sneak in again)" },
           "effects": { "cash": 0, "peace": 5, "heat": 0 }
         }
       }

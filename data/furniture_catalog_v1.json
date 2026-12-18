@@ -2,15 +2,53 @@
   "schemaVersion": 1,
   "tradeInRate": 0.5,
   "slots": {
-    "decor": { "th": "ผนัง & พื้น", "en": "Wall & Floor", "defaultLabel": "ปูนเปลือย / พื้นไม้เก่า" },
-    "bed": { "th": "มุมนอน (เตียง)", "en": "Bed & Sleep", "defaultLabel": "ฟูกบางปูพื้น" },
-    "desk": { "th": "มุมนั่ง / โต๊ะ-ตู้", "en": "Desk & Seating", "defaultLabel": "ลังกระดาษ / โต๊ะพับ" },
-    "ac": { "th": "แอร์ & โคมไฟ", "en": "AC & Lighting", "defaultLabel": "หลอดไฟห้อยสาย / พัดลมเก่า" }
+    "decor": {
+      "th": "ผนัง & พื้น",
+      "en": "Wall & Floor",
+      "defaultLabel": "ปูนเปลือย / พื้นไม้เก่า"
+    },
+    "bed": {
+      "th": "มุมนอน (เตียง)",
+      "en": "Bed & Sleep",
+      "defaultLabel": "ฟูกบางปูพื้น"
+    },
+    "desk": {
+      "th": "มุมนั่ง / โต๊ะ-ตู้",
+      "en": "Desk & Seating",
+      "defaultLabel": "ลังกระดาษ / โต๊ะพับ"
+    },
+    "ac": {
+      "th": "แอร์ & โคมไฟ",
+      "en": "AC & Lighting",
+      "defaultLabel": "หลอดไฟห้อยสาย / พัดลมเก่า"
+    },
+    "sofa": {
+      "th": "มุมโซฟา (ห้องใหญ่)",
+      "en": "Sofa Corner (big room)",
+      "defaultLabel": "พื้นโล่ง"
+    },
+    "kitchen": {
+      "th": "มุมครัว (ห้องใหญ่)",
+      "en": "Kitchen Corner (big room)",
+      "defaultLabel": "พื้นโล่ง"
+    }
   },
   "gradeThresholds": {
-    "0": { "minScore": 0, "th": "ห้องดูจน", "en": "Bare" },
-    "1": { "minScore": 2, "th": "ห้องธรรมดา", "en": "Cozy" },
-    "2": { "minScore": 5, "th": "ห้องหรูดูดี", "en": "Luxury" }
+    "0": {
+      "minScore": 0,
+      "th": "ห้องดูจน",
+      "en": "Bare"
+    },
+    "1": {
+      "minScore": 2,
+      "th": "ห้องธรรมดา",
+      "en": "Cozy"
+    },
+    "2": {
+      "minScore": 5,
+      "th": "ห้องหรูดูดี",
+      "en": "Luxury"
+    }
   },
   "items": [
     {
@@ -20,11 +58,22 @@
       "cost": 1200,
       "gradeScore": 1,
       "rentWeekly": 300,
-      "tags": ["cozy"],
+      "tags": [
+        "cozy"
+      ],
       "allowIn404": false,
-      "name": { "th": "ทาสีครีมอบอุ่น + พื้นสะอาด", "en": "Warm Cream Paint & Clean Floor" },
-      "desc": { "th": "ทาสีผนังใหม่พร้อมเสื่อทอเรียบร้อย ห้องดูน่าอยู่ขึ้นทันที", "en": "Fresh warm paint and tidy mat make the room welcoming." },
-      "installQuip": { "th": "ทาสีใหม่ปุ๊บ กลิ่นปูนเก่าหาย ห้องสว่างขึ้นเยอะ!", "en": "Fresh paint done—bright and welcoming!" }
+      "name": {
+        "th": "ทาสีครีมอบอุ่น + พื้นสะอาด",
+        "en": "Warm Cream Paint & Clean Floor"
+      },
+      "desc": {
+        "th": "ทาสีผนังใหม่พร้อมเสื่อทอเรียบร้อย ห้องดูน่าอยู่ขึ้นทันที",
+        "en": "Fresh warm paint and tidy mat make the room welcoming."
+      },
+      "installQuip": {
+        "th": "ทาสีใหม่ปุ๊บ กลิ่นปูนเก่าหาย ห้องสว่างขึ้นเยอะ!",
+        "en": "Fresh paint done—bright and welcoming!"
+      }
     },
     {
       "id": "wall_luxury",
@@ -33,11 +82,22 @@
       "cost": 3200,
       "gradeScore": 2,
       "rentWeekly": 700,
-      "tags": ["luxury"],
+      "tags": [
+        "luxury"
+      ],
       "allowIn404": false,
-      "name": { "th": "วอลเปเปอร์คิ้วทอง + ผ้าม่าน + พรมนุ่ม", "en": "Gold-Trim Wallpaper, Curtains & Rug" },
-      "desc": { "th": "ผนังลายหรูพร้อมผ้าม่านและพรมนุ่ม เอาใจสายเปย์ระดับมาดาม", "en": "Posh wallpaper, curtains, and plush rug fit for VIPs." },
-      "installQuip": { "th": "ติดวอลเปเปอร์คิ้วทองเสร็จ ห้องดูแพงระดับคอนโด!", "en": "Gold-trim walls up—pure condo luxury!" }
+      "name": {
+        "th": "วอลเปเปอร์คิ้วทอง + ผ้าม่าน + พรมนุ่ม",
+        "en": "Gold-Trim Wallpaper, Curtains & Rug"
+      },
+      "desc": {
+        "th": "ผนังลายหรูพร้อมผ้าม่านและพรมนุ่ม เอาใจสายเปย์ระดับมาดาม",
+        "en": "Posh wallpaper, curtains, and plush rug fit for VIPs."
+      },
+      "installQuip": {
+        "th": "ติดวอลเปเปอร์คิ้วทองเสร็จ ห้องดูแพงระดับคอนโด!",
+        "en": "Gold-trim walls up—pure condo luxury!"
+      }
     },
     {
       "id": "bed_wood",
@@ -46,11 +106,22 @@
       "cost": 1400,
       "gradeScore": 1,
       "rentWeekly": 350,
-      "tags": ["cozy"],
+      "tags": [
+        "cozy"
+      ],
       "allowIn404": true,
-      "name": { "th": "เตียงไม้หอพัก + ผ้าปูเรียบ", "en": "Wooden Dorm Bed & Linen" },
-      "desc": { "th": "เตียงไม้แข็งแรงพร้อมฟูกมาตรฐาน นอนสบายไม่ปวดหลัง", "en": "Sturdy wooden bed with clean sheets." },
-      "installQuip": { "th": "ตั้งเตียงไม้เรียบร้อย เลิกนอนฟูกติดพื้นสักที!", "en": "Wooden bed set up—no more floor mattress!" }
+      "name": {
+        "th": "เตียงไม้หอพัก + ผ้าปูเรียบ",
+        "en": "Wooden Dorm Bed & Linen"
+      },
+      "desc": {
+        "th": "เตียงไม้แข็งแรงพร้อมฟูกมาตรฐาน นอนสบายไม่ปวดหลัง",
+        "en": "Sturdy wooden bed with clean sheets."
+      },
+      "installQuip": {
+        "th": "ตั้งเตียงไม้เรียบร้อย เลิกนอนฟูกติดพื้นสักที!",
+        "en": "Wooden bed set up—no more floor mattress!"
+      }
     },
     {
       "id": "bed_luxury",
@@ -59,11 +130,22 @@
       "cost": 3600,
       "gradeScore": 2,
       "rentWeekly": 800,
-      "tags": ["luxury"],
+      "tags": [
+        "luxury"
+      ],
       "allowIn404": true,
-      "name": { "th": "เตียงใหญ่หัวเบาะกำมะหยี่", "en": "Velvet Headboard King Bed" },
-      "desc": { "th": "เตียงใหญ่หนานุ่มหัวเบาะกำมะหยี่ ยกระดับห้องสู่เกรดหรู", "en": "Plush king bed with velvet headboard for top rent." },
-      "installQuip": { "th": "เตียงกำมะหยี่นุ่มยวบ คุณหนูกับมาดามเห็นเป็นต้องปลื้ม!", "en": "Velvet king bed in place—VIPs will adore this!" }
+      "name": {
+        "th": "เตียงใหญ่หัวเบาะกำมะหยี่",
+        "en": "Velvet Headboard King Bed"
+      },
+      "desc": {
+        "th": "เตียงใหญ่หนานุ่มหัวเบาะกำมะหยี่ ยกระดับห้องสู่เกรดหรู",
+        "en": "Plush king bed with velvet headboard for top rent."
+      },
+      "installQuip": {
+        "th": "เตียงกำมะหยี่นุ่มยวบ คุณหนูกับมาดามเห็นเป็นต้องปลื้ม!",
+        "en": "Velvet king bed in place—VIPs will adore this!"
+      }
     },
     {
       "id": "desk_wood",
@@ -72,11 +154,22 @@
       "cost": 1200,
       "gradeScore": 1,
       "rentWeekly": 300,
-      "tags": ["cozy"],
+      "tags": [
+        "cozy"
+      ],
       "allowIn404": true,
-      "name": { "th": "โต๊ะทำงานไม้ + เก้าอี้", "en": "Wooden Study Desk & Chair" },
-      "desc": { "th": "โต๊ะไม้พร้อมเก้าอี้นั่งทำงานหรืออ่านหนังสือได้จริงจัง", "en": "Proper wooden desk and chair for work or study." },
-      "installQuip": { "th": "วางโต๊ะไม้เข้ามุมแล้ว ดูเป็นห้องคนทำงานขึ้นมาทันที!", "en": "Desk and chair set—looks proper right away!" }
+      "name": {
+        "th": "โต๊ะทำงานไม้ + เก้าอี้",
+        "en": "Wooden Study Desk & Chair"
+      },
+      "desc": {
+        "th": "โต๊ะไม้พร้อมเก้าอี้นั่งทำงานหรืออ่านหนังสือได้จริงจัง",
+        "en": "Proper wooden desk and chair for work or study."
+      },
+      "installQuip": {
+        "th": "วางโต๊ะไม้เข้ามุมแล้ว ดูเป็นห้องคนทำงานขึ้นมาทันที!",
+        "en": "Desk and chair set—looks proper right away!"
+      }
     },
     {
       "id": "desk_luxury",
@@ -85,11 +178,22 @@
       "cost": 3500,
       "gradeScore": 2,
       "rentWeekly": 750,
-      "tags": ["luxury"],
+      "tags": [
+        "luxury"
+      ],
       "allowIn404": true,
-      "name": { "th": "โซฟาหรู + โต๊ะกระจกกรอบทอง", "en": "Plush Sofa & Gold-Framed Vanity" },
-      "desc": { "th": "มุมนั่งเล่นและโต๊ะกระจกกรอบทอง เหมาะรับแขกสายหรู", "en": "Velvet sofa and gold-framed mirror desk for luxury guests." },
-      "installQuip": { "th": "วางโซฟากับตู้กระจกกรอบทองปุ๊บ ถ่ายลงโซเชียลได้ทุกมุม!", "en": "Sofa and gold vanity installed—insta-ready!" }
+      "name": {
+        "th": "โซฟาหรู + โต๊ะกระจกกรอบทอง",
+        "en": "Plush Sofa & Gold-Framed Vanity"
+      },
+      "desc": {
+        "th": "มุมนั่งเล่นและโต๊ะกระจกกรอบทอง เหมาะรับแขกสายหรู",
+        "en": "Velvet sofa and gold-framed mirror desk for luxury guests."
+      },
+      "installQuip": {
+        "th": "วางโซฟากับตู้กระจกกรอบทองปุ๊บ ถ่ายลงโซเชียลได้ทุกมุม!",
+        "en": "Sofa and gold vanity installed—insta-ready!"
+      }
     },
     {
       "id": "ac_standard",
@@ -98,11 +202,22 @@
       "cost": 2200,
       "gradeScore": 1,
       "rentWeekly": 600,
-      "tags": ["cozy"],
+      "tags": [
+        "cozy"
+      ],
       "allowIn404": true,
-      "name": { "th": "แอร์มาตรฐาน + โคมไฟโป๊ะ", "en": "Standard AC & Pendant Lamp" },
-      "desc": { "th": "เย็นนิ่งไฟไม่ตก พร้อมโคมไฟโป๊ะแสงอุ่นสบายตา", "en": "Reliable cool air with a warm pendant lamp." },
-      "installQuip": { "th": "ติดแอร์มาตรฐานคู่โคมไฟอุ่นๆ เย็นนิ่งไม่วัดใจ!", "en": "Standard AC and warm lamp installed!" }
+      "name": {
+        "th": "แอร์มาตรฐาน + โคมไฟโป๊ะ",
+        "en": "Standard AC & Pendant Lamp"
+      },
+      "desc": {
+        "th": "เย็นนิ่งไฟไม่ตก พร้อมโคมไฟโป๊ะแสงอุ่นสบายตา",
+        "en": "Reliable cool air with a warm pendant lamp."
+      },
+      "installQuip": {
+        "th": "ติดแอร์มาตรฐานคู่โคมไฟอุ่นๆ เย็นนิ่งไม่วัดใจ!",
+        "en": "Standard AC and warm lamp installed!"
+      }
     },
     {
       "id": "ac_inverter_ch",
@@ -111,11 +226,22 @@
       "cost": 4800,
       "gradeScore": 2,
       "rentWeekly": 1200,
-      "tags": ["luxury"],
+      "tags": [
+        "luxury"
+      ],
       "allowIn404": true,
-      "name": { "th": "แอร์อินเวอร์เตอร์ + โคมไฟระย้ากระดาษตัด", "en": "Inverter AC & Paper Chandelier" },
-      "desc": { "th": "เย็นเงียบกริบคู่โคมระย้ากระดาษตัด อัปค่าเช่าและอารมณ์จัดเต็ม", "en": "Whisper-quiet inverter AC paired with a paper-cut chandelier." },
-      "installQuip": { "th": "เย็นฉ่ำเงียบกริบ แถมโคมระย้าสวยจนห้องข้างๆ แอบอิจฉา!", "en": "Whisper-cool AC and paper chandelier looking royal!" }
+      "name": {
+        "th": "แอร์อินเวอร์เตอร์ + โคมไฟระย้ากระดาษตัด",
+        "en": "Inverter AC & Paper Chandelier"
+      },
+      "desc": {
+        "th": "เย็นเงียบกริบคู่โคมระย้ากระดาษตัด อัปค่าเช่าและอารมณ์จัดเต็ม",
+        "en": "Whisper-quiet inverter AC paired with a paper-cut chandelier."
+      },
+      "installQuip": {
+        "th": "เย็นฉ่ำเงียบกริบ แถมโคมระย้าสวยจนห้องข้างๆ แอบอิจฉา!",
+        "en": "Whisper-cool AC and paper chandelier looking royal!"
+      }
     },
     {
       "id": "desk_gaming",
@@ -124,12 +250,23 @@
       "cost": 3200,
       "gradeScore": 1,
       "rentWeekly": 700,
-      "tags": ["gamer"],
+      "tags": [
+        "gamer"
+      ],
       "special": true,
       "allowIn404": true,
-      "name": { "th": "ชุดโต๊ะเกมมิ่งไฟวิบวับ", "en": "Neon Gaming Desk Setup" },
-      "desc": { "th": "โต๊ะสายเกมพร้อมเก้าอี้เกมมิ่ง เอาใจสายสตรีมและสายปาร์ตี้", "en": "Gaming desk and chair loved by streamers and DJs." },
-      "installQuip": { "th": "เปิดไฟโต๊ะเกมมิ่งปุ๊บ เฟรมเรตในห้องพุ่งทันที!", "en": "Gaming desk lit up—instant streamer paradise!" }
+      "name": {
+        "th": "ชุดโต๊ะเกมมิ่งไฟวิบวับ",
+        "en": "Neon Gaming Desk Setup"
+      },
+      "desc": {
+        "th": "โต๊ะสายเกมพร้อมเก้าอี้เกมมิ่ง เอาใจสายสตรีมและสายปาร์ตี้",
+        "en": "Gaming desk and chair loved by streamers and DJs."
+      },
+      "installQuip": {
+        "th": "เปิดไฟโต๊ะเกมมิ่งปุ๊บ เฟรมเรตในห้องพุ่งทันที!",
+        "en": "Gaming desk lit up—instant streamer paradise!"
+      }
     },
     {
       "id": "bed_cat_condo",
@@ -138,12 +275,24 @@
       "cost": 2800,
       "gradeScore": 1,
       "rentWeekly": 600,
-      "tags": ["cat", "cozy"],
+      "tags": [
+        "cat",
+        "cozy"
+      ],
       "special": true,
       "allowIn404": true,
-      "name": { "th": "คอนโดแมว + เบาะนุ่ม", "en": "Cat Condo & Plush Cushion" },
-      "desc": { "th": "มุมนอนนุ่มๆ คู่คอนโดแมว เอาใจทาสแมวและมาดามรักสัตว์", "en": "Cozy bed corner with a cat tree for pet lovers." },
-      "installQuip": { "th": "ตั้งคอนโดแมวเสร็จ เหมือนได้ยินเสียงเหมียวพอใจเบาๆ!", "en": "Cat condo up—purr-fection!" }
+      "name": {
+        "th": "คอนโดแมว + เบาะนุ่ม",
+        "en": "Cat Condo & Plush Cushion"
+      },
+      "desc": {
+        "th": "มุมนอนนุ่มๆ คู่คอนโดแมว เอาใจทาสแมวและมาดามรักสัตว์",
+        "en": "Cozy bed corner with a cat tree for pet lovers."
+      },
+      "installQuip": {
+        "th": "ตั้งคอนโดแมวเสร็จ เหมือนได้ยินเสียงเหมียวพอใจเบาๆ!",
+        "en": "Cat condo up—purr-fection!"
+      }
     },
     {
       "id": "decor_shrine",
@@ -152,12 +301,323 @@
       "cost": 2600,
       "gradeScore": 1,
       "rentWeekly": 550,
-      "tags": ["mu"],
+      "tags": [
+        "mu"
+      ],
       "special": true,
       "allowIn404": true,
-      "name": { "th": "หิ้งบูชา & พรมสายมู", "en": "Mystic Shelf & Gold-Trim Rug" },
-      "desc": { "th": "มุมเสริมดวงขลิบทอง แต่งได้แม้ในห้อง 404 เอาใจสายมูเต็มขั้น", "en": "Gold-trimmed mystic corner—even fits Room 404's vibe." },
-      "installQuip": { "th": "จัดหิ้งสายมูเข้าที่ รู้สึกดวงเจ้าของหอพุ่งขึ้นทันที!", "en": "Mystic corner set—good vibes radiating!" }
+      "name": {
+        "th": "หิ้งบูชา & พรมสายมู",
+        "en": "Mystic Shelf & Gold-Trim Rug"
+      },
+      "desc": {
+        "th": "มุมเสริมดวงขลิบทอง แต่งได้แม้ในห้อง 404 เอาใจสายมูเต็มขั้น",
+        "en": "Gold-trimmed mystic corner—even fits Room 404's vibe."
+      },
+      "installQuip": {
+        "th": "จัดหิ้งสายมูเข้าที่ รู้สึกดวงเจ้าของหอพุ่งขึ้นทันที!",
+        "en": "Mystic corner set—good vibes radiating!"
+      }
+    },
+    {
+      "id": "wall_garden",
+      "slot": "decor",
+      "tier": 1,
+      "cost": 1800,
+      "gradeScore": 1,
+      "rentWeekly": 420,
+      "tags": [
+        "cozy"
+      ],
+      "allowIn404": false,
+      "name": {
+        "th": "มุมต้นไม้ + ผนังไม้ระแนง",
+        "en": "Plant Corner & Wood Slats"
+      },
+      "desc": {
+        "th": "กระถางต้นไม้กับระแนงไม้ ห้องดูสดชื่นขึ้น",
+        "en": "Potted plants and wood slats for a fresher room."
+      },
+      "installQuip": {
+        "th": "ต้นไม้เข้าห้องแล้ว ใครรดน้ำค่อยว่ากัน!",
+        "en": "Plants are in. Who waters them is another story!"
+      }
+    },
+    {
+      "id": "bed_japan",
+      "slot": "bed",
+      "tier": 1,
+      "cost": 900,
+      "gradeScore": 1,
+      "rentWeekly": 220,
+      "tags": [
+        "cozy"
+      ],
+      "allowIn404": true,
+      "name": {
+        "th": "ฟูกญี่ปุ่นบนเสื่อ",
+        "en": "Futon on Tatami"
+      },
+      "desc": {
+        "th": "ฟูกนุ่มปูบนเสื่อ ราคาเบา นอนได้จริง",
+        "en": "A soft futon on a mat. Cheap and comfy."
+      },
+      "installQuip": {
+        "th": "ปูฟูกเสร็จ ห้องกว้างขึ้นทันตา!",
+        "en": "Futon laid out. The room feels bigger!"
+      }
+    },
+    {
+      "id": "bed_loft",
+      "slot": "bed",
+      "tier": 1,
+      "cost": 2400,
+      "gradeScore": 1,
+      "rentWeekly": 520,
+      "tags": [
+        "cozy"
+      ],
+      "allowIn404": true,
+      "name": {
+        "th": "เตียงลอย + ที่เก็บของใต้เตียง",
+        "en": "Loft Bed with Storage"
+      },
+      "desc": {
+        "th": "นอนข้างบน เก็บของข้างล่าง คุ้มทุกตารางนิ้ว",
+        "en": "Sleep up top, store things below."
+      },
+      "installQuip": {
+        "th": "ประกอบเตียงลอยเสร็จ เหลือน็อตแค่สองตัว!",
+        "en": "Loft bed built. Only two screws left over!"
+      }
+    },
+    {
+      "id": "desk_books",
+      "slot": "desk",
+      "tier": 1,
+      "cost": 1900,
+      "gradeScore": 1,
+      "rentWeekly": 450,
+      "tags": [
+        "cozy"
+      ],
+      "allowIn404": true,
+      "name": {
+        "th": "ชั้นหนังสือ + เบาะนั่งอ่าน",
+        "en": "Bookshelf & Reading Cushion"
+      },
+      "desc": {
+        "th": "ชั้นไม้เต็มผนังกับเบาะนั่ง เอาใจสายอ่าน",
+        "en": "A wooden shelf and a cushion for readers."
+      },
+      "installQuip": {
+        "th": "จัดหนังสือเรียงสี ดูฉลาดขึ้นทั้งห้อง!",
+        "en": "Books sorted by colour. Very clever-looking!"
+      }
+    },
+    {
+      "id": "desk_fridge",
+      "slot": "desk",
+      "tier": 1,
+      "cost": 2600,
+      "gradeScore": 1,
+      "rentWeekly": 580,
+      "tags": [
+        "cozy"
+      ],
+      "allowIn404": true,
+      "name": {
+        "th": "ตู้เย็นเล็ก + มุมชงกาแฟ",
+        "en": "Mini Fridge & Coffee Corner"
+      },
+      "desc": {
+        "th": "มีตู้เย็นกับกาต้มน้ำ หิวดึกไม่ต้องลงตึก",
+        "en": "A mini fridge and kettle for late nights."
+      },
+      "installQuip": {
+        "th": "เสียบตู้เย็นแล้ว ติดป้ายชื่อขนมด่วน!",
+        "en": "Fridge is on. Label your snacks, quick!"
+      }
+    },
+    {
+      "id": "ac_fan",
+      "slot": "ac",
+      "tier": 1,
+      "cost": 800,
+      "gradeScore": 1,
+      "rentWeekly": 200,
+      "tags": [
+        "cozy"
+      ],
+      "allowIn404": true,
+      "name": {
+        "th": "พัดลมเพดาน + โคมกระดาษ",
+        "en": "Ceiling Fan & Paper Lantern"
+      },
+      "desc": {
+        "th": "ลมเย็นพอดี โคมกระดาษแสงอุ่น ประหยัดงบ",
+        "en": "A gentle breeze and a warm paper lantern."
+      },
+      "installQuip": {
+        "th": "พัดลมหมุนแล้ว ลมมาเต็ม ฝุ่นก็มาด้วย!",
+        "en": "Fan is spinning. Breeze and dust included!"
+      }
+    },
+    {
+      "id": "sofa_corner",
+      "slot": "sofa",
+      "tier": 2,
+      "cost": 3200,
+      "gradeScore": 2,
+      "rentWeekly": 700,
+      "tags": [
+        "cozy",
+        "big"
+      ],
+      "bigOnly": true,
+      "allowIn404": false,
+      "name": {
+        "th": "มุมโซฟานั่งเล่น",
+        "en": "Sofa Corner"
+      },
+      "desc": {
+        "th": "โซฟาผ้าตัวยาวกับโต๊ะกาแฟเตี้ย ห้องใหญ่ดูมีที่ทางรับแขก",
+        "en": "Long sofa and low coffee table for the big room."
+      },
+      "installQuip": {
+        "th": "โซฟามาแล้ว ลูกบ้านนั่งไขว่ห้างทันที!",
+        "en": "Sofa in, feet up!"
+      }
+    },
+    {
+      "id": "kitchen_corner",
+      "slot": "kitchen",
+      "tier": 2,
+      "cost": 3500,
+      "gradeScore": 2,
+      "rentWeekly": 750,
+      "tags": [
+        "cozy",
+        "big"
+      ],
+      "bigOnly": true,
+      "allowIn404": false,
+      "name": {
+        "th": "มุมครัวเล็ก",
+        "en": "Kitchenette"
+      },
+      "desc": {
+        "th": "ตู้ลอย เคาน์เตอร์ อ่างล้าง ทำกับข้าวกินเองได้ในห้อง",
+        "en": "Cabinets, counter and sink for home cooking."
+      },
+      "installQuip": {
+        "th": "ครัวพร้อม กลิ่นผัดกะเพราลอยมาแต่ไกล!",
+        "en": "Kitchen ready, smells great!"
+      }
+    },
+    {
+      "id": "sofa_bean",
+      "slot": "sofa",
+      "tier": 1,
+      "cost": 1800,
+      "gradeScore": 1,
+      "rentWeekly": 400,
+      "tags": [
+        "cozy",
+        "big"
+      ],
+      "bigOnly": true,
+      "allowIn404": false,
+      "name": {
+        "th": "บีนแบ็กนั่งสบาย + พรมผืนใหญ่",
+        "en": "Bean Bags & Big Rug"
+      },
+      "desc": {
+        "th": "บีนแบ็ก 2 ใบกับพรมผืนใหญ่ นั่งพื้นก็สบาย ราคาไม่แรง",
+        "en": "Two bean bags on a big rug. Comfy and cheap."
+      },
+      "installQuip": {
+        "th": "ทิ้งตัวลงบีนแบ็กปุ๊บ ลุกไม่ขึ้นเลย!",
+        "en": "Sank into the bean bag. Not getting up!"
+      }
+    },
+    {
+      "id": "sofa_velvet",
+      "slot": "sofa",
+      "tier": 2,
+      "cost": 5200,
+      "gradeScore": 2,
+      "rentWeekly": 1100,
+      "tags": [
+        "luxury",
+        "big"
+      ],
+      "bigOnly": true,
+      "allowIn404": false,
+      "name": {
+        "th": "โซฟากำมะหยี่แดง + กรอบทอง",
+        "en": "Red Velvet Sofa & Gold Frame"
+      },
+      "desc": {
+        "th": "โซฟากำมะหยี่ตัวยาวขอบทองกับกรอบรูปทองบนผนัง รับแขกเฮีย",
+        "en": "Long red velvet sofa with a gold frame on the wall."
+      },
+      "installQuip": {
+        "th": "ปูกำมะหยี่แดงปุ๊บ ห้องดูแพงขึ้นสองเท่า!",
+        "en": "Red velvet is in. The room looks twice as pricey!"
+      }
+    },
+    {
+      "id": "kitchen_wok",
+      "slot": "kitchen",
+      "tier": 1,
+      "cost": 2200,
+      "gradeScore": 1,
+      "rentWeekly": 480,
+      "tags": [
+        "cozy",
+        "big"
+      ],
+      "bigOnly": true,
+      "allowIn404": false,
+      "name": {
+        "th": "เตาแก๊ส + กระทะ + ชั้นเครื่องปรุง",
+        "en": "Gas Stove, Wok & Spice Shelf"
+      },
+      "desc": {
+        "th": "เตาแก๊สกับกระทะใบโต ผัดข้าวกินเองได้ มีชั้นวางเครื่องปรุงให้",
+        "en": "A gas stove and a big wok, with a spice shelf."
+      },
+      "installQuip": {
+        "th": "จุดเตาแก๊สปุ๊บ กลิ่นกระเทียมเจียวลอยทั้งชั้น!",
+        "en": "Stove lit. Fried garlic fills the floor!"
+      }
+    },
+    {
+      "id": "kitchen_bar",
+      "slot": "kitchen",
+      "tier": 2,
+      "cost": 5400,
+      "gradeScore": 2,
+      "rentWeekly": 1150,
+      "tags": [
+        "luxury",
+        "big"
+      ],
+      "bigOnly": true,
+      "allowIn404": false,
+      "name": {
+        "th": "เคาน์เตอร์บาร์ + เครื่องชงกาแฟ",
+        "en": "Bar Counter & Coffee Machine"
+      },
+      "desc": {
+        "th": "เคาน์เตอร์ไม้พร้อมเครื่องชงกาแฟกับขวดเรียงชั้น ดูเป็นคาเฟ่ส่วนตัว",
+        "en": "A wood counter with a coffee machine and a bottle shelf."
+      },
+      "installQuip": {
+        "th": "เสียงเครื่องชงกาแฟดังแล้ว ห้องกลายเป็นคาเฟ่!",
+        "en": "The coffee machine hums. A café at home!"
+      }
     }
   ]
 }

@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "id": "engineer",
+  "kind": "room",
+  "origin": "original",
+  "status": "active",
+  "batch": 5,
+  "group": "A_normal",
+  "gender": "m",
+  "trait": "polite",
+  "minDay": 11,
+  "debutGuaranteed": true,
+  "name": {
+    "th": "วิศวกรโบ๊ท",
+    "en": "Engineer Boat"
+  },
+  "role": {
+    "th": "วิศวกรโยธา คุมงานก่อสร้าง",
+    "en": "Civil Engineer"
+  },
+  "rentWeekly": 4200,
+  "deposit": 4200,
+  "heatDaily": 0,
+  "heatNextToGroup": null,
+  "visibleTraits": [
+    {
+      "id": "hard_hat",
+      "th": "ใส่หมวกนิรภัยกลับบ้าน",
+      "en": "Wears Hard Hat Home"
+    },
+    {
+      "id": "measures_all",
+      "th": "ชอบเอาตลับเมตรวัดทุกอย่าง",
+      "en": "Measures Everything"
+    }
+  ],
+  "secretTrait": {
+    "id": "license_pending",
+    "name": {
+      "th": "ใบ กว. ยังไม่ผ่าน",
+      "en": "License Still Pending"
+    },
+    "desc": {
+      "th": "สอบใบอนุญาตวิศวกรมาสามรอบยังไม่ผ่าน กลางคืนเลยนั่งท่องสูตรเสียงดัง แต่ฝีมือคุมงานจริงไม่แพ้ใคร",
+      "en": "Failed the license exam three times; recites formulas loudly at night, yet truly skilled on site."
+    }
+  },
+  "adjacency": {
+    "emits": {
+      "noise": 1,
+      "smell": 0,
+      "weird": 0,
+      "safety": 1
+    },
+    "emitDirections": [
+      "left",
+      "right"
+    ],
+    "sensitivities": {
+      "noise": 1.2,
+      "smell": 0.8,
+      "weird": 0.8
+    },
+    "specialRule": "While living here, floor and wing expansions cost 20% less."
+  },
+  "roomPrefs": {
+    "minRoomGrade": 0,
+    "luxuryBonus": false,
+    "favFurnTags": [],
+    "moveStubborn": "normal",
+    "onlyRoom": null
+  },
+  "interview": {
+    "intro": {
+      "th": "สวัสดีครับ ผมคุมงานไซต์ก่อสร้างแถวนี้ ขอห้องใกล้ไซต์สักห้อง ตึกพี่โครงสร้างดีนะครับ ผมดูจากรอยร้าวแล้ว",
+      "en": "Hi, I run a construction site nearby. Your building has good bones, I checked the cracks."
+    },
+    "baitQuestions": [
+      {
+        "question": {
+          "th": "กลับห้องดึกไหม ทำเสียงดังหรือเปล่า?",
+          "en": "Do you come home late or make noise?"
+        },
+        "reply": {
+          "th": "กลับดึกบ้างครับ แล้วก็... ท่องสูตรคำนวณคานตอนกลางคืนนิดหน่อย",
+          "en": "Sometimes late, and I recite beam formulas at night a little."
+        },
+        "clueLevel": "high"
+      },
+      {
+        "question": {
+          "th": "ช่วยดูเรื่องต่อเติมตึกได้ไหม?",
+          "en": "Can you help with building expansion?"
+        },
+        "reply": {
+          "th": "ได้เลยครับ ผมรู้จักร้านวัสดุ ได้ราคาช่าง ต่อชั้นต่อปีกถูกลงเยอะ",
+          "en": "Sure, I know suppliers. Expansions get much cheaper."
+        },
+        "clueLevel": "medium"
+      },
+      {
+        "question": {
+          "th": "ชอบห้องแบบไหน?",
+          "en": "Room preferences?"
+        },
+        "reply": {
+          "th": "มีโต๊ะกางแบบแปลนได้ก็พอครับ",
+          "en": "A desk for blueprints is enough."
+        },
+        "clueLevel": "low"
+      }
+    ]
+  },
+  "oracle": {
+    "accurate": {
+      "th": "หนุ่มหมวกเหลืองคนนี้ดวงก่อร่างสร้างตัวนะคุณน้อง! ให้อยู่ตอนจะต่อเติมตึก ค่าของค่าแรงลดลงแน่ แต่กลางคืนจะได้ยินท่องสูตรเป็นมนต์เลยล่ะ!",
+      "en": "Builder aura! Keep him while expanding and costs drop, but expect formula chanting at night!"
+    },
+    "bluff": {
+      "th": "พ่อหนุ่มนี่สายศิลปะ วาดรูปเก่ง ไม่ถนัดตัวเลขเลยจ้า!",
+      "en": "An artsy type, bad with numbers!"
+    }
+  },
+  "almanac": {
+    "th": "วิศวกรหมวกเหลืองที่วัดทุกอย่างด้วยตลับเมตร อยู่หอไหนค่าต่อเติมหอนั้นลดลง แต่ยังสอบใบอนุญาตไม่ผ่านสักที",
+    "en": "Hard-hat engineer who measures everything; expansions get cheaper wherever he lives."
+  },
+  "chatVoice": {
+    "nickname": {
+      "th": "โบ๊ท_คุมไซต์",
+      "en": "Boat_Site"
+    },
+    "style": {
+      "th": "สุภาพ ชอบพูดเป็นตัวเลขกับหน่วยวัด",
+      "en": "Polite, speaks in numbers and units"
+    }
+  },
+  "storyHooks": {
+    "templateId": null,
+    "channels": [
+      "noise"
+    ]
+  },
+  "utilityHint": {
+    "th": "มิเตอร์ห้อง {room} ({name}) ไฟติดทั้งคืน โบ๊ทบอกว่ากำลังเร่งแบบแปลนส่งไซต์",
+    "en": "Room {room} ({name}) lights on all night—rushing blueprints."
+  },
+  "art": {
+    "dollId": "engineer",
+    "activity": null,
+    "personalProps": [
+      "blueprint_roll",
+      "tape_measure"
+    ]
+  },
+  "audio": {
+    "lifeSfx": "steps",
+    "caseSfx": "knock",
+    "entrySfx": "door"
+  }
+}

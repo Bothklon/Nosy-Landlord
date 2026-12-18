@@ -134,14 +134,14 @@ test('เซฟเก่า v0.7.0 / v0.7.1 ที่ไม่มีช่อง
   assert.equal(E.load(JSON.stringify({ ...saved, evicted: 'yes' })), null, 'ค่า evicted ผิดชนิดต้องไม่ผ่าน');
 });
 
-test('whatsNew.json ตรงกับ version.json มีครบเรื่องเด่น V.1.1 และไม่มีคำต้องห้าม', () => {
+test('whatsNew.json ตรงกับ version.json มีครบเรื่องเด่น V.1.2 และไม่มีคำต้องห้าม', () => {
   const ver = JSON.parse(fs.readFileSync(new URL('../version.json', import.meta.url), 'utf8')).version;
   const wn = JSON.parse(fs.readFileSync(new URL('../data/whatsNew.json', import.meta.url), 'utf8'));
   assert.equal(wn.version, ver);
   const txt = wn.items.join('\n');
-  assert.ok(txt.includes('ห้องเดียวกัน'), 'ต้องมีเรื่องแฟนกันย้ายมาอยู่ห้องเดียวกัน');
-  assert.ok(txt.includes('ทะเลาะ') && txt.includes('ผนังกันเสียง'), 'ต้องมีเรื่องคู่รักทะเลาะและผนังกันเสียง');
-  assert.ok(txt.includes('น้องชา'), 'ต้องมีเรื่องน้องชา');
+  assert.ok(txt.includes('35 คน'), 'ต้องมีเรื่องลูกบ้านใหม่รวม 35 คน');
+  assert.ok(txt.includes('ลุงชัย'), 'ต้องมีเรื่องป้อมยามลุงชัย');
+  assert.ok(txt.includes('ดูทั้งตึก'), 'ต้องมีเรื่องหน้าดูทั้งตึก');
   assert.ok(!/โยม|ครับ|ค่ะ|Rent & Rumors/i.test(txt), 'โน้ตต้องเป็นกลางและไม่มีคำต้องห้าม');
 });
 
@@ -230,7 +230,7 @@ test('เบราว์เซอร์จริง: ปุ่มเชิญอ
     const afterEvict = await ev(`(() => ({
       dlgOpen: document.querySelector('#dlg').open,
       room101: document.querySelector('[data-act="room:101"]')?.innerText.trim(),
-      news: [...document.querySelectorAll('.panel .news')].map(n => n.innerText.trim()).join(' | ')
+      news: [...document.querySelectorAll('.panel .news, .desk .news')].map(n => n.innerText.trim()).join(' | ')
     }))()`);
     assert.equal(afterEvict.dlgOpen, false, 'เชิญออกแล้วหน้าต่างต้องปิด');
     assert.ok(afterEvict.room101.includes('ถูกเชิญออก'), `ห้อง 101 ต้องขึ้นว่าถูกเชิญออก: ${afterEvict.room101}`);
