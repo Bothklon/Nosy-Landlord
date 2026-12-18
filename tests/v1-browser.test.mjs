@@ -248,7 +248,9 @@ test('ด่าน 5: เบราว์เซอร์จริง 360×740, 39
         const zr = document.querySelector('.zoom-pm')?.getBoundingClientRect();
         const vr = document.querySelector('.view')?.getBoundingClientRect();
         const zOver = zr && vr ? [...document.querySelectorAll('.room')].filter(rm => {
-          const rr = rm.getBoundingClientRect();
+          // โหมด overview เลื่อนได้ (V.1.2) ห้องที่เลื่อนพ้นกรอบ .view ถูกตัดทิ้ง จึงนับเฉพาะส่วนที่มองเห็นจริง
+          const b = rm.getBoundingClientRect();
+          const rr = { left: Math.max(b.left, vr.left), right: Math.min(b.right, vr.right), top: Math.max(b.top, vr.top), bottom: Math.min(b.bottom, vr.bottom) };
           const ix = Math.max(0, Math.min(zr.right, rr.right) - Math.max(zr.left, rr.left));
           const iy = Math.max(0, Math.min(zr.bottom, rr.bottom) - Math.max(zr.top, rr.top));
           return ix * iy > 1;
