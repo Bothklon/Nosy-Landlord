@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 330" width="1040" height="1320"><ellipse cx="130" cy="306" rx="78" ry="8" fill="#231A14" opacity="0.16"/><g transform="translate(130,304) scale(1.48) translate(-50,-170)">
   <g fill="#FFFDF7" stroke="#FFFDF7" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M24 38Q18 80 30 86L70 86Q82 80 76 38L72 24Q50 0 28 24z"/>
   <rect x="36" y="126" width="12" height="38"/><rect x="52" y="126" width="12" height="38"/><path d="M31 170q0-9 9-9h9v9z"/><path d="M51 170v-9h9q9 0 9 9z"/>
   <path d="M33 81Q50 74 67 81L71 133H29z"/><path d="M43 66h14v8q1 4 6 6H37q5-2 6-6z"/><path d="M33 81C24 85 19 98 18 115l13 3q3-20 8-28z"/><path d="M67 81C76 85 81 98 82 115l-13 3q-3-20-8-28z"/>
   <circle cx="25" cy="120" r="6"/><circle cx="76" cy="123.5" r="6"/></g><g transform="" fill="#FFFDF7" stroke="#FFFDF7" stroke-width="4.4" stroke-linejoin="round"><path d="M28 34Q28 12 50 12t22 22l2 12q-3 24-24 25T26 46z"/><path d="M27 42L25.8 28L31 15.5L40 8L53 6.2L64 9.5L71.5 18L74 30L73 42L69 30Q60 20 46 24L31 31Z"/></g>
@@ -9,7 +10,7 @@
   <path d="M36 133h12v3H36zM52 133h12v3H52z" fill="#231A14" opacity="0.25"/>
   <path d="M31 170q0-9 9-9h9v9z" fill="#231A14"/><path d="M51 170v-9h9q9 0 9 9z" fill="#231A14"/>
   <path d="M34 167.5h12" fill="none" stroke="#5A463A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /><path d="M54 167.5h12" fill="none" stroke="#5A463A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="M43 66h14v8q1 4 6 6H37q5-2 6-6z" fill="#f0cbaa"/><path d="M43 66h14v7q-7 4.5-14 0z" fill="#deb998"/>
+  <g><path d="M24 38Q18 80 30 86L70 86Q82 80 76 38L72 24Q50 0 28 24z" fill="#6b3f26"/></g><path d="M43 66h14v8q1 4 6 6H37q5-2 6-6z" fill="#f0cbaa"/><path d="M43 66h14v7q-7 4.5-14 0z" fill="#deb998"/>
   <path d="M33 81C24 85 19 98 18 115l13 3q3-20 8-28z" fill="#bd6726"/><clipPath id="hc-noey-1"><path d="M33 81C24 85 19 98 18 115l13 3q3-20 8-28z"/></clipPath><g clip-path="url(#hc-noey-1)"><path d="M33 81Q50 74 67 81L71 133H29z" fill="#231A14" opacity="0.18" transform="translate(-1.4,1.6)"/></g><path d="M67 81C76 85 81 98 82 115l-13 3q-3-20-8-28z" fill="#bd6726"/><clipPath id="hc-noey-2"><path d="M67 81C76 85 81 98 82 115l-13 3q-3-20-8-28z"/></clipPath><g clip-path="url(#hc-noey-2)"><path d="M33 81Q50 74 67 81L71 133H29z" fill="#231A14" opacity="0.18" transform="translate(1.6,1.6)"/></g>
   <path d="M18.5 109.5L32 112.8L31 118L18 115Z" fill="#231A14" opacity="0.2"/><path d="M81.5 109.5L68 112.8L69 118L82 115Z" fill="#231A14" opacity="0.2"/>
   <path d="M33 81Q50 74 67 81L71 133H29z" fill="#e0853c"/>
@@ -34,7 +35,7 @@
     <path d="M-1 -6 Q8 -7.5 10 1 Q6 8 -1 8.4 Z" fill="#deb998" opacity="0.5"/>
     <ellipse cx="-7" cy="-2" rx="4.6" ry="7" transform="rotate(-24 -7 -2)" fill="#f0cbaa"/>
     <path d="M-1 -4 L5 -4 M-1 0 L6 0 M-1 4 L5 4" stroke="#deb998" stroke-width="1.2" stroke-linecap="round"/>
-  </g></g><g><path d="M24 38Q18 80 30 86L70 86Q82 80 76 38z" fill="#6b3f26"/></g><g transform="">
+  </g></g><g transform="">
   <path d="M28 34Q28 12 50 12t22 22l2 12q-3 24-24 25T26 46z" fill="#f0cbaa"/>
   <path d="M62 14q10 6 10 20l2 12q-2 16-13 22 5-20 1-54z" fill="#deb998" opacity="0.5"/>
   <path d="M27 42L25.8 28L31 15.5L40 8L53 6.2L64 9.5L71.5 18L74 30L73 42L69 30Q60 20 46 24L31 31Z" fill="#6b3f26"/>
