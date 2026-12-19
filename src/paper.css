@@ -38,14 +38,6 @@ button{border-radius:3px;background:var(--pap);box-shadow:0 4px 0 #c9b88f,0 6px 
 .world:has(.rooms[style*="--fl:3"]){--fh:clamp(108px,calc((100cqh - 66px)/3.55),220px)}.world:has(.rooms[style*="--fl:4"]){--fh:clamp(108px,calc((100cqh - 74px)/4.52),180px)}.world:has(.rooms[style*="--fl:5"]){--fh:clamp(108px,calc((100cqh - 82px)/5.5),150px)}
 .lobby-row{display:grid;grid-template-columns:repeat(var(--cols,3),var(--rw));gap:6px;padding:0 6px 6px;background:var(--pap);box-shadow:inset 0 -3px 0 #6e4a30,inset 3px 0 0 #6e4a30,inset -3px 0 0 #6e4a30}
 .lobby-slot{display:block;width:100%;height:var(--lh);border-radius:2px;background:#cfc3aa}
-.scene:has(.zoom-btn) .view{top:44px}
-.scene.overview{overflow:hidden}.scene.overview .view{overflow:hidden}.scene.overview .world{--fh:min(calc((100cqh - 94px)/var(--fl-ov,5.55)),132px);--rw:min(calc(var(--fh)*1.55),calc((100cqw - 46px)/var(--cols,3)));height:100%;min-height:0;margin:0 auto}
-.scene.overview .lot,.scene.overview .pan,.scene.overview .wave{display:none!important}
-.scene.overview,.scene.overview *{animation:none!important;transition:none!important}.scene.overview .actv,.scene.overview .furn-small{display:none!important}
-.scene.overview .room .nm{font-size:14px;line-height:13px;padding:0 4px;bottom:5px}.scene.overview .room .no{font-size:14px;line-height:12px;padding:0 3px;left:2px;top:2px}.scene.overview .room .no .pc-ico{width:10px;height:10px}.scene.overview .room .tags{right:2px;top:2px;gap:1px}.scene.overview .room .tags em{font-size:14px;line-height:15px;padding:0 2px}.scene.overview .room .tags em .pc-ico{width:9px;height:9px}.scene.overview .room .mood{height:4px}
-.zoom-btn{position:absolute;top:4px;right:6px;z-index:4;display:inline-flex;align-items:center;gap:5px;min-height:36px;height:36px;padding:2px 10px;background:var(--pap)!important;color:var(--ink);font-size:14px;font-weight:700;border:2px solid var(--gold);border-radius:4px;box-shadow:0 3px 0 #8a6424,0 4px 8px #0004!important}
-.zoom-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #8a6424!important}
-.zoom-btn svg{flex:none}
 /* แก้ปัญหาภาพแคปจอเล็ก 360-390px: ยุบกล่องสถานะรกด้วยไอคอนกระดาษตัดจิ๋ว ไม่บังหน้าหุ่น */
 .room .no{display:inline-flex;align-items:center;gap:3px;left:4px;top:4px;padding:1px 5px;font-size:14px;line-height:16px}
 .room .no .pc-ico{width:13px;height:13px;flex:none}
@@ -253,7 +245,6 @@ body.upd #app{height:calc(100dvh - 66px - env(safe-area-inset-bottom))}
 .world:has(.rooms[style*="--fl:3"]){--fh:clamp(108px,calc((100cqh - 66px)/4),220px)!important}
 .world:has(.rooms[style*="--fl:4"]){--fh:clamp(108px,calc((100cqh - 74px)/4.96),180px)!important}
 .world:has(.rooms[style*="--fl:5"]){--fh:clamp(108px,calc((100cqh - 82px)/5.94),150px)!important}
-.scene.overview .world{--fh:min(calc((100cqh - 94px)/(var(--fl-ov,5.55) + .44)),132px)!important;--rw:min(calc(var(--fh)*1.8),calc((100cqw - 46px)/var(--cols,3)))!important}
 
 /* หน้าเล่นตอนเช้า: ตึกเต็มจอ + 3 ปุ่มล่าง + ลิ้นชักคนขอเช่า */
 .day-dock{display:flex;gap:6px;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}.day-dock button{flex:1;min-height:48px;margin:0;font-size:15px;line-height:1.35;position:relative}
@@ -269,17 +260,11 @@ header .g.money{background:transparent!important;box-shadow:none!important;borde
 
 /* ซูม + − */
 .scene:has(.zoom-pm) .view{top:52px}
-.zoom-pm{position:absolute;top:6px;right:6px;z-index:4;display:flex;gap:6px}
-.zoom-pm button{width:44px;height:44px;min-height:44px;margin:0;padding:0;font-size:26px;line-height:1.35;font-weight:700;background:var(--pap);border-radius:3px;box-shadow:0 3px 0 #8a6424;transition:transform 140ms}
-.zoom-pm button:active{transform:translateY(2px);box-shadow:0 1px 0 #8a6424}
-.zoom-pm button:disabled{opacity:.45;box-shadow:none}
-.scene.overview .zoom-pm{flex-direction:column}
 
 /* ตอนเช้าให้ฉากกินที่ที่เหลือ ปุ่มติดขอบล่าง */
 .stage:has(>.day-dock)>.scene{flex:1 1 0}
 .dock button.wait{opacity:.45;cursor:default}
 .scene .room .bang{position:absolute;left:50%;top:4px;transform:translateX(-50%);width:28px;height:28px;background:var(--red);color:#fff;border-radius:3px;box-shadow:0 3px 0 #6e1d1d;font-family:inherit;font-weight:700;font-size:18px;line-height:28px;font-style:normal;text-align:center;z-index:2;pointer-events:none}
-.scene.overview:has(.zoom-pm) .world{--rw:min(calc(var(--fh)*1.8),calc((100cqw - 124px)/var(--cols,3)))!important}
 
 /* แถบล่างชุดเดียวกัน: ไอคอนบน คำล่าง */
 .dock,.dock.day-dock{gap:6px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));align-items:stretch}
@@ -321,16 +306,24 @@ header .g.money{background:#e6dcbc!important;box-shadow:0 2px 0 #8a6424!importan
 .lot .gbooth{position:absolute;right:14px;bottom:0;width:calc(var(--fh)*.85);pointer-events:none;z-index:1}.lot .gbooth svg{display:block;width:100%}
 
 /* ห้องในโหมดดูทั้งตึกต้องกว้างกว่าสูง (กว้าง:สูง ≥ 1.4) และชั้นรับรองสูงตามสัดส่วนภาพ 400x160 ไม่มีพื้นที่ว่างล่าง */
-.scene.overview .world{--fh:min(calc((100cqh - 94px)/(var(--fl-ov,5.55) + .44)),132px,calc((100cqw - 124px)/var(--cols,3)/1.4))!important}
 .world{--lh:calc(var(--rw)*.4)!important}
 .world{--lh:var(--fh)!important}
 
-/* ดูทั้งตึก (แก้ 2026-12): สัดส่วนห้องจริง (กว้าง 1.8 เท่าของสูง) เลื่อนซ้ายขวา/ขึ้นลงได้ ซ่อนป้ายตัวเลขเหลือเลขห้อง+ชื่อ+ตัวละคร */
-.scene.overview .zoom-pm{flex-direction:row}.scene.overview:has(.zoom-pm) .view{top:58px}
-.scene.overview{overflow:hidden!important}.scene.overview .view{overflow:auto!important;touch-action:pan-x pan-y}
-.scene.overview .world,.scene.overview:has(.zoom-pm) .world{--fh:min(max(calc((100cqh - 120px)/(var(--fl-ov,5.55) + .44)),96px),150px)!important;--rw:calc(var(--fh)*1.8)!important;--lh:var(--fh)!important;height:max-content!important;min-height:100%!important;margin:0!important}
-.scene.overview .room .tags{display:none!important}
-.scene.overview .room .nm{max-width:calc(100% - 4px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;bottom:6px;line-height:1.35}
 .season-b{display:inline-flex;align-items:center;gap:4px;min-height:44px;min-width:44px;padding:0 8px;margin-right:6px;font:inherit;font-size:14px;line-height:1.35;background:#f4ecd8;color:#3a2a18;border:2px solid #3a2a18;border-radius:3px;box-shadow:2px 2px 0 #3a2a18}
 .outage-bar{display:flex;align-items:center;gap:6px;margin-top:5px;padding:4px 6px;font-size:14px;line-height:1.35;background:#fbe3c4;color:#5a1a10;border:2px solid #b33;border-radius:2px;box-shadow:2px 2px 0 #3a2a18}.outage-bar span{flex:1;min-width:0}.outage-bar button{min-height:44px;font-size:14px;white-space:nowrap}
 .grad .row button{min-height:44px;font-size:14px}
+
+/* ปุ่มสลับซูม: แถบของตัวเองเหนือพื้นที่ตึก จึงไม่ทับห้อง */
+.scene:has(.zoom-pm) .view{top:58px}
+.zoom-pm{position:absolute;top:6px;right:8px;z-index:4}
+.zoom-pm button{display:inline-flex;align-items:center;gap:6px;min-width:44px;height:44px;min-height:44px;margin:0;padding:0 10px;font-size:15px;line-height:1.35;font-weight:700;background:var(--pap);color:var(--ink);border-radius:3px;box-shadow:0 3px 0 #8a6424}
+.zoom-pm button:active{transform:translateY(2px);box-shadow:0 1px 0 #8a6424}
+/* ดูทั้งตึก: ย่อทั้งก้อนด้วย scale(k) ค่าเดียว (ui.js fitZoom) ห้ามแก้ขนาด เลย์เอาต์ หรือซ่อนของในห้องที่นี่ */
+.zoomer{display:contents}.zoomer>.world{transform-origin:0 0}
+.scene.overview .zoomer{display:block;position:relative;background:linear-gradient(#57463a,#57463a) bottom/100% calc(13px*var(--k,1)) no-repeat}
+.scene.overview .world{position:absolute;left:0;top:0;min-height:0}
+.scene.overview .room.can:after,.room.mv:after{border:6px solid #f2cf6b;animation:zblink 1s steps(1) infinite}
+@keyframes zblink{50%{border-color:#8b2626}}
+@media (prefers-reduced-motion:reduce){.scene.overview .room.can:after,.room.mv:after{animation:none!important}}
+/* ซุ้มหมอดูตอนถูกไฮไลต์ต้องอยู่ที่เดิม ไม่หลุดขอบซ้าย */
+.tutlock .lot .oracle.tut-hi{position:absolute}.lot .oracle.spot-hi{position:absolute!important}
