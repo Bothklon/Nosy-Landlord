@@ -134,14 +134,14 @@ test('เซฟเก่า v0.7.0 / v0.7.1 ที่ไม่มีช่อง
   assert.equal(E.load(JSON.stringify({ ...saved, evicted: 'yes' })), null, 'ค่า evicted ผิดชนิดต้องไม่ผ่าน');
 });
 
-test('whatsNew.json ตรงกับ version.json มีครบเรื่องเด่น V.1.2 และไม่มีคำต้องห้าม', () => {
+test('whatsNew.json ตรงกับ version.json มีครบเรื่องเด่น V.1.3 และไม่มีคำต้องห้าม', () => {
   const ver = JSON.parse(fs.readFileSync(new URL('../version.json', import.meta.url), 'utf8')).version;
   const wn = JSON.parse(fs.readFileSync(new URL('../data/whatsNew.json', import.meta.url), 'utf8'));
   assert.equal(wn.version, ver);
   const txt = wn.items.join('\n');
-  assert.ok(txt.includes('35 คน'), 'ต้องมีเรื่องลูกบ้านใหม่รวม 35 คน');
-  assert.ok(txt.includes('ลุงชัย'), 'ต้องมีเรื่องป้อมยามลุงชัย');
-  assert.ok(txt.includes('ดูทั้งตึก'), 'ต้องมีเรื่องหน้าดูทั้งตึก');
+  assert.ok(txt.includes('4 ฤดูกาล') && txt.includes('วันที่ 15'), 'ต้องมีเรื่องฤดูกาล');
+  assert.ok(txt.includes('ซ่อมด่วน'), 'ต้องมีเรื่องของพัง');
+  assert.ok(txt.includes('บอกลา'), 'ต้องมีเรื่องลูกบ้านบอกลา');
   assert.ok(!/โยม|ครับ|ค่ะ|Rent & Rumors/i.test(txt), 'โน้ตต้องเป็นกลางและไม่มีคำต้องห้าม');
 });
 
@@ -161,7 +161,7 @@ test('เบราว์เซอร์จริง: ปุ่มเชิญอ
   await new Promise(ok => srv.listen(0, '127.0.0.1', ok));
   const base = `http://127.0.0.1:${srv.address().port}/`;
   const prof = mkdtempSync(join(tmpdir(), 'rr-evict-')), port = 9550 + Math.floor(Math.random() * 250);
-  const proc = spawn(browser, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${prof}`, '--no-first-run', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
+  const proc = spawn(browser, ['--headless=new', '--edge-skip-compat-layer-relaunch', `--remote-debugging-port=${port}`, `--user-data-dir=${prof}`, '--no-first-run', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   let ws;
   try {

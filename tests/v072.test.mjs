@@ -63,7 +63,7 @@ test('เบราว์เซอร์จริง: ตึก 3 ชั้นห
   await new Promise(ok => srv.listen(0, '127.0.0.1', ok));
   const base = `http://127.0.0.1:${srv.address().port}/`;
   const prof = mkdtempSync(join(tmpdir(), 'rr-v072-')), port = 9450 + Math.floor(Math.random() * 350);
-  const proc = spawn(browser, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${prof}`, '--no-first-run', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
+  const proc = spawn(browser, ['--headless=new', '--edge-skip-compat-layer-relaunch', `--remote-debugging-port=${port}`, `--user-data-dir=${prof}`, '--no-first-run', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   let ws;
   try {

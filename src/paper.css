@@ -326,8 +326,11 @@ header .g.money{background:#e6dcbc!important;box-shadow:0 2px 0 #8a6424!importan
 .world{--lh:var(--fh)!important}
 
 /* ดูทั้งตึก (แก้ 2026-12): สัดส่วนห้องจริง (กว้าง 1.8 เท่าของสูง) เลื่อนซ้ายขวา/ขึ้นลงได้ ซ่อนป้ายตัวเลขเหลือเลขห้อง+ชื่อ+ตัวละคร */
-.scene.overview .zoom-pm{flex-direction:row}
+.scene.overview .zoom-pm{flex-direction:row}.scene.overview:has(.zoom-pm) .view{top:58px}
 .scene.overview{overflow:hidden!important}.scene.overview .view{overflow:auto!important;touch-action:pan-x pan-y}
 .scene.overview .world,.scene.overview:has(.zoom-pm) .world{--fh:min(max(calc((100cqh - 120px)/(var(--fl-ov,5.55) + .44)),96px),150px)!important;--rw:calc(var(--fh)*1.8)!important;--lh:var(--fh)!important;height:max-content!important;min-height:100%!important;margin:0!important}
 .scene.overview .room .tags{display:none!important}
 .scene.overview .room .nm{max-width:calc(100% - 4px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;bottom:6px;line-height:1.35}
+.season-b{display:inline-flex;align-items:center;gap:4px;min-height:44px;min-width:44px;padding:0 8px;margin-right:6px;font:inherit;font-size:14px;line-height:1.35;background:#f4ecd8;color:#3a2a18;border:2px solid #3a2a18;border-radius:3px;box-shadow:2px 2px 0 #3a2a18}
+.outage-bar{display:flex;align-items:center;gap:6px;margin-top:5px;padding:4px 6px;font-size:14px;line-height:1.35;background:#fbe3c4;color:#5a1a10;border:2px solid #b33;border-radius:2px;box-shadow:2px 2px 0 #3a2a18}.outage-bar span{flex:1;min-width:0}.outage-bar button{min-height:44px;font-size:14px;white-space:nowrap}
+.grad .row button{min-height:44px;font-size:14px}

@@ -131,7 +131,7 @@
     "channels": []
   },
   "utilityHint": {
-    "th": "คำใบ้เช้าวันที่ 6 เมื่อห้องนี้ใช้น้ำไฟผิดปกติ (ไลฟ์ดึกใช้ไฟเยอะ)",
+    "th": "มิเตอร์ไฟห้อง {room} ({name}) ขึ้นสูงตอนตีสอง ไฟวงแหวนไลฟ์สดสว่างทั้งคืน แล้วมีกลิ่นมาม่าลอยออกมาตามหลัง",
     "en": "Day-6 utility hint when this room's usage spikes (late-night streaming lights)"
   },
   "art": {

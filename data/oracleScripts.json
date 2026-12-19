@@ -6,8 +6,8 @@
     "strictRule": "Layperson fortune teller (ฆราวาสสายมู), NEVER a monk. NEVER use 'โยม' or monastic pronouns. Address player/tenants as 'คุณลูกดวง', 'น้องเจ้าของหอ', 'คุณน้อง', 'เฮีย/เจ๊'.",
     "name": { "th": "อาจารย์หมอดู (ตำหนักแก้กรรม)", "en": "Master Oracle (Karma Clinic)" },
     "boothSign": {
-      "th": "ตำหนักแก้กรรม สาขาข้างหอ (ดูดวง 99.-)",
-      "en": "Karma Clinic: Sidewalk Branch (Readings 99.-)"
+      "th": "ตำหนักแก้กรรม สาขาข้างหอ (ดูดวง 200.-)",
+      "en": "Karma Clinic: Sidewalk Branch (Readings 200.-)"
     },
     "crossPromoButton": {
       "label": { "th": "แวะไปตำหนักใหญ่", "en": "Visit Main Shrine" },
@@ -60,7 +60,7 @@
         {
           "id": "charm_blessed_arttoy",
           "name": { "th": "อาร์ตทอยปลุกเสก", "en": "Blessed Art-Toy" },
-          "effectDesc": { "th": "ความสงบของตึกไม่ลดต่ำกว่า 50% ตลอดวัน และลดผลกระทบเสียงดัง", "en": "Building Peace cannot drop below 50% today; softens noise penalties." },
+          "effectDesc": { "th": "ความสงบของตึก +8 ทันที", "en": "Building Peace cannot drop below 50% today; softens noise penalties." },
           "pitch": { "th": "รุ่นซีเคร็ตปลุกเสกสามคืนจ้ะ! ตั้งไว้หน้าป้อม ลูกบ้านเห็นแล้วใจเย็นลงทั้งตึก!", "en": "Secret edition blessed for 3 nights! Put it on the desk and the whole dorm chills out!" }
         }
       ]
@@ -71,8 +71,8 @@
       "day": 1,
       "topic": "intro_and_interview",
       "line": {
-        "th": "สวัสดีจ้าน้องเจ้าของหอ! อาจารย์ขออาศัยฟุตบาทตั้งโต๊ะดูดวง 7 วันนะ ถือว่าช่วยดูโหงวเฮ้งผู้เช่าให้ฟรีๆ เป็นค่าเช่าที่... เอ๊ะ วันนี้ลองสัมภาษณ์ล่อซื้อ [นิสัยลับ] ผู้เช่าก่อนจับเข้าห้องดูสิ!",
-        "en": "Hey there, new landlord! Mind if I park my fortune table here for 7 days? Tip #1: grill applicants with bait questions to sniff out their secret traits before handing over keys!"
+        "th": "สวัสดีจ้าน้องเจ้าของหอ! อาจารย์ขออาศัยฟุตบาทตั้งโต๊ะดูดวง 3 วันนะ ถือว่าช่วยดูโหงวเฮ้งผู้เช่าให้ฟรีๆ เป็นค่าเช่าที่... เอ๊ะ วันนี้ลองสัมภาษณ์ล่อซื้อ [นิสัยลับ] ผู้เช่าก่อนจับเข้าห้องดูสิ!",
+        "en": "Hey there, new landlord! Mind if I park my fortune table here for 3 days? Tip #1: grill applicants with bait questions to sniff out their secret traits before handing over keys!"
       }
     },
     {
@@ -119,7 +119,7 @@
       "day": 7,
       "topic": "farewell_to_main_shrine",
       "line": {
-        "th": "ครบ 7 วันแล้ว อาจารย์เก็บตังค์ครบไปเซ้งตึกเปิด 'ตำหนักแก้กรรม' ใหญ่โตสมใจแล้วจ้า! ขอบคุณมากนะน้องเจ้าของหอ ถ้าอัปเกรด 'ซุ้มเช่าหน้าตึก' เมื่อไหร่ เรียกอาจารย์กลับมาจ่ายค่าเช่าวันละ 300 ได้เสมอนะ!",
+        "th": "ครบ 3 วันแล้ว อาจารย์เก็บตังค์ครบไปเซ้งตึกเปิด 'ตำหนักแก้กรรม' ใหญ่โตสมใจแล้วจ้า! ขอบคุณมากนะน้องเจ้าของหอ ถ้าอัปเกรด 'ซุ้มเช่าหน้าตึก' เมื่อไหร่ เรียกอาจารย์กลับมาจ่ายค่าเช่าวันละ 300 ได้เสมอนะ!",
         "en": "Day 7 already! I saved enough to lease my own building for the Grand Karma Clinic! Thanks, landlord—upgrade the Front Stall anytime and I'll come back paying 300 THB/day!"
       }
     }
