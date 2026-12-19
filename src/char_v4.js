@@ -3,7 +3,7 @@
 
 export const V4_CHAR_IDS = new Set([
   'ja_khem', 'moo', 'jon', 'dj_kong', 'lung_sak', 'beam', 'nuch', 'noo_na',
-  'visitor_jae_pook', 'aj_kong', 'chang_tum', 'hia_tom', 'boss_k',
+  'visitor_jae_pook', 'visitor_viral_review', 'visitor_pook_sabotage', 'visitor_veteran_committee', 'aj_kong', 'chang_tum', 'hia_tom', 'boss_k',
   'visitor_lung_chai', 'visitor_coach_ken', 'chef_toon', 'ghost_404',
   'prae', 'nong_cha', 'pang', 'dr_ton', 'pa_somsri', 'visitor_pa_muay',
   'visitor_rider_pub', 'madam_chaba', 'visitor_khun_rin', 'pam', 'oat',

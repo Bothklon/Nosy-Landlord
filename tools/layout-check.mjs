@@ -71,14 +71,14 @@ const MEASURE = `(() => {
 })()`;
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-function serve() {
+export function serve() {
   const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml' };
   const srv = createServer(async (q, res) => {
     try {
       const p = decodeURIComponent(q.url.split('?')[0]), f = resolve(ROOT, '.' + (p === '/' ? '/index.html' : p));
       if (!f.startsWith(ROOT + sep) || f.includes(sep + '.git')) throw 0;
-      const m = mime[extname(f)] || 'application/octet-stream';
-      res.writeHead(200, { 'content-type': /text|json/.test(m) ? m + '; charset=utf-8' : m, 'cache-control': 'no-store' }); res.end(await readFile(f));
+      const body = await readFile(f), m = mime[extname(f)] || 'application/octet-stream';
+      res.writeHead(200, { 'content-type': /text|json/.test(m) ? m + '; charset=utf-8' : m, 'cache-control': 'no-store' }); res.end(body);
     } catch { res.writeHead(404); res.end(); }
   });
   return new Promise(ok => srv.listen(0, '127.0.0.1', () => ok({ url: `http://127.0.0.1:${srv.address().port}/`, close: () => srv.close() })));
@@ -89,7 +89,7 @@ export async function checkLayout(cases, { url, browser = findBrowser() } = {}) 
   if (!browser) throw new Error('ไม่เจอ Edge/Chrome');
   const local = url ? null : await serve(), base = url || local.url;
   const prof = mkdtempSync(join(tmpdir(), 'rr-layout-')), port = 9400 + Math.floor(Math.random() * 400);
-  const proc = spawn(browser, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${prof}`, '--no-first-run', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
+  const proc = spawn(browser, ['--headless=new', '--edge-skip-compat-layer-relaunch', `--remote-debugging-port=${port}`, `--user-data-dir=${prof}`, '--no-first-run', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
   let ws;
   try {
     let page;

@@ -438,5 +438,35 @@
     "je_noi-half-dead-transparent.svg",
     "je_noi-half-happy-transparent.svg",
     "je_noi-half-main-transparent.svg"
+  ],
+  "visitor_viral_review": [
+    "visitor_viral_review-full-angry-transparent.svg",
+    "visitor_viral_review-full-dead-transparent.svg",
+    "visitor_viral_review-full-happy-transparent.svg",
+    "visitor_viral_review-full-main-transparent.svg",
+    "visitor_viral_review-half-angry-transparent.svg",
+    "visitor_viral_review-half-dead-transparent.svg",
+    "visitor_viral_review-half-happy-transparent.svg",
+    "visitor_viral_review-half-main-transparent.svg"
+  ],
+  "visitor_pook_sabotage": [
+    "visitor_pook_sabotage-full-angry-transparent.svg",
+    "visitor_pook_sabotage-full-dead-transparent.svg",
+    "visitor_pook_sabotage-full-happy-transparent.svg",
+    "visitor_pook_sabotage-full-main-transparent.svg",
+    "visitor_pook_sabotage-half-angry-transparent.svg",
+    "visitor_pook_sabotage-half-dead-transparent.svg",
+    "visitor_pook_sabotage-half-happy-transparent.svg",
+    "visitor_pook_sabotage-half-main-transparent.svg"
+  ],
+  "visitor_veteran_committee": [
+    "visitor_veteran_committee-full-angry-transparent.svg",
+    "visitor_veteran_committee-full-dead-transparent.svg",
+    "visitor_veteran_committee-full-happy-transparent.svg",
+    "visitor_veteran_committee-full-main-transparent.svg",
+    "visitor_veteran_committee-half-angry-transparent.svg",
+    "visitor_veteran_committee-half-dead-transparent.svg",
+    "visitor_veteran_committee-half-happy-transparent.svg",
+    "visitor_veteran_committee-half-main-transparent.svg"
   ]
 }

@@ -492,6 +492,14 @@ function compactPackageV2(s, { almanac = [], postcards = [], tampered = false, t
   if (cleanAlm.length) put(49, cleanAlm.map(encId));
   if (cleanPc.length) put(50, cleanPc.map(encId));
   if (tampered) put(51, 1);
+  // V1.3 เล่นยาว (แท็กต่อท้าย 53-59 รหัสเก่าที่ไม่มีแท็กพวกนี้ migrateSaveV13 เติมค่าเริ่มต้นให้)
+  if (s.outage) put(53, [encId(s.outage.id), s.outage.room || 0, s.outage.cost, s.outage.daysLeft]);
+  if (s.season || s.lastSeasonId) put(54, [s.season ? encId(s.season.id) : 0, s.season ? s.season.daysLeft : 0, s.lastSeasonId ? encId(s.lastSeasonId) : 0]);
+  if (s.tenantDays && typeof s.tenantDays === 'object') put(55, Object.entries(s.tenantDays).map(([k, v]) => [encId(k), v]));
+  if (s.leaseCooldown && Object.keys(s.leaseCooldown).length) put(56, Object.entries(s.leaseCooldown).map(([k, v]) => [encId(k), v]));
+  if (s.lastOutageDay != null || s.lastGraduationDay != null || s.lastBlameShiftDay != null || s.lastHighPeaceVisitorDay != null) put(57, [s.lastOutageDay ?? 0, s.lastGraduationDay ?? 0, s.lastBlameShiftDay ?? -99, s.lastHighPeaceVisitorDay ?? -99]);
+  if (s.graduation) put(58, [encId(s.graduation.id), s.graduation.room]);
+  if (s.lastHighPeaceVisitorId) put(59, encId(s.lastHighPeaceVisitorId));
   return [core, kv];
 }
 
@@ -672,6 +680,13 @@ function expandPackageV2(raw) {
       case 50: postcards = Array.isArray(val) ? val.map(decId) : null; break;
       case 51: tampered = !!val; break;
       case 52: if (val && typeof val === 'object') Object.assign(state.stats, val); break;
+      case 53: if (Array.isArray(val)) state.outage = { id: decId(val[0]), room: val[1] || null, cost: val[2], daysLeft: val[3] }; break;
+      case 54: if (Array.isArray(val)) { state.season = val[0] ? { id: decId(val[0]), daysLeft: val[1] } : null; if (val[2]) state.lastSeasonId = decId(val[2]); } break;
+      case 55: if (Array.isArray(val)) state.tenantDays = Object.fromEntries(val.map(([k, v]) => [decId(k), v])); break;
+      case 56: if (Array.isArray(val)) state.leaseCooldown = Object.fromEntries(val.map(([k, v]) => [decId(k), v])); break;
+      case 57: if (Array.isArray(val)) [state.lastOutageDay, state.lastGraduationDay, state.lastBlameShiftDay, state.lastHighPeaceVisitorDay] = val; break;
+      case 58: if (Array.isArray(val)) state.graduation = { id: decId(val[0]), room: val[1] }; break;
+      case 59: state.lastHighPeaceVisitorId = decId(val); break;
       default: break;
     }
   }

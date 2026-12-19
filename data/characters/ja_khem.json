@@ -75,7 +75,7 @@
       }
     ],
     "sensitivities": {},
-    "specialRule": "Reduces Heat by -6/day; adjacent to Boss K or Nuch triggers Sting Operation raid event."
+    "specialRule": "Reduces Heat by -4/day; adjacent to Boss K triggers the Sting Operation combo (Heat -25, +4,000 cash)."
   },
   "roomPrefs": {
     "minRoomGrade": 0,

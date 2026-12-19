@@ -13,7 +13,7 @@
     "en": "Soi Corner Garland Seller"
   },
   "rule": {
-    "minDay": 29,
+    "minDay": 10,
     "maxDay": 42,
     "exactDay": null,
     "cooldown": 7,

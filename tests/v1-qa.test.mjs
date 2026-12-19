@@ -13,6 +13,7 @@ import { buildV073Fixtures } from './fixtures/v073-saves.mjs';
 import { run, runEndless, analyzeFurnitureEconomy } from '../tools/sim.mjs';
 import { hasDoll } from '../src/dolls.js';
 import { hasVisitorDoll } from '../src/art_m2_visitors.js';
+import { resolveV4Id } from '../src/char_v4.js';
 import { PERSONAL_PROPS_V1, FURN_FIT_V1, FURN_PREVIEW_V1, EVENT_SCENES_V1, EVENT_STAMPS_V1, ICONS_V1, eventScene } from '../src/art_v1.js';
 import { reportCard42SVG } from '../src/art_m3_cards.js';
 
@@ -368,7 +369,9 @@ test('ด่าน 4: ความครบถ้วน 28 ลูกบ้าน
   assert.equal(hasDoll('guard_uncle'), true);
   assert.equal(hasDoll('aj_oracle'), true);
   for (const vid of Object.keys(E.V)) {
-    assert.equal(hasVisitorDoll('visitor_' + vid), true, `missing visitor doll: ${vid}`);
+    // หุ่นกระดาษเดิม หรือหุ่น V4 ที่มีไฟล์ภาพครบ 4 สีหน้า (เกมใช้ V4 ก่อน)
+    const v4 = resolveV4Id('visitor_' + vid), v4ok = !!v4 && ['main', 'happy', 'angry', 'dead'].every(m => ['full', 'half'].every(k => fs.existsSync(`src/assets/art/characters/${v4}/${v4}-${k}-${m}-transparent.svg`)));
+    assert.equal(hasVisitorDoll('visitor_' + vid) || v4ok, true, `missing visitor doll: ${vid}`);
   }
   // เฟอร์ฯ 11 ชิ้นมีทั้งภาพในห้องและพรีวิว 64x64 + ฉากนิ่งอีเวนต์ครบ
   for (const fid of Object.keys(E.F)) {

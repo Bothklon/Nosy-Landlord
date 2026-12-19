@@ -69,7 +69,7 @@
     "sensitivities": {
       "weird": 2
     },
-    "specialRule": "Adds +8 Heat every night for each adjacent Group C (Shady) tenant."
+    "specialRule": "Weird-sensitive (x2); an incident from an adjacent Group C (Shady) tenant becomes his 191-call story, whose Heat depends on the choice."
   },
   "roomPrefs": {
     "minRoomGrade": 0,

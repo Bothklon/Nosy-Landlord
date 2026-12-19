@@ -73,7 +73,7 @@
       }
     ],
     "sensitivities": {},
-    "specialRule": "Adds +10 Heat/day while housed; triggers Sting Operation combo if adjacent to Sgt. Khem."
+    "specialRule": "Adds +8 Heat/day while housed; adjacent to Sgt. Khem triggers the Sting Operation combo (Heat -25, +4,000 cash)."
   },
   "roomPrefs": {
     "minRoomGrade": 0,
