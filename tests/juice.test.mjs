@@ -76,9 +76,9 @@ test('ดูทั้งตึก 5 ชั้น: เปิดมาเห็น
     for (const vp of [[360, 640], [360, 740], [390, 660], [390, 844]]) {
       await b.size(vp); await b.load(s); await b.ev('document.querySelector("[data-act=hide]")?.click()');
       const y = 'Math.round(document.querySelector(".view").scrollTop)', y0 = await b.ev(y);
-      await b.ev('document.querySelector("[data-act=zoomout]").click()');
+      await b.ev('document.querySelector("[data-act=zoomout]").click()'); await b.until("!document.querySelector(\".view\").dataset.zooming");
       assert.deepEqual(await b.ev(look), { open: 0, top: 0, moved: 0, wide: false }, vp.join('x'));
-      await b.ev('document.querySelector("[data-act=zoomin]").click()');
+      await b.ev('document.querySelector("[data-act=zoomin]").click()'); await b.until("!document.querySelector(\".view\").dataset.zooming");
       assert.ok(Math.abs(await b.ev(y) - y0) <= 2, 'ซูมกลับไม่ได้ที่เดิม ' + vp.join('x'));
     }
     assert.deepEqual(b.errors, []);

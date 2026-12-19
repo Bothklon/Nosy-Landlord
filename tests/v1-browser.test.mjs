@@ -240,7 +240,8 @@ test('ด่าน 5: เบราว์เซอร์จริง 360×740, 39
       assert.deepEqual(layout.zoomOverlap, [], `จอ ${tag} ปุ่มซูม (.zoom-btn) ห้ามทับห้อง: ${JSON.stringify(layout.zoomOverlap)}`);
       if (tag === '360' || tag === '390' || tag === '1280') await snap(`02_building_5floors_${tag}`);
 
-      // กดปุ่มซูม -> เช็ก .scene.overview + audioState().overview === true + ซ่อน .wave + ปุ่มซูมไม่ทับห้อง
+      // กดปุ่มซูม -> เช็ก .scene.overview + audioState().overview === true + คลื่น .wave ครบเท่าโหมดปกติ (ซูมห้ามซ่อนรายละเอียด) + ปุ่มซูมไม่ทับห้อง
+      const wavesNormal = await ev(`[...document.querySelectorAll('.scene .wave')].filter(w => getComputedStyle(w).display !== 'none').length`);
       await ev('document.querySelector("[data-act=zoomout]").click()');
       await sleep(250);
       const ov = await ev(`(() => {
@@ -266,7 +267,7 @@ test('ด่าน 5: เบราว์เซอร์จริง 360×740, 39
       assert.equal(ov.hasOverview, true, `จอ ${tag} กดซูมแล้วต้องเข้า .scene.overview`);
       assert.equal(ov.audioOv, true, `จอ ${tag} audio overview flag ต้องเป็น true`);
       assert.equal(ov.overflow, false, `จอ ${tag} โหมด overview ห้ามล้นแนวนอน`);
-      assert.equal(ov.wavesVisible, 0, `จอ ${tag} โหมด overview ต้องซ่อน .wave`);
+      assert.equal(ov.wavesVisible, wavesNormal, `จอ ${tag} โหมด overview ต้องเห็น .wave ครบเท่าโหมดปกติ`);
       assert.equal(ov.zOver, 0, `จอ ${tag} โหมด overview ปุ่มซูมห้ามทับห้อง`);
       assert.equal(ov.zoomHasEmoji, false, `จอ ${tag} โหมด overview ปุ่มซูมห้ามมีอีโมจิซ้อน SVG`);
       if (tag === '360' || tag === '390') await snap(`03_overview_5floors_${tag}`);

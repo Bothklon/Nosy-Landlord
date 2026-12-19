@@ -11,7 +11,7 @@ import { oraclePO } from './oraclePO.js';
 import { reportCard42SVG } from './art_m3_cards.js';
 import { visitorDoll, visitorFace } from './art_m2_visitors.js';
 const PO_URL = 'https://bothklon.github.io/Paper-Oracle/', AKEY = 'rentrumors.almanac', BUG_URL = 'https://github.com/Bothklon/Nosy-Landlord/issues/new';
-const SPOT_KEY = 'rentrumors.spotDay1.v1', TIPS_KEY = 'rentrumors.tips.v1';
+const SPOT_KEY = 'rentrumors.spotDay1.v1', TIPS_KEY = 'rentrumors.tips.v1', ZOOM_KEY = 'rentrumors.zoom.v1';
 const poLink = `<a class="po" href="${PO_URL}" target="_blank" rel="noopener">แวะไปตำหนักใหญ่</a>`;
 const KEY = 'rentrumors.save.v2', $ = q => document.querySelector(q), app = $('#app'), dlg = $('#dlg');
 const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -23,13 +23,15 @@ const nm = id => E.T[id].name;
 const WHY = { sting: 'โดนรวบ', mad: 'อารมณ์หมด', calm: 'หอวุ่นเกิน', zero: 'สงบเหลือ 0', evict: 'ถูกเชิญออก', cohab: 'ย้ายไปอยู่ห้องแฟน' };
 const leftTxt = r => r.left && E.T[r.left.id] ? E.T[r.left.id].name + ' ' + (E.LEFT[r.left.why] || 'ย้ายออก') + ' (วันที่ ' + r.left.day + ')' : '';
 let E, s = null, placing = null, held = null, chatOpen = true, deskOpen = true, popped = true, tampered = false, pendingImport = null;
-let zoomOverview = false, shown404Day = -1, lastCaseKey = '', appVersion = '1.0.0', spotSkipOracle = false;
+// โหมดซูมเป็นค่าของเครื่อง ไม่อยู่ในเซฟ: 'out' = ดูทั้งตึก
+const loadZoom = () => { try { return localStorage.getItem(ZOOM_KEY) === 'out'; } catch { return false; } };
+let zoomOverview = loadZoom(), shown404Day = -1, lastCaseKey = '', appVersion = '1.0.0', spotSkipOracle = false;
 const store = { get() { try { return localStorage.getItem(KEY); } catch { return null; } }, set(g = s, t = tampered) { try { localStorage.setItem(KEY, packLocalSave(g, t)); } catch { toast('เครื่องนี้บันทึกเกมไม่ได้'); } } };
 function toast(t) { const e = $('#toast'), h = $('header'); e.style.top = (h ? Math.max(12, h.getBoundingClientRect().bottom + 6) : 12) + 'px'; // วางใต้แถบสถานะ ไม่บังหลอด และไม่ลงไปบังปุ่มตัดสินด้านล่าง
   e.replaceChildren(...String(t).split(/ {2,}/).map(p => { if (p.length > 18) return document.createTextNode(p + ' '); const w = document.createElement('span'); w.className = 'w'; w.textContent = p; return w; })); e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2600); }
 // จุดเสียบของทีมเสียง: ฟัง event 'rr:sfx' บน window และซิงก์สถานะฉากตรงเข้า audio.js
 const sfx = name => dispatchEvent(new CustomEvent('rr:sfx', { detail: name }));
-const syncAudio = () => syncScene({ phase: s ? s.phase : 'title', heat: s?.heat || 0, overview: !!zoomOverview, day: s?.day || 1, tutorial: !!s?.tutorial });
+const syncAudio = () => syncScene({ phase: s ? s.phase : 'title', heat: s?.heat || 0, overview: !!s && zoomOverview, day: s?.day || 1, tutorial: !!s?.tutorial });
 // เสียงบรรยากาศ/บทสอน: ดังหลังผู้เล่นแตะจอครั้งแรกเท่านั้น (ปิดเสียงแล้ว audio.js ไม่เล่นเอง)
 let tapped = false; for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => { tapped = true; }, { once: true, passive: true });
 const amb = (name, pan = 0) => { if (tapped) dispatchEvent(new CustomEvent('rr:sfx', { detail: { name, pan } })); };
@@ -187,7 +189,7 @@ function askBar() {
 // V.1.1 แฟนกันย้ายมาอยู่ห้องเดียวกัน: การ์ดข้อเสนอตอนเช้า (ต้องกดดูผลเงินก่อนยืนยัน ไม่กดก็เล่นต่อได้)
 const cohabCards = () => s.tutorial ? '' : E.cohabOffers(s).map(o => `<article class="cohab paper"><h3>${esc(E.T[o.host].name)} กับ ${esc(E.T[o.mover].name)} ขอย้ายมาอยู่ด้วยกัน</h3><small>ห้อง ${o.moverRoom} จะว่าง 1 ห้อง · ค่าเช่าหาย ฿${fmt(o.moverRent)}/วัน จนกว่าจะมีคนใหม่</small>${btn('cohab:' + o.rid, 'ดูผลก่อนให้แฟนย้ายมาอยู่ด้วยกัน', 'go')}</article>`).join('');
 function morning() {
-  const zHint = canZoom() ? jitTip('zoom5Floors', E.TL?.systemHints?.zoom5Floors?.hint || 'กดปุ่มมุมขวาบนสลับดูตึก 5 ชั้นในทีเดียว') : '';
+  const zHint = !s.tutorial ? jitTip('zoom5Floors', E.TL?.systemHints?.zoom5Floors?.hint || 'กดปุ่มมุมขวาบนสลับดูตึก 5 ชั้นในทีเดียว') : '';
   return `<h2>คนมาขอเช่า</h2>${zHint}${s.applicants.length ? askBar() : ''}${s.news.map(n => n.startsWith('ประกาศหอ: ') ? `<p class="news board"><b>ประกาศหอ</b>${esc(n.slice(10))}</p>` : n.startsWith('สรุปเมื่อวาน: ') ? `<p class="news board"><b>สรุปเมื่อวาน</b>${esc(n.slice(14))}</p>` : `<p class="news">${esc(n)}</p>`).join('')}
   ${utilNote()}${cutCard()}${gradCard()}${cohabCards()}
   ${s.applicants.map(id => { const t = E.T[id], p = E.info(s, id), cross = t.origin === 'cross_paper_oracle', needG = t.roomPrefs?.minRoomGrade || 0; return `<article class="card paper ${placing === id ? 'sel' : ''}"><div class="face">${portrait(id, !known(id))}</div><div class="cb"><h3>${nm(id)}${cross ? `<span class="cross-tag" title="แขกจากตำหนักใหญ่">${icon('cross_badge', 14)}ตำหนักใหญ่</span>` : ''} <small>฿${fmt(E.dayRent(id))}/วัน</small></h3><p>${t.traits.join(', ')}${needG >= 2 ? ` · <span class="grade-pill g2">${icon('grade_2', 13)}สายหรู</span>` : ''}</p>
@@ -197,7 +199,7 @@ function morning() {
 }
 // ตอนเช้า: ตึกเต็มจอ 3 ปุ่มล่าง คนขอเช่าเป็นลิ้นชักจากด้านล่าง กดให้เช่าแล้วลิ้นชักยุบให้แตะห้องบนตึก
 function day() {
-  const n = s.applicants.length, open = deskOpen && !placing;
+  const n = s.applicants.length, open = deskOpen && !placing && tutStep()?.[1] !== '.lot .oracle'; // ขั้นสอนแตะหมอดู ลิ้นชักต้องไม่บังซุ้ม
   const strip = placing ? `<div class="place-strip" role="status"><span>แตะห้องว่างให้ <b>${nm(placing)}</b></span>${btn('place:' + placing, 'ยกเลิก', 'q')}</div>` : '';
   return `${strip}<div class="dock day-dock" ${open ? 'inert' : ''}>${btn('desk', `${di('desk')}คนขอเช่า${n ? `<em class="badge">${n}</em>` : ''}`)}${shopBtn()}${btn('alm', `${di('alm')}สมุดลูกบ้าน`)}${btn('eve', `${di('eve')}เข้าสู่ตอนค่ำ`, 'next')}</div>${open ? `<div class="scrim" data-act="deskhide"></div><section class="sheet paper desk" role="dialog" aria-label="คนมาขอเช่า"><button type="button" class="grab" data-act="deskhide" aria-label="ปิดลิ้นชัก"><i></i></button>${morning()}</section>` : ''}`;
 }
@@ -289,13 +291,13 @@ function night() {
 }
 // กล้อง: ปัดนิ้ว ลากเมาส์ ล้อเมาส์ หรือปุ่มลูกศร
 const pan = d => `<button type="button" data-act="pan:${d}" class="pan ${d < 0 ? 'pl' : 'pr'}" aria-label="${d < 0 ? 'เลื่อนซ้าย' : 'เลื่อนขวา'}"><svg viewBox="0 0 20 20" width="20" aria-hidden="true"><path d="${d < 0 ? 'M13 3L5 10l8 7' : 'M7 3l8 7-8 7'}" fill="none" stroke="currentColor" stroke-width="3"/></svg><em class="off"></em></button>`;
-let cam = null, camY = null, camYNear = null, aim = null, dragged = false;
+let cam = null, camY = null, near = null, zoomFrom = null, aim = null, dragged = false;
 const glide = () => matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth';
 const freeRooms = () => s.rooms.filter(r => !r.tenantId && !r.broken && E.isOpen(s, r.id) && (placing === 'ghost_404') === (r.id === '404')).map(r => r.id).sort();
 const dramaRoom = () => { const x = s.incidents.find(i => !i.done); return x && E.roomOf(s, x.source)?.id; };
 let lastScrollX = -1;
 function parallax() {
-  const v = $('.view'); if (!v || !s) return;
+  const v = $('.view'); if (!v || !s || v.dataset.zooming) return;
   const x = v.scrollLeft, w = v.clientWidth, max = v.scrollWidth - w; cam = max > 0 ? x / max : 0;
   const maxY = v.scrollHeight - v.clientHeight; camY = maxY > 0 ? v.scrollTop / maxY : 0;
   if (Math.abs(x - lastScrollX) < 1 && lastScrollX >= 0) return;
@@ -318,12 +320,92 @@ function look(id, how) {
   const b = el.getBoundingClientRect(), a = v.getBoundingClientRect();
   v.scrollTo({ left: v.scrollLeft + b.left - a.left - (a.width - b.width) / 2, top: v.scrollTop + b.top - a.top - (a.height - b.height) / 2, behavior: how || glide() });
 }
+// ซูม 2 โหมด: จำห้องที่อยู่ใกล้กลางจอไว้ก่อนสลับ แล้วใช้เป็นหลักทั้งตอนย่อ ขยาย และตอนเด้งกลับจุดเดิม
+const mid = e => { const b = e.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2, h: b.height }; };
+const roomEl = id => document.querySelector('.view .room[data-act="room:' + id + '"]');
+function anchor() {
+  const v = $('.view'); if (!v) return null;
+  const c = mid(v); let best = null;
+  for (const el of v.querySelectorAll('.room')) { const m = mid(el), far = Math.hypot(m.x - c.x, m.y - c.y); if (!best || far < best.far) best = { far, id: el.dataset.act.slice(5), dx: m.x - c.x, dy: m.y - c.y, x: m.x, y: m.y, h: m.h }; }
+  return best;
+}
+// ดูทั้งตึก: เลย์เอาต์เดิมทุกอย่าง แค่ย่อทั้งก้อนด้วยสเกล k ค่าเดียว ให้ตึก 3 ห้องกว้างและทุกชั้นพอดีจอ
+// ปีกตึกไม่ทำให้ k เล็กลง (ปัดข้างเอา) · จอใหญ่ที่ตึกพอดีอยู่แล้วถอยให้เห็นลานสองข้าง · ห้องไม่เล็กกว่า 44px
+const ZOOM_PAD = 12;
+function fitZoom(v) {
+  const z = v.querySelector('.zoomer'), w = z.firstElementChild; if (!zoomOverview) return false;
+  const r = w.querySelector('.room'), cs = getComputedStyle(w.querySelector('.rooms')), tr = cs.gridTemplateColumns.split(' '), rw = parseFloat(tr[0]), fh = parseFloat(cs.gridTemplateRows);
+  const wing = (tr.length - 3) * (rw + parseFloat(cs.columnGap)), W = w.offsetWidth, H = w.offsetHeight, vw = v.clientWidth, vh = v.clientHeight;
+  if (!r || !vw || !vh) return false;
+  let k = Math.min((vw - ZOOM_PAD) / (w.querySelector('.bld').offsetWidth - wing), vh / H);
+  if (k >= 1) k = Math.min(1, vw / (W - wing));
+  k = Math.max(k, 44 / fh); if (z.dataset.k === k.toFixed(4) + '/' + vw + '/' + vh) return false;
+  const zw = Math.max(vw, W * k), zh = Math.max(vh, H * k);
+  z.dataset.k = k.toFixed(4) + '/' + vw + '/' + vh; z.style.cssText = `--k:${k};width:${zw}px;height:${zh}px`;
+  w.style.left = (zw - W * k) / 2 + 'px'; w.style.top = zh - H * k + 'px'; w.style.transform = `scale(${k})`;
+  return true;
+}
+// ดูทั้งตึก: วางตึกกลางจอ ถ้ามีปีกจนกว้างเกินจอ ให้เห็นฝั่งของห้อง id
+function centerBld(v, id) {
+  const a = v.getBoundingClientRect(), b = $('.bld').getBoundingClientRect(), el = id && roomEl(id), pad = 6;
+  let dx = b.left + b.width / 2 - a.left - a.width / 2;
+  if (b.width + pad * 2 > a.width) { const lo = b.left - a.left - pad, hi = b.right - a.right + pad; dx = Math.max(lo, Math.min(hi, el ? mid(el).x - a.left - a.width / 2 : lo)); }
+  v.scrollLeft += dx; v.scrollTop = 0;
+}
+function refit(v, id) { if (!fitZoom(v)) return; centerBld(v, id); if (v.querySelector('.oracle.tut-hi,.oracle.spot-hi')) v.scrollLeft = 0; parallax(); }
+function zoomPlace(v) {
+  const from = zoomFrom; zoomFrom = null;
+  if (zoomOverview) centerBld(v, from?.id);
+  else if (near && roomEl(near.id)) { const c = mid(v), m = mid(roomEl(near.id)); v.scrollLeft += m.x - c.x - near.dx; v.scrollTop += m.y - c.y - near.dy; }
+  else look('201', 'auto');
+  const el = from && roomEl(zoomOverview ? from.id : near?.id || from.id), world = $('.world'), k = zoomOverview ? parseFloat($('.zoomer').dataset.k) : 1;
+  const old = from && (zoomOverview ? from : from.all[near?.id || from.id]);
+  if (!el || !old || glide() === 'auto') return;
+  // ห้องที่เป็นหลักเริ่มจากจุดเดิมขนาดเดิม แล้วไหลไปขนาดใหม่ ตัวค้ำกันแถบเลื่อนหดระหว่างตึกยังเล็ก
+  const m = mid(el), w = world.getBoundingClientRect(), keep = document.createElement('i');
+  keep.style.cssText = `position:absolute;width:1px;height:1px;left:${v.scrollWidth - 1}px;top:${v.scrollHeight - 1}px`; v.append(keep);
+  v.dataset.zooming = 1;
+  const ks = k * old.h / m.h; // จุดหมุนคือมุมซ้ายบนของตึก (ตรงกับ CSS)
+  world.style.transition = 'none';
+  world.style.transform = `translate(${old.x - w.left - (m.x - w.left) / k * ks}px,${old.y - w.top - (m.y - w.top) / k * ks}px) scale(${ks})`;
+  world.getBoundingClientRect();
+  world.style.transition = 'transform 200ms ease-out';
+  world.style.transform = `scale(${k})`;
+  // รอให้ไหลจบจริง เครื่องช้าเฟรมแรกอาจมาช้ากว่าเวลาที่ตั้ง
+  Promise.allSettled(world.getAnimations().filter(a => a.transitionProperty === 'transform').map(a => a.finished)).then(() => { world.style.transition = ''; if (!zoomOverview) world.style.transform = ''; keep.remove(); delete v.dataset.zooming; if (v.isConnected) { refit(v, el.dataset.act.slice(5)); lastScrollX = -1; parallax(); } });
+}
+// ทุกทางสั่งซูม (นิ้ว ปุ่มลัด ล้อเมาส์) ผ่านปุ่มเดียวกัน ถ้าอยู่โหมดนั้นแล้วไม่ทำอะไร
+function zoomTo(out) {
+  if (!canZoom() || dlg.open || $('.scene')?.inert || out === zoomOverview) return;
+  dragged = false; $('.zoom-pm button')?.click();
+}
+let pinch = null, wheelSum = 0;
+const gap = e => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+addEventListener('touchstart', e => { pinch = e.touches.length === 2 && e.target.closest?.('.view') ? gap(e) : null; }, { passive: true });
+addEventListener('touchmove', e => {
+  if (!pinch || e.touches.length !== 2) return;
+  const d = gap(e) - pinch; if (Math.abs(d) < 36 || Math.abs(d) < pinch * .18) return; // กันลั่น: ต้องถ่าง/หุบจริงทั้งระยะและสัดส่วน
+  pinch = null; zoomTo(d < 0);
+}, { passive: true });
+for (const n of ['touchend', 'touchcancel']) addEventListener(n, () => { pinch = null; }, { passive: true });
+addEventListener('keydown', e => {
+  if (!s || e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.target.closest?.('input,textarea,select,[contenteditable]')) return;
+  if (e.code === 'KeyZ') zoomTo(!zoomOverview);
+  else if (e.key === '+' || e.code === 'Equal' || e.code === 'NumpadAdd') zoomTo(false);
+  else if (e.key === '-' || e.code === 'Minus' || e.code === 'NumpadSubtract') zoomTo(true);
+});
+// พื้นที่ตึกเปลี่ยนขนาดหลังวาด (หมุนจอ แถบเตือนขึ้น/หาย): คิดสเกลใหม่
+const viewSize = new ResizeObserver(([e]) => { const v = e.target; if (v.isConnected && s && !v.dataset.zooming) refit(v, anchor()?.id); });
 function mountView() {
   const v = $('.view'); if (!v) return;
-  lastScrollX = -1;
-  if (cam !== null) { v.scrollLeft = cam * (v.scrollWidth - v.clientWidth); if (camY !== null) v.scrollTop = camY * (v.scrollHeight - v.clientHeight); } else look('201', 'auto');
+  lastScrollX = -1; fitZoom(v); viewSize.disconnect(); viewSize.observe(v);
+  if (zoomFrom) zoomPlace(v);
+  else if (cam === null && zoomOverview) centerBld(v);
+  else if (cam !== null) { v.scrollLeft = cam * (v.scrollWidth - v.clientWidth); if (camY !== null) v.scrollTop = camY * (v.scrollHeight - v.clientHeight); } else look('201', 'auto');
   let raf; v.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(parallax); }, { passive: true });
-  v.addEventListener('wheel', e => { if (v.scrollHeight <= v.clientHeight + 2 && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { v.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
+  v.addEventListener('wheel', e => {
+    if (e.ctrlKey) { e.preventDefault(); wheelSum = Math.sign(e.deltaY) === Math.sign(wheelSum) ? wheelSum + e.deltaY : e.deltaY; if (Math.abs(wheelSum) >= 20) { const out = wheelSum > 0; wheelSum = 0; zoomTo(out); } return; }
+    if (v.scrollHeight <= v.clientHeight + 2 && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { v.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
   v.addEventListener('pointerdown', e => {
     dragged = false; if (e.pointerType !== 'mouse' || e.button) return;
     const x0 = e.clientX, y0 = e.clientY, s0 = v.scrollLeft, t0 = v.scrollTop;
@@ -332,7 +414,7 @@ function mountView() {
     addEventListener('pointermove', mv); addEventListener('pointerup', up);
   });
   v.addEventListener('keydown', e => { if (e.target === v && /^Arrow(Left|Right)$/.test(e.key)) { v.scrollBy({ left: e.key === 'ArrowLeft' ? -160 : 160 }); e.preventDefault(); } });
-  if (aim) { look(aim); aim = null; }
+  if (aim) { if (zoomOverview) centerBld(v, aim); else look(aim); aim = null; }
   parallax();
 }
 addEventListener('resize', parallax);
@@ -407,6 +489,7 @@ function tutMount() {
   // จอเตี้ย: ตัวที่ไฮไลต์อาจอยู่ใต้ขอบจอ เลื่อนไปหา (ห้องในตึกเลื่อนด้วยกล้องอยู่แล้ว)
   // ทำหลังตัวกดคืนตำแหน่งเลื่อนเดิม และเฉพาะตอนขึ้นขั้นใหม่ จะได้ไม่ดึงจอขณะผู้เล่นเลื่อนเอง
   const tgt = hi.find(e => !e.closest('.view'));
+  if (hi.length === 1 && hi[0].matches('.oracle')) $('.view').scrollLeft = 0;
   if (moved && tgt) requestAnimationFrame(() => { const rb = tgt.getBoundingClientRect(); if (tgt.isConnected && (rb.bottom > innerHeight || rb.top < 0)) tgt.scrollIntoView({ block: 'nearest', behavior: glide() }); });
   for (const el of app.querySelectorAll('[data-act]')) if (!ALWAYS.test(el.dataset.act) && !hi.some(h => h.contains(el))) { el.classList.add('tut-off'); el.setAttribute('aria-disabled', 'true'); }
 }
@@ -417,7 +500,7 @@ function tutDone() {
 let fresh = null;
 const LOT_PROPS = ['cctv_hallway'];
 const BOARD = ['peephole_glass', 'burner_account', 'free_ghost_mode', 'overcharge_utilities', 'blame_shift_skill'];
-const canZoom = () => !!s && !s.tutorial;
+const canZoom = () => !!s;
 function yard() {
   const own = LOT_PROPS.filter(u => E.has(s, u)), pin = BOARD.filter(u => E.has(s, u));
   if (!own.length && !pin.length) return '';
@@ -432,12 +515,10 @@ const steadyJuice = () => requestAnimationFrame(() => {
 function render() {
   if (!s) return title();
   markSeen();
-  if (!canZoom()) zoomOverview = false;
   const vis = visibleRooms(), flCount = new Set(vis.map(r => E.layoutOf(s)[r.id].floor)).size;
   const colCount = Math.max(3, ...vis.map(r => E.layoutOf(s)[r.id].col));
-  const zMeta = E.TL?.systemHints?.zoom5Floors || {};
-  const zoomBtn = canZoom() ? `<div class="zoom-pm" role="group" aria-label="ซูม"><button type="button" data-act="zoomin" aria-label="ซูมเข้า" ${zoomOverview ? '' : 'disabled'}>+</button><button type="button" data-act="zoomout" aria-label="ซูมออก ดูทั้งตึก" ${zoomOverview ? 'disabled' : ''}>−</button></div>` : '';
-  app.innerHTML = `${hud()}<div class="stage"><section class="scene ${s.phase === 'evening' ? 'night' : ''} ${zoomOverview ? 'overview' : ''}">${sky()}${zoomBtn}<div class="view" tabindex="0" aria-label="ตึก ปัดซ้ายขวาเพื่อดู"><div class="world" style="--cols:${colCount};--fl-ov:${(flCount + 0.58).toFixed(2)}"><div class="lot l">${street('l')}<button class="oracle ${E.oracleOpen(s) ? '' : 'shut'}" data-act="oracle" aria-label="โต๊ะหมอดู">${oracleArt()}<b>${E.oracleOpen(s) ? 'หมอดู 200.-' : 'ปิดร้าน'}</b></button>${guardYardArt(E.has(s, 'guard_booth'))}</div><div class="bld"><div class="roof"><span>${esc(s.dormName)}</span></div><div class="rooms" style="--fl:${flCount}">${vis.map(roomHtml).join('')}</div>${lobbyArt(s.building)}</div><div class="lot r">${street('r')}${yard()}${s.visitor && s.phase === 'evening' ? `<div class="guest">${v4CharImg('visitor_' + s.visitor, 'full', 'main', 'visitor') || visitorDoll('visitor_' + s.visitor)}</div>` : ''}</div></div></div>${pan(-1)}${pan(1)}</section>${s.phase === 'evening' ? night() : s.phase === 'morning' ? day() : `<section class="panel">${s.phase === 'over' ? over() : tutDone()}</section>`}</div>`;
+  const zoomBtn = `<div class="zoom-pm"><button type="button" data-act="${zoomOverview ? 'zoomin' : 'zoomout'}" aria-label="${zoomOverview ? 'ซูมเข้าทีละชั้น' : 'ซูมออก ดูทั้งตึก'}">${icon(zoomOverview ? 'zoom_in' : 'zoom_out', 26)}<span>${zoomOverview ? 'ซูมเข้า' : 'ทั้งตึก'}</span></button></div>`;
+  app.innerHTML = `${hud()}<div class="stage"><section class="scene ${s.phase === 'evening' ? 'night' : ''} ${zoomOverview ? 'overview' : ''}">${sky()}${zoomBtn}<div class="view" tabindex="0" aria-label="ตึก ปัดซ้ายขวาเพื่อดู"><div class="zoomer"><div class="world" style="--cols:${colCount}"><div class="lot l">${street('l')}<button class="oracle ${E.oracleOpen(s) ? '' : 'shut'}" data-act="oracle" aria-label="โต๊ะหมอดู">${oracleArt()}<b>${E.oracleOpen(s) ? 'หมอดู 200.-' : 'ปิดร้าน'}</b></button>${guardYardArt(E.has(s, 'guard_booth'))}</div><div class="bld"><div class="roof"><span>${esc(s.dormName)}</span></div><div class="rooms" style="--fl:${flCount}">${vis.map(roomHtml).join('')}</div>${lobbyArt(s.building)}</div><div class="lot r">${street('r')}${yard()}${s.visitor && s.phase === 'evening' ? `<div class="guest">${v4CharImg('visitor_' + s.visitor, 'full', 'main', 'visitor') || visitorDoll('visitor_' + s.visitor)}</div>` : ''}</div></div></div></div>${pan(-1)}${pan(1)}</section>${s.phase === 'evening' ? night() : s.phase === 'morning' ? day() : `<section class="panel">${s.phase === 'over' ? over() : tutDone()}</section>`}</div>`;
   const scene = $('.scene'); if (s.phase === 'evening' && chatOpen) scene.inert = true;
   tintFx(app);
   steadyJuice(); popped = false; mountView(); tutMount(); spotMount(); syncAudio(); lifeSfx(); caseSfxTrigger(); fresh = null;
@@ -510,7 +591,8 @@ function copySaveBox(code) {
     toast(fallback() ? 'คัดลอกรหัสเซฟแล้ว นำไปวางบนเครื่องใหม่ได้เลย' : 'เลือกข้อความไว้ให้แล้ว กดคัดลอกได้เลย');
   }
 }
-function open(html, closeLabel = 'ปิด', cls = '') { dlg.innerHTML = `<div class="paper dl ${cls}">${html}${btn('close', closeLabel, cls ? 'next' : '')}</div>`; if (!dlg.open) { dlg.tabIndex = -1; dlg.showModal(); } document.body.classList.add('dlg-open'); dlg.focus(); }
+const unmark = () => document.querySelectorAll('.room.mv').forEach(e => e.classList.remove('mv'));
+function open(html, closeLabel = 'ปิด', cls = '') { unmark(); dlg.innerHTML = `<div class="paper dl ${cls}">${html}${btn('close', closeLabel, cls ? 'next' : '')}</div>`; if (!dlg.open) { dlg.tabIndex = -1; dlg.showModal(); } document.body.classList.add('dlg-open'); dlg.focus(); }
 function evictBtn(r, t) {
   if (!t || s.tutorial) return '';
   const cost = E.evictCost(s, t.id);
@@ -545,6 +627,7 @@ function moveDlg(r) {
     return btn(`okmove:${r.id}:${dst.id}`, `<span><b>ห้อง ${dst.id}</b> ${gradeBadge(E.roomGrade(dst))}<small>${esc(note)}</small></span><b>฿${fmt(mc.cost)}</b>`, cls, s.cash < mc.cost);
   }).join('');
   open(`<h2>${esc(mh.buttonLabel || 'ย้าย / สลับห้อง')} · ห้อง ${r.id} (${esc(t.name)})</h2>${jitTip('moveSwapRoom', [mh.emptyMoveHint, mh.swapMoveHint, mh.refuseHint].filter(Boolean).join(' · ') || 'ย้ายห้องว่าง ฿400 / สลับสองห้อง ฿900 (โดนบ่น)')}<p class="hint">ของส่วนตัวลูกบ้านย้ายตามตัว · เฟอร์นิเจอร์ติดห้องเดิม</p>${rows || '<p class="hint">ยังไม่มีห้องปลายทางที่ย้ายได้</p>'}${btn('rdlg:' + r.id, 'กลับไปหน้าห้อง')}`);
+  targets.forEach(x => { const mc = E.moveCost(s, r.id, x.id); if (mc && !mc.refusedBy.length) roomEl(x.id)?.classList.add('mv'); }); // กรอบกะพริบบนตึกหลังหน้าต่าง
 }
 function roomDlg(r) {
   const t = E.T[r.tenantId], t2 = E.T[r.partnerId], p = t && E.info(s, t.id), g = E.roomGrade(r);
@@ -674,9 +757,9 @@ const bad = r => { if (!r.ok) { sfx('bad'); toast(r.error); return true; } };
 // คืน 1 = ไม่ต้องวาดจอใหม่
 const H = {
   new() { if (held && !s) return H.sure('cover');
-    tampered = false; cam = null; placing = null; lastTut = ''; zoomOverview = false; shown404Day = -1; lastCaseKey = ''; spotSkipOracle = false; s = $('#tut').checked ? E.newTutorial($('#nm').value) : E.newGame($('#nm').value); if (!s.tutorial) toast('กด "ให้เช่า" แล้วเลือกห้องว่าง'); },
-  skiptut() { tampered = false; fresh = placing = null; cam = null; lastTut = ''; zoomOverview = false; shown404Day = -1; lastCaseKey = ''; s = E.newGame(s.dormName); amb('tutSkip'); toast(`เฮียชัยกลับบ้านแล้ว หอนี้ให้คุณลองดูแล ${E.B.days} วัน เริ่มวันที่ 1`); },
-  real() { tampered = false; placing = null; cam = null; lastTut = ''; zoomOverview = false; shown404Day = -1; lastCaseKey = ''; s = E.newGame(s.dormName); amb('tutDone'); toast(`วันที่ 1 ของจริง รอดครบ ${E.B.days} วัน เฮียชัยโอนโฉนดให้`); },
+    tampered = false; cam = null; placing = null; lastTut = ''; near = null; shown404Day = -1; lastCaseKey = ''; spotSkipOracle = false; s = $('#tut').checked ? E.newTutorial($('#nm').value) : E.newGame($('#nm').value); if (!s.tutorial) toast('กด "ให้เช่า" แล้วเลือกห้องว่าง'); },
+  skiptut() { tampered = false; fresh = placing = null; cam = null; lastTut = ''; near = null; shown404Day = -1; lastCaseKey = ''; s = E.newGame(s.dormName); amb('tutSkip'); toast(`เฮียชัยกลับบ้านแล้ว หอนี้ให้คุณลองดูแล ${E.B.days} วัน เริ่มวันที่ 1`); },
+  real() { tampered = false; placing = null; cam = null; lastTut = ''; near = null; shown404Day = -1; lastCaseKey = ''; s = E.newGame(s.dormName); amb('tutDone'); toast(`วันที่ 1 ของจริง รอดครบ ${E.B.days} วัน เฮียชัยโอนโฉนดให้`); },
   set() { setDlg(); return 1; }, coffee() { open('<h2>ค่ากาแฟผู้พัฒนา</h2><img class="qr" src="' + QR + '" alt="QR พร้อมเพย์ ค่ากาแฟผู้พัฒนา" width="220" height="220"><p>สแกนจ่ายด้วยแอปธนาคารไหนก็ได้ ใส่เท่าไหร่ก็ได้ เล่นฟรีทั้งเกม ไม่เลี้ยงก็เล่นต่อได้เหมือนเดิม</p>'); return 1; },
   mute() { cycleAudioMode(); setDlg(); return 1; },
   bug() { bugDlg(); return 1; },
@@ -686,9 +769,17 @@ const H = {
     else { if (box) { box.select(); try { document.execCommand('copy'); } catch {} } toast('คัดลอกข้อมูลแจ้งบั๊กแล้ว'); }
     return 1;
   },
-  zoomin() { if (zoomOverview) return this.zoom(); return 1; },
-  zoomout() { if (!zoomOverview) return this.zoom(); return 1; },
-  zoom() { if (!canZoom()) return 1; zoomOverview = !zoomOverview; if (zoomOverview) { camYNear = camY; camY = 0; } else camY = camYNear; markTip('zoom5Floors'); sfx(zoomOverview ? 'zoomOut' : 'zoomIn'); },
+  zoomin() { return zoomOverview ? this.zoom() : 1; },
+  zoomout() { return zoomOverview ? 1 : this.zoom(); },
+  zoom() {
+    const at = anchor(); if (!at) return 1;
+    zoomFrom = { ...at, all: Object.fromEntries([...document.querySelectorAll('.view .room')].map(e => [e.dataset.act.slice(5), mid(e)])) };
+    if (!zoomOverview) near = { id: at.id, dx: at.dx, dy: at.dy };
+    zoomOverview = !zoomOverview; aim = null;
+    try { localStorage.setItem(ZOOM_KEY, zoomOverview ? 'out' : 'in'); } catch {}
+    markTip('zoom5Floors'); sfx(zoomOverview ? 'zoomOut' : 'zoomIn');
+    requestAnimationFrame(() => { if (!dlg.open) $('.zoom-pm button')?.focus({ preventScroll: true }); });
+  },
   tip(k) { markTip(k); if (dlg.open) { const openRoom = $('.dl h2')?.textContent?.match(/ห้อง (\d+)/)?.[1]; if (openRoom) roomDlg(E.room(s, openRoom)); } },
   spotdone() { markSpotDone(); document.querySelectorAll('.spot-scrim,.spot-card').forEach(e => e.remove()); document.querySelectorAll('.spot-hi').forEach(e => e.classList.remove('spot-hi')); return 1; },
   spotgo(step) {
@@ -909,7 +1000,7 @@ function notices(w, raw) {
 }
 function showUpdate() { if (!updateEl) return; updateEl.innerHTML = btn('reload', 'มีเวอร์ชันใหม่! แตะเพื่อโหลด (เซฟให้ก่อน)', 'next update-btn'); updateEl.hidden = false; document.body.classList.add('upd'); }
 // ช่วงสอน: ปิดหน้าต่างแล้ววาดใหม่ ให้บทสอนเดินไปขั้นถัดไป
-dlg.addEventListener('close', () => { document.body.classList.remove('dlg-open'); if (s?.tutorial && app.classList.contains('tutlock')) render(); else if (s && !s.tutorial && s.day === 1 && !spotDone()) spotMount(); });
+dlg.addEventListener('close', () => { unmark(); document.body.classList.remove('dlg-open'); if (s?.tutorial && app.classList.contains('tutlock')) render(); else if (s && !s.tutorial && s.day === 1 && !spotDone()) spotMount(); });
 // รีโหลดแท็บกลางทางทำให้ fetch ถูกยกเลิก ("Failed to fetch") ไม่ใช่ข้อมูลเสีย: ไม่ต้องรายงาน และโหลดซ้ำหนึ่งรอบถ้าเน็ตสะดุด
 let leaving = false; addEventListener('pagehide', () => { leaving = true; });
 try {
