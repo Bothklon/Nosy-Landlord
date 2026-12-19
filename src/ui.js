@@ -198,8 +198,10 @@ function morning() {
 `;
 }
 // ตอนเช้า: ตึกเต็มจอ 3 ปุ่มล่าง คนขอเช่าเป็นลิ้นชักจากด้านล่าง กดให้เช่าแล้วลิ้นชักยุบให้แตะห้องบนตึก
+// บทสอน: ลิ้นชักกางเฉพาะขั้นที่ต้องกดของในลิ้นชัก ขั้นที่ชี้ซุ้มหมอดูหรือปุ่มแถบล่างพับให้เอง ขั้นอิสระวันสุดท้ายผู้เล่นเปิดปิดเอง
+const tutFree = sel => !!sel?.includes('[data-act=desk]');
 function day() {
-  const n = s.applicants.length, open = deskOpen && !placing && tutStep()?.[1] !== '.lot .oracle'; // ขั้นสอนแตะหมอดู ลิ้นชักต้องไม่บังซุ้ม
+  const n = s.applicants.length, sel = tutStep()?.[1], open = !placing && (sel && !tutFree(sel) ? /place:|\.card/.test(sel) : deskOpen);
   const strip = placing ? `<div class="place-strip" role="status"><span>แตะห้องว่างให้ <b>${nm(placing)}</b></span>${btn('place:' + placing, 'ยกเลิก', 'q')}</div>` : '';
   return `${strip}<div class="dock day-dock" ${open ? 'inert' : ''}>${btn('desk', `${di('desk')}คนขอเช่า${n ? `<em class="badge">${n}</em>` : ''}`)}${shopBtn()}${btn('alm', `${di('alm')}สมุดลูกบ้าน`)}${btn('eve', `${di('eve')}เข้าสู่ตอนค่ำ`, 'next')}</div>${open ? `<div class="scrim" data-act="deskhide"></div><section class="sheet paper desk" role="dialog" aria-label="คนมาขอเช่า"><button type="button" class="grab" data-act="deskhide" aria-label="ปิดลิ้นชัก"><i></i></button>${morning()}</section>` : ''}`;
 }
@@ -467,7 +469,7 @@ function tutStep() {
     if (s.day === 2 && !s.tutorial.oracle) return ['โต๊ะหมอดูข้างหอ 200 บาท ส่องนิสัยลับคนมาขอเช่าได้ ลองแตะดู', '.lot .oracle'];
     if (s.day === 2 && room && s.applicants.length >= E.B.applicantsPerDay) return ['ป้ายสีบนห้องคือสิ่งที่ห้องข้างๆ ส่งมา เสียง กลิ่น ความแปลก ลองรับอีกคน แล้วเลือกห้องให้ดี', '[data-act^="place:"]'];
     if (s.day === 3 && !s.tutorial.shop) return ['ปุ่ม "ต่อเติม" ซื้อของช่วยงาน สร้างชั้น 3 หรือเชิญหมอดูประจำ ลองเปิดดู', '[data-act=shop]'];
-    if (s.day === 3) return ['วันสุดท้ายแล้ว ลองเองเลย จะถามหรือรับคนเพิ่มก็ได้ พร้อมแล้วกด "เข้าสู่ตอนค่ำ"', '[data-act=eve], [data-act^="place:"], .card .q, .lot .oracle, [data-act=shop]'];
+    if (s.day === 3) return ['วันสุดท้ายแล้ว ลองเองเลย จะถามหรือรับคนเพิ่มก็ได้ พร้อมแล้วกด "เข้าสู่ตอนค่ำ"', '[data-act=eve], [data-act=desk], [data-act^="place:"], .card .q, .lot .oracle, [data-act=shop]'];
     return ['พอแล้ว กด "เข้าสู่ตอนค่ำ" ไปดูกลุ่มไลน์ลูกบ้านกัน', '[data-act=eve]'];
   }
   if (!chatOpen) return [left || s.visitor ? 'มีเรื่องในกลุ่ม เปิดแชตไปจัดการ' : 'กดนอน จบวัน', left || s.visitor ? '[data-act=chat]' : '.dock [data-act=end]'];
@@ -484,14 +486,15 @@ function tutMount() {
   const box = document.createElement('div'); box.className = 'tut paper'; box.setAttribute('role', 'note');
   box.innerHTML = `<b>เฮียชัย เจ้าของเก่า <small>วันสอน ${s.day}/${E.TUT_DAYS}</small></b><p>${esc(st[0])}</p>${btn('skiptut', 'ข้ามบทสอน', 'mini')}`;
   const host = $('.sheet') || $('.panel') || $('.dock'); if (!host) return;
-  host.prepend(box); if ($('.sheet')) $('.sheet .sh')?.after(box);
+  if (host.matches('.dock')) { box.style.margin = 0; host.before(box); } else host.prepend(box); // แถบล่างเป็นแถวเดียว ใส่กล่องลงไปจะเบียดปุ่มจนกดไม่ได้
+  if ($('.sheet')) $('.sheet .sh')?.after(box);
   const hi = [...app.querySelectorAll(st[1])]; hi.forEach(e => e.classList.add('tut-hi'));
   // จอเตี้ย: ตัวที่ไฮไลต์อาจอยู่ใต้ขอบจอ เลื่อนไปหา (ห้องในตึกเลื่อนด้วยกล้องอยู่แล้ว)
   // ทำหลังตัวกดคืนตำแหน่งเลื่อนเดิม และเฉพาะตอนขึ้นขั้นใหม่ จะได้ไม่ดึงจอขณะผู้เล่นเลื่อนเอง
   const tgt = hi.find(e => !e.closest('.view'));
-  if (hi.length === 1 && hi[0].matches('.oracle')) $('.view').scrollLeft = 0;
+  if (hi.length === 1 && hi[0].matches('.oracle')) $('.view').scrollTo({ left: 0, top: $('.view').scrollHeight, behavior: 'instant' }); // ซุ้มอยู่มุมล่างซ้าย จอเตี้ยต้องเลื่อนลงด้วย
   if (moved && tgt) requestAnimationFrame(() => { const rb = tgt.getBoundingClientRect(); if (tgt.isConnected && (rb.bottom > innerHeight || rb.top < 0)) tgt.scrollIntoView({ block: 'nearest', behavior: glide() }); });
-  for (const el of app.querySelectorAll('[data-act]')) if (!ALWAYS.test(el.dataset.act) && !hi.some(h => h.contains(el))) { el.classList.add('tut-off'); el.setAttribute('aria-disabled', 'true'); }
+  for (const el of app.querySelectorAll('[data-act]')) if (!ALWAYS.test(el.dataset.act) && !(el.dataset.act === 'deskhide' && tutFree(st[1])) && !hi.some(h => h.contains(el))) { el.classList.add('tut-off'); el.setAttribute('aria-disabled', 'true'); }
 }
 function tutDone() {
   return `<div class="end paper"><h2>จบบทสอน เริ่มเกมจริง</h2><p>ครบ ${E.TUT_DAYS} วันแล้ว คัดคน จัดห้อง ตัดสินแชต ส่องหมอดู ต่อเติมตึก ทำเป็นหมดแล้ว</p><p>ลูกบ้านกับเงินช่วงสอน เฮียชัยเก็บคืนไปนะ</p><p>ของจริงเริ่มวันที่ 1/${E.B.days} เงิน ฿${fmt(E.B.startCash)} ไม่มีหนี้ ลูกบ้านจ่ายค่าเช่าทุกคืน ค่าน้ำค่าไฟตัดทุก 7 วัน เงินไม่พอโดนตัดไฟตัดน้ำ อยู่รอดครบ ${E.B.days} วันชนะ</p>${btn('real', 'เริ่มเกมจริง วันที่ 1', 'go')}</div>`;
@@ -758,8 +761,8 @@ const bad = r => { if (!r.ok) { sfx('bad'); toast(r.error); return true; } };
 const H = {
   new() { if (held && !s) return H.sure('cover');
     tampered = false; cam = null; placing = null; lastTut = ''; near = null; shown404Day = -1; lastCaseKey = ''; spotSkipOracle = false; s = $('#tut').checked ? E.newTutorial($('#nm').value) : E.newGame($('#nm').value); if (!s.tutorial) toast('กด "ให้เช่า" แล้วเลือกห้องว่าง'); },
-  skiptut() { tampered = false; fresh = placing = null; cam = null; lastTut = ''; near = null; shown404Day = -1; lastCaseKey = ''; s = E.newGame(s.dormName); amb('tutSkip'); toast(`เฮียชัยกลับบ้านแล้ว หอนี้ให้คุณลองดูแล ${E.B.days} วัน เริ่มวันที่ 1`); },
-  real() { tampered = false; placing = null; cam = null; lastTut = ''; near = null; shown404Day = -1; lastCaseKey = ''; s = E.newGame(s.dormName); amb('tutDone'); toast(`วันที่ 1 ของจริง รอดครบ ${E.B.days} วัน เฮียชัยโอนโฉนดให้`); },
+  skiptut() { tampered = false; deskOpen = true; fresh = placing = null; cam = null; lastTut = ''; near = null; shown404Day = -1; lastCaseKey = ''; s = E.newGame(s.dormName); amb('tutSkip'); toast(`เฮียชัยกลับบ้านแล้ว หอนี้ให้คุณลองดูแล ${E.B.days} วัน เริ่มวันที่ 1`); },
+  real() { tampered = false; deskOpen = true; placing = null; cam = null; lastTut = ''; near = null; shown404Day = -1; lastCaseKey = ''; s = E.newGame(s.dormName); amb('tutDone'); toast(`วันที่ 1 ของจริง รอดครบ ${E.B.days} วัน เฮียชัยโอนโฉนดให้`); },
   set() { setDlg(); return 1; }, coffee() { open('<h2>ค่ากาแฟผู้พัฒนา</h2><img class="qr" src="' + QR + '" alt="QR พร้อมเพย์ ค่ากาแฟผู้พัฒนา" width="220" height="220"><p>สแกนจ่ายด้วยแอปธนาคารไหนก็ได้ ใส่เท่าไหร่ก็ได้ เล่นฟรีทั้งเกม ไม่เลี้ยงก็เล่นต่อได้เหมือนเดิม</p>'); return 1; },
   mute() { cycleAudioMode(); setDlg(); return 1; },
   bug() { bugDlg(); return 1; },
@@ -920,7 +923,7 @@ const H = {
   okbuy(r, u) { const x = E.buy(s, r, u); if (!bad(x)) { sfx(x.gradeUp ? 'gradeUp' : 'cash'); roomDlg(E.room(s, r)); toast((x.quip ? x.quip + ' · ' : '') + (FXT[u] || '')); } },
   buyf(r, fid) { const rm = E.room(s, r), f = E.F[fid], cur = rm?.furn?.[f.slot], refund = cur && E.F[cur] ? Math.round(E.F[cur].cost * (E.FURN_META?.tradeInRate ?? 0.5)) : 0, net = Math.max(0, f.cost - refund); confirmDlg('room', f.name + ' ห้อง ' + r, net, 'okbuyf:' + r + ':' + fid, 'rdlg:' + r); return 1; },
   okbuyf(r, fid) { const x = E.buyFurn(s, r, fid); if (!bad(x)) { if (x.refund > 0) sfx('refund'); else if (x.gradeUp) sfx('gradeUp'); else sfx('furn'); roomDlg(E.room(s, r)); toast((x.quip || 'ติดตั้งแล้ว') + (x.refund ? ` · ขายชิ้นเก่าคืน ฿${fmt(x.refund)}` : '')); } },
-  shop() { if (s.tutorial && !s.tutorial.shop) { s.tutorial.shop = 1; store.set(); } shopTab = ['building', 'perk'].find(k => Object.values(E.U).some(u => !u.legacy && u.cat === k && !E.has(s, u.id) && !(u.requires && !E.has(s, u.requires)) && s.cash >= u.cost)) || 'building'; shopDlg(); return 1; }, tab(k) { shopTab = k; shopDlg(); return 1; },
+  shop() { if (s.tutorial && !s.tutorial.shop) { s.tutorial.shop = 1; deskOpen = false; store.set(); } shopTab = ['building', 'perk'].find(k => Object.values(E.U).some(u => !u.legacy && u.cat === k && !E.has(s, u.id) && !(u.requires && !E.has(s, u.requires)) && s.cash >= u.cost)) || 'building'; shopDlg(); return 1; }, tab(k) { shopTab = k; shopDlg(); return 1; },
   buyb(u) { confirmDlg(E.U[u].cat === 'perk' ? 'skill' : 'building', E.U[u].name, E.buildCost(s, u), 'okbuyb:' + u, 'tab:' + shopTab); return 1; }, okbuyb(u) { const x = E.buyB(s, u); if (!bad(x)) { sfx('gradeUp'); dlg.close(); fresh = u; toast((x.quip ? x.quip + ' · ' : '') + (FXT[u] || 'สร้างเสร็จแล้ว')); if (u === 'floor_3') aim = '302'; if (u === 'floor_4') aim = '403'; if (u === 'floor_5') aim = '502'; if (u === 'attic_404') aim = '404'; } },
   peep(id) { const x = E.peep(s, id); if (!bad(x)) { roomDlg(E.roomOf(s, id)); toast(E.T[id].name + ': ' + x.text); } },
   evict(r) {
