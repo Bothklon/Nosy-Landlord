@@ -171,7 +171,7 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
   const BILL = { chance: .4, gap: 2, grow: .25, list: [], ...B.bills }, billOf = id => BILL.list.find(b => b.id === id);
   const hr = (s, salt) => (Math.imul((s.seed ^ Math.imul(s.day, 0x9E3779B1) ^ Math.imul(salt, 0x85EBCA6B)) >>> 0, 0x27D4EB2F) >>> 0) / 4294967296;
   // V1.3 เล่นยาว: ค่าคุมจาก balance.json longPlay (ไม่มีไฟล์ใช้ค่าเดียวกับสเปก)
-  const LP = { crowdingStart: 6, crowdingStep: 3, crowdingPeacePerStep: -1, passivePeaceCap: 4, endlessHeatWeeklyDecay: 15, blameShiftCooldownDays: 3, blameShiftPeaceCost: -4, commonAreaPeaceThreshold: 75, commonAreaChance: .4,
+  const LP = { crowdingStart: 6, crowdingStep: 3, crowdingPeacePerStep: -1, passivePeaceCap: 4, endlessHeatWeeklyDecay: 30, blameShiftCooldownDays: 3, blameShiftPeaceCost: -4, commonAreaPeaceThreshold: 75, commonAreaChance: .4,
     highPeaceVisitorMinDay: 22, highPeaceVisitorPeaceThreshold: 80, highPeaceVisitorChance: .3, highPeaceVisitorCooldownDays: 5, outageMinDay: 29, outageChance: .25, outageCooldownDays: 4, outageDurationDays: 2,
     seasonStartDay: 15, seasonIntervalDays: 10, seasonDurationDays: 5, graduationMinDays: 28, graduationPostArcDays: 7, graduationChance: .25, graduationCooldownDays: 7, graduationApplicantCooldownDays: 14, graduationStayExtensionDays: 21, ...B.longPlay };
   const SEASONS = {
@@ -508,6 +508,13 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
     if (ON_BUY[uid]) queue(s, ON_BUY[uid]);
     if (uid === 'oracle_stall_upgrade' && roomOf(s, 'aj_kong')) queue(s, 'chat_27_oracle_vs_ajkong_chat');
     return ok({ quip: u.quip, ...(uid === 'floor_4' ? { unlock404Day: s.unlock404Day } : {}) });
+  }
+  function stopOvercharge(s) {
+    if (s.phase !== 'morning' && s.phase !== 'evening') return no('ปรับตอนนี้ไม่ได้');
+    if (!has(s, 'overcharge_utilities')) return no('ไม่ได้เปิดขูดค่าน้ำไฟอยู่');
+    s.building = s.building.filter(id => id !== 'overcharge_utilities');
+    s.news.push('เลิกขูดค่าน้ำค่าไฟแล้ว คืนนี้ไม่โดนเพ่งเล็ง +3 แล้ว');
+    return ok();
   }
   // ระบบย้าย/สลับห้อง (AS): ย้ายไปห้องว่างเสียเงินปกติ / สลับ 2 คนเสียแพงกว่า+บ่น/ขู่/บางตัวไม่ยอมย้าย
   const MV = { emptyCost: 400, swapCost: 900, grumbleMood: -6, warnMood: -10, ...B.move };
@@ -1362,8 +1369,10 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
     if (!s.tutorial && ((s.utilUnpaidWeeks || 0) >= 2 || (s.negCashDays || 0) >= 14)) return finish(s, 'bankrupt');
     // ครบสัปดาห์: ค่าปรับเริ่มนับใหม่ เพ่งเล็งเย็นลง (ไม่มีหนี้ให้จ่ายแล้ว) อยู่รอดครบ B.days วันชนะ
     if (s.day % 7 === 0) {
-      s.weekFines = 0; s.heat = clamp(s.heat - (s.day <= B.days ? B.weeklyCool : LP.endlessHeatWeeklyDecay));
-      if (!s.endless) { s.stats.paid = s.day / 7; if (s.day >= B.days) return finish(s, 'win'); s.news.push('ผ่านสัปดาห์ที่ ' + s.day / 7 + ' แล้ว เพ่งเล็งลดลง ' + B.weeklyCool); }
+      const cool = s.day <= B.days ? B.weeklyCool : LP.endlessHeatWeeklyDecay;
+      s.weekFines = 0; s.heat = clamp(s.heat - cool);
+      if (!s.endless) { s.stats.paid = s.day / 7; if (s.day >= B.days) return finish(s, 'win'); s.news.push('ผ่านสัปดาห์ที่ ' + s.day / 7 + ' แล้ว เพ่งเล็งลดลง ' + cool); }
+      else s.news.push('ผ่านสัปดาห์ที่ ' + s.day / 7 + ' แล้ว เพ่งเล็งลดลง ' + cool);
     }
     if (s.day === ORACLE_DAYS && !has(s, 'oracle_stall_upgrade')) s.news.push('อาจารย์หมอดูเก็บโต๊ะไปแล้ว สร้างโต๊ะประจำเพื่อเชิญกลับมา');
     s.day++; morning(s); if (s.day % 7 === 4) notice(s); return ok();
@@ -1498,5 +1507,5 @@ export function createEngine({ tenants, adjacency, upgrades, chat, story, master
     } catch { return null; }
   }
   const gradLine = s => { const g = s.graduation; if (!g) return ''; const ex = L13.graduation?.extraLines || []; return l13(L13.graduationByTenant?.[g.id]) || l13(ex[(s.day + g.room.length) % (ex.length || 1)]); };
-  return { gradLine, T, U, F, FURN_META, FURN_SLOTS, CHAR, B, V, S, arc: effArc, LEFT, ST, TR, ARC, REL, RT, storyEp, storyFx, storyAvail, respondStory, storyCase, storyDue, relOf, relsOf, money, FU, FR, traitOf, canFine, fineOut, respondFollow, followFx, FU_ACTS, THREAT, threatFx, SOC, socOn, socialOut, socialSummary, pickReply, asksFor, combos: adjacency.combos, neighbors, layout, layoutOf, neighborsOf, roomsForPos, newGame, newTutorial, TUT_DAYS, waves, received, comboPairs, ask, accept, evictCost, evict, buy, buyFurn, buyB, buildCost, engDiscount, mergeTargets, mergeRooms, mergeRefund, MERGE_COST, MERGE_RENT, roomGradeScore, roomGrade, poorRoomWarning, moveCost, moveTenant, cohabOffers, cohabMove, occ, resIds, utilHint, oraclePeek, oracleCharm, oracleOpen, isOpen, has, peep, blame, toEvening, effects, respond, visitorEffects, visitorAvailable, visitorLine, answerVisitor, endDay, goEndless, reportTitle, titleStats, TITLE_RULES, rentOf, dayRent, rentToday, BILL, billOf, billFx, payBill, UT, UL, TL: tutorialLines, utilCost, utilCut, utilDue, restoreCost, restoreUtil, load, roomOf, room, active, info, LP, SEASONS, OUTAGES, HPV, migrateSaveV13, repairOutage, outageName, graduate, blameWait, crowdDrag };
+  return { gradLine, T, U, F, FURN_META, FURN_SLOTS, CHAR, B, V, S, arc: effArc, LEFT, ST, TR, ARC, REL, RT, storyEp, storyFx, storyAvail, respondStory, storyCase, storyDue, relOf, relsOf, money, FU, FR, traitOf, canFine, fineOut, respondFollow, followFx, FU_ACTS, THREAT, threatFx, SOC, socOn, socialOut, socialSummary, pickReply, asksFor, combos: adjacency.combos, neighbors, layout, layoutOf, neighborsOf, roomsForPos, newGame, newTutorial, TUT_DAYS, waves, received, comboPairs, ask, accept, evictCost, evict, buy, buyFurn, buyB, stopOvercharge, buildCost, engDiscount, mergeTargets, mergeRooms, mergeRefund, MERGE_COST, MERGE_RENT, roomGradeScore, roomGrade, poorRoomWarning, moveCost, moveTenant, cohabOffers, cohabMove, occ, resIds, utilHint, oraclePeek, oracleCharm, oracleOpen, isOpen, has, peep, blame, toEvening, effects, respond, visitorEffects, visitorAvailable, visitorLine, answerVisitor, endDay, goEndless, reportTitle, titleStats, TITLE_RULES, rentOf, dayRent, rentToday, BILL, billOf, billFx, payBill, UT, UL, TL: tutorialLines, utilCost, utilCut, utilDue, restoreCost, restoreUtil, load, roomOf, room, active, info, LP, SEASONS, OUTAGES, HPV, migrateSaveV13, repairOutage, outageName, graduate, blameWait, crowdDrag };
 }

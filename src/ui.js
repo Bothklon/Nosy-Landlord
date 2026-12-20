@@ -728,7 +728,7 @@ function upg(act, u, got, lock, off, extra = '', thumbHtml = '') {
 let shopTab = 'building';
 function shopDlg() {
   const tabs = [['building', 'ต่อเติมตึก'], ['perk', 'อุปกรณ์สายเสือก']];
-  const list = Object.values(E.U).filter(u => u.cat === shopTab && !u.legacy).map(u => { const bc = E.buildCost(s, u.id); return upg('buyb:' + u.id, { ...u, cost: bc }, E.has(s, u.id), u.requires && !E.has(s, u.requires) ? u.requires : null, s.phase === 'over' || s.cash < bc, (bc < u.cost ? `<em class="ba">วิศวกรโบ๊ทลดให้ จากเดิม ฿${fmt(u.cost)}</em>` : '') + baB(u.id)); }).join('');
+  const list = Object.values(E.U).filter(u => u.cat === shopTab && !u.legacy).map(u => { const bc = E.buildCost(s, u.id); return upg('buyb:' + u.id, { ...u, cost: bc }, E.has(s, u.id), u.requires && !E.has(s, u.requires) ? u.requires : null, s.phase === 'over' || s.cash < bc, (bc < u.cost ? `<em class="ba">วิศวกรโบ๊ทลดให้ จากเดิม ฿${fmt(u.cost)}</em>` : '') + baB(u.id)) + (u.id === 'overcharge_utilities' && E.has(s, 'overcharge_utilities') ? btn('stopoc', 'เลิกขูดค่าน้ำไฟ (หยุดเพ่งเล็ง +3/คืน)', 'q', s.phase === 'over') : ''); }).join('');
   open(`<h2>${shopTab === 'perk' ? 'อุปกรณ์สายเสือก' : 'ต่อเติมตึก'}</h2><div class="tabs">${tabs.map(([k, h]) => `<button class="tab ${k === shopTab ? 'on' : ''}" data-act="tab:${k}">${h}</button>`).join('')}</div><p class="hint">อัปเกรดห้อง: แตะที่ห้องในตึก</p>${list}`);
 }
 function oracleDlg() {
@@ -936,6 +936,8 @@ const H = {
   okbuyf(r, fid) { const x = E.buyFurn(s, r, fid); if (!bad(x)) { if (x.refund > 0) sfx('refund'); else if (x.gradeUp) sfx('gradeUp'); else sfx('furn'); roomDlg(E.room(s, r)); toast((x.quip || 'ติดตั้งแล้ว') + (x.refund ? ` · ขายชิ้นเก่าคืน ฿${fmt(x.refund)}` : '')); } },
   shop() { if (s.tutorial && !s.tutorial.shop) { s.tutorial.shop = 1; deskOpen = false; store.set(); } shopTab = ['building', 'perk'].find(k => Object.values(E.U).some(u => !u.legacy && u.cat === k && !E.has(s, u.id) && !(u.requires && !E.has(s, u.requires)) && s.cash >= u.cost)) || 'building'; shopDlg(); return 1; }, tab(k) { shopTab = k; shopDlg(); return 1; },
   buyb(u) { confirmDlg(E.U[u].cat === 'perk' ? 'skill' : 'building', E.U[u].name, E.buildCost(s, u), 'okbuyb:' + u, 'tab:' + shopTab); return 1; }, okbuyb(u) { const x = E.buyB(s, u); if (!bad(x)) { sfx('gradeUp'); dlg.close(); fresh = u; toast((x.quip ? x.quip + ' · ' : '') + (FXT[u] || 'สร้างเสร็จแล้ว')); if (u === 'floor_3') aim = '302'; if (u === 'floor_4') aim = '403'; if (u === 'floor_5') aim = '502'; if (u === 'attic_404') aim = '404'; } },
+  stopoc() { open('<h2>เลิกขูดค่าน้ำค่าไฟ?</h2><p>หยุดบวกค่าเช่า +25% แต่จะเลิกโดนเพ่งเล็ง +3 ทุกคืนทันที (ฟรี ไม่เสียเงิน หากอยากเปิดใหม่ซื้อกลับได้ภายหลัง)</p>' + btn('okstopoc', 'ยืนยัน เลิกขูดค่าน้ำไฟ', 'go') + btn('tab:perk', 'ขอคิดก่อน'), 'ปิด'); return 1; },
+  okstopoc() { const x = E.stopOvercharge(s); if (!bad(x)) { sfx('paper'); shopDlg(); toast('เลิกขูดค่าน้ำไฟแล้ว คืนนี้ไม่โดนเพ่งเล็ง +3 แล้ว'); } },
   peep(id) { const x = E.peep(s, id); if (!bad(x)) { roomDlg(E.roomOf(s, id)); toast(E.T[id].name + ': ' + x.text); } },
   evict(r) {
     const rm = E.room(s, r), t = rm && E.T[rm.tenantId]; if (!t) return 1;

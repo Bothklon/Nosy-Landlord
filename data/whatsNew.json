@@ -1,9 +1,10 @@
 {
   "_doc": "โน้ตมีอะไรใหม่ โชว์ครั้งเดียวต่อเวอร์ชันกับผู้เล่นเก่า version ต้องตรงกับ /version.json ทุกครั้งที่ปล่อย (หน้าเว็บเทียบสองค่านี้เพื่อขึ้นแถบ มีเวอร์ชันใหม่) เสียงผู้เล่นเป็นกลาง ไม่มีครับ/ค่ะ",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "title": "ซอยนี้มีซานต้า",
   "title_en": "Santa in the Soi",
   "items": [
+    "ช่วยสายเล่นต่อยาว (Endless): ลดเพ่งเล็งประจำสัปดาห์เพิ่มเป็น -30 (จากเดิม -15) และเพิ่มปุ่ม 'เลิกขูดค่าน้ำไฟ' ฟรีในร้านอุปกรณ์สายเสือก",
     "ต่อเติมชั้น 6 (601–606) วิวดีค่าเช่าแรง แถมชั้นดาดฟ้าส่วนกลางให้แต่งพร็อพคริสต์มาส 3 ชิ้น ทั้งต้นสนยักษ์ ซุ้มโกโก้/หมูกระทะ และเวทีไฟประดับ",
     "เฟอร์นิเจอร์คริสต์มาสใหม่ 4 ชิ้น พร้อมธีมหิมะตกและไฟราวทั่วหอ (สลับเปิด-ปิดเองได้ในตั้งค่า)",
     "ดราม่าเทศกาลจัดเต็ม 4 เหตุการณ์ ทั้งลุงซานต้าเรี่ยไร ศึกจับฉลากงบ 300 คุกกี้กล่องแดง วง Jingle Bells สามช่า ปาร์ตี้ดาดฟ้า และเนื้อเรื่องลับ จ้อน × น้องลดา",
@@ -12,6 +13,7 @@
     "เซฟเดิมเล่นต่อได้ทันที ไม่ต้องเริ่มใหม่"
   ],
   "items_en": [
+    "Endless mode relief: weekly heat decay increased from -15 to -30, plus a free 'Stop Overcharging Utilities' button in the Perks shop.",
     "New 6th floor (601–606) with high-rent views plus a rooftop deck and 3 festive props: giant pine tree, cocoa/moo-krata stall, and fairy-light stage.",
     "4 new Christmas furniture pieces plus falling snow and string-light theme (toggle on/off anytime in Settings).",
     "4 festive events (bogus Santa fundraiser, 300-baht red-tin cookie gift-exchange drama, 3-cha Jingle Bells band, rooftop party) plus the Jon × Nong Lada Christmas story.",
