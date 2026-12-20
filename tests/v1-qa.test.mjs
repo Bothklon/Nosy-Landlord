@@ -86,7 +86,7 @@ test('ด่าน 1: คลังเซฟ v0.7.3 ครบทุกกรณ�
     for (const st of [uRaw.state, uPack.state, imp.state]) {
       assert.equal(st.saveVersion, 6, `${name}: saveVersion`);
       assert.equal(st.pos404, 2, `${name}: legacy save must pin pos404=2`);
-      assert.equal(st.rooms.length, 30, `${name}: migrated room count must be 30`);
+      assert.equal(st.rooms.length, 36, `${name}: migrated room count must be 36`);
       assert.equal(sanityCheck(st), true, `${name}: sanityCheck after migration`);
       for (const r of st.rooms) {
         assert.deepEqual(Object.keys(r.furn).sort(), [...FURN_SLOTS].sort(), `${name}: room ${r.id} furn slots`);
@@ -155,7 +155,7 @@ test('ด่าน 1: คลังเซฟ v0.7.3 ครบทุกกรณ�
 
   // 8) วัดขนาด RR2. ช่วงท้ายเกม (วันที่ 42, 15 ห้อง, แชต 120 ข้อความ) ต้องสั้นกว่าเกณฑ์ Messenger (< 2,000 ตัวอักษร) และแยก error ชัดเจน
   const late = run('v1_full', 4044, E, { pos404: 2 });
-  assert.equal(late.rooms.length, 30);
+  assert.equal(late.rooms.length, 36);
   assert.equal(late.chat.length, 120);
   assert.equal(late.day, 42);
   const lateRR2 = exportSaveCode(late, { almanac: Object.keys(late.people), postcards: ['title_survivor'] });
@@ -166,7 +166,7 @@ test('ด่าน 1: คลังเซฟ v0.7.3 ครบทุกกรณ�
   assert.equal(lateImp.ok, true);
   assert.equal(lateImp.state.day, 42);
   assert.equal(lateImp.state.cash, late.cash);
-  assert.equal(lateImp.state.rooms.length, 30);
+  assert.equal(lateImp.state.rooms.length, 36);
   assert.equal(importSaveCode('https://bothklon.github.io/Nosy-Landlord/', E).error, IMPORT_ERROR_URL);
   assert.equal(importSaveCode(lateRR2.slice(0, -1), E).error, IMPORT_ERROR_TRUNCATED);
   assert.equal(importSaveCode(lateRR2.slice(0, 6) + (lateRR2[6] === 'a' ? 'b' : 'a') + lateRR2.slice(7), E).error, IMPORT_ERROR);
@@ -177,11 +177,12 @@ test('ด่าน 1: คลังเซฟ v0.7.3 ครบทุกกรณ�
 // ============================================================================
 test('ด่าน 2: ตรวจช่องโหว่ซื้อทับ-ขายคืน 50% (0 exploit), ระยะคืนทุนเฟอร์ฯ 11 ชิ้น, และ Endless 120 วันไม่ค้าง', () => {
   const econ = analyzeFurnitureEconomy(E);
-  assert.equal(econ.items.length, 23, 'ต้องมีเฟอร์นิเจอร์ครบ 23 ชิ้น');
+  assert.equal(econ.items.length, 27, 'ต้องมีเฟอร์นิเจอร์ครบ 27 ชิ้น');
   assert.deepEqual(econ.exploitPairs, [], 'ห้ามมีช่องโหว่ซื้อทับ-ขายคืน 50% ปั๊มเงิน');
   for (const it of econ.items) {
     assert.ok(it.cost > 0 && it.dailyRent > 0 && Number.isFinite(it.paybackDays), `bad economy for ${it.id}`);
-    assert.ok(it.paybackDays >= 14 && it.paybackDays <= 42, `payback out of reasonable range for ${it.id}: ${it.paybackDays}d`);
+    const maxPayback = E.F[it.id]?.tags?.includes('festive') ? 60 : 42;
+    assert.ok(it.paybackDays >= 14 && it.paybackDays <= maxPayback, `payback out of reasonable range for ${it.id}: ${it.paybackDays}d`);
   }
 
   // ตรวจสาย idle ต้องไม่รวยง่าย (median cash < 3000 และโดนตัดน้ำไฟ)

@@ -292,5 +292,46 @@
         "en": "Super minimalist! Happy on a reed mat and totally pet-free!"
       }
     }
-  }
+  },
+  "festiveReadings": [
+    {
+      "id": "festive_xmas_aura",
+      "season": "christmas",
+      "topic": "xmas_building_fortune",
+      "title": {
+        "th": "เปิดดวงหอพักรับคริสต์มาส",
+        "en": "Christmas Dorm Aura Reading"
+      },
+      "line": {
+        "th": "มาค่ะคุณลูกดวง! ฤกษ์คริสต์มาสปีนี้ดาวโชคลาภส่องตรงดาดฟ้าหอพอดี ถ้าแต่งไฟอุ่นๆ กับตั้งต้นสนรับลมหนาว เงินค่าเช่าจะไหลมาเทมา แถมลูกบ้านใจเย็นลงทั้งตึกเลยจ้า!",
+        "en": "Step right up, darling! This Christmas your lucky star shines right over the rooftop—hang warm lights and a pine tree, and rent flows in while the whole dorm chills out!"
+      }
+    },
+    {
+      "id": "festive_gift_karma",
+      "season": "christmas",
+      "topic": "gift_exchange_luck",
+      "title": {
+        "th": "เคล็ดลับจับฉลากไม่โดนกล่องแดง",
+        "en": "Anti-Red-Tin Gift Exchange Charm"
+      },
+      "line": {
+        "th": "น้องเจ้าของหอฟังอาจารย์นะ! ก่อนจับฉลากปีนี้ให้พกสีผึ้งเรียกทรัพย์ไว้ข้างตัว ไม่งั้นดวงมีเกณฑ์ได้คุกกี้กล่องแดงเปิดมาเจอเข็มกับด้ายจนดราม่าลั่นกลุ่มไลน์แน่ๆ ฮ่าๆ!",
+        "en": "Listen closely, landlord! Keep a lucky charm handy before tonight's gift draw, or fate says you'll unwrap a red cookie tin full of sewing needles and spark a group-chat riot!"
+      }
+    },
+    {
+      "id": "festive_newyear_fortune",
+      "season": "new_year",
+      "topic": "new_year_prosperity",
+      "title": {
+        "th": "เปิดดวงข้ามปี หอนี้มีเรื่องมีทรัพย์",
+        "en": "New Year Fortune: Drama & Prosperity"
+      },
+      "line": {
+        "th": "สวัสดีปีใหม่ล่วงหน้าจ้าคุณน้อง! ดวงหอปีหน้ามีเกณฑ์แขกเข้าไม่ขาดสาย เงินเข้ากระเป๋าหนักมือ แต่ระวังเสียงเพลงเคานต์ดาวน์จะดันเกจเพ่งเล็งพุ่ง เก็บตังค์สำรองค่าน้ำไฟไว้ให้ดีแล้วจะเฮงยาวๆ จ้า!",
+        "en": "Early Happy New Year, honey! Next year brings packed rooms and heavy wallets—just watch countdown noise pushing Police Heat up, keep utility cash ready, and you'll prosper all year!"
+      }
+    }
+  ]
 }

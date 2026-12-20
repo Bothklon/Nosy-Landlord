@@ -20,6 +20,16 @@ const bunting = () => {
   const rope = Array.from({ length: 4 }, (_, i) => `M${i * 150} 2q75 12 150 0`).join('');
   return `<svg viewBox="0 0 600 28" preserveAspectRatio="none" aria-hidden="true"><path d="${rope}" fill="none" stroke="${INK}" stroke-width="2"/>${d}</svg>`;
 };
+const xmasBunting = () => {
+  const col = [RED, TEAL, GOLD], n = 24, w = 600 / n;
+  let d = '';
+  for (let i = 0; i < n; i++) {
+    const x = i * w, u = (i % 6 + .5) / 6, y = 3 + 10 * 4 * u * (1 - u) / 2;
+    d += `<path d="M${x + 3} ${y}h${w - 6}l-${(w - 6) / 2} 15z" fill="${col[i % 3]}" stroke="${INK}" stroke-width="1"/><circle cx="${x + w / 2}" cy="${y + 2}" r="2.6" fill="${col[(i + 2) % 3]}" stroke="${INK}" stroke-width=".9"/>`;
+  }
+  const rope = Array.from({ length: 4 }, (_, i) => `M${i * 150} 3q75 11 150 0`).join('');
+  return `<svg viewBox="0 0 600 26" preserveAspectRatio="none" aria-hidden="true"><path d="${rope}" fill="none" stroke="${INK}" stroke-width="2"/>${d}</svg>`;
+};
 const puddles = `<svg viewBox="0 0 900 14" preserveAspectRatio="none" aria-hidden="true">${[[90, 70], [270, 48], [430, 84], [640, 56], [800, 74]].map(([x, r]) => `<ellipse cx="${x}" cy="8" rx="${r}" ry="5" fill="#7fa3ad"/><path d="M${x - r * .5} 6h${r * .55}" stroke="#cfe0dd" stroke-width="1.6"/>`).join('')}</svg>`;
 const heatLines = '<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22q12.5-12 25 0t25 0 25 0 25 0 25 0 25 0 25 0 25 0 25 0 25 0 25 0 25 0" fill="none" stroke="#b5562a" stroke-width="3"/></svg>';
 
@@ -34,6 +44,12 @@ function seasonFx(scene) {
   if (id === 'rain') { add(world, 'jz-puddle', puddles); add(scene, 'jz-rain', '<i></i>'); }
   if (id === 'siren') add(scene, 'jz-siren', '<i></i><i class="b"></i>');
   if (id === 'fest') { add(scene, 'jz-flags', bunting()); add(scene, 'jz-notes', `<i>${NOTE(HI, true)}</i><i class="b">${NOTE(CREAM)}</i><i class="c">${NOTE('#d98a6a', true)}</i>`); }
+}
+function xmasFx(scene) {
+  if (scene.dataset.xmas !== '1' && document.body.dataset.xmas !== '1') return;
+  scene.classList.add('jz-xmas');
+  add(scene, 'jz-snow', '<i></i>');
+  add($('.bld', scene) || scene, 'jz-xmas-flags', xmasBunting());
 }
 function outageFx(scene) {
   const t = $('.outage-bar b')?.textContent; if (!t) return;
@@ -84,7 +100,7 @@ function moneyFx() {
 }
 function paint() {
   const scene = $('#app .scene');
-  if (scene && !scene.dataset.jz) { scene.dataset.jz = 1; seasonFx(scene); outageFx(scene); cutFx(scene); roomFx(scene); }
+  if (scene && !scene.dataset.jz) { scene.dataset.jz = 1; seasonFx(scene); xmasFx(scene); outageFx(scene); cutFx(scene); roomFx(scene); }
   moneyFx();
 }
 const app = $('#app');

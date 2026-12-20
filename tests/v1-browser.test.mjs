@@ -312,8 +312,8 @@ test('ด่าน 5: เบราว์เซอร์จริง 360×740, 39
       const svgPreviews = furnBtns.filter(b => b.querySelector('svg')).length;
       return { count: furnBtns.length, svgPreviews, over: d.scrollWidth > d.clientWidth + 1 };
     })()`);
-    assert.equal(tabComf.count, 17, 'แท็บแต่งห้องต้องมีเฟอร์นิเจอร์ครบ 17 ชิ้น');
-    assert.equal(tabComf.svgPreviews, 17, 'เฟอร์นิเจอร์ทั้ง 17 ชิ้นต้องมีภาพพรีวิว SVG');
+    assert.equal(tabComf.count, 21, 'แท็บแต่งห้องต้องมีเฟอร์นิเจอร์ครบ 21 ชิ้น');
+    assert.equal(tabComf.svgPreviews, 21, 'เฟอร์นิเจอร์ทั้ง 21 ชิ้นต้องมีภาพพรีวิว SVG');
     assert.equal(tabComf.over, false, 'หน้าต่างห้องแท็บแต่งห้องล้นขอบ 360px');
     await snap('04_room_comfort_11furn_360');
 

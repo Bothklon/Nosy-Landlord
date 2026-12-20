@@ -134,14 +134,16 @@ test('เซฟเก่า v0.7.0 / v0.7.1 ที่ไม่มีช่อง
   assert.equal(E.load(JSON.stringify({ ...saved, evicted: 'yes' })), null, 'ค่า evicted ผิดชนิดต้องไม่ผ่าน');
 });
 
-test('whatsNew.json ตรงกับ version.json มีครบเรื่องเด่น V.1.3 และไม่มีคำต้องห้าม', () => {
+test('whatsNew.json ตรงกับ version.json มีครบเรื่องเด่น V.1.4 และไม่มีคำต้องห้าม', () => {
   const ver = JSON.parse(fs.readFileSync(new URL('../version.json', import.meta.url), 'utf8')).version;
   const wn = JSON.parse(fs.readFileSync(new URL('../data/whatsNew.json', import.meta.url), 'utf8'));
   assert.equal(wn.version, ver);
   const txt = wn.items.join('\n');
-  assert.ok(txt.includes('4 ฤดูกาล') && txt.includes('วันที่ 15'), 'ต้องมีเรื่องฤดูกาล');
-  assert.ok(txt.includes('ซ่อมด่วน'), 'ต้องมีเรื่องของพัง');
-  assert.ok(txt.includes('บอกลา'), 'ต้องมีเรื่องลูกบ้านบอกลา');
+  assert.ok(txt.includes('ชั้น 6') && txt.includes('ดาดฟ้า'), 'ต้องมีเรื่องชั้น 6 และดาดฟ้า');
+  assert.ok(txt.includes('หิมะตก') && txt.includes('คริสต์มาส'), 'ต้องมีเรื่องธีมคริสต์มาส');
+  assert.ok(txt.includes('จ้อน') && txt.includes('น้องลดา'), 'ต้องมีเรื่องจ้อน×น้องลดา');
+  assert.ok(txt.includes('ยึดหอ'), 'ต้องมีเรื่องปรับบาลานซ์ยึดหอ');
+  assert.ok(Array.isArray(wn.items_en) && wn.items_en.length >= 5, 'ต้องมีโน้ตภาษาอังกฤษครบ');
   assert.ok(!/โยม|ครับ|ค่ะ|Rent & Rumors/i.test(txt), 'โน้ตต้องเป็นกลางและไม่มีคำต้องห้าม');
 });
 

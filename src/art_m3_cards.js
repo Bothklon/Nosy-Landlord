@@ -89,6 +89,11 @@ export function reportCard28SVG(opts = {}) {
   const roomMap = new Map((opts.rooms || []).map(rm => [String(rm.code), rm]));
   const unbuilt = new Set((opts.unbuiltRooms || []).map(String));
   const pos404 = resolvePos404(opts, roomMap);
+  const hasFloor6 = ['601', '602', '603'].some(code => {
+    const rm = roomMap.get(code);
+    return rm && rm.built !== false && !unbuilt.has(code);
+  });
+  const planTitle = hasFloor6 ? 'ผังตึก 6 ชั้น 18 ห้องสุดท้าย' : 'ผังตึก 5 ชั้น 15 ห้องสุดท้าย';
   const floor4 = pos404 === 1 ? ['404', '402', '403']
     : pos404 === 3 ? ['401', '402', '404']
       : ['401', '404', '403'];
@@ -167,7 +172,7 @@ export function reportCard28SVG(opts = {}) {
   </g>
 
   <!-- ผังตึก 5 ชั้น 15 ห้องสุดท้าย (y=216..540) -->
-  <text x="270" y="227" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#5a3a26">ผังตึก 5 ชั้น 15 ห้องสุดท้าย (404 ช่อง${pos404 === 1 ? 'ซ้าย' : pos404 === 3 ? 'ขวา' : 'กลาง'})</text>
+  <text x="270" y="227" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#5a3a26">${planTitle} (404 ช่อง${pos404 === 1 ? 'ซ้าย' : pos404 === 3 ? 'ขวา' : 'กลาง'})</text>
   <rect x="40" y="236" width="460" height="304" rx="10" fill="#efe4cc" stroke="#c9b38c" stroke-width="2"/>
   ${grid}
 

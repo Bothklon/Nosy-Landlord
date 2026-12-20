@@ -386,7 +386,7 @@ function compactPackageV2(s, { almanac = [], postcards = [], tampered = false, t
     const t = r.tenantId ? encId(r.tenantId) : null;
     const u = r.upgrades?.length ? r.upgrades.map(encId) : 0;
     const fArr = r.furn ? FURN_SLOTS.map(k => (r.furn[k] ? encId(r.furn[k]) : -1)) : null;
-    const f = fArr && fArr.some(x => x >= 0) ? fArr : 0;
+    const f = fArr && fArr.some(x => x !== -1) ? fArr : 0;
     const b = r.broken || 0;
     const l = r.left ? [encId(r.left.id), encId(r.left.why), r.left.day] : 0;
     const pt = r.partnerId ? encId(r.partnerId) : 0; // V.1.1 คู่แฟนกัน: คนย้ายเข้าห้องนี้ (ช่องที่ 7 ของแถว ไม่มี = ห้องเดี่ยว)
@@ -500,6 +500,9 @@ function compactPackageV2(s, { almanac = [], postcards = [], tampered = false, t
   if (s.lastOutageDay != null || s.lastGraduationDay != null || s.lastBlameShiftDay != null || s.lastHighPeaceVisitorDay != null) put(57, [s.lastOutageDay ?? 0, s.lastGraduationDay ?? 0, s.lastBlameShiftDay ?? -99, s.lastHighPeaceVisitorDay ?? -99]);
   if (s.graduation) put(58, [encId(s.graduation.id), s.graduation.room]);
   if (s.lastHighPeaceVisitorId) put(59, encId(s.lastHighPeaceVisitorId));
+  // V1.4 ตัวนับค้างค่าน้ำไฟและวันเงินติดลบ (แท็กต่อท้าย 60-61 เซฟเก่าไม่มีจะเติม 0 ใน migrateSaveV13)
+  if (s.utilUnpaidWeeks) put(60, s.utilUnpaidWeeks);
+  if (s.negCashDays) put(61, s.negCashDays);
   return [core, kv];
 }
 
@@ -687,6 +690,8 @@ function expandPackageV2(raw) {
       case 57: if (Array.isArray(val)) [state.lastOutageDay, state.lastGraduationDay, state.lastBlameShiftDay, state.lastHighPeaceVisitorDay] = val; break;
       case 58: if (Array.isArray(val)) state.graduation = { id: decId(val[0]), room: val[1] }; break;
       case 59: state.lastHighPeaceVisitorId = decId(val); break;
+      case 60: state.utilUnpaidWeeks = val; break;
+      case 61: state.negCashDays = val; break;
       default: break;
     }
   }
@@ -711,6 +716,8 @@ export function sanityCheck(s) {
   }
   if (s.pos404 !== undefined && ![1, 2, 3].includes(s.pos404)) return false;
   if (s.unlock404Day !== undefined && s.unlock404Day !== null && (!Number.isInteger(s.unlock404Day) || s.unlock404Day < 1)) return false;
+  if (s.utilUnpaidWeeks !== undefined && (!Number.isInteger(s.utilUnpaidWeeks) || s.utilUnpaidWeeks < 0)) return false;
+  if (s.negCashDays !== undefined && (!Number.isInteger(s.negCashDays) || s.negCashDays < 0)) return false;
   if (Array.isArray(s.rooms)) {
     for (const r of s.rooms) {
       if (!r || typeof r !== 'object') return false;

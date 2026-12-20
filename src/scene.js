@@ -8,6 +8,7 @@ import {
   sealed404Art,
   lobbyArt,
   lobbySlotArt,
+  rooftopArt,
   furnPreview,
   eventScene,
   eventStamp,
@@ -192,4 +193,4 @@ export const oracleStall = () => `<svg class="stall" viewBox="0 38 170 172" aria
 ${r(42, 130, 14, 18, CR)}${r(58, 132, 14, 18, CR)}${r(43, 132, 12, 4, '#8b2626')}${r(59, 134, 12, 4, '#4a6b5d')}${c(126, 134, 11, '#bcd9d6')}${c(122, 130, 3, '#fff')}${r(116, 143, 20, 5, GO)}</g>
 </svg>`;
 
-export { sealed404Art, lobbyArt, lobbySlotArt, furnPreview, eventScene, eventStamp, icon };
+export { sealed404Art, lobbyArt, lobbySlotArt, rooftopArt, furnPreview, eventScene, eventStamp, icon };

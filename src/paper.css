@@ -245,6 +245,10 @@ body.upd #app{height:calc(100dvh - 66px - env(safe-area-inset-bottom))}
 .world:has(.rooms[style*="--fl:3"]){--fh:clamp(108px,calc((100cqh - 66px)/4),220px)!important}
 .world:has(.rooms[style*="--fl:4"]){--fh:clamp(108px,calc((100cqh - 74px)/4.96),180px)!important}
 .world:has(.rooms[style*="--fl:5"]){--fh:clamp(108px,calc((100cqh - 82px)/5.94),150px)!important}
+.world:has(.rooms[style*="--fl:6"]){--fh:clamp(108px,calc((100cqh - 90px)/6.92),132px)!important}
+/* ชั้นดาดฟ้าส่วนกลาง (v1.4.0): วางเหนือป้าย .roof และสเกลตาม --fh เพื่อให้ตึก 6 ชั้น+ดาดฟ้าซูมพอดีจอ 9:16 */
+.rooftop-deck{display:block;width:100%;height:calc(var(--fh)*.96);overflow:hidden;position:relative;z-index:1}
+.rooftop-deck svg{display:block;width:100%;height:100%}
 
 /* หน้าเล่นตอนเช้า: ตึกเต็มจอ + 3 ปุ่มล่าง + ลิ้นชักคนขอเช่า */
 .day-dock{display:flex;gap:6px;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}.day-dock button{flex:1;min-height:48px;margin:0;font-size:15px;line-height:1.35;position:relative}
@@ -308,6 +312,12 @@ header .g.money{background:#e6dcbc!important;box-shadow:0 2px 0 #8a6424!importan
 /* ห้องในโหมดดูทั้งตึกต้องกว้างกว่าสูง (กว้าง:สูง ≥ 1.4) และชั้นรับรองสูงตามสัดส่วนภาพ 400x160 ไม่มีพื้นที่ว่างล่าง */
 .world{--lh:calc(var(--rw)*.4)!important}
 .world{--lh:var(--fh)!important}
+.world:has(.rooms[style*="--fl:6"]):has(.rooftop-deck){--fh:clamp(132px,calc((100cqh - 90px)/6.92),142px)!important;--lh:calc(var(--fh)*.54)!important}
+.world:has(.rooms[style*="--fl:6"]) .rooftop-deck{height:calc(var(--fh)*.94)}
+.world:has(.rooms[style*="--fl:6"]):has(.rooftop-deck) .roof{height:22px}
+.world:has(.rooms[style*="--fl:6"]):has(.rooftop-deck) .rooms{gap:3px;padding:3px}
+.world:has(.rooms[style*="--fl:6"]):has(.rooftop-deck) .lobby-row{padding:0 3px 6px}
+.world:has(.rooms[style*="--fl:6"]):has(.rooftop-deck) .bld{padding-bottom:24px}
 
 .season-b{display:inline-flex;align-items:center;gap:4px;min-height:44px;min-width:44px;padding:0 8px;margin-right:6px;font:inherit;font-size:14px;line-height:1.35;background:#f4ecd8;color:#3a2a18;border:2px solid #3a2a18;border-radius:3px;box-shadow:2px 2px 0 #3a2a18}
 .outage-bar{display:flex;align-items:center;gap:6px;margin-top:5px;padding:4px 6px;font-size:14px;line-height:1.35;background:#fbe3c4;color:#5a1a10;border:2px solid #b33;border-radius:2px;box-shadow:2px 2px 0 #3a2a18}.outage-bar span{flex:1;min-width:0}.outage-bar button{min-height:44px;font-size:14px;white-space:nowrap}
@@ -315,8 +325,11 @@ header .g.money{background:#e6dcbc!important;box-shadow:0 2px 0 #8a6424!importan
 
 /* ปุ่มสลับซูม: แถบของตัวเองเหนือพื้นที่ตึก จึงไม่ทับห้อง */
 .scene:has(.zoom-pm) .view{top:58px}
+.scene.overview:has(.rooms[style*="--fl:6"]):has(.rooftop-deck) .view{top:10px}
 .zoom-pm{position:absolute;top:6px;right:8px;z-index:4}
 .zoom-pm button{display:inline-flex;align-items:center;gap:6px;min-width:44px;height:44px;min-height:44px;margin:0;padding:0 10px;font-size:15px;line-height:1.35;font-weight:700;background:var(--pap);color:var(--ink);border-radius:3px;box-shadow:0 3px 0 #8a6424}
+.zoom-pm button:focus{outline:none}
+.zoom-pm button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .zoom-pm button:active{transform:translateY(2px);box-shadow:0 1px 0 #8a6424}
 /* ดูทั้งตึก: ย่อทั้งก้อนด้วย scale(k) ค่าเดียว (ui.js fitZoom) ห้ามแก้ขนาด เลย์เอาต์ หรือซ่อนของในห้องที่นี่ */
 .zoomer{display:contents}.zoomer>.world{transform-origin:0 0}
