@@ -112,7 +112,7 @@ test('ตึก 5 ชั้น 15 ห้อง + สุ่มตำแหน่�
   for (let seed = 1; seed <= 40; seed++) {
     const s = E.newGame('ตึก5ชั้น', seed);
     seenPos.add(s.pos404);
-    assert.equal(s.rooms.length, 30);
+    assert.equal(s.rooms.length, 36);
     const nb = E.neighborsOf(s);
     for (const a in nb) for (const d in nb[a]) assert.equal(nb[nb[a][d]][opp[d]], a);
     const col404 = E.layoutOf(s)['404'].col;
@@ -162,7 +162,7 @@ test('แยก 2 หมวดอัปเกรดห้อง + เฟอร�
   const comf = Object.values(E.U).filter(u => u.cat === 'room' && u.subcat === 'comfort');
   assert.equal(def.length, 5);
   assert.equal(comf.length, 2);
-  assert.equal(Object.keys(E.F).length, 23);
+  assert.equal(Object.keys(E.F).length, 27);
   assert.deepEqual(FURN_SLOTS, ['bed', 'ac', 'desk', 'decor', 'sofa', 'kitchen']);
 
   const s = E.newGame('หอเฟอร์', 3); s.cash = 50000;
@@ -278,7 +278,7 @@ test('SAVE_VERSION 4 -> 5 migration + RR1. export/import ของ v0.7.3 ใช
   const st = u1.state;
   assert.equal(st.saveVersion, 6);
   assert.equal(st.pos404, 2); // เซฟเก่าคง 404 ช่องกลาง
-  assert.equal(st.rooms.length, 30);
+  assert.equal(st.rooms.length, 36);
   assert.equal(st.open404, true);
   assert.ok(st.building.includes('floor_4'), 'เคยซื้อ 404 ต้องปลดชั้น 4 ฟรี');
   assert.ok(st.building.includes('parcel_booth') && st.building.includes('guard_booth'), 'เคยซื้อชุดรวมต้องได้ทั้ง parcel_booth และ guard_booth');
@@ -292,7 +292,7 @@ test('SAVE_VERSION 4 -> 5 migration + RR1. export/import ของ v0.7.3 ใช
   assert.equal(imp1.ok, true);
   assert.equal(imp1.format, 'RR1');
   assert.equal(imp1.state.saveVersion, 6);
-  assert.equal(imp1.state.rooms.length, 30);
+  assert.equal(imp1.state.rooms.length, 36);
   assert.equal(imp1.state.pos404, 2);
   assert.ok(imp1.state.building.includes('floor_4') && imp1.state.building.includes('guard_booth'));
 
@@ -355,7 +355,7 @@ test('ช่วง 1: ปีกห้อง 4-6 ซื้อเพิ่มท�
   const back = E.load(JSON.stringify(old));
   assert.ok(back);
   assert.equal(back.saveVersion, 6);
-  assert.equal(back.rooms.length, 30);
+  assert.equal(back.rooms.length, 36);
   assert.equal(back.rooms[0].tenantId, 'ek');
 });
 
@@ -417,11 +417,99 @@ test('ช่วง 3: เฟอร์ 6 ช่อง มุมโซฟา/ค�
   assert.equal(re.rooms.find(r => r.id === '101').furn.kitchen, 'kitchen_corner');
 });
 
-test('วิศวกร: ต่อชั้น/ปีกลด 20% เมื่ออยู่ในหอ', async () => {
+test('วิศวกร: ต่อชั้น/ปีก/ดาดฟ้าลด 20% เมื่ออยู่ในหอ', async () => {
   const s = E.newGame('หอวิศวกร', 4);
   const uid = Object.keys(E.U).find(k => /^(floor_|wing_)/.test(k));
   const full = E.U[uid].cost;
   assert.equal(E.buildCost(s, uid), full);
   const r = s.rooms.find(r => !r.tenantId && !r.part); r.tenantId = 'engineer';
   assert.equal(E.buildCost(s, uid), Math.round(full * 0.8 / 100) * 100);
+  assert.equal(E.buildCost(s, 'rooftop'), Math.round(E.U.rooftop.cost * 0.8 / 100) * 100);
+});
+
+test('v1.4.0: ชั้น 6 (601-606 +15% rent) + ดาดฟ้า + พร็อพ 3 ชิ้น + บัฟหมอดู + bankrupt + เซฟเก่า v1.3.2', () => {
+  const s = E.newGame('ตึกหกชั้น', 42);
+  s.cash = 500000;
+  // prereq chain: floor_3 -> floor_4 -> floor_5 -> floor_6 -> wing_6 & rooftop -> 3 props
+  assert.equal(E.buyB(s, 'floor_6').ok, false);
+  assert.ok(E.buyB(s, 'floor_3').ok && E.buyB(s, 'floor_4').ok && E.buyB(s, 'floor_5').ok);
+  assert.equal(E.buyB(s, 'wing_6').ok, false);
+  assert.equal(E.buyB(s, 'rooftop').ok, false);
+  assert.ok(E.buyB(s, 'floor_6').ok);
+  for (const id of ['601', '602', '603']) assert.equal(E.isOpen(s, id), true);
+  assert.equal(E.isOpen(s, '604'), false);
+  assert.ok(E.buyB(s, 'wing_6').ok);
+  for (const id of ['604', '605', '606']) assert.equal(E.isOpen(s, id), true);
+
+  // adjacency แนวตั้ง 501<->601 และแนวนอน 601<->602<->603<->604
+  const nb = E.neighborsOf(s);
+  assert.equal(nb['501'].up, '601');
+  assert.equal(nb['601'].down, '501');
+  assert.equal(nb['502'].up, '602');
+  assert.equal(nb['503'].up, '603');
+  assert.equal(nb['601'].right, '602');
+  assert.equal(nb['602'].right, '603');
+  assert.equal(nb['603'].right, '604');
+
+  // โบนัสค่าเช่าชั้น 6 +15%
+  E.room(s, '101').tenantId = 'dr_ton';
+  const rentF1 = E.rentOf(s, 'dr_ton');
+  E.room(s, '101').tenantId = null;
+  E.room(s, '601').tenantId = 'dr_ton';
+  const rentF6 = E.rentOf(s, 'dr_ton');
+  assert.ok(rentF6 > rentF1, `ชั้น 6 ควรได้ค่าเช่าสูงกว่าชั้น 1 (${rentF6} vs ${rentF1})`);
+
+  // ดาดฟ้า + พร็อพ 3 ชิ้น + crowdDrag
+  assert.equal(E.crowdDrag(15, false), -3);
+  assert.equal(E.crowdDrag(15, true), -1);
+  assert.equal(E.buyB(s, 'rooftop_xmas_tree').ok, false);
+  assert.ok(E.buyB(s, 'rooftop').ok);
+  assert.ok(E.buyB(s, 'rooftop_xmas_tree').ok);
+  assert.ok(E.buyB(s, 'rooftop_cocoa_stall').ok);
+  assert.ok(E.buyB(s, 'rooftop_stage_lights').ok);
+  assert.ok(E.buyB(s, 'oracle_stall_upgrade').ok);
+
+  // ทดสอบผลคืนเดียว: ซุ้มหมอดู (+390, -1 heat), โกโก้ (+600, mood +1), ต้นสน (-1 heat)
+  E.info(s, 'dr_ton').mood = 50;
+  s.heat = 30;
+  const cashBefore = s.cash;
+  s.phase = 'evening'; s.incidents = []; s.visitor = null; s.bill = null;
+  assert.ok(E.endDay(s).ok);
+  assert.ok(s.cash >= cashBefore + rentF6 + 390 + 600, 'รายได้ซุ้มหมอดู +390 และโกโก้ +600 ต้องเข้า');
+  assert.ok(s.heat <= 30 - (E.B.dailyCool + 1 + 1), 'ต้นสนและซุ้มหมอดูต้องช่วยลดเพ่งเล็งเพิ่ม');
+
+  // ทดสอบแพ้ bankrupt เมื่อค้างค่าน้ำไฟ 2 สัปดาห์ติด (idle exploit fix)
+  const b = E.newGame('หอปล่อยร้าง', 100);
+  b.cash = 0; b.day = 7; b.phase = 'evening'; b.incidents = []; b.visitor = null; b.bill = null;
+  assert.ok(E.endDay(b).ok);
+  assert.equal(b.utilUnpaidWeeks, 1);
+  assert.notEqual(b.result, 'bankrupt', 'ค้างสัปดาห์แรกยังไม่แพ้');
+  b.cash = 0; b.day = 14; b.phase = 'evening'; b.incidents = []; b.visitor = null; b.bill = null;
+  assert.ok(E.endDay(b).ok);
+  assert.equal(b.utilUnpaidWeeks, 2);
+  assert.equal(b.result, 'bankrupt', 'ค้างค่าน้ำไฟ 2 สัปดาห์ติดต้องแพ้ bankrupt');
+
+  // ทดสอบแพ้ bankrupt เมื่อเงินติดลบ 14 วันติด
+  const b2 = E.newGame('หอติดลบ', 101);
+  b2.cash = -100; b2.negCashDays = 13; b2.day = 15; b2.phase = 'evening'; b2.incidents = []; b2.visitor = null; b2.bill = null;
+  assert.ok(E.endDay(b2).ok);
+  assert.equal(b2.result, 'bankrupt');
+
+  // ทดสอบ RR2. round-trip กับ utilUnpaidWeeks + negCashDays + เซฟ v1.3.2 เก่า (30 ห้อง ไม่มีฟิลด์ใหม่)
+  const v132 = JSON.parse(JSON.stringify(E.newGame('เซฟ132', 77)));
+  v132.rooms = v132.rooms.slice(0, 30);
+  delete v132.utilUnpaidWeeks; delete v132.negCashDays;
+  const loaded132 = E.load(JSON.stringify(v132));
+  assert.ok(loaded132);
+  assert.equal(loaded132.rooms.length, 36);
+  assert.equal(loaded132.utilUnpaidWeeks, 0);
+  assert.equal(loaded132.negCashDays, 0);
+
+  s.utilUnpaidWeeks = 1;
+  const rr2 = exportSaveCode(s);
+  const imp = importSaveCode(rr2, E);
+  assert.equal(imp.ok, true);
+  assert.equal(imp.state.utilUnpaidWeeks, 1);
+  assert.ok(imp.state.building.includes('floor_6') && imp.state.building.includes('rooftop'));
+  assert.equal(sanityCheck(imp.state), true);
 });

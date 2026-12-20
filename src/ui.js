@@ -3,7 +3,7 @@ import { loadCharacterEnvelopes } from './characters.js';
 import { packLocalSave, unpackLocalSave, exportSaveCode, importSaveCode, TAMPER_BADGE, IMPORT_ERROR } from './save.js';
 import { syncScene, cycleAudioMode, playSfx, playLifeSfx, playCaseSfx, hasSfx, getState as audioState } from './audio.js';
 import { guardYardArt } from './art_v1.js';
-import { portrait, oracleArt, furnPreview, lobbyArt, eventScene, eventStamp, icon, v4CharImg } from './art.js';
+import { portrait, oracleArt, furnPreview, lobbyArt, rooftopArt, eventScene, eventStamp, icon, v4CharImg } from './art.js';
 import { roomArt, sky, street } from './scene.js';
 import { FURN_FIT_V1 } from './art_v1.js';
 import { doll, face } from './dolls.js';
@@ -11,7 +11,7 @@ import { oraclePO } from './oraclePO.js';
 import { reportCard42SVG } from './art_m3_cards.js';
 import { visitorDoll, visitorFace } from './art_m2_visitors.js';
 const PO_URL = 'https://bothklon.github.io/Paper-Oracle/', AKEY = 'rentrumors.almanac', BUG_URL = 'https://github.com/Bothklon/Nosy-Landlord/issues/new';
-const SPOT_KEY = 'rentrumors.spotDay1.v1', TIPS_KEY = 'rentrumors.tips.v1', ZOOM_KEY = 'rentrumors.zoom.v1';
+const SPOT_KEY = 'rentrumors.spotDay1.v1', TIPS_KEY = 'rentrumors.tips.v1', ZOOM_KEY = 'rentrumors.zoom.v1', XMAS_KEY = 'rentrumors.xmas.v1';
 const poLink = `<a class="po" href="${PO_URL}" target="_blank" rel="noopener">แวะไปตำหนักใหญ่</a>`;
 const KEY = 'rentrumors.save.v2', $ = q => document.querySelector(q), app = $('#app'), dlg = $('#dlg');
 const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -25,7 +25,10 @@ const leftTxt = r => r.left && E.T[r.left.id] ? E.T[r.left.id].name + ' ' + (E.L
 let E, s = null, placing = null, held = null, chatOpen = true, deskOpen = true, popped = true, tampered = false, pendingImport = null;
 // โหมดซูมเป็นค่าของเครื่อง ไม่อยู่ในเซฟ: 'out' = ดูทั้งตึก
 const loadZoom = () => { try { return localStorage.getItem(ZOOM_KEY) === 'out'; } catch { return false; } };
-let zoomOverview = loadZoom(), shown404Day = -1, lastCaseKey = '', appVersion = '1.0.0', spotSkipOracle = false;
+const isXmasCalendar = (d = new Date()) => (d.getMonth() === 11 && d.getDate() >= 20) || (d.getMonth() === 0 && d.getDate() <= 5);
+const loadXmas = () => { try { const v = localStorage.getItem(XMAS_KEY); return v === '1' ? true : v === '0' ? false : isXmasCalendar(); } catch { return isXmasCalendar(); } };
+let zoomOverview = loadZoom(), xmasMode = loadXmas(), shown404Day = -1, lastCaseKey = '', appVersion = '1.0.0', spotSkipOracle = false;
+const syncXmas = () => { if (typeof document !== 'undefined') document.body.dataset.xmas = xmasMode ? '1' : '0'; if (s) s.xmasMode = xmasMode; };
 const store = { get() { try { return localStorage.getItem(KEY); } catch { return null; } }, set(g = s, t = tampered) { try { localStorage.setItem(KEY, packLocalSave(g, t)); } catch { toast('เครื่องนี้บันทึกเกมไม่ได้'); } } };
 function toast(t) { const e = $('#toast'), h = $('header'); e.style.top = (h ? Math.max(12, h.getBoundingClientRect().bottom + 6) : 12) + 'px'; // วางใต้แถบสถานะ ไม่บังหลอด และไม่ลงไปบังปุ่มตัดสินด้านล่าง
   e.replaceChildren(...String(t).split(/ {2,}/).map(p => { if (p.length > 18) return document.createTextNode(p + ' '); const w = document.createElement('span'); w.className = 'w'; w.textContent = p; return w; })); e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2600); }
@@ -189,7 +192,7 @@ function askBar() {
 // V.1.1 แฟนกันย้ายมาอยู่ห้องเดียวกัน: การ์ดข้อเสนอตอนเช้า (ต้องกดดูผลเงินก่อนยืนยัน ไม่กดก็เล่นต่อได้)
 const cohabCards = () => s.tutorial ? '' : E.cohabOffers(s).map(o => `<article class="cohab paper"><h3>${esc(E.T[o.host].name)} กับ ${esc(E.T[o.mover].name)} ขอย้ายมาอยู่ด้วยกัน</h3><small>ห้อง ${o.moverRoom} จะว่าง 1 ห้อง · ค่าเช่าหาย ฿${fmt(o.moverRent)}/วัน จนกว่าจะมีคนใหม่</small>${btn('cohab:' + o.rid, 'ดูผลก่อนให้แฟนย้ายมาอยู่ด้วยกัน', 'go')}</article>`).join('');
 function morning() {
-  const zHint = !s.tutorial ? jitTip('zoom5Floors', E.TL?.systemHints?.zoom5Floors?.hint || 'กดปุ่มมุมขวาบนสลับดูตึก 5 ชั้นในทีเดียว') : '';
+  const zHint = !s.tutorial ? jitTip('zoom5Floors', E.TL?.systemHints?.zoom5Floors?.hint || 'กดปุ่มมุมขวาบนสลับดูทั้งตึกในทีเดียว') : '';
   return `<h2>คนมาขอเช่า</h2>${zHint}${s.applicants.length ? askBar() : ''}${s.news.map(n => n.startsWith('ประกาศหอ: ') ? `<p class="news board"><b>ประกาศหอ</b>${esc(n.slice(10))}</p>` : n.startsWith('สรุปเมื่อวาน: ') ? `<p class="news board"><b>สรุปเมื่อวาน</b>${esc(n.slice(14))}</p>` : `<p class="news">${esc(n)}</p>`).join('')}
   ${utilNote()}${cutCard()}${gradCard()}${cohabCards()}
   ${s.applicants.map(id => { const t = E.T[id], p = E.info(s, id), cross = t.origin === 'cross_paper_oracle', needG = t.roomPrefs?.minRoomGrade || 0; return `<article class="card paper ${placing === id ? 'sel' : ''}"><div class="face">${portrait(id, !known(id))}</div><div class="cb"><h3>${nm(id)}${cross ? `<span class="cross-tag" title="แขกจากตำหนักใหญ่">${icon('cross_badge', 14)}ตำหนักใหญ่</span>` : ''} <small>฿${fmt(E.dayRent(id))}/วัน</small></h3><p>${t.traits.join(', ')}${needG >= 2 ? ` · <span class="grade-pill g2">${icon('grade_2', 13)}สายหรู</span>` : ''}</p>
@@ -282,7 +285,7 @@ function postcard() {
 // ห้องที่ว่างตอนจบเกม พร้อมเหตุที่ลูกบ้านออก
 const gone = () => { const g = s.rooms.filter(r => !r.tenantId && r.left && E.T[r.left.id]); return g.length ? '<p class="news">ห้องว่างตอนจบ:<br>' + g.map(r => 'ห้อง ' + r.id + ': ' + esc(leftTxt(r))).join('<br>') + '</p>' : ''; };
 function over() {
-  const en = E.arc.endings, k = { win: 'victory_28', debt: 'gameover_bank', police: 'gameover_police' }[s.result];
+  const en = E.arc.endings, k = { win: 'victory_28', debt: 'gameover_bank', police: 'gameover_police', bankrupt: 'gameover_bankrupt' }[s.result] || 'gameover_bank';
   const h = en[k].title.th, p = en[k].subtitle.th;
   return `<div class="end paper"><h2>${h}</h2><p>${p}</p>${tampered ? `<p class="tamper-tag" role="note">${TAMPER_BADGE}</p>` : ''}<p>อยู่รอด ${Math.min(s.day, s.endless ? s.day : E.B.days)} วัน<br>จ่ายค่าน้ำค่าไฟ ฿${fmt(s.stats.util || 0)}${s.stats.cuts ? ` (โดนตัด ${s.stats.cuts} ครั้ง)` : ''} · บิลซ่อม ฿${fmt(s.stats.bills || 0)}<br>เงินเหลือ <b>฿${fmt(s.cash)}</b><br>เก็บค่าเช่าได้ ฿${fmt(s.stats.rent)}<br>ปรับเงิน ${s.stats.fines} ครั้ง ปั่น ${s.stats.stirs} ครั้ง<br>คอมโบที่เจอ ${s.stats.combos.length}/${E.combos.length}${s.endless ? '<br>อยู่รอดถึงวันที่ ' + s.day : ''}</p>${gone()}${s.result === 'win' ? `<p class="news">${esc(E.arc.endlessMode.unlockTitle.th)}<br>${esc(E.arc.endlessMode.desc.th)}</p>` + postcard() + btn('endless', 'เล่นต่อไม่รู้จบ', 'go') : ''}${btn('report', 'แชร์ใบสรุปเจ้าของหอ', 'go')}${btn('alm', 'ทำเนียบลูกบ้าน')}${btn('title', 'เปิดหอใหม่')}${coffeeBtn()}</div>`;
 }
@@ -517,11 +520,12 @@ const steadyJuice = () => requestAnimationFrame(() => {
 });
 function render() {
   if (!s) return title();
+  syncXmas();
   markSeen();
   const vis = visibleRooms(), flCount = new Set(vis.map(r => E.layoutOf(s)[r.id].floor)).size;
   const colCount = Math.max(3, ...vis.map(r => E.layoutOf(s)[r.id].col));
   const zoomBtn = `<div class="zoom-pm"><button type="button" data-act="${zoomOverview ? 'zoomin' : 'zoomout'}" aria-label="${zoomOverview ? 'ซูมเข้าทีละชั้น' : 'ซูมออก ดูทั้งตึก'}">${icon(zoomOverview ? 'zoom_in' : 'zoom_out', 26)}<span>${zoomOverview ? 'ซูมเข้า' : 'ทั้งตึก'}</span></button></div>`;
-  app.innerHTML = `${hud()}<div class="stage"><section class="scene ${s.phase === 'evening' ? 'night' : ''} ${zoomOverview ? 'overview' : ''}">${sky()}${zoomBtn}<div class="view" tabindex="0" aria-label="ตึก ปัดซ้ายขวาเพื่อดู"><div class="zoomer"><div class="world" style="--cols:${colCount}"><div class="lot l">${street('l')}<button class="oracle ${E.oracleOpen(s) ? '' : 'shut'}" data-act="oracle" aria-label="โต๊ะหมอดู">${oracleArt()}<b>${E.oracleOpen(s) ? 'หมอดู 200.-' : 'ปิดร้าน'}</b></button>${guardYardArt(E.has(s, 'guard_booth'))}</div><div class="bld"><div class="roof"><span>${esc(s.dormName)}</span></div><div class="rooms" style="--fl:${flCount}">${vis.map(roomHtml).join('')}</div>${lobbyArt(s.building)}</div><div class="lot r">${street('r')}${yard()}${s.visitor && s.phase === 'evening' ? `<div class="guest">${v4CharImg('visitor_' + s.visitor, 'full', 'main', 'visitor') || visitorDoll('visitor_' + s.visitor)}</div>` : ''}</div></div></div></div>${pan(-1)}${pan(1)}</section>${s.phase === 'evening' ? night() : s.phase === 'morning' ? day() : `<section class="panel">${s.phase === 'over' ? over() : tutDone()}</section>`}</div>`;
+  app.innerHTML = `${hud()}<div class="stage"><section class="scene ${s.phase === 'evening' ? 'night' : ''} ${zoomOverview ? 'overview' : ''}" data-xmas="${xmasMode ? '1' : '0'}">${sky()}${zoomBtn}<div class="view" tabindex="0" aria-label="ตึก ปัดซ้ายขวาเพื่อดู"><div class="zoomer"><div class="world" style="--cols:${colCount}"><div class="lot l">${street('l')}<button class="oracle ${E.oracleOpen(s) ? '' : 'shut'}" data-act="oracle" aria-label="โต๊ะหมอดู">${oracleArt()}<b>${E.oracleOpen(s) ? 'หมอดู 200.-' : 'ปิดร้าน'}</b></button>${guardYardArt(E.has(s, 'guard_booth'))}</div><div class="bld">${rooftopArt(s.building)}<div class="roof"><span>${esc(s.dormName)}</span></div><div class="rooms" style="--fl:${flCount}">${vis.map(roomHtml).join('')}</div>${lobbyArt(s.building)}</div><div class="lot r">${street('r')}${yard()}${s.visitor && s.phase === 'evening' ? `<div class="guest">${v4CharImg('visitor_' + s.visitor, 'full', 'main', 'visitor') || visitorDoll('visitor_' + s.visitor)}</div>` : ''}</div></div></div></div>${pan(-1)}${pan(1)}</section>${s.phase === 'evening' ? night() : s.phase === 'morning' ? day() : `<section class="panel">${s.phase === 'over' ? over() : tutDone()}</section>`}</div>`;
   const scene = $('.scene'); if (s.phase === 'evening' && chatOpen) scene.inert = true;
   tintFx(app);
   steadyJuice(); popped = false; mountView(); tutMount(); spotMount(); syncAudio(); lifeSfx(); caseSfxTrigger(); fresh = null;
@@ -559,7 +563,7 @@ function setDlg() {
   const modes = E.TL?.audioHints?.modes || { all: 'เปิดเสียงครบ', sfx: 'ปิดเฉพาะเพลง (เหลือเอฟเฟกต์)', off: 'ปิดเสียงทั้งหมด' };
   const modeTxt = modes[a.mode] || a.modeLabel || 'เสียง';
   const iphoneHint = E.TL?.audioHints?.iphoneSilentHint || 'iPhone ปิดสวิตช์ข้างเครื่อง เสียงจะเงียบ';
-  open(`<h2>ตั้งค่า</h2>${btn('mute', `${uiIco(SOUND_PATH[a.mode] || SOUND_PATH.all)}${esc(modeTxt)}<small>แตะเพื่อสลับ (ครบ → เฉพาะเอฟเฟกต์ → ปิด)</small>`, 'q')}<p class="audio-hint">${esc(iphoneHint)}</p>${btn('help', 'วิธีเล่น', 'q')}<h3>ย้ายเซฟข้ามเครื่อง</h3>${btn('savehelp', 'ดูภาพสอนเซฟ', 'q')}${btn('export', hasSave ? 'คัดลอกรหัส / บันทึกไฟล์เซฟ<small>ย้ายไปเล่นต่ออีกแอปหรืออีกเครื่อง</small>' : 'คัดลอกรหัส / บันทึกไฟล์เซฟ<small>ยังไม่มีเซฟในเครื่องนี้</small>', 'q', !hasSave)}${btn('import', 'นำเข้ารหัส / ไฟล์เซฟ<small>วางรหัสเซฟหรือเลือกไฟล์จากเครื่องเดิม</small>', 'q')}<p class="save-note" role="note">${SAVE_HINT}</p><h3>แจ้งบั๊ก / เสนอแนะ</h3>${btn('bug', 'แจ้งบั๊กหรือส่งข้อเสนอแนะ<small>คัดลอกข้อมูลรุ่นเกมอย่างปลอดภัย (ไม่มีข้อมูลลับ)</small>', 'q')}${s && s.phase !== 'over' ? btn('sure:tut', 'เล่นบทสอนอีกครั้ง') + btn('sure:new', 'เริ่มเกมใหม่', 'danger') : ''}${coffeeBtn()}`);
+  open(`<h2>ตั้งค่า</h2>${btn('mute', `${uiIco(SOUND_PATH[a.mode] || SOUND_PATH.all)}${esc(modeTxt)}<small>แตะเพื่อสลับ (ครบ → เฉพาะเอฟเฟกต์ → ปิด)</small>`, 'q')}<p class="audio-hint">${esc(iphoneHint)}</p>${btn('xmas', `ธีมคริสต์มาส: ${xmasMode ? 'เปิด' : 'ปิด'}<small>หิมะโปรยเบาๆ สายไฟเทศกาล และอีเวนต์คริสต์มาส</small>`, 'q')}${btn('help', 'วิธีเล่น', 'q')}<h3>ย้ายเซฟข้ามเครื่อง</h3>${btn('savehelp', 'ดูภาพสอนเซฟ', 'q')}${btn('export', hasSave ? 'คัดลอกรหัส / บันทึกไฟล์เซฟ<small>ย้ายไปเล่นต่ออีกแอปหรืออีกเครื่อง</small>' : 'คัดลอกรหัส / บันทึกไฟล์เซฟ<small>ยังไม่มีเซฟในเครื่องนี้</small>', 'q', !hasSave)}${btn('import', 'นำเข้ารหัส / ไฟล์เซฟ<small>วางรหัสเซฟหรือเลือกไฟล์จากเครื่องเดิม</small>', 'q')}<p class="save-note" role="note">${SAVE_HINT}</p><h3>แจ้งบั๊ก / เสนอแนะ</h3>${btn('bug', 'แจ้งบั๊กหรือส่งข้อเสนอแนะ<small>คัดลอกข้อมูลรุ่นเกมอย่างปลอดภัย (ไม่มีข้อมูลลับ)</small>', 'q')}${s && s.phase !== 'over' ? btn('sure:tut', 'เล่นบทสอนอีกครั้ง') + btn('sure:new', 'เริ่มเกมใหม่', 'danger') : ''}${coffeeBtn()}`);
 }
 function bugReportText() {
   const a = audioState();
@@ -663,7 +667,7 @@ function roomDlg(r) {
 }
 // ผลจริงในกติกา (ตรงกับ engine.js) แสดงใต้คำโปรยของแต่ละชิ้น
 const FXT = { sound1: 'เสียงเข้าห้องนี้ลดครึ่ง', sound2: 'เสียงเข้าห้องนี้เป็นศูนย์', secondhand_ac: 'ค่าเช่า +ราว 70/วัน · ไฟตก 25% ทุกวัน อารมณ์ -6', luxury_room: 'ค่าเช่า +ราว 210/วัน · อารมณ์ +3 ทุกวัน', vent: 'กลิ่นเข้าห้องนี้เป็นศูนย์', steel_lock: 'เพ่งเล็งจากห้องนี้ลดครึ่ง · กันเจ้าหนี้มาเคาะ', ghost_ward: 'เรื่องลี้ลับเข้าห้องนี้เป็นศูนย์',
-  floor_3: 'ได้ห้องเพิ่ม 3 ห้อง (301-303)', wing_1: 'ได้ห้องเพิ่ม 3 ห้อง (104-106)', wing_2: 'ได้ห้องเพิ่ม 3 ห้อง (204-206)', wing_3: 'ได้ห้องเพิ่ม 3 ห้อง (304-306)', wing_4: 'ได้ห้องเพิ่ม 3 ห้อง (405-407)', wing_5: 'ได้ห้องเพิ่ม 3 ห้อง (504-506)', attic_404: 'ได้ห้อง 404 และมีแขกพิเศษมาเคาะ', floor_4: 'ได้ 2 ห้องปกติทันที · ห้อง 404 เปิดเองใน 1-2 คืน', floor_5: 'ได้ห้องชั้น 5 เพิ่ม 3 ห้อง (501-503)', cctv_hallway: 'เพ่งเล็ง -2 ทุกวัน', coin_washer: 'เงิน +400 ทุกวัน', parcel_booth: 'สงบ +3 ทุกวัน · ไม่มีเรื่องพัสดุหาย', guard_booth: 'สงบ +2 · เพ่งเล็ง -1 ทุกวัน', oracle_stall_upgrade: 'หมอดูอยู่ถาวร · เงิน +300 ทุกวัน',
+  floor_3: 'ได้ห้องเพิ่ม 3 ห้อง (301-303)', wing_1: 'ได้ห้องเพิ่ม 3 ห้อง (104-106)', wing_2: 'ได้ห้องเพิ่ม 3 ห้อง (204-206)', wing_3: 'ได้ห้องเพิ่ม 3 ห้อง (304-306)', wing_4: 'ได้ห้องเพิ่ม 3 ห้อง (405-407)', wing_5: 'ได้ห้องเพิ่ม 3 ห้อง (504-506)', floor_6: 'ได้ห้องชั้น 6 เพิ่ม 3 ห้อง (601-603) ค่าเช่าพื้นฐาน +15%', wing_6: 'ได้ห้องปีกชั้น 6 เพิ่ม 3 ห้อง (604-606) ค่าเช่าพื้นฐาน +15%', rooftop: 'ลดความอึดอัดคนแน่น 2 หน่วย · เพดานสงบติดตัวเพิ่มเป็น 6/คืน', rooftop_xmas_tree: 'เพ่งเล็งเย็นลงเพิ่ม +1 ทุกคืน', rooftop_cocoa_stall: 'เงิน +600 ทุกวัน · อารมณ์ลูกบ้านทั้งตึก +1 ทุกคืน', rooftop_stage_lights: 'โบนัสสงบอีเวนต์เทศกาล +50% · ช่วงกวดขัน เพ่งเล็ง +1/คืน', attic_404: 'ได้ห้อง 404 และมีแขกพิเศษมาเคาะ', floor_4: 'ได้ 2 ห้องปกติทันที · ห้อง 404 เปิดเองใน 1-2 คืน', floor_5: 'ได้ห้องชั้น 5 เพิ่ม 3 ห้อง (501-503)', cctv_hallway: 'เพ่งเล็ง -2 ทุกวัน', coin_washer: 'เงิน +400 ทุกวัน', parcel_booth: 'สงบ +3 ทุกวัน · ไม่มีเรื่องพัสดุหาย', guard_booth: 'สงบ +2 · เพ่งเล็ง -1 ทุกวัน', oracle_stall_upgrade: 'หมอดูอยู่ถาวร · เงิน +390 · เพ่งเล็ง -1 ทุกวัน',
   peephole_glass: 'ถามคนมาขอเช่าได้ +1 ข้อ · ส่องเฉลยลูกบ้านวันละห้อง (เพ่งเล็ง +4)', burner_account: 'ปั่นแล้วไม่เสียความสงบ · เพ่งเล็งจากการปั่นครึ่งเดียว', free_ghost_mode: 'แกล้งตายครั้งที่ 2 ของวันเป็นต้นไปไม่เสียความสงบ', overcharge_utilities: 'ค่าเช่าทั้งตึก +25% · เพ่งเล็ง +3 ทุกวัน', blame_shift_skill: 'ตอนค่ำ ลดเพ่งเล็ง 10 แลกสงบ -4 · พักใช้ 3 วัน' };
 const g = (b) => `<svg viewBox="-3 -3 38 38" aria-hidden="true">${b}</svg>`, P = '#f4ecd8', K = '#6b4426';
 const ICO = {
@@ -677,6 +681,12 @@ const ICO = {
   floor_3: g(`<path d="M5 28V12l11-8 11 8v16z" fill="${P}" stroke="${K}" stroke-width="2"/><path d="M5 18h22" stroke="${K}"/><path d="M16 8v8M12 12h8" stroke="#2f7a6a" stroke-width="3"/>`),
   floor_4: g(`<path d="M5 28V10l11-7 11 7v18z" fill="${P}" stroke="${K}" stroke-width="2"/><path d="M5 16h22M5 22h22" stroke="${K}"/><path d="M16 7v7M12 10h8" stroke="#6d4e87" stroke-width="3"/>`),
   floor_5: g(`<path d="M5 28V8l11-6 11 6v20z" fill="${P}" stroke="${K}" stroke-width="2"/><path d="M5 14h22M5 20h22" stroke="${K}"/><path d="M16 5v6M13 8h6" stroke="#c99a3b" stroke-width="3"/>`),
+  floor_6: g(`<path d="M5 28V7l11-5 11 5v21z" fill="${P}" stroke="${K}" stroke-width="2"/><path d="M5 13h22M5 18h22M5 23h22" stroke="${K}"/><path d="M16 4v6M13 7h6" stroke="#8b2626" stroke-width="3"/>`),
+  wing_6: g(`<rect x="4" y="8" width="24" height="20" fill="${P}" stroke="${K}" stroke-width="2"/><path d="M12 8v20M20 8v20M4 18h24" stroke="${K}"/><path d="M16 3v5M13 5h6" stroke="#8b2626" stroke-width="2.5"/>`),
+  rooftop: g(`<path d="M4 26V14h24v12z" fill="${P}" stroke="${K}" stroke-width="2"/><path d="M3 14h26M7 14V9M16 14V9M25 14V9M7 10h18" stroke="${K}" stroke-width="2"/><circle cx="16" cy="5" r="2.5" fill="#c99a3b"/>`),
+  rooftop_xmas_tree: g(`<path d="M16 4l9 10h-4l6 9H5l6-9H7z" fill="#4a6b5d" stroke="${K}" stroke-width="2"/><rect x="14" y="23" width="4" height="5" fill="#6b4426"/><circle cx="16" cy="4" r="2.2" fill="#e8b54a"/>`),
+  rooftop_cocoa_stall: g(`<path d="M6 14h16v10a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4z" fill="#8b2626" stroke="${K}" stroke-width="2"/><path d="M22 16h3a3 3 0 0 1 0 6h-3" fill="none" stroke="${K}" stroke-width="2"/><path d="M11 10q2-3 0-5M16 10q2-3 0-5" fill="none" stroke="#c99a3b" stroke-width="2" stroke-linecap="round"/>`),
+  rooftop_stage_lights: g(`<path d="M4 8q12 6 24 0" fill="none" stroke="${K}" stroke-width="2"/><circle cx="8" cy="11" r="3" fill="#e8b54a" stroke="${K}" stroke-width="1.5"/><circle cx="16" cy="13" r="3" fill="#8b2626" stroke="${K}" stroke-width="1.5"/><circle cx="24" cy="11" r="3" fill="#4a6b5d" stroke="${K}" stroke-width="1.5"/><path d="M5 26h22" stroke="${K}" stroke-width="3"/>`),
   attic_404: g(`<path d="M4 18L16 5l12 13z" fill="#7a5a3a" stroke="${K}" stroke-width="2"/><rect x="12" y="12" width="8" height="6" fill="#ffe9a6"/><path d="M8 28c0-6 3-9 8-9s8 3 8 9l-3-2-2 2-3-2-3 2-2-2z" fill="${P}" stroke="${K}" stroke-width="1.5"/>`),
   cctv_hallway: g(`<path d="M4 10l18-4 3 8-18 4z" fill="${P}" stroke="${K}" stroke-width="2"/><circle cx="21" cy="11" r="2" fill="#b33"/><path d="M12 17l2 9h-6" stroke="${K}" stroke-width="2" fill="none"/>`),
   coin_washer: g(`<rect x="5" y="3" width="22" height="26" rx="3" fill="${P}" stroke="${K}" stroke-width="2"/><circle cx="16" cy="18" r="7" fill="#8fc4d6" stroke="${K}" stroke-width="2"/><circle cx="21" cy="7" r="2.5" fill="#e8b54a"/>`),
@@ -745,7 +755,7 @@ async function sharePng(svg, name) {
   } catch (e) { console.error(e); toast('ทำรูปไม่สำเร็จ'); }
 }
 function reportCard() {
-  const k = { win: 'victory_28', debt: 'gameover_bank', police: 'gameover_police' }[s.result];
+  const k = { win: 'victory_28', debt: 'gameover_bank', police: 'gameover_police', bankrupt: 'gameover_bankrupt' }[s.result] || 'gameover_bank';
   return reportCard42SVG({ dormName: s.dormName, titleBadge: s.result === 'win' ? reportTitle() : 'เจ้าของหอที่ไปไม่รอด', lost: s.result !== 'win', endingLabel: E.arc.endings[k].title.th, pos404: s.pos404, rooms: s.rooms.map(r => ({ code: r.id, name: r.tenantId ? E.T[r.tenantId].name : '', occupied: !!r.tenantId, built: E.isOpen(s, r.id), grade: E.roomGrade(r) })), unbuiltRooms: s.rooms.filter(r => !E.isOpen(s, r.id)).map(r => r.id), cash: s.cash, peace: s.peace, heat: s.heat, combosCount: s.stats.combos.length, fineCount: s.stats.fines, days: s.day, tampered });
 }
 window.rrCards = { report: () => reportCard(), png: sharePng };
@@ -765,6 +775,7 @@ const H = {
   real() { tampered = false; deskOpen = true; placing = null; cam = null; lastTut = ''; near = null; shown404Day = -1; lastCaseKey = ''; s = E.newGame(s.dormName); amb('tutDone'); toast(`วันที่ 1 ของจริง รอดครบ ${E.B.days} วัน เฮียชัยโอนโฉนดให้`); },
   set() { setDlg(); return 1; }, coffee() { open('<h2>ค่ากาแฟผู้พัฒนา</h2><img class="qr" src="' + QR + '" alt="QR พร้อมเพย์ ค่ากาแฟผู้พัฒนา" width="220" height="220"><p>สแกนจ่ายด้วยแอปธนาคารไหนก็ได้ ใส่เท่าไหร่ก็ได้ เล่นฟรีทั้งเกม ไม่เลี้ยงก็เล่นต่อได้เหมือนเดิม</p>'); return 1; },
   mute() { cycleAudioMode(); setDlg(); return 1; },
+  xmas() { xmasMode = !xmasMode; try { localStorage.setItem(XMAS_KEY, xmasMode ? '1' : '0'); } catch {} syncXmas(); if (s) render(); setDlg(); return 1; },
   bug() { bugDlg(); return 1; },
   copybug() {
     const box = $('#bugbox'), txt = box ? box.value : bugReportText();

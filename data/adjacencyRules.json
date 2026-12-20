@@ -84,6 +84,24 @@
       "floor": 5,
       "col": 3,
       "needs": "floor_5"
+    },
+    {
+      "id": "601",
+      "floor": 6,
+      "col": 1,
+      "needs": "floor_6"
+    },
+    {
+      "id": "602",
+      "floor": 6,
+      "col": 2,
+      "needs": "floor_6"
+    },
+    {
+      "id": "603",
+      "floor": 6,
+      "col": 3,
+      "needs": "floor_6"
     }
   ],
   "combos": [

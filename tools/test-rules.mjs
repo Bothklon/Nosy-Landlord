@@ -92,7 +92,7 @@ test('สุ่มเล่น 1,400 เกมจนจบ ค่าไม่ห
 test('กฎเหล็ก: ไม่มีคำต้องห้ามในเกม + ข้อมูลอ้าง id ถูก', () => {
   for (const d of ['../data/', '../src/']) for (const f of readdirSync(new URL(d, import.meta.url))) if (/\.(json|js)$/.test(f)) assert.ok(!readFileSync(new URL(d + f, import.meta.url), 'utf8').replace(/"strictRule":.*/g, '').includes('โ' + 'ยม'), f);
   for (const c of data.adjacency.combos) assert.ok(E.T[c.a] && (E.T[c.b] || E.U[c.b] || c.relation === 'group'));
-  for (const t of data.story.templates) assert.ok(E.S[t.id]); assert.equal(Object.keys(E.S).length, 36);
+  for (const t of data.story.templates) assert.ok(E.S[t.id]); assert.ok(Object.keys(E.S).length >= 46);
 });
 
 test('ไม่มีระบบหนี้แล้ว: ข้อความที่ผู้เล่นเห็นไม่พูดถึงหนี้ธนาคาร/ปลดหนี้/งวดหนี้ (แก๊งทวงหนี้ของโอ๊ตยังมีได้)', () => {

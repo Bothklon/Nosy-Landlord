@@ -336,6 +336,126 @@
       "visualProp": "floor_3_structure"
     },
     {
+      "id": "floor_6",
+      "category": "building",
+      "milestone": 4,
+      "requires": "floor_5",
+      "cost": 42000,
+      "name": {
+        "th": "ต่อเติมชั้น 6 (+3 ห้อง วิวดี)",
+        "en": "Build Floor 6 (+3 View Rooms)"
+      },
+      "desc": {
+        "th": "เปิดห้อง 601-603 ชั้นสูงวิวดี ค่าเช่าพื้นฐาน +15%",
+        "en": "Opens rooms 601-603 with +15% base rent bonus."
+      },
+      "installQuip": {
+        "th": "ชั้น 6 เสร็จแล้ว! ลมเย็นวิวสูง เก็บค่าเช่าได้แพงขึ้นอีก 15%",
+        "en": "Floor 6 is open! High-floor view rooms earn +15% base rent."
+      },
+      "visualProp": "floor_6_structure"
+    },
+    {
+      "id": "wing_6",
+      "category": "building",
+      "milestone": 5,
+      "requires": "floor_6",
+      "cost": 28000,
+      "name": {
+        "th": "ต่อปีกชั้น 6 (+3 ห้อง)",
+        "en": "Floor 6 Wing (+3 Rooms)"
+      },
+      "desc": {
+        "th": "ขยายชั้น 6 เป็น 6 ห้อง (604-606) ได้โบนัสวิวดี +15% ทุกห้อง",
+        "en": "Expands floor 6 to 6 rooms (604-606) with +15% base rent."
+      },
+      "installQuip": {
+        "th": "ปีกชั้น 6 เสร็จแล้ว ห้องวิวดีเพิ่มอีก 3 ห้อง!",
+        "en": "Floor 6 wing is open!"
+      },
+      "visualProp": "floor_6_structure"
+    },
+    {
+      "id": "rooftop",
+      "category": "building",
+      "milestone": 5,
+      "requires": "floor_6",
+      "cost": 55000,
+      "name": {
+        "th": "ต่อเติมชั้นดาดฟ้าส่วนกลาง",
+        "en": "Rooftop Common Deck"
+      },
+      "desc": {
+        "th": "พื้นที่พักผ่อนบนดาดฟ้า ลดความอึดอัดคนแน่น 2 หน่วย และขยายเพดานสงบติดตัวเป็น 6/คืน",
+        "en": "Rooftop lounge cuts crowding drag by 2 and raises passive peace cap to 6/night."
+      },
+      "installQuip": {
+        "th": "เปิดดาดฟ้าแล้ว! ลมโกรกสบาย ทั้งตึกหายใจโล่งขึ้นเยอะ!",
+        "en": "Rooftop deck open! The whole dorm breathes easier."
+      },
+      "visualProp": "rooftop_deck"
+    },
+    {
+      "id": "rooftop_xmas_tree",
+      "category": "building",
+      "milestone": 5,
+      "requires": "rooftop",
+      "cost": 22000,
+      "name": {
+        "th": "ต้นสนคริสต์มาสดาดฟ้า",
+        "en": "Rooftop Christmas Tree"
+      },
+      "desc": {
+        "th": "ตั้งต้นสนประดับไฟบนดาดฟ้า ช่วยให้เพ่งเล็งเย็นลงเพิ่มอีก +1/คืน",
+        "en": "Festive rooftop tree boosts daily heat cool-down by +1."
+      },
+      "installQuip": {
+        "th": "ต้นสนบนดาดฟ้าเปิดไฟสว่างทั้งซอย บรรยากาศดูเป็นมิตรขึ้นทันตา!",
+        "en": "The rooftop pine lights up the whole soi!"
+      },
+      "visualProp": "rooftop_xmas_tree"
+    },
+    {
+      "id": "rooftop_cocoa_stall",
+      "category": "building",
+      "milestone": 5,
+      "requires": "rooftop",
+      "cost": 18000,
+      "name": {
+        "th": "ซุ้มโกโก้ร้อนดาดฟ้า",
+        "en": "Rooftop Hot Cocoa Stall"
+      },
+      "desc": {
+        "th": "รับรายได้เสริมวันละ +600 บาท และลูกบ้านทั้งตึกอารมณ์ +1 ทุกคืน",
+        "en": "+600 THB daily income and +1 mood for all tenants each night."
+      },
+      "installQuip": {
+        "th": "กลิ่นโกโก้ร้อนหอมคลุ้งทั้งดาดฟ้า ลูกบ้านต่อคิวยิ้มแก้มปริ!",
+        "en": "Warm cocoa aroma floats across the rooftop!"
+      },
+      "visualProp": "rooftop_cocoa_stall"
+    },
+    {
+      "id": "rooftop_stage_lights",
+      "category": "building",
+      "milestone": 5,
+      "requires": "rooftop",
+      "cost": 25000,
+      "name": {
+        "th": "เวทีไฟประดับดาดฟ้า",
+        "en": "Rooftop Stage Lights"
+      },
+      "desc": {
+        "th": "โบนัสความสงบจากอีเวนต์ช่วงเทศกาล +50% (แต่ช่วงกวดขัน เพ่งเล็ง +1/คืน)",
+        "en": "+50% peace bonus from festival events (+1 heat/night during crackdown)."
+      },
+      "installQuip": {
+        "th": "เปิดไฟเวทีบนดาดฟ้า! จัดงานทีไรคนชมทั้งซอย แต่ช่วงกวดขันต้องระวังหน่อย!",
+        "en": "Rooftop stage lights live! Great for festivals, watch out during crackdowns."
+      },
+      "visualProp": "rooftop_stage_lights"
+    },
+    {
       "id": "cctv_hallway",
       "category": "building",
       "milestone": 2,

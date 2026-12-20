@@ -973,6 +973,285 @@
           }
         }
       ]
+    },
+    {
+      "id": "visitor_santa_scam",
+      "name": {
+        "th": "ลุงซานต้าเรี่ยไรซอยข้างๆ",
+        "en": "Next-Soi Charity Santa Hustler"
+      },
+      "trigger": "Day >= 8 during xmasMode or festival season (once per run)",
+      "rule": {
+        "minDay": 8,
+        "festiveOnly": true,
+        "cooldown": 42,
+        "chance": 0.45
+      },
+      "entryLine": {
+        "th": "ลุงชุดแดงหนวดสำลีหอบกล่องรับบริจาคมาเขย่าหน้าหอ: 'โฮ่โฮ่โฮ่! ร่วมสมทบทุนซื้อขนมเด็กซอยข้างๆ หน่อยสิเจ้าของหอ ใส่ซองแล้วดวงค้าขายเฮงรับคริสต์มาสนะ!'",
+        "en": "A cotton-bearded Santa shakes a donation box at your gate: 'Ho ho ho! Chip in for the kids next soi, landlord—holiday karma awaits!'"
+      },
+      "choices": [
+        {
+          "id": "donate_peace",
+          "label": {
+            "th": "ทำบุญตัดรำคาญ",
+            "en": "Donate to shoo him away"
+          },
+          "effects": {
+            "cash": -1200,
+            "peace": 5,
+            "heat": -5
+          },
+          "result": {
+            "th": "ลุงซานต้าก้มหัวขอบคุณรัวๆ แล้วเดินเขย่ากระดิ่งไปปากซอย หอได้ภาพลักษณ์ใจบุญเต็มสิบ",
+            "en": "Santa bows enthusiastically and jingles away—your dorm looks charitable."
+          }
+        },
+        {
+          "id": "ask_license",
+          "label": {
+            "th": "ขอดูใบอนุญาตมูลนิธิ",
+            "en": "Ask to see the charity permit"
+          },
+          "effects": {
+            "cash": 0,
+            "peace": 2,
+            "heat": -10
+          },
+          "result": {
+            "th": "พอทวงเอกสารปุ๊บ ลุงซานต้าบอกลืมไว้บนรถลากกวางเรนเดียร์แล้วจ้ำอ้าวหายเข้าซอยเลย!",
+            "en": "The moment you ask for paperwork, Santa claims he left it on his sleigh and sprints off!"
+          }
+        },
+        {
+          "id": "hire_for_tenants",
+          "label": {
+            "th": "จ้างมาแจกของขวัญให้ลูกบ้านในหอ",
+            "en": "Hire him to hand out gifts to tenants"
+          },
+          "effects": {
+            "cash": -3500,
+            "peace": 10,
+            "heat": 0,
+            "moodAll": 8
+          },
+          "result": {
+            "th": "ลุงซานต้าเปลี่ยนโหมดเป็นมืออาชีพเดินเคาะห้องแจกขนมทั้งตึก ลูกบ้านยิ้มแก้มปริกันถ้วนหน้า!",
+            "en": "Santa switches to pro mode and hands out treats to every room—tenants are beaming!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "visitor_xmas_gift_drama",
+      "name": {
+        "th": "ดราม่าจับฉลากงบ 300 ได้คุกกี้กล่องแดง",
+        "en": "300-Baht Gift Exchange Red-Tin Cookie Drama"
+      },
+      "trigger": "Day >= 12 with >= 4 tenants during xmasMode or festival season (once per run)",
+      "rule": {
+        "minDay": 12,
+        "minActive": 4,
+        "festiveOnly": true,
+        "cooldown": 42,
+        "chance": 0.45
+      },
+      "entryLine": {
+        "th": "ลานล็อบบี้เดือดปุดๆ! วงจับฉลากของขวัญงบ 300 แตกกระจาย เพราะมีคนจับได้คุกกี้กล่องแดงที่ด้านในดันกลายเป็นเข็มกับด้าย!",
+        "en": "Lobby chaos! The 300-baht dorm gift exchange erupts after someone unwraps a red cookie tin stuffed with sewing supplies!"
+      },
+      "choices": [
+        {
+          "id": "buy_consolation_gifts",
+          "label": {
+            "th": "เจ้าของหอควักเนื้อซื้อของขวัญกลางปลอบใจ",
+            "en": "Pay out of pocket for consolation gifts"
+          },
+          "effects": {
+            "cash": -2500,
+            "peace": 8,
+            "heat": 0,
+            "moodAll": 6
+          },
+          "result": {
+            "th": "คุณเหมาขนมกับเครื่องดื่มมาปลอบขวัญทั้งวง ดราม่ากล่องแดงจบลงด้วยเสียงหัวเราะ",
+            "en": "You treat everyone to fresh snacks and drinks—the red-tin crisis ends in laughter."
+          }
+        },
+        {
+          "id": "ban_freebies_rule",
+          "label": {
+            "th": "ออกกฎหอห้ามเอาของแถม/ของหมดอายุมาจับ",
+            "en": "Post a dorm rule banning freebies & expired gifts"
+          },
+          "effects": {
+            "cash": 0,
+            "peace": 3,
+            "heat": 2
+          },
+          "result": {
+            "th": "ประกาศกฎเหล็กแปะบอร์ดหน้าหอ ลูกบ้านพยักหน้าเห็นด้วย แม้เจ้าของกล่องแดงจะแอบเดินหนีเงียบๆ",
+            "en": "The new gift-exchange rule goes up on the board; tenants nod while the mystery culprit slips away."
+          }
+        },
+        {
+          "id": "expose_culprit_chat",
+          "label": {
+            "th": "ปั่นให้เปิดชื่อคนเอามาในกลุ่มไลน์",
+            "en": "Stir group chat to expose the culprit"
+          },
+          "effects": {
+            "cash": 500,
+            "peace": -8,
+            "heat": 6
+          },
+          "result": {
+            "th": "กลุ่มไลน์ลุกเป็นไฟจนเกือบวางมวย คุณถือโอกาสเก็บค่าปรับคนตีกันเข้ากระเป๋าแบบเนียนๆ",
+            "en": "Group chat explodes into a shouting match, and you smoothly pocket 500 THB in brawling fines."
+          }
+        }
+      ]
+    },
+    {
+      "id": "visitor_carol_noise",
+      "name": {
+        "th": "วง Jingle Bells สามช่าหน้าหอเที่ยงคืน",
+        "en": "Midnight Cha-Cha-Cha Jingle Bells Street Band"
+      },
+      "trigger": "Heat >= 35 during xmasMode or festival season (once per run)",
+      "rule": {
+        "minHeat": 35,
+        "festiveOnly": true,
+        "cooldown": 42,
+        "chance": 0.45
+      },
+      "entryLine": {
+        "th": "เที่ยงคืนเป๊ะ! รถกระบะเครื่องเสียงจอดหน้าหอเปิดเพลง Jingle Bells เวอร์ชันสามช่าเบสหนักจนกระจกหน้าต่างสั่นทั้งตึก!",
+        "en": "Stroke of midnight! A pickup truck blasts a bass-heavy cha-cha-cha remix of Jingle Bells right outside, rattling every window!"
+      },
+      "choices": [
+        {
+          "id": "pay_mic_off",
+          "label": {
+            "th": "จ่ายค่าปิดไมค์แยกย้าย",
+            "en": "Pay them to unplug and move along"
+          },
+          "effects": {
+            "cash": -1000,
+            "peace": 6,
+            "heat": 0
+          },
+          "result": {
+            "th": "หัวหน้าวงรับแบงก์เทาไปยิ้มหวาน ปิดเครื่องเสียงแล้วค่อยๆ ถอยรถออกจากซอยอย่างสงบ",
+            "en": "The bandleader pockets the cash with a grin, kills the amps, and rolls quietly out of the soi."
+          }
+        },
+        {
+          "id": "call_patrol",
+          "label": {
+            "th": "โทรแจ้งสายตรวจ",
+            "en": "Call the police patrol"
+          },
+          "effects": {
+            "cash": 0,
+            "peace": 6,
+            "heat": 8
+          },
+          "result": {
+            "th": "สายตรวจมาเคลียร์รถเครื่องเสียงให้เงียบกริบ แต่ขากลับแวะส่องป้ายหอเราหลายรอบเลย!",
+            "en": "Patrol clears the noisy truck fast, though they linger a little too long eyeing your building."
+          }
+        },
+        {
+          "id": "cut_street_breaker",
+          "label": {
+            "th": "แอบสับคัตเอาต์เสาไฟหน้าซอย",
+            "en": "Secretly flip the soi breaker"
+          },
+          "effects": {
+            "cash": -500,
+            "peace": 5,
+            "heat": 5
+          },
+          "result": {
+            "th": "ไฟวูบปุ๊บเพลงดับปั๊บ! วงดนตรีงงจนเก็บของกลับ แต่คุณต้องจ่ายค่าซ่อมคัตเอาต์แบบเงียบๆ",
+            "en": "Power drops and the remix dies mid-beat! The band packs up baffled while you quietly cover breaker repairs."
+          }
+        }
+      ]
+    },
+    {
+      "id": "visitor_rooftop_party",
+      "name": {
+        "th": "ปาร์ตี้คริสต์มาสดาดฟ้าหอนี้มีเรื่อง",
+        "en": "Nosy Landlord Rooftop Christmas Party"
+      },
+      "trigger": "Owns rooftop + rooftop_xmas_tree during xmasMode or festival season (once per run)",
+      "rule": {
+        "requiresBuilding": [
+          "rooftop",
+          "rooftop_xmas_tree"
+        ],
+        "festiveOnly": true,
+        "cooldown": 42,
+        "chance": 0.6
+      },
+      "entryLine": {
+        "th": "ต้นคริสต์มาสบนดาดฟ้าสว่างไสวเห็นชัดยันปากซอย! ลูกบ้านแห่กันถือแก้วขึ้นมาขอจัดปาร์ตี้ส่งท้ายปี จะเปิดงานสไตล์ไหนดี?",
+        "en": "Your rooftop Christmas tree glows down the whole soi! Tenants head upstairs mugs in hand—how are you hosting tonight's party?"
+      },
+      "choices": [
+        {
+          "id": "host_free_cozy",
+          "label": {
+            "th": "จัดอบอุ่นเลี้ยงลูกบ้านฟรี",
+            "en": "Host a cozy free feast for tenants"
+          },
+          "effects": {
+            "cash": -8000,
+            "peace": 15,
+            "heat": -10,
+            "moodAll": 12
+          },
+          "result": {
+            "th": "ปาร์ตี้ดาดฟ้าสุดอบอุ่นเต็มไปด้วยเสียงหัวเราะและกลิ่นโกโก้ ลูกบ้านเทใจให้เจ้าของหอทั้งตึก!",
+            "en": "A heartwarming rooftop feast of laughter and cocoa—every tenant adores you tonight!"
+          }
+        },
+        {
+          "id": "charge_entry_300",
+          "label": {
+            "th": "เก็บค่าเข้าหัวละ 300",
+            "en": "Charge cover fee per guest"
+          },
+          "effects": {
+            "cash": 4500,
+            "peace": -4,
+            "heat": 5
+          },
+          "result": {
+            "th": "ลูกบ้านบ่นอุบเรื่องบัตรเข้างานแต่ก็ยอมจ่ายเพราะอยากถ่ายรูปคู่ต้นสน กระเป๋าตุงไปตามระเบียบ",
+            "en": "Tenants grumble at the cover charge but pay up for tree selfies—nice profit!"
+          }
+        },
+        {
+          "id": "invite_whole_soi",
+          "label": {
+            "th": "เปิดไฟจัดเต็มเชิญทั้งซอย",
+            "en": "Light it up and invite the whole soi"
+          },
+          "effects": {
+            "cash": -5000,
+            "peace": 20,
+            "heat": 12
+          },
+          "result": {
+            "th": "คนทั้งซอยแห่ขึ้นมาเฮฮาจนดาดฟ้าดังระดับตำนาน ความสงบพุ่งทะลุเพดานแต่สายตรวจก็แวะมาจดชื่อ!",
+            "en": "The whole soi packs the roof for a legendary bash—building peace skyrockets, and patrol takes notes!"
+          }
+        }
+      ]
     }
   ],
   "reportCardTitles": [

@@ -572,6 +572,366 @@
           "effects": { "cash": 0, "peace": 5, "heat": 0 }
         }
       }
+    },
+    {
+      "id": "chat_37_xmas_blinking_lights",
+      "batch": 5,
+      "category": "festive",
+      "trigger": { "type": "festive_xmas" },
+      "messages": [
+        {
+          "sender": "dr_ton",
+          "th": "ห้องตรงข้ามครับ ช่วยปรับโหมดไฟคริสต์มาสหน่อยได้ไหมครับ มันกระพริบสลับแดงเขียวเหมือนผับจนผมนึกว่าอยู่ห้องฉุกเฉิน!",
+          "en": "Neighbor across the hall, please switch your Christmas lights off strobe mode! Flashing red-green feels like an ER siren!"
+        },
+        {
+          "sender": "pam",
+          "th": "อุ๊ย ขอโทษค่าหมอต้น! แพมกำลังถ่ายคลิปเทศกาลลงช่อง เดี๋ยวปรับเป็นไฟนิ่งสีอุ่นให้นะคะ!",
+          "en": "Oops, sorry Dr. Ton! I was filming a holiday reel—switching it to steady warm glow now!"
+        }
+      ],
+      "responses": {
+        "mediate": {
+          "reply": { "th": "ขอเป็นโหมดไฟนิ่งหลังสี่ทุ่มนะทุกคน จะได้ถ่ายรูปสวยด้วย นอนหลับสบายด้วย!", "en": "Steady glow mode after 10 PM please—pretty for videos and peaceful for sleep!" },
+          "effects": { "cash": 0, "peace": 7, "heat": 0 }
+        },
+        "stir": {
+          "reply": { "th": "กระพริบแรงขนาดนี้เปิดเพลงแดนซ์ด้วยเลยไหม เดี๋ยวตึกข้างๆ นึกว่าเราเปิดเลานจ์!", "en": "Flashing that hard, might as well drop a club beat so the next soi thinks we opened a lounge!" },
+          "effects": { "cash": 0, "peace": -6, "heat": 3 }
+        },
+        "fine": {
+          "reply": { "th": "ค่าไฟประดับแยงตาเกินมาตรฐานหอพัก 300 บาทนะ เดี๋ยวค่าไฟตึกพุ่ง!", "en": "300 THB dazzling-strobe surcharge—my power meter is sweating!" },
+          "effects": { "cash": 300, "peace": -3, "heat": 1 }
+        },
+        "ghost": {
+          "reply": { "th": "(ไฟกระพริบสลับแดงเขียวต่อไปอีกสองชั่วโมงจนหมอต้นเอาผ้าห่มบังหน้าต่าง)", "en": "(The lights strobe for two more hours until Dr. Ton tapes a blanket over his window)" },
+          "effects": { "cash": 0, "peace": -4, "heat": 0 }
+        }
+      }
+    },
+    {
+      "id": "chat_38_xmas_santa_laundry",
+      "batch": 5,
+      "category": "festive",
+      "trigger": { "type": "festive_xmas" },
+      "messages": [
+        {
+          "sender": "pa_somsri",
+          "th": "ใครเอาชุดซานต้าขนฟูมาตากกินราวผ้าไปครึ่งแถวเนี่ยคะ?! ผ้าถุงป้าไม่มีที่แขวนแล้ว!",
+          "en": "Who hung a giant fluffy Santa suit across half the drying rack?! My sarongs have zero space left!"
+        },
+        {
+          "sender": "beam",
+          "th": "ของผมเองครับป้า! คืนนี้มีไลฟ์แจกสกินคริสต์มาส ต้องซักให้หอมหน่อย เดี๋ยวบ่ายสองผมรีบเก็บครับ!",
+          "en": "Mine, Auntie! Got a Christmas skin-giveaway stream tonight—I'll grab it at 2 PM sharp!"
+        }
+      ],
+      "responses": {
+        "mediate": {
+          "reply": { "th": "แบ่งราวคนละครึ่งนะบีม เดี๋ยวหอเพิ่มไม้แขวนสำรองให้ป้าสมศรีอีกชุด!", "en": "Split the rack fifty-fifty, Beam—I'll bring extra hangers for Auntie Somsri!" },
+          "effects": { "cash": 0, "peace": 6, "heat": 0 }
+        },
+        "stir": {
+          "reply": { "th": "ชุดซานต้าขนแดงขนาดนี้ ระวังสีตกใส่เสื้อขาวห้องข้างๆ นะทุกคน!", "en": "That bright red suit looks like it bleeds dye—hope nobody hung white shirts nearby!" },
+          "effects": { "cash": 0, "peace": -7, "heat": 2 }
+        },
+        "fine": {
+          "reply": { "th": "ตากชุดคอสเพลย์กินพื้นที่เกิน 2 ช่อง เก็บค่าเช่าราวพิเศษ 250 บาทนะบีม!", "en": "250 THB oversized cosplay drying-rack fee, Beam!" },
+          "effects": { "cash": 250, "peace": -2, "heat": 0 }
+        },
+        "ghost": {
+          "reply": { "th": "(ป้าสมศรีขยับชุดซานต้าไปมุมสุดราวพร้อมพึมพำเรื่องระเบียบตากผ้า)", "en": "(Auntie Somsri slides the Santa suit to the far edge while muttering about rack etiquette)" },
+          "effects": { "cash": 0, "peace": -3, "heat": 0 }
+        }
+      }
+    },
+    {
+      "id": "chat_39_xmas_red_parcel",
+      "batch": 5,
+      "category": "festive",
+      "trigger": { "type": "festive_xmas" },
+      "messages": [
+        {
+          "sender": "mind",
+          "th": "ทุกคนคะ! มีใครหยิบกล่องพัสดุห่อกระดาษแดงหน้าหอผิดไปไหมคะ? ข้างในเป็นของขวัญจับฉลากคืนนี้เลยนะ!",
+          "en": "Everyone! Did someone accidentally grab a red-wrapped parcel from the lobby? That's tonight's gift-exchange box!"
+        },
+        {
+          "sender": "noo_na",
+          "th": "อุ๊ยตาย! เมื่อกี้หนูกวาดกล่องพัสดุเข้าห้องไปสามสิบกล่อง เดี๋ยวหนูรื้อดูให้นะคะพี่มายด์ อย่าเพิ่งร้องไห้น้า!",
+          "en": "Oh no! I just hauled thirty boxes into my room—let me dig through the pile for you right now, Mind!"
+        }
+      ],
+      "responses": {
+        "mediate": {
+          "reply": { "th": "เดี๋ยวลงไปช่วยเช็กใบปะหน้าให้ทั้งคู่เลย จะได้ทันจับฉลากคืนนี้!", "en": "Heading down to help check the shipping labels so you make tonight's exchange!" },
+          "effects": { "cash": 0, "peace": 8, "heat": 0 }
+        },
+        "stir": {
+          "reply": { "th": "ถ้าหนูนาเผลอไลฟ์ขายของขวัญมายด์ไปในราคา 99 บาทนี่ฮาลั่นซอยเลยนะ!", "en": "Imagine if Noo Na accidentally auctioned Mind's gift for 99 baht on livestream!" },
+          "effects": { "cash": 0, "peace": -6, "heat": 2 }
+        },
+        "fine": {
+          "reply": { "th": "ค่าฝากกองพัสดุเกินโควตาหน้าล็อบบี้ 400 บาทนะหนูนา คราวหน้าแยกกองดีๆ!", "en": "400 THB lobby parcel-pile fee, Noo Na—sort your mountain next time!" },
+          "effects": { "cash": 400, "peace": -3, "heat": 1 }
+        },
+        "ghost": {
+          "reply": { "th": "(สิบนาทีต่อมา หนูนาเอากล่องห่อแดงมาคืนพร้อมแถมโบว์ทองให้อีกอัน)", "en": "(Ten minutes later, Noo Na returns the red box with a bonus gold ribbon)" },
+          "effects": { "cash": 0, "peace": 3, "heat": 0 }
+        }
+      }
+    },
+    {
+      "id": "chat_40_xmas_midnight_mariah",
+      "batch": 5,
+      "category": "festive",
+      "trigger": { "type": "festive_xmas" },
+      "messages": [
+        {
+          "sender": "ek",
+          "th": "ตีสองแล้วครับ! ใครเปิดเพลงมารายห์ แครีย์ วนรอบที่สิบแปดอยู่ครับ?! เสียงหวีดขึ้นไฮโน้ตทะลุกำแพงมาถึงหมอนผมแล้ว!",
+          "en": "It's 2 AM! Who is looping Mariah Carey for the eighteenth time?! That whistle note just pierced straight into my pillow!"
+        },
+        {
+          "sender": "dj_kong",
+          "th": "โทษทีครับพี่เอก! กำลังรีมิกซ์เวอร์ชันสามช่าเตรียมเปิดคืนคริสต์มาส ลืมเสียบหูฟังไปนิดเดียวเอง!",
+          "en": "My bad, P'Ek! Remixing a holiday club edit and forgot to plug in my headphones!"
+        }
+      ],
+      "responses": {
+        "mediate": {
+          "reply": { "th": "ดีเจก้องเสียบหูฟังด่วนเลยนะ พี่เอกจะได้นอนเก็บแรงทำงานพรุ่งนี้!", "en": "Headphones on now, DJ Kong—let P'Ek get some sleep for work tomorrow!" },
+          "effects": { "cash": 0, "peace": 7, "heat": -1 }
+        },
+        "stir": {
+          "reply": { "th": "ถ้าพี่เอกร้องประสานเสียงแข่งสักท่อน คงได้คอนเสิร์ตข้ามผนังกันทั้งชั้น!", "en": "If P'Ek harmonizes back through the wall, the whole floor gets a free concert!" },
+          "effects": { "cash": 0, "peace": -8, "heat": 3 }
+        },
+        "fine": {
+          "reply": { "th": "เปิดเพลงไฮโน้ตหลังเที่ยงคืนปรับ 500 บาทนะดีเจก้อง ค่าบำรุงแก้วหูเพื่อนบ้าน!", "en": "500 THB midnight whistle-note fine, DJ Kong—earplug tax for the neighbors!" },
+          "effects": { "cash": 500, "peace": -2, "heat": 1 }
+        },
+        "ghost": {
+          "reply": { "th": "(เสียงเพลงค่อยๆ เบาลง แต่ทั้งชั้นติดหูฮัมทำนองเดียวกันยันเช้า)", "en": "(The music fades out, yet the entire floor hums the chorus until sunrise)" },
+          "effects": { "cash": 0, "peace": -4, "heat": 0 }
+        }
+      }
+    },
+    {
+      "id": "chat_41_xmas_cat_tree",
+      "batch": 5,
+      "category": "festive",
+      "trigger": { "type": "festive_xmas" },
+      "messages": [
+        {
+          "sender": "pa_toi",
+          "th": "อ้าว! ต้นคริสต์มาสจิ๋วหน้าบันไดล้มคว่ำลูกบอลกลิ้งเต็มพื้นเลยจ้ะ มีรอยอุ้งเท้าเล็กๆ ด้วยนะ!",
+          "en": "Whoa! The mini Christmas tree by the stairs got toppled and ornaments are everywhere—with tiny paw prints!"
+        },
+        {
+          "sender": "noey",
+          "th": "อุ๊ย... ลูกบอลสีทองมันสะท้อนแสงวิบวับเกินไปค่ะป้า เดี๋ยวหนูรีบลงไปเก็บกวาดให้เรียบร้อยนะคะ!",
+          "en": "Uh oh... those shiny gold baubles were too tempting! I'll run down and tidy everything up right away!"
+        }
+      ],
+      "responses": {
+        "mediate": {
+          "reply": { "th": "ไม่เป็นไรจ้า เดี๋ยวช่วยเก็บด้วยกันแล้วเปลี่ยนเป็นลูกบอลผ้าไม่แตกนะ!", "en": "No worries—let's pick them up together and swap to shatterproof felt ornaments!" },
+          "effects": { "cash": 0, "peace": 8, "heat": 0 }
+        },
+        "stir": {
+          "reply": { "th": "เอ๊ะ รอยอุ้งเท้าใครเอ่ย? หอเราไม่ได้อนุญาตให้เลี้ยงเสือจิ๋วนะจ๊ะ!", "en": "Hmm, whose paw prints are those? Pretty sure tiny tigers aren't on the lease!" },
+          "effects": { "cash": 0, "peace": -6, "heat": 2 }
+        },
+        "fine": {
+          "reply": { "th": "ค่าลูกบอลคริสต์มาสแตก 3 ลูก ขอเก็บค่าซ่อม 300 บาทนะน้องเนย!", "en": "300 THB ornament-replacement fee for three smashed baubles, Noey!" },
+          "effects": { "cash": 300, "peace": -3, "heat": 0 }
+        },
+        "ghost": {
+          "reply": { "th": "(น้องเนยตั้งต้นสนกลับขึ้นเรียบร้อย พร้อมผูกโบว์ใหม่สวยกว่าเดิม)", "en": "(Noey rights the little tree and ties an even neater bow on top)" },
+          "effects": { "cash": 0, "peace": 4, "heat": 0 }
+        }
+      }
+    },
+    {
+      "id": "chat_42_xmas_cocoa_thief",
+      "batch": 5,
+      "category": "festive",
+      "trigger": { "type": "festive_xmas" },
+      "messages": [
+        {
+          "sender": "chef_toon",
+          "th": "ใครแอบซดโกโก้เข้มข้นที่ผมชงแช่ไว้ตู้เย็นส่วนกลางครับ?! เหลือแต่วิปครีมติดขอบแก้วกับรอยยิ้มปริศนา!",
+          "en": "Who drank my rich cocoa from the shared fridge?! All that's left is whipped cream on the rim!"
+        },
+        {
+          "sender": "oat",
+          "th": "เอ่อ... ผมนึกว่าเป็นของแจกฟรีคริสต์มาสจากเจ้าของหอครับเชฟ อร่อยมากเลยนะ เดี๋ยวซื้อผงโกโก้มาใช้คืนครับ!",
+          "en": "Uh... I thought it was a free Christmas treat from the landlord, Chef! Delicious though—I'll buy you a new tin!"
+        }
+      ],
+      "responses": {
+        "mediate": {
+          "reply": { "th": "โอ๊ตซื้อผงโกโก้คืนเชฟตูนนะ เดี๋ยวคราวหน้าติดป้ายชื่อหน้าตู้เย็นให้ชัดๆ!", "en": "Oat, grab Chef Toon a fresh cocoa tin—and let's label fridge cups clearly!" },
+          "effects": { "cash": 0, "peace": 7, "heat": 0 }
+        },
+        "stir": {
+          "reply": { "th": "กินฟรีไม่พอ ยังชมว่าอร่อยอีก น่าตั้งศาลเตี้ยตัดสินคดีโกโก้กันในกลุ่มเลยนะ!", "en": "Drank it free and left a five-star review? Sounds like a group-chat trial is needed!" },
+          "effects": { "cash": 0, "peace": -6, "heat": 2 }
+        },
+        "fine": {
+          "reply": { "th": "ค่าปรับหยิบของกินส่วนกลางผิดแก้ว 350 บาทนะโอ๊ต ถือเป็นค่าชดเชยให้เชฟ!", "en": "350 THB fridge-raid fine, Oat—consider it cocoa restitution!" },
+          "effects": { "cash": 350, "peace": -2, "heat": 1 }
+        },
+        "ghost": {
+          "reply": { "th": "(เย็นวันนั้นโอ๊ตหิ้วผงโกโก้กล่องใหญ่มาวางหน้าห้องเชฟตูนพร้อมโน้ตขอโทษ)", "en": "(That evening Oat leaves a jumbo cocoa tin outside Chef Toon's door with an apology note)" },
+          "effects": { "cash": 0, "peace": 3, "heat": 0 }
+        }
+      }
+    },
+    {
+      "id": "chat_43_xmas_reindeer_parking",
+      "batch": 5,
+      "category": "festive",
+      "trigger": { "type": "festive_xmas" },
+      "messages": [
+        {
+          "sender": "neighbor",
+          "th": "ใครแต่งมอเตอร์ไซค์ติดเขากวางเรนเดียร์กับไฟกระพริบแล้วจอดขวางทางเข้าออกเนี่ย?! เขามันเกี่ยวกางเกงเกือบขาดแล้ว!",
+          "en": "Who decked out their motorbike with giant reindeer antlers and parked across the entrance?! Nearly snagged my pants!"
+        },
+        {
+          "sender": "chang_tum",
+          "th": "ฮ่าๆ คันผมเองครับ! เพิ่งเชื่อมโครงเขากวางเสร็จหมาดๆ เดี๋ยวลงไปขยับเข้าซองให้เรียบร้อยเลยครับ!",
+          "en": "Haha, that's mine! Just finished welding the antler frame—heading down to park it properly right now!"
+        }
+      ],
+      "responses": {
+        "mediate": {
+          "reply": { "th": "ขยับเข้าซองด่วนเลยช่างตั้ม แต่โครงเขากวางสวยจริง ขอถ่ายรูปลงบอร์ดหอด้วยนะ!", "en": "Tuck it into the bay, Mechanic Tum—sweet antler weld though, save it for the dorm board photo!" },
+          "effects": { "cash": 0, "peace": 6, "heat": 0 }
+        },
+        "stir": {
+          "reply": { "th": "ติดเขาใหญ่ขนาดนี้ขี่ออกปากซอยระวังสายตรวจเรียกดูเล่มทะเบียนกวางเรนเดียร์นะช่าง!", "en": "With antlers that huge, watch out for patrol asking for your reindeer registration!" },
+          "effects": { "cash": 0, "peace": -4, "heat": 3 }
+        },
+        "fine": {
+          "reply": { "th": "จอดรถขวางทางเข้าออกปรับ 300 บาทนะช่างตั้ม แม้จะเป็นรถลากซานต้าก็ไม่เว้น!", "en": "300 THB blocked-entrance fine, Tum—not even Santa's sleigh gets a pass!" },
+          "effects": { "cash": 300, "peace": -2, "heat": 0 }
+        },
+        "ghost": {
+          "reply": { "th": "(ช่างตั้มรีบลงมาขยับรถเข้ามุม แถมเปิดไฟเขากวางโชว์ให้เด็กหน้าซอยดู)", "en": "(Tum moves the bike neatly into a bay and flicks on the antler lights for kids passing by)" },
+          "effects": { "cash": 0, "peace": 3, "heat": 0 }
+        }
+      }
+    },
+    {
+      "id": "chat_44_xmas_secret_santa_leak",
+      "batch": 5,
+      "category": "festive",
+      "trigger": { "type": "festive_xmas" },
+      "messages": [
+        {
+          "sender": "prae",
+          "th": "ว้าย! ใครเผลอส่งรูปโพยจับฉลาก Secret Santa เข้ากลุ่มใหญ่คะเนี่ย?! ความลับแตกหมดแล้วว่าใครต้องซื้อของให้ใคร!",
+          "en": "OMG! Who accidentally posted the Secret Santa list in the main group chat?! Every match is spoiled!"
+        },
+        {
+          "sender": "neighbor",
+          "th": "รีบกดยกเลิกข้อความเร็ว! แต่ไม่ทันแล้ว มีคนแคปหน้าจอส่งต่อครบทุกชั้นแล้ว!",
+          "en": "Unsend it fast! Too late—screenshots are already flying across every floor!"
+        }
+      ],
+      "responses": {
+        "mediate": {
+          "reply": { "th": "เอาใหม่ๆ เดี๋ยวเจ้าของหอจับฉลากให้ใหม่แบบปิดซองแน่นหนา รับรองไม่หลุด!", "en": "Reset! I'll run a fresh sealed-envelope draw myself—zero leaks guaranteed!" },
+          "effects": { "cash": 0, "peace": 8, "heat": 0 }
+        },
+        "stir": {
+          "reply": { "th": "ไหนๆ ก็หลุดแล้ว เปิดประมูลแลกชื่อคนจับได้เลยไหม รับรองดราม่าสนุกกว่าเดิม!", "en": "Since it's leaked, why not auction off swaps? Way juicier than a normal draw!" },
+          "effects": { "cash": 0, "peace": -7, "heat": 2 }
+        },
+        "fine": {
+          "reply": { "th": "คนทำโพยหลุดโดนค่าดำเนินการจับใหม่ 300 บาท ถือเป็นค่าซองกระดาษนะ!", "en": "300 THB re-draw admin fee for the leaker—envelopes aren't free!" },
+          "effects": { "cash": 300, "peace": -3, "heat": 0 }
+        },
+        "ghost": {
+          "reply": { "th": "(ลูกบ้านพากันแกล้งทำเป็นไม่เห็นโพย แต่แอบเปลี่ยนของขวัญกันเงียบๆ)", "en": "(Tenants politely pretend they didn't see the leak while secretly swapping gifts)" },
+          "effects": { "cash": 0, "peace": -2, "heat": 0 }
+        }
+      }
+    },
+    {
+      "id": "chat_45_xmas_incense_pine",
+      "batch": 5,
+      "category": "festive",
+      "trigger": { "type": "festive_xmas" },
+      "messages": [
+        {
+          "sender": "prae",
+          "th": "โอ๊ย แพรจุดเทียนหอมกลิ่นต้นสนนำเข้าแพงมาก แต่กลิ่นธูปควันโขมงจากห้องข้างๆ ลอยมาผสมจนกลายเป็นกลิ่นศาลเจ้าคริสต์มาสแล้วค่ะ!",
+          "en": "Ugh, I lit my pricey imported pine candle, and incense smoke from next door mixed in—now the hall smells like a Christmas shrine!"
+        },
+        {
+          "sender": "aj_kong",
+          "th": "แหม คุณหนู! นั่นมันควันมงคลเสริมโชคลาภรับปีใหม่ ผสมกลิ่นสนแล้วขลังระดับอินเตอร์เลยนะ!",
+          "en": "Come now, miss! That's auspicious New Year incense—paired with pine, it's international-grade karma!"
+        }
+      ],
+      "responses": {
+        "mediate": {
+          "reply": { "th": "อาจารย์คงจุดธูปไร้ควันช่วงเทศกาลหน่อยนะ แพรจะได้ฟินกับเทียนหอมเต็มที่!", "en": "Master Kong, switch to smokeless incense for the holidays so Prae can enjoy her pine candle!" },
+          "effects": { "cash": 0, "peace": 7, "heat": -1 }
+        },
+        "stir": {
+          "reply": { "th": "กลิ่นธูปผสมกลิ่นต้นสนแบบนี้ ทำเทียนหอมลิมิเต็ดขายหน้าหอเลยดีไหมทุกคน!", "en": "Pine-and-incense fusion? We should bottle that as a limited dorm souvenir!" },
+          "effects": { "cash": 0, "peace": -5, "heat": 2 }
+        },
+        "fine": {
+          "reply": { "th": "จุดควันลอยเต็มทางเดินจนเครื่องดักควันเกือบร้อง ปรับอาจารย์คง 450 บาทนะ!", "en": "450 THB hallway-smoke fine, Master Kong—the fire alarm was nervous!" },
+          "effects": { "cash": 450, "peace": -2, "heat": 1 }
+        },
+        "ghost": {
+          "reply": { "th": "(ลูกบ้านเดินผ่านทางเดินแล้วพูดเป็นเสียงเดียวกันว่าหอมแปลกๆ แต่รู้สึกอุ่นใจ)", "en": "(Tenants walk past agreeing the hall smells weirdly cozy and lucky)" },
+          "effects": { "cash": 0, "peace": 2, "heat": 0 }
+        }
+      }
+    },
+    {
+      "id": "chat_46_xmas_countdown_karaoke",
+      "batch": 5,
+      "category": "festive",
+      "trigger": { "type": "festive_xmas" },
+      "messages": [
+        {
+          "sender": "lung_somchai",
+          "th": "เฮ้ย ไอ้หนุ่มห้องข้างๆ! นี่เพิ่งทุ่มกว่าแต่นับถอยหลังเคานต์ดาวน์ซ้อมร้องเพลงปีใหม่เสียงหลงมาสามรอบแล้วนะ ลุงฟังละครไม่รู้เรื่อง!",
+          "en": "Hey kid next door! You've practiced your off-key New Year countdown three times already—I can't hear my evening soap!"
+        },
+        {
+          "sender": "jon",
+          "th": "ขอโทษครับลุงสมชาย! ผมซ้อมคอร์ดกีตาร์ไว้ขึ้นไปเล่นบนดาดฟ้าคืนคริสต์มาสครับ เดี๋ยวเบาเสียงลงครึ่งนึงเลยครับ!",
+          "en": "Sorry Uncle Somchai! Practicing chords for the rooftop Christmas night—I'll dial the volume down by half!"
+        }
+      ],
+      "responses": {
+        "mediate": {
+          "reply": { "th": "จ้อนซ้อมเบาๆ พอให้ลุงดูละครจบนะ เดี๋ยวคืนงานจริงค่อยจัดเต็มบนดาดฟ้า!", "en": "Keep practice soft while Uncle watches his drama, Jon—save the full volume for rooftop night!" },
+          "effects": { "cash": 0, "peace": 8, "heat": 0 }
+        },
+        "stir": {
+          "reply": { "th": "ถ้าลุงสมชายช่วยร้องคอรัสด้วย รับรองเสียงดังทะลุไปถึงปากซอยแน่!", "en": "If Uncle Somchai joins on backup vocals, the whole soi will hear it!" },
+          "effects": { "cash": 0, "peace": -6, "heat": 2 }
+        },
+        "fine": {
+          "reply": { "th": "ซ้อมคอนเสิร์ตนอกเวลาโดยไม่ขออนุญาต เก็บค่าเช่าเวทีซ้อม 300 บาทนะจ้อน!", "en": "300 THB unauthorized rehearsal-stage fee, Jon!" },
+          "effects": { "cash": 300, "peace": -3, "heat": 0 }
+        },
+        "ghost": {
+          "reply": { "th": "(จ้อนเปลี่ยนมาเกากีตาร์เบาๆ จนลุงสมชายแอบเคาะจังหวะตามหน้าห้อง)", "en": "(Jon switches to gentle fingerpicking, and Uncle Somchai quietly taps his foot along)" },
+          "effects": { "cash": 0, "peace": 4, "heat": 0 }
+        }
+      }
     }
   ]
 }

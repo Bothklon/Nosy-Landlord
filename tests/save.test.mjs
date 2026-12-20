@@ -90,7 +90,7 @@ test('export -> import รหัสเซฟข้ามเครื่องค
 
 test('ขนาดรหัส RR2. ท้ายเกม (15 ห้อง แชต 120 ข้อความ วันที่ 42) สั้นกว่าเกณฑ์ Messenger (< 2,000 ตัวอักษร) และนำเข้าได้ครบ', () => {
   const late = run('v1_full', 4044, E, { pos404: 2 });
-  assert.equal(late.rooms.length, 30);
+  assert.equal(late.rooms.length, 36);
   assert.equal(late.chat.length, 120);
   assert.equal(late.day, 42);
 
@@ -108,7 +108,7 @@ test('ขนาดรหัส RR2. ท้ายเกม (15 ห้อง แ�
   assert.equal(imp.state.cash, late.cash);
   assert.equal(imp.state.peace, late.peace);
   assert.equal(imp.state.heat, late.heat);
-  assert.equal(imp.state.rooms.length, 30);
+  assert.equal(imp.state.rooms.length, 36);
   assert.deepEqual(imp.state.building, late.building);
   assert.deepEqual(imp.state.arcs, late.arcs);
   assert.deepEqual(imp.state.rel, late.rel);

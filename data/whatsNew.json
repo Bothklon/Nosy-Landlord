@@ -1,13 +1,22 @@
 {
   "_doc": "โน้ตมีอะไรใหม่ โชว์ครั้งเดียวต่อเวอร์ชันกับผู้เล่นเก่า version ต้องตรงกับ /version.json ทุกครั้งที่ปล่อย (หน้าเว็บเทียบสองค่านี้เพื่อขึ้นแถบ มีเวอร์ชันใหม่) เสียงผู้เล่นเป็นกลาง ไม่มีครับ/ค่ะ",
-  "version": "1.3.2",
+  "version": "1.4.0",
+  "title": "ซอยนี้มีซานต้า",
+  "title_en": "Santa in the Soi",
   "items": [
-    "แก้บทสอนที่ค้างวันแรก ลิ้นชักคนขอเช่าไม่บังปุ่ม เข้าสู่ตอนค่ำ แล้ว",
-    "กดปุ่ม ทั้งตึก เพื่อถอยดูหอครบทุกชั้น แตะห้อง รับคน และย้ายห้องจากมุมนี้ได้เลย",
-    "มือถือใช้สองนิ้วหุบหรือถ่างเพื่อซูม คอมกด Z หรือ Ctrl กับล้อเมาส์",
-    "4 ฤดูกาลเปลี่ยนทั้งหอ หน้าร้อน หน้าฝน ช่วงกวดขัน และเทศกาล เริ่มวันที่ 15 แล้วเปลี่ยนทุก 10 วัน",
-    "กล้อง ป้อมยาม เครื่องซักผ้า ตู้พัสดุ และของในห้องพังได้ เลือกจ่ายซ่อมด่วนหรือจะทน",
-    "ลูกบ้านที่ชีวิตลงตัวแล้วอาจมาบอกลา อวยพรหรือรั้งไว้ได้",
+    "ต่อเติมชั้น 6 (601–606) วิวดีค่าเช่าแรง แถมชั้นดาดฟ้าส่วนกลางให้แต่งพร็อพคริสต์มาส 3 ชิ้น ทั้งต้นสนยักษ์ ซุ้มโกโก้/หมูกระทะ และเวทีไฟประดับ",
+    "เฟอร์นิเจอร์คริสต์มาสใหม่ 4 ชิ้น พร้อมธีมหิมะตกและไฟราวทั่วหอ (สลับเปิด-ปิดเองได้ในตั้งค่า)",
+    "ดราม่าเทศกาลจัดเต็ม 4 เหตุการณ์ ทั้งลุงซานต้าเรี่ยไร ศึกจับฉลากงบ 300 คุกกี้กล่องแดง วง Jingle Bells สามช่า ปาร์ตี้ดาดฟ้า และเนื้อเรื่องลับ จ้อน × น้องลดา",
+    "แชตไลน์กลุ่มคริสต์มาสใหม่ 10 เรื่องขี้เม้าท์ และคำทำนายอาจารย์หมอดูชุดรับเทศกาล",
+    "ปรับบาลานซ์หอ: ซุ้มหมอดูทำเงินและลดเพ่งเล็งคุ้มขึ้น ส่วนสายปล่อยหอร้างค้างน้ำไฟหรือเงินติดลบยาว ระวังโดนยึดหอก่อนถึงวัน 42",
     "เซฟเดิมเล่นต่อได้ทันที ไม่ต้องเริ่มใหม่"
+  ],
+  "items_en": [
+    "New 6th floor (601–606) with high-rent views plus a rooftop deck and 3 festive props: giant pine tree, cocoa/moo-krata stall, and fairy-light stage.",
+    "4 new Christmas furniture pieces plus falling snow and string-light theme (toggle on/off anytime in Settings).",
+    "4 festive events (bogus Santa fundraiser, 300-baht red-tin cookie gift-exchange drama, 3-cha Jingle Bells band, rooftop party) plus the Jon × Nong Lada Christmas story.",
+    "10 fresh festive group-chat dramas and new holiday readings from the fortune teller.",
+    "Balance update: upgraded fortune stall earns more and cools heat better, while unpaid utilities or long negative cash now risk losing the dorm.",
+    "Existing saves carry over smoothly—no restart needed."
   ]
 }

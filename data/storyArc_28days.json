@@ -118,6 +118,10 @@
     "gameover_police": {
       "title": { "th": "ตำรวจลงปิดหอถาวร!", "en": "Shut Down by Police Raid!" },
       "subtitle": { "th": "เกจความเพ่งเล็งทะลุ 100% สายตรวจติดป้ายแดงหน้าตึก จบตำนานหอพักสายเทา", "en": "Heat hit 100%! Patrol cars taped off the lobby—your shady dorm saga ends here." }
+    },
+    "gameover_bankrupt": {
+      "title": { "th": "โดนตัดน้ำตัดไฟถาวร! ปิดหอเพราะล้มละลาย", "en": "Utilities Cut Permanently! Bankrupt" },
+      "subtitle": { "th": "ค้างค่าน้ำค่าไฟติดกัน 2 สัปดาห์หรือเงินติดลบยาวจนหอไปต่อไม่ไหว เฮียชัยต้องขอรับหอกลับไปดูแลก่อน", "en": "Unpaid utilities for 2 straight weeks or prolonged negative cash—Hia Chai had to take the dorm back." }
     }
   },
   "shareCards": {

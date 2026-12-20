@@ -20,6 +20,7 @@ export {
   furnPreview,
   lobbyArt,
   lobbySlotArt,
+  rooftopArt,
   sealed404Art,
   eventScene,
   eventStamp,

@@ -618,6 +618,106 @@
         "th": "เสียงเครื่องชงกาแฟดังแล้ว ห้องกลายเป็นคาเฟ่!",
         "en": "The coffee machine hums. A café at home!"
       }
+    },
+    {
+      "id": "desk_cocoa_bar",
+      "slot": "desk",
+      "tier": 1,
+      "cost": 3200,
+      "gradeScore": 1,
+      "rentWeekly": 450,
+      "tags": [
+        "cozy",
+        "festive"
+      ],
+      "allowIn404": false,
+      "name": {
+        "th": "มุมโกโก้ร้อน + โหลคุกกี้ขิง",
+        "en": "Hot Cocoa Bar & Gingerbread Jar"
+      },
+      "desc": {
+        "th": "มุมโต๊ะไม้จิ๋วพร้อมหม้อโกโก้อุ่นๆ และโหลคุกกี้ขิง หอมละมุนทะลุทางเดินช่วงเทศกาล",
+        "en": "A cozy little wooden desk topped with warm cocoa and a gingerbread cookie jar."
+      },
+      "installQuip": {
+        "th": "ตั้งมุมโกโก้ร้อนเสร็จปุ๊บ กลิ่นช็อกโกแลตกับขิงหอมฟุ้งจนห้องข้างๆ แอบกลืนน้ำลาย!",
+        "en": "Hot cocoa bar set up—the chocolate-ginger aroma has neighbors drooling in the hall!"
+      }
+    },
+    {
+      "id": "wall_xmas_garland",
+      "slot": "decor",
+      "tier": 2,
+      "cost": 4500,
+      "gradeScore": 2,
+      "rentWeekly": 650,
+      "tags": [
+        "cozy",
+        "festive"
+      ],
+      "allowIn404": false,
+      "name": {
+        "th": "สายสนประดับไฟอุ่น + พวงหรีดหน้าประตู",
+        "en": "Warm Fairy-Light Garland & Door Wreath"
+      },
+      "desc": {
+        "th": "สายใบสนพันไฟวอร์มไวท์สีทองกับพวงหรีดโบว์แดง แต่งห้องรับคริสต์มาสแบบอบอุ่นไม่แสบตา",
+        "en": "Pine garland wrapped in warm fairy lights with a red-bow wreath for cozy holiday vibes."
+      },
+      "installQuip": {
+        "th": "แขวนพวงหรีดเปิดไฟวอร์มไวท์ปุ๊บ ห้องดูแพงอบอุ่นเหมือนรีสอร์ตหน้าหนาว!",
+        "en": "Wreath hung and warm lights on—the room feels like a winter resort!"
+      }
+    },
+    {
+      "id": "bed_winter_quilt",
+      "slot": "bed",
+      "tier": 2,
+      "cost": 5200,
+      "gradeScore": 2,
+      "rentWeekly": 750,
+      "tags": [
+        "cozy",
+        "festive"
+      ],
+      "allowIn404": false,
+      "name": {
+        "th": "ผ้านวมลายสก๊อตหนา + หมอนตุ๊กตาหิมะ",
+        "en": "Plaid Winter Quilt & Snowman Pillow"
+      },
+      "desc": {
+        "th": "ผ้านวมลายสก๊อตแดงเขียวนุ่มฟูคู่หมอนตุ๊กตาหิมะ ซุกตัวดูซีรีส์ได้ทั้งคืนไม่ยอมลุก",
+        "en": "Thick red-and-green plaid quilt paired with a snowman pillow built for all-night lounging."
+      },
+      "installQuip": {
+        "th": "ปูผ้านวมลายสก๊อตหนาฟูกับหมอนตุ๊กตาหิมะเสร็จ ระวังลูกบ้านนอนเพลินจนลืมลงมาจ่ายค่าเช่า!",
+        "en": "Fluffy plaid quilt and snowman pillow ready—tenants might never leave bed!"
+      }
+    },
+    {
+      "id": "ac_xmas_breeze",
+      "slot": "ac",
+      "tier": 2,
+      "cost": 5800,
+      "gradeScore": 2,
+      "rentWeekly": 800,
+      "tags": [
+        "cozy",
+        "festive"
+      ],
+      "allowIn404": false,
+      "name": {
+        "th": "แอร์ติดพวงมาลัยสนเป่าลมหนาวจำลองหิมะ",
+        "en": "Snow-Breeze Pine-Garland AC"
+      },
+      "desc": {
+        "th": "แอร์เย็นฉ่ำติดพวงมาลัยสนแดงทอง เป่าลมหนาวนุ่มๆ ให้ฟีลหิมะตกกลางกรุงเทพฯ",
+        "en": "Crisp AC dressed in pine garland, blowing a gentle winter chill in the middle of Bangkok."
+      },
+      "installQuip": {
+        "th": "เปิดแอร์ลมหนาวจำลองหิมะปุ๊บ ควันแทบออกปาก—หนาวสมใจสายคริสต์มาส!",
+        "en": "Snow-breeze AC humming—practically wintry enough to see your breath!"
+      }
     }
   ]
 }
